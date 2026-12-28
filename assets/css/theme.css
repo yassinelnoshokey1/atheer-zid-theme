@@ -403,6 +403,11 @@ button { cursor: pointer; }
   pointer-events: auto;
 }
 
+.hero-slide picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
 .hero-slide img.hero-bg {
   width: 100%;
   height: 100%;
@@ -426,6 +431,29 @@ button { cursor: pointer; }
 }
 
 .hero-copy p { margin: 0 0 20px; color: var(--color-muted); }
+
+@media (max-width: 767px) {
+  .hero-slide.is-active {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .hero-slide picture {
+    position: relative;
+    inset: auto;
+    height: 280px;
+    background: var(--media-bg);
+  }
+  .hero-slide img.hero-bg {
+    position: relative;
+    height: 280px;
+    object-fit: contain;
+  }
+  .hero-copy {
+    max-width: none;
+    padding: 20px 16px 56px;
+  }
+}
 
 .hero-dots {
   position: absolute;
@@ -614,7 +642,7 @@ button { cursor: pointer; }
 .family-card img, .category-card img, .blog-card img {
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
+  object-fit: contain;
   background: var(--media-bg);
   transition: transform .35s ease;
 }
@@ -834,6 +862,18 @@ button { cursor: pointer; }
 .filter-group:first-of-type { border-top: 0; }
 .filter-group summary { cursor: pointer; font-weight: 600; }
 .filter-option { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 14px; }
+.filter-option:has(input[type="number"]) {
+  display: grid;
+  gap: 6px;
+}
+.filter-option input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--atheer-card);
+}
 
 .toolbar {
   display: flex;
@@ -941,7 +981,7 @@ button { cursor: pointer; }
   overflow: hidden;
   background: var(--color-card);
 }
-.qty button { width: 40px; height: 40px; border: 0; background: transparent; }
+.qty button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--atheer-text); }
 .qty input { width: 48px; border: 0; text-align: center; background: transparent; }
 
 .pdp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
@@ -1044,6 +1084,9 @@ html[dir="rtl"] .progress-bar > span { transform-origin: right center; }
     gap: 10px;
     align-items: center;
     justify-content: space-between;
+  }
+  body:has(.sticky-checkout) {
+    padding-bottom: calc(var(--bottom-nav-h) + 72px);
   }
 }
 

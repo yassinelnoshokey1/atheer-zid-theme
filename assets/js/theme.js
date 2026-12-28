@@ -171,9 +171,14 @@
   if (faqSearch) {
     faqSearch.addEventListener("input", function () {
       var q = faqSearch.value.trim().toLowerCase();
+      var visible = 0;
       $all("[data-faq-item]").forEach(function (item) {
-        item.hidden = q && item.textContent.toLowerCase().indexOf(q) === -1;
+        var match = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+        item.hidden = !match;
+        if (match) visible += 1;
       });
+      var empty = $("[data-faq-empty]");
+      if (empty) empty.hidden = visible > 0;
     });
   }
 
@@ -347,7 +352,7 @@
 
   async function addToCart(productId, quantity, extra) {
     if (!sdkReady()) {
-      toast(i18n.cartUnavailable || "Cart is unavailable");
+      toast(i18n.cartUnavailable || "Cart is unavailable right now");
       return;
     }
     var payload = Object.assign({ product_id: productId, quantity: quantity || 1 }, extra || {});

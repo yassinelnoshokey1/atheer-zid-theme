@@ -5,9 +5,17 @@
     {% for slide in slides %}
       <div class="hero-slide {% if loop.first %}is-active{% endif %}" data-hero-slide>
         {% if slide.image %}
-          <img class="hero-bg" src="{{ image_url(slide.image_mobile or slide.image, w=960, q=82, f='auto') }}" alt="{{ slide.heading or store.name }}" width="1440" height="640" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          <picture>
+            {% if slide.image_mobile %}
+              <source media="(max-width: 767px)" srcset="{{ image_url(slide.image_mobile, w=960, q=82, f='auto') }}">
+            {% endif %}
+            <img class="hero-bg" src="{{ image_url(slide.image, w=1440, q=82, f='auto') }}" alt="{{ slide.heading or store.name }}" width="1440" height="640" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          </picture>
         {% else %}
-          <img class="hero-bg" src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="{{ slide.heading or store.name }}" width="1440" height="640" {% if loop.first %}fetchpriority="high"{% endif %}>
+          <picture>
+            <source media="(max-width: 767px)" srcset="{{ 'images/hero-mobile.svg' | asset_url }}">
+            <img class="hero-bg" src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="{{ slide.heading or store.name }}" width="1440" height="640" {% if loop.first %}fetchpriority="high"{% endif %}>
+          </picture>
         {% endif %}
         <div class="hero-copy">
           {% if loop.first %}
@@ -24,7 +32,10 @@
     {% endfor %}
   {% else %}
     <div class="hero-slide is-active" data-hero-slide>
-      <img class="hero-bg" src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="{{ store.name }}" width="1440" height="640" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 767px)" srcset="{{ 'images/hero-mobile.svg' | asset_url }}">
+        <img class="hero-bg" src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="{{ store.name }}" width="1440" height="640" fetchpriority="high">
+      </picture>
       <div class="hero-copy">
         <h1 class="hero-title">{{ _("Fragrances that tell your presence") }}</h1>
         <p>{{ _("Discover authentic perfumes crafted for every mood and occasion.") }}</p>

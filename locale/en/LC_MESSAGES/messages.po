@@ -724,3 +724,6 @@ msgstr "View all details"
 
 msgid "Visit our boutiques"
 msgstr "Visit our boutiques"
+
+msgid "No matching questions"
+msgstr "No matching questions"

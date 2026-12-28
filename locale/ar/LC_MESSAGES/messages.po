@@ -724,3 +724,6 @@ msgstr "عرض كل التفاصيل"
 
 msgid "Visit our boutiques"
 msgstr "زوروا بوتيكاتنا"
+
+msgid "No matching questions"
+msgstr "لا توجد أسئلة مطابقة"

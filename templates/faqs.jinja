@@ -21,6 +21,7 @@
           </div>
         {% endfor %}
       </div>
+      <p class="empty-state" data-faq-empty hidden>{{ _("No matching questions") }}</p>
     {% else %}
       <div class="empty-state"><h2>{{ _("No FAQs available") }}</h2></div>
     {% endif %}
