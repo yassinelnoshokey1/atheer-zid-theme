@@ -1,0 +1,726 @@
+# Arabic translations for Atheer Zid Vitrin theme
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0.0\n"
+"PO-Revision-Date: 2026-12-28 00:00+0000\n"
+"Last-Translator: Atheer\n"
+"Language: ar\n"
+"Language-Team: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Account navigation"
+msgstr "تنقل الحساب"
+
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+msgid "Orders"
+msgstr "الطلبات"
+
+msgid "Wishlist"
+msgstr "المفضلة"
+
+msgid "Loyalty and wallet"
+msgstr "الولاء والمحفظة"
+
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
+msgid "All products"
+msgstr "كل المنتجات"
+
+msgid "Search products"
+msgstr "ابحث عن المنتجات"
+
+msgid "Search for a perfume or brand"
+msgstr "ابحث عن عطر أو ماركة"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Filters"
+msgstr "تصفية"
+
+msgid "products"
+msgstr "منتجات"
+
+msgid "View mode"
+msgstr "طريقة العرض"
+
+msgid "Grid view"
+msgstr "عرض شبكي"
+
+msgid "List view"
+msgstr "عرض قائمة"
+
+msgid "No results for"
+msgstr "ما لقينا نتائج لـ"
+
+msgid "Try another search or browse all products."
+msgstr "جرّب بحثاً آخر أو تصفح كل المنتجات."
+
+msgid "No products found"
+msgstr "لا توجد منتجات"
+
+msgid "Try adjusting filters or browse all products."
+msgstr "عدّل التصفية أو تصفح كل المنتجات."
+
+msgid "View all products"
+msgstr "عرض كل المنتجات"
+
+msgid "Categories"
+msgstr "التصنيفات"
+
+msgid "Brands"
+msgstr "الماركات"
+
+msgid "Price"
+msgstr "السعر"
+
+msgid "Minimum"
+msgstr "الحد الأدنى"
+
+msgid "Maximum"
+msgstr "الحد الأعلى"
+
+msgid "Availability"
+msgstr "التوفر"
+
+msgid "In stock"
+msgstr "متوفر"
+
+msgid "Show results"
+msgstr "عرض النتائج"
+
+msgid "Clear all"
+msgstr "مسح الكل"
+
+msgid "You unlocked free shipping"
+msgstr "حصلت على الشحن المجاني"
+
+msgid "Add more to unlock free shipping"
+msgstr "أضف المزيد للحصول على الشحن المجاني"
+
+msgid "Free shipping on orders over"
+msgstr "شحن مجاني للطلبات فوق"
+
+msgid "Customer"
+msgstr "عميل"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Mobile navigation"
+msgstr "تنقل الجوال"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Cart"
+msgstr "السلة"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Your cart is empty"
+msgstr "سلتك فارغة"
+
+msgid "Shop now"
+msgstr "تسوق الآن"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Checkout"
+msgstr "إتمام الطلب"
+
+msgid "View cart"
+msgstr "عرض السلة"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Main navigation"
+msgstr "التنقل الرئيسي"
+
+msgid "Blog"
+msgstr "المدونة"
+
+msgid "Filters appear on product listing pages."
+msgstr "تظهر التصفية في صفحات المنتجات."
+
+msgid "Quick view"
+msgstr "عرض سريع"
+
+msgid "Welcome offer"
+msgstr "عرض ترحيبي"
+
+msgid "Use this code for a discount on your first order."
+msgstr "استخدم هذا الكود للحصول على خصم على طلبك الأول."
+
+msgid "Copy code"
+msgstr "نسخ الكود"
+
+msgid "Pagination"
+msgstr "ترقيم الصفحات"
+
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+msgid "Sale"
+msgstr "تخفيض"
+
+msgid "Add to wishlist"
+msgstr "أضف للمفضلة"
+
+msgid "View product"
+msgstr "عرض المنتج"
+
+msgid "Add to cart"
+msgstr "أضف للسلة"
+
+msgid "Change language, region, and currency"
+msgstr "تغيير اللغة والمنطقة والعملة"
+
+msgid "A fragrance house crafted for presence, authenticity, and everyday ritual."
+msgstr "دار عطور صُممت للحضور والأصالة والطقس اليومي."
+
+msgid "Instagram"
+msgstr "إنستغرام"
+
+msgid "X"
+msgstr "إكس"
+
+msgid "TikTok"
+msgstr "تيك توك"
+
+msgid "Snapchat"
+msgstr "سناب شات"
+
+msgid "Shop"
+msgstr "المتجر"
+
+msgid "Help"
+msgstr "المساعدة"
+
+msgid "FAQs"
+msgstr "الأسئلة الشائعة"
+
+msgid "Shipping and payment"
+msgstr "الشحن والدفع"
+
+msgid "Contact"
+msgstr "تواصل معنا"
+
+msgid "All rights reserved"
+msgstr "جميع الحقوق محفوظة"
+
+msgid "Payment method"
+msgstr "طريقة الدفع"
+
+msgid "VAT number:"
+msgstr "الرقم الضريبي:"
+
+msgid "Free shipping on qualifying orders"
+msgstr "شحن مجاني للطلبات المؤهلة"
+
+msgid "Open menu"
+msgstr "فتح القائمة"
+
+msgid "ATHEER"
+msgstr "أثير"
+
+msgid "Perfumes"
+msgstr "العطور"
+
+msgid "Offers"
+msgstr "العروض"
+
+msgid "Skip to content"
+msgstr "تخطي إلى المحتوى"
+
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgid "Added to cart"
+msgstr "تمت الإضافة إلى السلة"
+
+msgid "View full details"
+msgstr "عرض التفاصيل كاملة"
+
+msgid "Could not load this product"
+msgstr "تعذر تحميل هذا المنتج"
+
+msgid "Cart is unavailable right now"
+msgstr "السلة غير متاحة حالياً"
+
+msgid "Decrease quantity"
+msgstr "إنقاص الكمية"
+
+msgid "Increase quantity"
+msgstr "زيادة الكمية"
+
+msgid "Remove item"
+msgstr "حذف المنتج"
+
+msgid "Changes saved"
+msgstr "تم حفظ التغييرات"
+
+msgid "Your question has been sent"
+msgstr "تم إرسال سؤالك"
+
+msgid "Authenticity guaranteed"
+msgstr "أصالة مضمونة"
+
+msgid "Every bottle is sourced and stored with care so you receive the original fragrance."
+msgstr "كل زجاجة تُحفظ بعناية ليصلك العطر الأصلي."
+
+msgid "Learn more"
+msgstr "اعرف المزيد"
+
+msgid "View all"
+msgstr "عرض الكل"
+
+msgid "Bundles and sets"
+msgstr "الباقات والمجموعات"
+
+msgid "Curated fragrance sets ready to gift."
+msgstr "مجموعات عطرية جاهزة للإهداء."
+
+msgid "Shop bundles"
+msgstr "تسوق الباقات"
+
+msgid "The evening edit"
+msgstr "تشكيلة المساء"
+
+msgid "Deep notes for after dark."
+msgstr "نوتات عميقة لما بعد الغروب."
+
+msgid "The daily ritual"
+msgstr "الطقس اليومي"
+
+msgid "Light scents for every morning."
+msgstr "عطور خفيفة لكل صباح."
+
+msgid "Frequently asked questions"
+msgstr "الأسئلة الشائعة"
+
+msgid "How long does delivery take?"
+msgstr "كم مدة التوصيل؟"
+
+msgid "Delivery usually takes 1 to 4 business days depending on the city."
+msgstr "يستغرق التوصيل عادة من يوم إلى أربعة أيام عمل حسب المدينة."
+
+msgid "Are the perfumes original?"
+msgstr "هل العطور أصلية؟"
+
+msgid "Yes. We sell authentic products from trusted sources."
+msgstr "نعم. نبيع منتجات أصلية من مصادر موثوقة."
+
+msgid "Shop by fragrance family"
+msgstr "تسوق حسب العائلة العطرية"
+
+msgid "Woody"
+msgstr "خشبي"
+
+msgid "Floral"
+msgstr "زهري"
+
+msgid "Oriental"
+msgstr "شرقي"
+
+msgid "Fresh"
+msgstr "منعش"
+
+msgid "Gift sets"
+msgstr "أطقم الهدايا"
+
+msgid "Ready-to-gift fragrance boxes for every occasion."
+msgstr "علب عطرية جاهزة للإهداء لكل مناسبة."
+
+msgid "Shop gifts"
+msgstr "تسوق الهدايا"
+
+msgid "Featured banners"
+msgstr "اللافتات المميزة"
+
+msgid "Fragrances that tell your presence"
+msgstr "عطور تحكي حضورك"
+
+msgid "Discover authentic perfumes crafted for every mood and occasion."
+msgstr "اكتشف عطوراً أصلية لكل مزاج ومناسبة."
+
+msgid "Go to slide"
+msgstr "الانتقال إلى الشريحة"
+
+msgid "Latest products"
+msgstr "أحدث المنتجات"
+
+msgid "Select products in the theme editor to show this section."
+msgstr "اختر المنتجات من محرر الثيم لعرض هذا القسم."
+
+msgid "Shop by need"
+msgstr "تسوق حسب الاحتياج"
+
+msgid "Everyday"
+msgstr "يومي"
+
+msgid "Evening"
+msgstr "مسائي"
+
+msgid "Gifting"
+msgstr "للإهداء"
+
+msgid "Office"
+msgstr "للعمل"
+
+msgid "Travel size"
+msgstr "حجم السفر"
+
+msgid "What customers say"
+msgstr "ماذا يقول عملاؤنا"
+
+msgid "The scent lasted all day and the packaging felt luxurious."
+msgstr "ثبات العطر طوال اليوم والتغليف فاخر."
+
+msgid "Sara"
+msgstr "سارة"
+
+msgid "Fast delivery and the fragrance matched the description."
+msgstr "توصيل سريع والعطر مطابق للوصف."
+
+msgid "Noura"
+msgstr "نورة"
+
+msgid "Beautiful gift set. I will order again."
+msgstr "طقم هدية جميل وسأطلب مرة أخرى."
+
+msgid "Lama"
+msgstr "لمى"
+
+msgid "Fast shipping"
+msgstr "شحن سريع"
+
+msgid "Delivery across the Kingdom"
+msgstr "توصيل لجميع مناطق المملكة"
+
+msgid "Authentic products"
+msgstr "منتجات أصلية"
+
+msgid "Original fragrances guaranteed"
+msgstr "عطور أصلية مضمونة"
+
+msgid "Easy returns"
+msgstr "إرجاع سهل"
+
+msgid "Simple return policy"
+msgstr "سياسة إرجاع واضحة"
+
+msgid "Watch it live"
+msgstr "شاهده مباشرة"
+
+msgid "New arrivals"
+msgstr "وصل حديثاً"
+
+msgid "Best sellers"
+msgstr "الأكثر مبيعاً"
+
+msgid "Gift ideas"
+msgstr "أفكار هدايا"
+
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+msgid "The page you requested is unavailable. Search or continue shopping."
+msgstr "الصفحة المطلوبة غير متاحة. ابحث أو تابع التسوق."
+
+msgid "Featured products"
+msgstr "منتجات مختارة"
+
+msgid "Order"
+msgstr "طلب"
+
+msgid "No orders yet"
+msgstr "لا توجد طلبات بعد"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Phone"
+msgstr "رقم الجوال"
+
+msgid "Subscribe to newsletter"
+msgstr "الاشتراك في النشرة"
+
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+msgid "Addresses"
+msgstr "العناوين"
+
+msgid "Add or edit your delivery addresses."
+msgstr "أضف عناوين التوصيل أو عدّلها."
+
+msgid "Add address"
+msgstr "إضافة عنوان"
+
+msgid "Share wishlist"
+msgstr "مشاركة المفضلة"
+
+msgid "Your wishlist is empty"
+msgstr "قائمة المفضلة فارغة"
+
+msgid "Share"
+msgstr "مشاركة"
+
+msgid "Products from this article"
+msgstr "منتجات من هذا المقال"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "No posts found"
+msgstr "لا توجد مقالات"
+
+msgid "No brands found"
+msgstr "لا توجد ماركات"
+
+msgid "Send as a gift"
+msgstr "أرسلها كهدية"
+
+msgid "Gift details added"
+msgstr "تمت إضافة تفاصيل الهدية"
+
+msgid "Make it a gift"
+msgstr "اجعلها هدية"
+
+msgid "Coupon code"
+msgstr "كود الخصم"
+
+msgid "Remove coupon"
+msgstr "إزالة الكوبون"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Store is closed"
+msgstr "المتجر مغلق"
+
+msgid "Review the store return policy before completing your order."
+msgstr "راجع سياسة الإرجاع قبل إتمام الطلب."
+
+msgid "Discover fragrances and add your favorites."
+msgstr "اكتشف العطور وأضف ما يعجبك."
+
+msgid "All categories"
+msgstr "كل التصنيفات"
+
+msgid "No categories found"
+msgstr "لا توجد تصنيفات"
+
+msgid "Search FAQs"
+msgstr "ابحث في الأسئلة"
+
+msgid "No FAQs available"
+msgstr "لا توجد أسئلة شائعة"
+
+msgid "Your loyalty points and wallet balance appear here when the program is enabled."
+msgstr "تظهر نقاط الولاء ورصيد المحفظة هنا عند تفعيل البرنامج."
+
+msgid "View image"
+msgstr "عرض الصورة"
+
+msgid "Size guide"
+msgstr "دليل المقاسات"
+
+msgid "Out of stock"
+msgstr "غير متوفر"
+
+msgid "Quantity"
+msgstr "الكمية"
+
+msgid "Product information"
+msgstr "معلومات المنتج"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Notes"
+msgstr "النوتات"
+
+msgid "Questions"
+msgstr "الأسئلة"
+
+msgid "Reviews"
+msgstr "التقييمات"
+
+msgid "Fragrance notes and ingredients appear here when provided by the store."
+msgstr "تظهر نوتات العطر والمكونات هنا عند توفرها من المتجر."
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Best for"
+msgstr "الأنسب لـ"
+
+msgid "ml"
+msgstr "مل"
+
+msgid "Travel and trial"
+msgstr "السفر والتجربة"
+
+msgid "Everyday wear"
+msgstr "الاستخدام اليومي"
+
+msgid "Signature bottle"
+msgstr "الزجاجة الأساسية"
+
+msgid "Ask about this product"
+msgstr "اسأل عن المنتج"
+
+msgid "Awaiting an answer"
+msgstr "بانتظار الرد"
+
+msgid "See all reviews"
+msgstr "عرض كل التقييمات"
+
+msgid "Related products"
+msgstr "منتجات مشابهة"
+
+msgid "Complete your collection"
+msgstr "أكمل مجموعتك"
+
+msgid "Recently viewed"
+msgstr "شوهد مؤخراً"
+
+msgid "Product questions"
+msgstr "أسئلة المنتج"
+
+msgid "Your question"
+msgstr "سؤالك"
+
+msgid "Do not show my name"
+msgstr "لا تظهر اسمي"
+
+msgid "Ask question"
+msgstr "أرسل السؤال"
+
+msgid "No questions yet"
+msgstr "لا توجد أسئلة بعد"
+
+msgid "Product reviews"
+msgstr "تقييمات المنتج"
+
+msgid "Write a review"
+msgstr "اكتب تقييماً"
+
+msgid "Review photo"
+msgstr "صورة التقييم"
+
+msgid "No reviews yet"
+msgstr "لا توجد تقييمات بعد"
+
+msgid "Shipping options"
+msgstr "خيارات الشحن"
+
+msgid "Cities"
+msgstr "المدن"
+
+msgid "Shipping cost"
+msgstr "تكلفة الشحن"
+
+msgid "Cash on delivery"
+msgstr "الدفع عند الاستلام"
+
+msgid "Available"
+msgstr "متاح"
+
+msgid "Unavailable"
+msgstr "غير متاح"
+
+msgid "No shipping methods available"
+msgstr "لا توجد طرق شحن"
+
+msgid "Payment methods"
+msgstr "طرق الدفع"
+
+msgid "Bank accounts"
+msgstr "الحسابات البنكية"
+
+msgid "Account holder"
+msgstr "اسم صاحب الحساب"
+
+msgid "Account number"
+msgstr "رقم الحساب"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "IBAN"
+msgstr "الآيبان"
+
+msgid "Copy IBAN"
+msgstr "نسخ الآيبان"
+
+msgid "A curated fragrance edit, available while the offer lasts."
+msgstr "تشكيلة عطرية مختارة متاحة حتى انتهاء العرض."
+
+msgid "Add boutique details in the theme editor."
+msgstr "أضف تفاصيل البوتيك من محرر الثيم."
+
+msgid "Announcements"
+msgstr "الإعلانات"
+
+msgid "Available in options"
+msgstr "متوفر بخيارات"
+
+msgid "Choose options"
+msgstr "اختر الخيارات"
+
+msgid "Days"
+msgstr "أيام"
+
+msgid "Fragrance families"
+msgstr "العائلات العطرية"
+
+msgid "Hours"
+msgstr "ساعات"
+
+msgid "Limited-time offer"
+msgstr "عرض لفترة محدودة"
+
+msgid "Minutes"
+msgstr "دقائق"
+
+msgid "Next piece"
+msgstr "القطعة التالية"
+
+msgid "Open map"
+msgstr "فتح الخريطة"
+
+msgid "Pieces that suit your look"
+msgstr "قطع تليق بإطلالتك"
+
+msgid "Previous piece"
+msgstr "القطعة السابقة"
+
+msgid "Seconds"
+msgstr "ثوانٍ"
+
+msgid "Shop the offer"
+msgstr "تسوق العرض"
+
+msgid "View all details"
+msgstr "عرض كل التفاصيل"
+
+msgid "Visit our boutiques"
+msgstr "زوروا بوتيكاتنا"

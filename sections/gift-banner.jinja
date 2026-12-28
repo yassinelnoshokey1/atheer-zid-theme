@@ -1,0 +1,18 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="promo-dark">
+      <div>
+        <h2>{{ safeget(settings, "title", _("Gift sets")) }}</h2>
+        <p>{{ safeget(settings, "text", _("Ready-to-gift fragrance boxes for every occasion.")) }}</p>
+        <p><a class="btn" href="{{ safeget(settings, 'button_url', url_for('list_products')) }}">{{ safeget(settings, "button_text", _("Shop gifts")) }}</a></p>
+      </div>
+      {% if safeget(settings, "image", none) %}
+        <img src="{{ image_url(settings.image, w=640, q=80, f='auto') }}" alt="{{ settings.title }}" width="420" height="280" loading="lazy">
+      {% else %}
+        <img src="{{ 'images/bottle-burgundy.svg' | asset_url }}" alt="" width="280" height="320" loading="lazy">
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

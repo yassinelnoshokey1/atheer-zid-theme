@@ -1,0 +1,31 @@
+{% extends "layout.jinja" %}
+{% set profile = customer if customer is defined else (account if account is defined else none) %}
+{% block title %}{{ _("Profile") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('Profile')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("Profile") }}</h1>
+    {% include "components/account-nav.jinja" %}
+    <form class="form-card" data-profile-form>
+      <label>{{ _("Name") }}
+        <input name="name" value="{{ profile.name if profile else '' }}" required autocomplete="name">
+      </label>
+      <label>{{ _("Email") }}
+        <input type="email" name="email" value="{{ profile.email if profile else '' }}" required autocomplete="email">
+      </label>
+      <label>{{ _("Phone") }}
+        <input name="mobile" value="{{ profile.mobile if profile else '' }}" autocomplete="tel" readonly>
+      </label>
+      <label><input type="checkbox" name="newsletter" {% if profile and profile.is_newsletter_subscriber %}checked{% endif %}> {{ _("Subscribe to newsletter") }}</label>
+      <button class="btn btn-primary" type="submit">{{ _("Save changes") }}</button>
+    </form>
+    <section class="form-card">
+      <h2>{{ _("Addresses") }}</h2>
+      <p>{{ _("Add or edit your delivery addresses.") }}</p>
+      <button class="btn btn-outline" type="button" onclick="window.atheerOpenAddress && window.atheerOpenAddress()">{{ _("Add address") }}</button>
+    </section>
+  </div>
+  {% include "vitrin:account/address_dialog.jinja" %}
+{% endblock %}

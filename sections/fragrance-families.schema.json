@@ -1,0 +1,89 @@
+{
+  "template": "sections/fragrance-families.jinja",
+  "name": {
+    "ar": "العائلات العطرية",
+    "en": "Fragrance families"
+  },
+  "icon": "flask-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "تسوق حسب العائلة العطرية"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": {
+        "ar": "العائلات",
+        "en": "Families"
+      },
+      "max_items": 8,
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          }
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Image"
+          }
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "URL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

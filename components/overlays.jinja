@@ -1,0 +1,125 @@
+{# Cart drawer #}
+<aside id="cart-drawer" class="drawer drawer-end" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+  <div class="drawer-header">
+    <h2 id="cart-drawer-title">{{ _("Cart") }}</h2>
+    <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+  </div>
+  <div class="drawer-body">
+    {% include "components/free-shipping.jinja" %}
+    <div data-cart-drawer-items>
+      <div class="empty-state">
+        <p>{{ _("Your cart is empty") }}</p>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-footer">
+    <div class="summary-row"><span>{{ _("Total") }}</span><strong data-cart-drawer-total></strong></div>
+    <a class="btn btn-primary btn-block" href="/checkout">{{ _("Checkout") }}</a>
+    <a class="btn btn-outline btn-block" href="{{ url_for('cart_page') }}">{{ _("View cart") }}</a>
+  </div>
+</aside>
+
+{# Menu drawer #}
+<aside id="menu-drawer" class="drawer drawer-end" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="menu-drawer-title">
+  <div class="drawer-header">
+    <h2 id="menu-drawer-title">{{ _("Menu") }}</h2>
+    <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+  </div>
+  <div class="drawer-body">
+    <nav aria-label="{{ _('Main navigation') }}">
+      {% set menu_items = safeget(store, "settings.menus.main_menu.items", []) %}
+      {% if menu_items %}
+        {% for item in menu_items %}
+          {% if item.items and item.items | length > 0 %}
+            <details class="menu-drawer-group">
+              <summary>{{ item.label }}</summary>
+              {% for child in item.items %}
+                <p><a href="{{ child.url | localized_url if child.resource_type != 'url' else child.url }}">{{ child.label }}</a></p>
+                {% if child.items and child.items | length > 0 %}
+                  {% for grand in child.items %}
+                    <p><a href="{{ grand.url | localized_url if grand.resource_type != 'url' else grand.url }}">{{ grand.label }}</a></p>
+                  {% endfor %}
+                {% endif %}
+              {% endfor %}
+            </details>
+          {% else %}
+            <p><a href="{{ item.url | localized_url if item.resource_type != 'url' else item.url }}">{{ item.label }}</a></p>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <p><a href="{{ url_for('list_products') }}">{{ _("All products") }}</a></p>
+        <p><a href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a></p>
+        <p><a href="/brands">{{ _("Brands") }}</a></p>
+        <p><a href="/blogs">{{ _("Blog") }}</a></p>
+      {% endif %}
+    </nav>
+    {% with variant='menu' %}
+      {% include "components/region-switcher.jinja" %}
+    {% endwith %}
+  </div>
+</aside>
+
+{# Search drawer #}
+<aside id="search-drawer" class="drawer drawer-bottom" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="search-drawer-title">
+  <div class="drawer-header">
+    <h2 id="search-drawer-title">{{ _("Search") }}</h2>
+    <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+  </div>
+  <div class="drawer-body">
+    <form class="search-form" action="{{ url_for('list_products') }}" method="get" role="search">
+      <label class="visually-hidden" for="drawer-search-input">{{ _("Search products") }}</label>
+      <input id="drawer-search-input" type="search" name="q" placeholder="{{ _('Search for a perfume or brand') }}" data-live-search>
+      <button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
+    </form>
+    <div data-search-suggest class="pill-row" style="margin-top:12px"></div>
+  </div>
+</aside>
+
+{# Filter drawer for mobile #}
+<aside id="filter-drawer" class="drawer drawer-end" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="filter-drawer-title">
+  <div class="drawer-header">
+    <h2 id="filter-drawer-title">{{ _("Filters") }}</h2>
+    <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+  </div>
+  <div class="drawer-body">
+    {% if products is defined %}
+      {% include "components/filters.jinja" %}
+    {% else %}
+      <p>{{ _("Filters appear on product listing pages.") }}</p>
+    {% endif %}
+  </div>
+</aside>
+
+{# Quick view #}
+<div id="quick-view" class="modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="quick-view-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="quick-view-title">{{ _("Quick view") }}</h2>
+      <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+    </div>
+    <div class="modal-body" data-quick-view-body></div>
+  </div>
+</div>
+
+{# Promo popup #}
+{% if safeget(settings, "promo_popup_enabled", true) %}
+<div id="promo-popup" class="modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="promo-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="promo-title">{{ safeget(settings, "promo_popup_title", _("Welcome offer")) }}</h2>
+      <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+    </div>
+    <div class="modal-body">
+      {% if safeget(settings, "promo_popup_image", none) %}
+        <img src="{{ image_url(settings.promo_popup_image, w=640, q=80, f='auto') }}" alt="{{ safeget(settings, 'promo_popup_title', '') }}" width="560" height="280" loading="lazy">
+      {% else %}
+        <img src="{{ 'images/hero-mobile.svg' | asset_url }}" alt="" width="560" height="280">
+      {% endif %}
+      <p>{{ safeget(settings, "promo_popup_text", _("Use this code for a discount on your first order.")) }}</p>
+      {% set promo_code = safeget(settings, "promo_popup_code", "ATHEER10") %}
+      <button class="btn btn-primary btn-block" type="button" data-copy="{{ promo_code }}">{{ _("Copy code") }} {{ promo_code }}</button>
+    </div>
+  </div>
+</div>
+{% endif %}

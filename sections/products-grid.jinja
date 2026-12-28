@@ -1,0 +1,27 @@
+{% if not safeget(settings, "hide", false) %}
+{% set product_list = [] %}
+{% if settings.products and settings.products.results %}
+  {% set product_list = settings.products.results %}
+{% endif %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Latest products")) }}</h2>
+      {% if safeget(settings, "display_more", true) %}
+        <a href="{{ (settings.products.url if settings.products and settings.products.url else url_for('list_products')) }}">{{ safeget(settings, "more_text", _("View all")) }}</a>
+      {% endif %}
+    </div>
+    {% if product_list | length > 0 %}
+      <div class="product-grid">
+        {% for product in product_list %}
+          {% with product=product, index=loop.index0 %}
+            {% include "components/product-card.jinja" %}
+          {% endwith %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>{{ _("Select products in the theme editor to show this section.") }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

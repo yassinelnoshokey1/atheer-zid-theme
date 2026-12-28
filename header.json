@@ -1,0 +1,46 @@
+{
+  "ar": {
+    "announcement_bar_display": true,
+    "announcement_bar_page_display": "all",
+    "announcement_bar_behavior": "marquee",
+    "announcement_bar_speed": 28,
+    "announcement_bar_interval": 5,
+    "announcement_bar_pause_on_hover": true,
+    "announcement_bar_height": 40,
+    "announcement_bar_font_size": 14,
+    "announcement_bar_texts": [
+      { "text": "شحن مجاني للطلبات المؤهلة" },
+      { "text": "تغليف هدايا فاخر عند الطلب" },
+      { "text": "عطور أصلية مضمونة" }
+    ],
+    "header_hide_search": false,
+    "header_hide_language": false,
+    "header_sticky": true,
+    "menu_style": "mega",
+    "menu_columns": "3",
+    "menu_show_images": true,
+    "menu_open_on_hover": true
+  },
+  "en": {
+    "announcement_bar_display": true,
+    "announcement_bar_page_display": "all",
+    "announcement_bar_behavior": "marquee",
+    "announcement_bar_speed": 28,
+    "announcement_bar_interval": 5,
+    "announcement_bar_pause_on_hover": true,
+    "announcement_bar_height": 40,
+    "announcement_bar_font_size": 14,
+    "announcement_bar_texts": [
+      { "text": "Free shipping on qualifying orders" },
+      { "text": "Luxury gift wrapping on request" },
+      { "text": "Authentic fragrances guaranteed" }
+    ],
+    "header_hide_search": false,
+    "header_hide_language": false,
+    "header_sticky": true,
+    "menu_style": "mega",
+    "menu_columns": "3",
+    "menu_show_images": true,
+    "menu_open_on_hover": true
+  }
+}

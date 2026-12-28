@@ -1,0 +1,57 @@
+{% set logo_desktop = safeget(settings, "logo_desktop", none) %}
+{% set logo_mobile = safeget(settings, "logo_mobile", none) %}
+{% set hide_search = safeget(settings, "header_hide_search", false) %}
+{% set header_sticky = safeget(settings, "header_sticky", true) %}
+{% set header_bg = safeget(settings, "header_background", "") %}
+{% set header_fg = safeget(settings, "header_text_color", "") %}
+
+{% include "components/announcement-bar.jinja" %}
+
+<header class="site-header{% if header_sticky %} is-sticky{% endif %}"{% if header_bg or header_fg %} style="{% if header_bg %}--header-bg: {{ header_bg }};{% endif %}{% if header_fg %} --header-fg: {{ header_fg }};{% endif %}"{% endif %}>
+  <div class="container header-row">
+    <button class="icon-btn menu-toggle" type="button" data-open-layer="menu-drawer" aria-controls="menu-drawer" aria-expanded="false" aria-label="{{ _('Open menu') }}" data-testid="menu-toggle">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+
+    <a class="logo" href="{{ url_for('home') }}" aria-label="{{ store.name }}">
+      {% if logo_desktop or logo_mobile or store.logo %}
+        <img src="{{ image_url(logo_desktop or logo_mobile or store.logo, w=220, q=90, f='auto') }}" alt="{{ store.name }}" width="120" height="40">
+      {% else %}
+        <span class="logo-text"><strong>{{ store.name }}</strong><span>{{ _("ATHEER") }}</span></span>
+      {% endif %}
+    </a>
+
+    {% include "components/main-menu.jinja" %}
+
+    {% if not hide_search %}
+      <div class="header-search">
+        <form class="search-form" action="{{ url_for('list_products') }}" method="get" role="search">
+          <label class="visually-hidden" for="header-search-input">{{ _("Search products") }}</label>
+          <input id="header-search-input" type="search" name="q" placeholder="{{ _('Search for a perfume or brand') }}" data-live-search autocomplete="off">
+          <button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
+        </form>
+      </div>
+    {% endif %}
+
+    <div class="header-actions">
+      {% with variant='header' %}
+        {% include "components/region-switcher.jinja" %}
+      {% endwith %}
+      <button class="icon-btn header-search-mobile" type="button" data-open-layer="search-drawer" aria-controls="search-drawer" aria-expanded="false" aria-label="{{ _('Search') }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      {% if store.settings.products.wishlist_enabled %}
+        <a class="icon-btn" href="{{ url_for('wishlist') }}" aria-label="{{ _('Wishlist') }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8"/></svg>
+        </a>
+      {% endif %}
+      <button class="icon-btn" type="button" onclick="window.atheerLogin && window.atheerLogin('{{ url_for('profile') }}')" aria-label="{{ _('Account') }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c1.4-3 4-4.5 7-4.5S17.6 16 19 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-open-layer="cart-drawer" aria-controls="cart-drawer" aria-expanded="false" aria-label="{{ _('Cart') }}" data-testid="cart-toggle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 8V7a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="badge-count" data-cart-badge hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>

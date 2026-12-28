@@ -1,0 +1,29 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Brands")) }}</h2>
+      <a href="/brands">{{ _("View all") }}</a>
+    </div>
+    <div class="brand-grid">
+      {% set items = safeget(settings, "items", []) %}
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          <a class="brand-card" href="{{ item.url or '/brands' }}">
+            <div class="brand-mono">
+              {% if item.logo %}
+                <img src="{{ image_url(item.logo, w=144, q=80, f='auto') }}" alt="{{ item.name }}" width="72" height="72" loading="lazy">
+              {% else %}
+                {{ (item.name or "A")[:1] }}
+              {% endif %}
+            </div>
+            <h3>{{ item.name }}</h3>
+          </a>
+        {% endfor %}
+      {% else %}
+        <a class="brand-card" href="/brands"><div class="brand-mono">{{ (store.name or "A")[:1] }}</div><h3>{{ store.name }}</h3></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

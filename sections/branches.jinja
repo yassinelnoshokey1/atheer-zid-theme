@@ -1,0 +1,38 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Visit our boutiques")) }}</h2>
+    </div>
+    <div class="branch-grid">
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          <article class="branch-card">
+            {% if item.image %}
+              <img src="{{ image_url(item.image, w=720, q=80, f='auto') }}" alt="{{ item.name }}" width="420" height="240" loading="lazy">
+            {% endif %}
+            <div class="branch-copy">
+              <h3>{{ item.name }}</h3>
+              {% if item.city %}<p class="product-brand">{{ item.city }}</p>{% endif %}
+              {% if item.address %}<p>{{ item.address }}</p>{% endif %}
+              {% if item.hours %}<p>{{ item.hours }}</p>{% endif %}
+              {% if item.phone %}<p><a href="tel:{{ item.phone }}">{{ item.phone }}</a></p>{% endif %}
+              {% if item.map_url %}<a class="btn btn-outline" href="{{ item.map_url }}" rel="noopener" target="_blank">{{ _("Open map") }}</a>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <article class="branch-card">
+          <div class="branch-copy">
+            <h3>{{ store.name }}</h3>
+            {% if store.settings.contact.phone %}<p><a href="tel:{{ store.settings.contact.phone }}">{{ store.settings.contact.phone }}</a></p>{% endif %}
+            {% if store.settings.contact.email %}<p><a href="mailto:{{ store.settings.contact.email }}">{{ store.settings.contact.email }}</a></p>{% endif %}
+            <p>{{ _("Add boutique details in the theme editor.") }}</p>
+          </div>
+        </article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

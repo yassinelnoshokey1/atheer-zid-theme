@@ -1,0 +1,30 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Watch it live")) }}</h2>
+    </div>
+    <div class="reels">
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          <a class="reel-card" href="{{ item.url or url_for('list_products') }}">
+            {% if item.video %}
+              <video src="{{ item.video }}" muted playsinline loop preload="none" poster="{{ item.image or '' }}"></video>
+            {% elif item.image %}
+              <img src="{{ image_url(item.image, w=400, q=75, f='auto') }}" alt="{{ item.title }}" width="200" height="356" loading="lazy">
+            {% else %}
+              <img src="{{ 'images/bottle-rose.svg' | asset_url }}" alt="{{ item.title }}" width="200" height="356" loading="lazy">
+            {% endif %}
+            <span>{{ item.title }}</span>
+          </a>
+        {% endfor %}
+      {% else %}
+        <a class="reel-card" href="{{ url_for('list_products') }}"><img src="{{ 'images/bottle-burgundy.svg' | asset_url }}" alt="" width="200" height="356" loading="lazy"><span>{{ _("New arrivals") }}</span></a>
+        <a class="reel-card" href="{{ url_for('list_products') }}"><img src="{{ 'images/bottle-rose.svg' | asset_url }}" alt="" width="200" height="356" loading="lazy"><span>{{ _("Best sellers") }}</span></a>
+        <a class="reel-card" href="{{ url_for('list_products') }}"><img src="{{ 'images/bottle-teal.svg' | asset_url }}" alt="" width="200" height="356" loading="lazy"><span>{{ _("Gift ideas") }}</span></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

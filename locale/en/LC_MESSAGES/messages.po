@@ -1,0 +1,726 @@
+# English translations for Atheer Zid Vitrin theme
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0.0\n"
+"PO-Revision-Date: 2026-12-28 00:00+0000\n"
+"Last-Translator: Atheer\n"
+"Language: en\n"
+"Language-Team: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Account navigation"
+msgstr "Account navigation"
+
+msgid "Profile"
+msgstr "Profile"
+
+msgid "Orders"
+msgstr "Orders"
+
+msgid "Wishlist"
+msgstr "Wishlist"
+
+msgid "Loyalty and wallet"
+msgstr "Loyalty and wallet"
+
+msgid "Breadcrumb"
+msgstr "Breadcrumb"
+
+msgid "All products"
+msgstr "All products"
+
+msgid "Search products"
+msgstr "Search products"
+
+msgid "Search for a perfume or brand"
+msgstr "Search for a perfume or brand"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Filters"
+msgstr "Filters"
+
+msgid "products"
+msgstr "products"
+
+msgid "View mode"
+msgstr "View mode"
+
+msgid "Grid view"
+msgstr "Grid view"
+
+msgid "List view"
+msgstr "List view"
+
+msgid "No results for"
+msgstr "No results for"
+
+msgid "Try another search or browse all products."
+msgstr "Try another search or browse all products."
+
+msgid "No products found"
+msgstr "No products found"
+
+msgid "Try adjusting filters or browse all products."
+msgstr "Try adjusting filters or browse all products."
+
+msgid "View all products"
+msgstr "View all products"
+
+msgid "Categories"
+msgstr "Categories"
+
+msgid "Brands"
+msgstr "Brands"
+
+msgid "Price"
+msgstr "Price"
+
+msgid "Minimum"
+msgstr "Minimum"
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "Availability"
+msgstr "Availability"
+
+msgid "In stock"
+msgstr "In stock"
+
+msgid "Show results"
+msgstr "Show results"
+
+msgid "Clear all"
+msgstr "Clear all"
+
+msgid "You unlocked free shipping"
+msgstr "You unlocked free shipping"
+
+msgid "Add more to unlock free shipping"
+msgstr "Add more to unlock free shipping"
+
+msgid "Free shipping on orders over"
+msgstr "Free shipping on orders over"
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Mobile navigation"
+msgstr "Mobile navigation"
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Cart"
+msgstr "Cart"
+
+msgid "Close"
+msgstr "Close"
+
+msgid "Your cart is empty"
+msgstr "Your cart is empty"
+
+msgid "Shop now"
+msgstr "Shop now"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Checkout"
+msgstr "Checkout"
+
+msgid "View cart"
+msgstr "View cart"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Main navigation"
+msgstr "Main navigation"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Filters appear on product listing pages."
+msgstr "Filters appear on product listing pages."
+
+msgid "Quick view"
+msgstr "Quick view"
+
+msgid "Welcome offer"
+msgstr "Welcome offer"
+
+msgid "Use this code for a discount on your first order."
+msgstr "Use this code for a discount on your first order."
+
+msgid "Copy code"
+msgstr "Copy code"
+
+msgid "Pagination"
+msgstr "Pagination"
+
+msgid "Previous page"
+msgstr "Previous page"
+
+msgid "Next page"
+msgstr "Next page"
+
+msgid "Sale"
+msgstr "Sale"
+
+msgid "Add to wishlist"
+msgstr "Add to wishlist"
+
+msgid "View product"
+msgstr "View product"
+
+msgid "Add to cart"
+msgstr "Add to cart"
+
+msgid "Change language, region, and currency"
+msgstr "Change language, region, and currency"
+
+msgid "A fragrance house crafted for presence, authenticity, and everyday ritual."
+msgstr "A fragrance house crafted for presence, authenticity, and everyday ritual."
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "X"
+msgstr "X"
+
+msgid "TikTok"
+msgstr "TikTok"
+
+msgid "Snapchat"
+msgstr "Snapchat"
+
+msgid "Shop"
+msgstr "Shop"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "FAQs"
+msgstr "FAQs"
+
+msgid "Shipping and payment"
+msgstr "Shipping and payment"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "All rights reserved"
+msgstr "All rights reserved"
+
+msgid "Payment method"
+msgstr "Payment method"
+
+msgid "VAT number:"
+msgstr "VAT number:"
+
+msgid "Free shipping on qualifying orders"
+msgstr "Free shipping on qualifying orders"
+
+msgid "Open menu"
+msgstr "Open menu"
+
+msgid "ATHEER"
+msgstr "ATHEER"
+
+msgid "Perfumes"
+msgstr "Perfumes"
+
+msgid "Offers"
+msgstr "Offers"
+
+msgid "Skip to content"
+msgstr "Skip to content"
+
+msgid "Copied"
+msgstr "Copied"
+
+msgid "Added to cart"
+msgstr "Added to cart"
+
+msgid "View full details"
+msgstr "View full details"
+
+msgid "Could not load this product"
+msgstr "Could not load this product"
+
+msgid "Cart is unavailable right now"
+msgstr "Cart is unavailable right now"
+
+msgid "Decrease quantity"
+msgstr "Decrease quantity"
+
+msgid "Increase quantity"
+msgstr "Increase quantity"
+
+msgid "Remove item"
+msgstr "Remove item"
+
+msgid "Changes saved"
+msgstr "Changes saved"
+
+msgid "Your question has been sent"
+msgstr "Your question has been sent"
+
+msgid "Authenticity guaranteed"
+msgstr "Authenticity guaranteed"
+
+msgid "Every bottle is sourced and stored with care so you receive the original fragrance."
+msgstr "Every bottle is sourced and stored with care so you receive the original fragrance."
+
+msgid "Learn more"
+msgstr "Learn more"
+
+msgid "View all"
+msgstr "View all"
+
+msgid "Bundles and sets"
+msgstr "Bundles and sets"
+
+msgid "Curated fragrance sets ready to gift."
+msgstr "Curated fragrance sets ready to gift."
+
+msgid "Shop bundles"
+msgstr "Shop bundles"
+
+msgid "The evening edit"
+msgstr "The evening edit"
+
+msgid "Deep notes for after dark."
+msgstr "Deep notes for after dark."
+
+msgid "The daily ritual"
+msgstr "The daily ritual"
+
+msgid "Light scents for every morning."
+msgstr "Light scents for every morning."
+
+msgid "Frequently asked questions"
+msgstr "Frequently asked questions"
+
+msgid "How long does delivery take?"
+msgstr "How long does delivery take?"
+
+msgid "Delivery usually takes 1 to 4 business days depending on the city."
+msgstr "Delivery usually takes 1 to 4 business days depending on the city."
+
+msgid "Are the perfumes original?"
+msgstr "Are the perfumes original?"
+
+msgid "Yes. We sell authentic products from trusted sources."
+msgstr "Yes. We sell authentic products from trusted sources."
+
+msgid "Shop by fragrance family"
+msgstr "Shop by fragrance family"
+
+msgid "Woody"
+msgstr "Woody"
+
+msgid "Floral"
+msgstr "Floral"
+
+msgid "Oriental"
+msgstr "Oriental"
+
+msgid "Fresh"
+msgstr "Fresh"
+
+msgid "Gift sets"
+msgstr "Gift sets"
+
+msgid "Ready-to-gift fragrance boxes for every occasion."
+msgstr "Ready-to-gift fragrance boxes for every occasion."
+
+msgid "Shop gifts"
+msgstr "Shop gifts"
+
+msgid "Featured banners"
+msgstr "Featured banners"
+
+msgid "Fragrances that tell your presence"
+msgstr "Fragrances that tell your presence"
+
+msgid "Discover authentic perfumes crafted for every mood and occasion."
+msgstr "Discover authentic perfumes crafted for every mood and occasion."
+
+msgid "Go to slide"
+msgstr "Go to slide"
+
+msgid "Latest products"
+msgstr "Latest products"
+
+msgid "Select products in the theme editor to show this section."
+msgstr "Select products in the theme editor to show this section."
+
+msgid "Shop by need"
+msgstr "Shop by need"
+
+msgid "Everyday"
+msgstr "Everyday"
+
+msgid "Evening"
+msgstr "Evening"
+
+msgid "Gifting"
+msgstr "Gifting"
+
+msgid "Office"
+msgstr "Office"
+
+msgid "Travel size"
+msgstr "Travel size"
+
+msgid "What customers say"
+msgstr "What customers say"
+
+msgid "The scent lasted all day and the packaging felt luxurious."
+msgstr "The scent lasted all day and the packaging felt luxurious."
+
+msgid "Sara"
+msgstr "Sara"
+
+msgid "Fast delivery and the fragrance matched the description."
+msgstr "Fast delivery and the fragrance matched the description."
+
+msgid "Noura"
+msgstr "Noura"
+
+msgid "Beautiful gift set. I will order again."
+msgstr "Beautiful gift set. I will order again."
+
+msgid "Lama"
+msgstr "Lama"
+
+msgid "Fast shipping"
+msgstr "Fast shipping"
+
+msgid "Delivery across the Kingdom"
+msgstr "Delivery across the Kingdom"
+
+msgid "Authentic products"
+msgstr "Authentic products"
+
+msgid "Original fragrances guaranteed"
+msgstr "Original fragrances guaranteed"
+
+msgid "Easy returns"
+msgstr "Easy returns"
+
+msgid "Simple return policy"
+msgstr "Simple return policy"
+
+msgid "Watch it live"
+msgstr "Watch it live"
+
+msgid "New arrivals"
+msgstr "New arrivals"
+
+msgid "Best sellers"
+msgstr "Best sellers"
+
+msgid "Gift ideas"
+msgstr "Gift ideas"
+
+msgid "Page not found"
+msgstr "Page not found"
+
+msgid "The page you requested is unavailable. Search or continue shopping."
+msgstr "The page you requested is unavailable. Search or continue shopping."
+
+msgid "Featured products"
+msgstr "Featured products"
+
+msgid "Order"
+msgstr "Order"
+
+msgid "No orders yet"
+msgstr "No orders yet"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Phone"
+msgstr "Phone"
+
+msgid "Subscribe to newsletter"
+msgstr "Subscribe to newsletter"
+
+msgid "Save changes"
+msgstr "Save changes"
+
+msgid "Addresses"
+msgstr "Addresses"
+
+msgid "Add or edit your delivery addresses."
+msgstr "Add or edit your delivery addresses."
+
+msgid "Add address"
+msgstr "Add address"
+
+msgid "Share wishlist"
+msgstr "Share wishlist"
+
+msgid "Your wishlist is empty"
+msgstr "Your wishlist is empty"
+
+msgid "Share"
+msgstr "Share"
+
+msgid "Products from this article"
+msgstr "Products from this article"
+
+msgid "All"
+msgstr "All"
+
+msgid "No posts found"
+msgstr "No posts found"
+
+msgid "No brands found"
+msgstr "No brands found"
+
+msgid "Send as a gift"
+msgstr "Send as a gift"
+
+msgid "Gift details added"
+msgstr "Gift details added"
+
+msgid "Make it a gift"
+msgstr "Make it a gift"
+
+msgid "Coupon code"
+msgstr "Coupon code"
+
+msgid "Remove coupon"
+msgstr "Remove coupon"
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Store is closed"
+msgstr "Store is closed"
+
+msgid "Review the store return policy before completing your order."
+msgstr "Review the store return policy before completing your order."
+
+msgid "Discover fragrances and add your favorites."
+msgstr "Discover fragrances and add your favorites."
+
+msgid "All categories"
+msgstr "All categories"
+
+msgid "No categories found"
+msgstr "No categories found"
+
+msgid "Search FAQs"
+msgstr "Search FAQs"
+
+msgid "No FAQs available"
+msgstr "No FAQs available"
+
+msgid "Your loyalty points and wallet balance appear here when the program is enabled."
+msgstr "Your loyalty points and wallet balance appear here when the program is enabled."
+
+msgid "View image"
+msgstr "View image"
+
+msgid "Size guide"
+msgstr "Size guide"
+
+msgid "Out of stock"
+msgstr "Out of stock"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Product information"
+msgstr "Product information"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Questions"
+msgstr "Questions"
+
+msgid "Reviews"
+msgstr "Reviews"
+
+msgid "Fragrance notes and ingredients appear here when provided by the store."
+msgstr "Fragrance notes and ingredients appear here when provided by the store."
+
+msgid "Size"
+msgstr "Size"
+
+msgid "Best for"
+msgstr "Best for"
+
+msgid "ml"
+msgstr "ml"
+
+msgid "Travel and trial"
+msgstr "Travel and trial"
+
+msgid "Everyday wear"
+msgstr "Everyday wear"
+
+msgid "Signature bottle"
+msgstr "Signature bottle"
+
+msgid "Ask about this product"
+msgstr "Ask about this product"
+
+msgid "Awaiting an answer"
+msgstr "Awaiting an answer"
+
+msgid "See all reviews"
+msgstr "See all reviews"
+
+msgid "Related products"
+msgstr "Related products"
+
+msgid "Complete your collection"
+msgstr "Complete your collection"
+
+msgid "Recently viewed"
+msgstr "Recently viewed"
+
+msgid "Product questions"
+msgstr "Product questions"
+
+msgid "Your question"
+msgstr "Your question"
+
+msgid "Do not show my name"
+msgstr "Do not show my name"
+
+msgid "Ask question"
+msgstr "Ask question"
+
+msgid "No questions yet"
+msgstr "No questions yet"
+
+msgid "Product reviews"
+msgstr "Product reviews"
+
+msgid "Write a review"
+msgstr "Write a review"
+
+msgid "Review photo"
+msgstr "Review photo"
+
+msgid "No reviews yet"
+msgstr "No reviews yet"
+
+msgid "Shipping options"
+msgstr "Shipping options"
+
+msgid "Cities"
+msgstr "Cities"
+
+msgid "Shipping cost"
+msgstr "Shipping cost"
+
+msgid "Cash on delivery"
+msgstr "Cash on delivery"
+
+msgid "Available"
+msgstr "Available"
+
+msgid "Unavailable"
+msgstr "Unavailable"
+
+msgid "No shipping methods available"
+msgstr "No shipping methods available"
+
+msgid "Payment methods"
+msgstr "Payment methods"
+
+msgid "Bank accounts"
+msgstr "Bank accounts"
+
+msgid "Account holder"
+msgstr "Account holder"
+
+msgid "Account number"
+msgstr "Account number"
+
+msgid "Copy"
+msgstr "Copy"
+
+msgid "IBAN"
+msgstr "IBAN"
+
+msgid "Copy IBAN"
+msgstr "Copy IBAN"
+
+msgid "A curated fragrance edit, available while the offer lasts."
+msgstr "A curated fragrance edit, available while the offer lasts."
+
+msgid "Add boutique details in the theme editor."
+msgstr "Add boutique details in the theme editor."
+
+msgid "Announcements"
+msgstr "Announcements"
+
+msgid "Available in options"
+msgstr "Available in options"
+
+msgid "Choose options"
+msgstr "Choose options"
+
+msgid "Days"
+msgstr "Days"
+
+msgid "Fragrance families"
+msgstr "Fragrance families"
+
+msgid "Hours"
+msgstr "Hours"
+
+msgid "Limited-time offer"
+msgstr "Limited-time offer"
+
+msgid "Minutes"
+msgstr "Minutes"
+
+msgid "Next piece"
+msgstr "Next piece"
+
+msgid "Open map"
+msgstr "Open map"
+
+msgid "Pieces that suit your look"
+msgstr "Pieces that suit your look"
+
+msgid "Previous piece"
+msgstr "Previous piece"
+
+msgid "Seconds"
+msgstr "Seconds"
+
+msgid "Shop the offer"
+msgstr "Shop the offer"
+
+msgid "View all details"
+msgstr "View all details"
+
+msgid "Visit our boutiques"
+msgstr "Visit our boutiques"

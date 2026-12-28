@@ -1,0 +1,81 @@
+{% set announce_on = safeget(settings, "announcement_bar_display", true) %}
+{% set page_display = safeget(settings, "announcement_bar_page_display", "all") %}
+{% set behavior = safeget(settings, "announcement_bar_behavior", "marquee") %}
+{% set speed = safeget(settings, "announcement_bar_speed", 28) %}
+{% set interval = safeget(settings, "announcement_bar_interval", 5) %}
+{% set pause_hover = safeget(settings, "announcement_bar_pause_on_hover", true) %}
+{% set ab_bg = safeget(settings, "announcement_bar_background", "") %}
+{% set ab_fg = safeget(settings, "announcement_bar_text_color", "") %}
+{% set ab_h = safeget(settings, "announcement_bar_height", 40) %}
+{% set ab_font = safeget(settings, "announcement_bar_font_size", 14) %}
+{% set announce_texts = safeget(settings, "announcement_bar_texts", []) %}
+{% set fallback_url = safeget(settings, "announcement_bar_url", "") %}
+{% set show_bar = announce_on and (page_display != "home" or session.template == "home") %}
+{% if show_bar %}
+  <div
+    class="announce{% if pause_hover %} announce--pause{% endif %}"
+    data-announcement-bar
+    data-ab-style="{{ behavior }}"
+    data-ab-interval="{{ interval }}"
+    style="{% if ab_bg %}--ab-bg: {{ ab_bg }};{% endif %}{% if ab_fg %} --ab-fg: {{ ab_fg }};{% endif %} --ab-h: {{ ab_h }}px; --ab-font: {{ ab_font }}px; --ab-speed: {{ speed }}s;"
+    role="region"
+    aria-label="{{ _('Announcements') }}"
+  >
+    {% if announce_texts and announce_texts | length > 0 %}
+      {% if behavior == "marquee" %}
+        <div class="announce-mask">
+          <div class="announce-track">
+            {% for copy in [1, 2] %}
+              <div class="announce-group" {% if copy == 2 %}aria-hidden="true"{% endif %}>
+                {% for item in announce_texts %}
+                  {% set item_text = item.text if item.text is defined else item %}
+                  {% set item_url = item.url if item.url is defined and item.url else fallback_url %}
+                  {% set item_color = item.color if item.color is defined and item.color else ab_fg %}
+                  {% if item_url %}
+                    <a class="announce-item" href="{{ item_url }}"{% if item_color %} style="color: {{ item_color }}"{% endif %} {% if copy == 2 %}tabindex="-1"{% endif %}>
+                  {% else %}
+                    <span class="announce-item"{% if item_color %} style="color: {{ item_color }}"{% endif %}>
+                  {% endif %}
+                    {% if item.icon is defined and item.icon %}
+                      <img src="{{ image_url(item.icon, w=52, q=90, f='auto') }}" alt="" width="26" height="26" {% if copy == 1 and loop.first %}loading="eager"{% else %}loading="lazy"{% endif %}>
+                    {% endif %}
+                    <span>{{ item_text }}</span>
+                  {% if item_url %}</a>{% else %}</span>{% endif %}
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% elif behavior == "slider" %}
+        <div class="announce-slider" data-announce-slider>
+          {% for item in announce_texts %}
+            {% set item_text = item.text if item.text is defined else item %}
+            {% set item_url = item.url if item.url is defined and item.url else fallback_url %}
+            {% set item_color = item.color if item.color is defined and item.color else ab_fg %}
+            <div class="announce-slide{% if loop.first %} is-active{% endif %}" data-announce-slide {% if not loop.first %}hidden{% endif %}>
+              {% if item_url %}<a class="announce-item" href="{{ item_url }}"{% if item_color %} style="color: {{ item_color }}"{% endif %}>{% else %}<span class="announce-item"{% if item_color %} style="color: {{ item_color }}"{% endif %}>{% endif %}
+                {% if item.icon is defined and item.icon %}
+                  <img src="{{ image_url(item.icon, w=52, q=90, f='auto') }}" alt="" width="26" height="26" loading="lazy">
+                {% endif %}
+                <span>{{ item_text }}</span>
+              {% if item_url %}</a>{% else %}</span>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        {% set item = announce_texts[0] %}
+        {% set item_text = item.text if item.text is defined else item %}
+        {% set item_url = item.url if item.url is defined and item.url else fallback_url %}
+        {% set item_color = item.color if item.color is defined and item.color else ab_fg %}
+        {% if item_url %}<a class="announce-item" href="{{ item_url }}"{% if item_color %} style="color: {{ item_color }}"{% endif %}>{% else %}<span class="announce-item"{% if item_color %} style="color: {{ item_color }}"{% endif %}>{% endif %}
+          {% if item.icon is defined and item.icon %}
+            <img src="{{ image_url(item.icon, w=52, q=90, f='auto') }}" alt="" width="26" height="26">
+          {% endif %}
+          <span>{{ item_text }}</span>
+        {% if item_url %}</a>{% else %}</span>{% endif %}
+      {% endif %}
+    {% else %}
+      <span class="announce-item">{{ _("Free shipping on qualifying orders") }}</span>
+    {% endif %}
+  </div>
+{% endif %}

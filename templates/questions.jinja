@@ -1,0 +1,41 @@
+{% extends "layout.jinja" %}
+{% set question_list = questions.results if questions is defined and questions.results else (product.questions.results if product.questions and product.questions.results else []) %}
+{% block title %}{{ _("Questions") }} – {{ product.name }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'href': url_for('product_details', slug=product.slug), 'label': product.name}, {'label': _('Questions')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("Product questions") }}</h1>
+    <a class="qa-card" href="{{ url_for('product_details', slug=product.slug) }}" style="display:flex;gap:12px;align-items:center">
+      {% if product.main_image and product.main_image.image %}
+        <img src="{{ image_url(product.main_image.image.medium, w=128, q=80, f='auto') }}" alt="{{ product.name }}" width="64" height="64">
+      {% endif %}
+      <strong>{{ product.name }}</strong>
+    </a>
+    <form class="form-card" id="question-form" data-product-id="{{ product.id }}">
+      <h2>{{ _("Ask about this product") }}</h2>
+      <label>{{ _("Name") }} <input name="question_name" required autocomplete="name"></label>
+      <label>{{ _("Email") }} <input type="email" name="question_email" required autocomplete="email"></label>
+      <label>{{ _("Your question") }} <textarea name="question_text" rows="4" required></textarea></label>
+      <label><input type="checkbox" name="is_anonymous"> {{ _("Do not show my name") }}</label>
+      <button class="btn btn-primary" type="submit">{{ _("Ask question") }}</button>
+      <p id="question-form-message" role="status"></p>
+    </form>
+    {% if question_list | length > 0 %}
+      {% for question in question_list %}
+        <article class="qa-card">
+          {% if not question.is_anonymous and question.name %}<p class="product-brand">{{ question.name }}</p>{% endif %}
+          <strong>{{ question.question }}</strong>
+          {% if question.answers and question.answers[0] and question.answers[0].answer %}
+            <p>{{ question.answers[0].answer }}</p>
+          {% else %}
+            <p>{{ _("Awaiting an answer") }}</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state"><h2>{{ _("No questions yet") }}</h2></div>
+    {% endif %}
+  </div>
+{% endblock %}

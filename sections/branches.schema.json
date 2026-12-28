@@ -1,0 +1,125 @@
+{
+  "template": "sections/branches.jinja",
+  "name": {
+    "ar": "فروع المتجر",
+    "en": "Store branches"
+  },
+  "icon": "map-pin-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "زوروا بوتيكاتنا"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": {
+        "ar": "الفروع",
+        "en": "Branches"
+      },
+      "max_items": 8,
+      "settings": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": {
+            "ar": "اسم الفرع",
+            "en": "Branch name"
+          }
+        },
+        {
+          "id": "city",
+          "type": "text",
+          "label": {
+            "ar": "المدينة",
+            "en": "City"
+          }
+        },
+        {
+          "id": "address",
+          "type": "textarea",
+          "label": {
+            "ar": "العنوان",
+            "en": "Address"
+          }
+        },
+        {
+          "id": "hours",
+          "type": "text",
+          "label": {
+            "ar": "ساعات العمل",
+            "en": "Opening hours"
+          }
+        },
+        {
+          "id": "phone",
+          "type": "text",
+          "label": {
+            "ar": "الهاتف",
+            "en": "Phone"
+          }
+        },
+        {
+          "id": "map_url",
+          "type": "url",
+          "label": {
+            "ar": "رابط الخريطة",
+            "en": "Map URL"
+          }
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Image"
+          },
+          "info": {
+            "ar": "مقاس مقترح 840 × 480.",
+            "en": "Suggested size 840 × 480."
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

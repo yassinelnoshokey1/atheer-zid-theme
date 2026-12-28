@@ -1,0 +1,34 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ _("Brands") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  {% set brand_list = brands.results if brands is defined and brands.results else [] %}
+  {% set totalPages = brands.pages_count if brands is defined and brands.pages_count else 1 %}
+  {% set currentPage = brands.page if brands is defined and brands.page else 1 %}
+  <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('Brands')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("Brands") }}</h1>
+    {% if brand_list | length > 0 %}
+      <div class="brand-grid">
+        {% for brand in brand_list %}
+          <a class="brand-card" href="/brands/{{ brand.slug }}">
+            <div class="brand-mono">
+              {% if brand.logo %}
+                <img src="{{ image_url(brand.logo, w=144, q=80, f='auto') }}" alt="{{ brand.name }}" width="72" height="72" loading="lazy">
+              {% else %}
+                {{ (brand.display_name or brand.name or 'A')[:1] }}
+              {% endif %}
+            </div>
+            <h3>{{ brand.display_name or brand.name }}</h3>
+            {% if brand.products_count %}<p class="product-brand">{{ brand.products_count }} {{ _("products") }}</p>{% endif %}
+            {% if brand.description %}<p class="product-brand">{{ brand.description | striptags | truncate(80) }}</p>{% endif %}
+          </a>
+        {% endfor %}
+      </div>
+      {% include "components/pagination.jinja" %}
+    {% else %}
+      <div class="empty-state"><h2>{{ _("No brands found") }}</h2></div>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="editorial-grid">
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          <a class="editorial-card" href="{{ item.url or url_for('list_products') }}">
+            {% if item.image %}
+              <img src="{{ image_url(item.image, w=800, q=80, f='auto') }}" alt="{{ item.title }}" width="640" height="360" loading="lazy">
+            {% endif %}
+            <div class="copy">
+              <h2>{{ item.title }}</h2>
+              {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+            </div>
+          </a>
+        {% endfor %}
+      {% else %}
+        <a class="editorial-card" href="{{ url_for('list_products') }}"><div class="copy"><h2>{{ _("The evening edit") }}</h2><p>{{ _("Deep notes for after dark.") }}</p></div></a>
+        <a class="editorial-card" href="{{ url_for('list_products') }}"><div class="copy"><h2>{{ _("The daily ritual") }}</h2><p>{{ _("Light scents for every morning.") }}</p></div></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

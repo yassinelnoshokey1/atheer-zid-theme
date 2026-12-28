@@ -1,0 +1,82 @@
+{% if not safeget(settings, "hide", false) %}
+{% set product_list = settings.products.results if settings.products and settings.products.results else [] %}
+{% set total = product_list | length %}
+<section
+  class="section lookbook"
+  section-id="{{ sectionId }}"
+  data-lookbook
+  style="padding-block: {{ safeget(settings, 'padding_top', 48) }}px {{ safeget(settings, 'padding_bottom', 48) }}px; --lookbook-bg: {{ safeget(settings, 'background', '#F3EBE4') }};"
+>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        {% if safeget(settings, "eyebrow", "") %}<p class="lookbook-eyebrow">{{ settings.eyebrow }}</p>{% endif %}
+        <h2>{{ safeget(settings, "title", _("Pieces that suit your look")) }}</h2>
+      </div>
+      {% if total > 1 %}
+        <div class="lookbook-nav">
+          <button class="icon-btn" type="button" data-lookbook-prev aria-label="{{ _('Previous piece') }}"><svg class="chevron chevron-prev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="lookbook-count" data-lookbook-count dir="ltr">1 / {{ total }}</p>
+          <button class="icon-btn" type="button" data-lookbook-next aria-label="{{ _('Next piece') }}"><svg class="chevron chevron-next" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  {% if total > 0 %}
+    <div class="lookbook-stage" data-lookbook-stage>
+      {% for product in product_list %}
+        {% set img = none %}
+        {% if product.main_image and product.main_image.image %}
+          {% set img = product.main_image.image.large or product.main_image.image.medium or product.main_image.image.full_size %}
+        {% elif product.images and product.images | length > 0 %}
+          {% set img = product.images[0].image.large or product.images[0].image.medium %}
+        {% endif %}
+        {% set product_url = url_for('product_details', slug=product.slug) %}
+        <article class="lookbook-card{% if loop.first %} is-active{% endif %}" data-lookbook-card data-index="{{ loop.index0 }}">
+          <a class="lookbook-media" href="{{ product_url }}">
+            {% if img %}
+              <img src="{{ image_url(img, w=900, q=82, f='auto') }}" alt="{{ product.name }}" width="640" height="800" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            {% else %}
+              <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ product.name }}" width="640" height="800" loading="lazy">
+            {% endif %}
+          </a>
+          <div class="lookbook-copy">
+            <p class="lookbook-count" dir="ltr">{{ loop.index }} / {{ total }}</p>
+            <h3>{{ product.name }}</h3>
+            <div class="price-row">
+              {% if product.formatted_sale_price %}
+                <span class="price">{{ product.formatted_sale_price }}</span>
+                <span class="price-old">{{ product.formatted_price }}</span>
+              {% else %}
+                <span class="price">{{ product.formatted_price }}</span>
+              {% endif %}
+            </div>
+            {% if product.short_description %}
+              <p class="lookbook-desc">{{ product.short_description | striptags }}</p>
+            {% endif %}
+            <p class="lookbook-badge">
+              {% if product.has_options or product.has_fields %}
+                {{ _("Available in options") }}
+              {% elif product.in_stock == false %}
+                {{ _("Out of stock") }}
+              {% else %}
+                {{ _("In stock") }}
+              {% endif %}
+            </p>
+            <div class="lookbook-actions">
+              {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+                <button class="btn btn-primary" type="button" data-quick-view="{{ product.id }}">{{ _("Choose options") }}</button>
+              {% elif product.in_stock != false %}
+                <button class="btn btn-primary" type="button" data-add-to-cart="{{ product.id }}">{{ _("Add to cart") }}</button>
+              {% endif %}
+              <a class="btn btn-outline" href="{{ product_url }}">{{ _("View all details") }}</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="container"><p>{{ _("Select products in the theme editor to show this section.") }}</p></div>
+  {% endif %}
+</section>
+{% endif %}

@@ -1,0 +1,38 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ category.name }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container">
+    {% set crumbs = [{'href': url_for('home'), 'label': _('Home')}, {'href': url_for('list_categories'), 'label': _('Categories')}] %}
+    {% if category.parent_category %}
+      {% set crumbs = crumbs + [{'href': url_for('category_details', category_id=category.parent_category.id, slug=category.parent_category.slug), 'label': category.parent_category.name}] %}
+    {% endif %}
+    {% set crumbs = crumbs + [{'label': category.name}] %}
+    {% with items=crumbs %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <section class="page-hero">
+      {% if category.cover_image or category.image %}
+        <img src="{{ image_url(category.cover_image or category.image, w=1200, q=80, f='auto') }}" alt="{{ category.name }}" width="1200" height="280" fetchpriority="high">
+      {% endif %}
+      <div class="copy">
+        <h1>{{ category.name }}</h1>
+        {% if category.description %}<div class="prose">{{ category.description | safe }}</div>{% endif %}
+      </div>
+    </section>
+    {% if category.sub_categories and category.sub_categories | length > 0 %}
+      <div class="pill-row" style="margin-bottom:16px">
+        {% for sub in category.sub_categories %}
+          <a class="pill" href="{{ url_for('category_details', category_id=sub.id, slug=sub.slug) }}">{{ sub.name }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  {% with listing_title=category.name, show_search=false %}
+    {% include "components/catalog.jinja" %}
+  {% endwith %}
+  {% if category.description %}
+    <div class="container">
+      <div class="seo-box prose">{{ category.description | safe }}</div>
+    </div>
+  {% endif %}
+{% endblock %}

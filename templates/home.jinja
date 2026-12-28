@@ -1,0 +1,5 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ store.settings.branding.seo.title if store.settings.branding.seo and store.settings.branding.seo.title else store.name }}{% endblock %}
+{% block content %}
+  {% template_components %}
+{% endblock %}

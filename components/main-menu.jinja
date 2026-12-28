@@ -1,0 +1,101 @@
+{% set menu_items = safeget(store, "settings.menus.main_menu.items", []) %}
+{% set menu_style = safeget(settings, "menu_style", "mega") %}
+{% set menu_columns = safeget(settings, "menu_columns", "3") %}
+{% set show_images = safeget(settings, "menu_show_images", true) %}
+{% set open_hover = safeget(settings, "menu_open_on_hover", true) %}
+{% set mega_banners = safeget(settings, "menu_banners", []) %}
+<nav class="main-nav main-nav--{{ menu_style }}{% if open_hover %} main-nav--hover{% endif %}" aria-label="{{ _('Main navigation') }}" data-main-nav>
+  <ul>
+    {% if menu_items and menu_items | length > 0 %}
+      {% for item in menu_items %}
+        {% set children = item.items if item.items is defined and item.items else [] %}
+        {% set has_children = children | length > 0 and menu_style != "simple" %}
+        <li class="nav-item{% if has_children %} has-children{% endif %}">
+          <a href="{{ item.url | localized_url if item.resource_type != 'url' else item.url }}" {% if has_children %}aria-haspopup="true" aria-expanded="false" data-nav-toggle{% endif %}>
+            {{ item.label }}
+            {% if has_children %}<span class="nav-caret" aria-hidden="true"></span>{% endif %}
+          </a>
+          {% if has_children %}
+            <div class="{{ 'mega-panel' if menu_style == 'mega' else 'dropdown-panel' }}" data-nav-panel>
+              {% if menu_style == "mega" %}
+                <div class="container mega-panel-inner" style="--mega-cols: {{ menu_columns }}">
+                  <div class="mega-cols">
+                    {% for child in children %}
+                      <div class="mega-col">
+                        <a class="mega-col-title" href="{{ child.url | localized_url if child.resource_type != 'url' else child.url }}">
+                          {% if show_images and child.image_thumbnail %}
+                            <img src="{{ image_url(child.image_thumbnail, w=80, q=80, f='auto') }}" alt="" width="40" height="40" loading="lazy">
+                          {% endif %}
+                          {{ child.label }}
+                        </a>
+                        {% if child.items and child.items | length > 0 %}
+                          <ul>
+                            {% for grand in child.items %}
+                              <li><a href="{{ grand.url | localized_url if grand.resource_type != 'url' else grand.url }}">{{ grand.label }}</a></li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                  {% if mega_banners %}
+                    <div class="mega-banners">
+                      {% for banner in mega_banners %}
+                        {% if not banner.menu_label or banner.menu_label == item.label %}
+                          <a class="mega-banner" href="{{ banner.url or item.url }}">
+                            {% if banner.image %}
+                              <img src="{{ image_url(banner.image, w=520, q=82, f='auto') }}" alt="{{ banner.title or item.label }}" width="220" height="280" loading="lazy">
+                            {% endif %}
+                            {% if banner.title %}<span>{{ banner.title }}</span>{% endif %}
+                          </a>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% else %}
+                <ul class="dropdown-list">
+                  {% for child in children %}
+                    <li>
+                      <a href="{{ child.url | localized_url if child.resource_type != 'url' else child.url }}">{{ child.label }}</a>
+                      {% if child.items and child.items | length > 0 %}
+                        <ul>
+                          {% for grand in child.items %}
+                            <li><a href="{{ grand.url | localized_url if grand.resource_type != 'url' else grand.url }}">{{ grand.label }}</a></li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          {% endif %}
+        </li>
+      {% endfor %}
+    {% else %}
+      <li class="nav-item"><a href="{{ url_for('list_products') }}">{{ _("All products") }}</a></li>
+      <li class="nav-item has-children">
+        <a href="{{ url_for('list_categories') }}" aria-haspopup="true" aria-expanded="false" data-nav-toggle>{{ _("Perfumes") }}<span class="nav-caret" aria-hidden="true"></span></a>
+        <div class="{{ 'mega-panel' if menu_style == 'mega' else 'dropdown-panel' }}" data-nav-panel>
+          {% if menu_style == "mega" %}
+            <div class="container mega-panel-inner" style="--mega-cols: {{ menu_columns }}">
+              <div class="mega-cols">
+                <div class="mega-col"><a class="mega-col-title" href="{{ url_for('list_categories') }}">{{ _("Fragrance families") }}</a></div>
+                <div class="mega-col"><a class="mega-col-title" href="{{ url_for('list_products') }}?on_sale=true">{{ _("Offers") }}</a></div>
+                <div class="mega-col"><a class="mega-col-title" href="/brands">{{ _("Brands") }}</a></div>
+              </div>
+            </div>
+          {% else %}
+            <ul class="dropdown-list">
+              <li><a href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a></li>
+              <li><a href="{{ url_for('list_products') }}?on_sale=true">{{ _("Offers") }}</a></li>
+            </ul>
+          {% endif %}
+        </div>
+      </li>
+      <li class="nav-item"><a href="/brands">{{ _("Brands") }}</a></li>
+      <li class="nav-item"><a href="{{ url_for('list_products') }}?on_sale=true">{{ _("Offers") }}</a></li>
+    {% endif %}
+  </ul>
+</nav>

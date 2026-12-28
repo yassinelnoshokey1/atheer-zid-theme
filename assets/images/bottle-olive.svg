@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" role="img" aria-hidden="true">
+  <rect width="240" height="320" fill="#F3F0E8"/>
+  <ellipse cx="120" cy="292" rx="62" ry="10" fill="#E4DDD0"/>
+  <rect x="96" y="28" width="48" height="36" rx="8" fill="#C4A574"/>
+  <rect x="108" y="62" width="24" height="22" rx="4" fill="#B8956A"/>
+  <rect x="52" y="82" width="136" height="196" rx="28" fill="#5C6B4A"/>
+  <rect x="72" y="128" width="96" height="92" rx="8" fill="#FAF7F5"/>
+  <text x="120" y="168" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#3B1323">أثير</text>
+  <text x="120" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" letter-spacing="2" fill="#8A6A72">ATHEER</text>
+</svg>

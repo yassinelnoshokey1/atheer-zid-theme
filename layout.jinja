@@ -1,0 +1,175 @@
+{% set theme_primary = safeget(settings, "theme_primary", "#3B1323") %}
+{% set theme_primary_hover = safeget(settings, "theme_primary_hover", "#2A0E19") %}
+{% set theme_primary_fg = safeget(settings, "theme_primary_foreground", "#FFFFFF") %}
+{% set theme_secondary = safeget(settings, "theme_secondary", safeget(settings, "theme_gold", "#C4A574")) %}
+{% set theme_surface = safeget(settings, "theme_surface", "#FAF7F5") %}
+{% set theme_card = safeget(settings, "theme_card", "#FFFFFF") %}
+{% set theme_text = safeget(settings, "theme_text", "#1C1917") %}
+{% set theme_muted = safeget(settings, "theme_muted", "#6B6560") %}
+{% set theme_border = safeget(settings, "theme_border", "#E7E0DA") %}
+{% set theme_announce_bg = safeget(settings, "theme_announce_bg", theme_primary) %}
+{% set theme_announce_fg = safeget(settings, "theme_announce_fg", theme_primary_fg) %}
+{% set theme_header_bg = safeget(settings, "theme_header_bg", theme_surface) %}
+{% set theme_header_fg = safeget(settings, "theme_header_fg", theme_text) %}
+{% set theme_footer_bg = safeget(settings, "theme_footer_bg", theme_primary) %}
+{% set theme_footer_fg = safeget(settings, "theme_footer_fg", theme_primary_fg) %}
+{% set theme_sale = safeget(settings, "theme_sale", theme_primary) %}
+{% set theme_button_bg = safeget(settings, "theme_button_bg", theme_primary) %}
+{% set theme_button_fg = safeget(settings, "theme_button_fg", theme_primary_fg) %}
+{% set theme_button_hover = safeget(settings, "theme_button_hover", theme_primary_hover) %}
+{% set theme_success = safeget(settings, "theme_success", "#2F6B4F") %}
+{% set theme_danger = safeget(settings, "theme_danger", "#9F2D3A") %}
+{% set theme_radius = safeget(settings, "theme_radius", 16) %}
+{% set theme_button_radius = safeget(settings, "theme_button_radius", 999) %}
+{% set font_body = safeget(settings, "font_body", safeget(settings, "font_family", "IBM+Plex+Sans+Arabic")) %}
+{% set font_heading = safeget(settings, "font_heading", font_body) %}
+{% set font_latin = safeget(settings, "font_latin", "Inter") %}
+{% set font_size = safeget(settings, "font_size", 16) %}
+{% set heading_weight = safeget(settings, "font_heading_weight", "700") %}
+{% set cols_desktop = safeget(settings, "product_card_columns_desktop", "4") %}
+{% set cols_mobile = safeget(settings, "product_card_columns_mobile", "2") %}
+{% set body_weights = "400;700;800" if font_body == "Almarai" else "400;500;600;700" %}
+{% set heading_weights = "400;700;800" if font_heading == "Almarai" else "400;500;600;700" %}
+{% set latin_weights = "400;500;600;700" %}
+{% set font_href = "https://fonts.googleapis.com/css2?family=" ~ font_body ~ ":wght@" ~ body_weights %}
+{% if font_heading != font_body %}
+  {% set font_href = font_href ~ "&family=" ~ font_heading ~ ":wght@" ~ heading_weights %}
+{% endif %}
+{% if font_latin and font_latin != "system" and font_latin != font_body and font_latin != font_heading %}
+  {% set font_href = font_href ~ "&family=" ~ font_latin ~ ":wght@" ~ latin_weights %}
+{% endif %}
+{% set font_href = font_href ~ "&display=swap" %}
+{% set latin_stack = "sans-serif" if font_latin == "system" else ('"' ~ (font_latin | replace('+', ' ')) ~ '", sans-serif') %}
+<!DOCTYPE html>
+<html lang="{{ session.lang | default('ar') }}" dir="{{ session.locale.language.direction | default('rtl') }}" data-currency="{{ session.currency.code if session.currency and session.currency.code is defined else (session.currency if session.currency is string else '') }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ theme_primary }}">
+    {% vitrin_head %}
+    <title>{% block title %}{{ store.name }}{% endblock %}</title>
+    {% block meta %}{% endblock %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ font_href }}">
+    <style>
+      :root {
+        --atheer-primary: {{ theme_primary }};
+        --atheer-primary-hover: {{ theme_primary_hover }};
+        --atheer-primary-fg: {{ theme_primary_fg }};
+        --atheer-secondary: {{ theme_secondary }};
+        --atheer-surface: {{ theme_surface }};
+        --atheer-card: {{ theme_card }};
+        --atheer-text: {{ theme_text }};
+        --atheer-muted: {{ theme_muted }};
+        --atheer-border: {{ theme_border }};
+        --atheer-announce-bg: {{ theme_announce_bg }};
+        --atheer-announce-fg: {{ theme_announce_fg }};
+        --atheer-header-bg: {{ theme_header_bg }};
+        --atheer-header-fg: {{ theme_header_fg }};
+        --atheer-footer-bg: {{ theme_footer_bg }};
+        --atheer-footer-fg: {{ theme_footer_fg }};
+        --atheer-sale: {{ theme_sale }};
+        --atheer-button-bg: {{ theme_button_bg }};
+        --atheer-button-fg: {{ theme_button_fg }};
+        --atheer-button-hover: {{ theme_button_hover }};
+        --atheer-success: {{ theme_success }};
+        --atheer-danger: {{ theme_danger }};
+        --atheer-radius: {{ theme_radius }}px;
+        --atheer-button-radius: {{ theme_button_radius }}px;
+        --atheer-font-body: "{{ font_body | replace('+', ' ') }}", {{ latin_stack | safe }};
+        --atheer-font-heading: "{{ font_heading | replace('+', ' ') }}", {{ latin_stack | safe }};
+        --atheer-font-size: {{ font_size }}px;
+        --atheer-heading-weight: {{ heading_weight }};
+        --color-primary: var(--atheer-primary);
+        --color-primary-fg: var(--atheer-primary-fg);
+        --color-surface: var(--atheer-surface);
+        --color-text: var(--atheer-text);
+        --color-card: var(--atheer-card);
+        --color-muted: var(--atheer-muted);
+        --color-border: var(--atheer-border);
+        --color-gold: var(--atheer-secondary);
+        --color-success: var(--atheer-success);
+        --color-danger: var(--atheer-danger);
+        --color-star: var(--atheer-secondary);
+        --font-family: var(--atheer-font-body);
+        --radius: var(--atheer-radius);
+        --radius-pill: var(--atheer-button-radius);
+        --cols-desktop: {{ cols_desktop }};
+        --cols-mobile: {{ cols_mobile }};
+      }
+    </style>
+    <link rel="stylesheet" href="{{ 'css/theme.css' | asset_url }}">
+    {% if user_custom_css %}
+      <link rel="stylesheet" href="{{ user_custom_css }}">
+    {% endif %}
+    {% include "components/json-ld.jinja" %}
+    {% block head %}{% endblock %}
+  </head>
+  <body data-template="{{ session.template | default('') }}">
+    <a class="skip-link" href="#main">{{ _("Skip to content") }}</a>
+    {% include "header.jinja" %}
+    <main id="main">
+      {% block content %}
+        {% block main_content %}{% endblock %}
+      {% endblock %}
+    </main>
+    {% include "footer.jinja" %}
+    {% include "components/mobile-nav.jinja" %}
+    {% include "components/overlays.jinja" %}
+    {% include "vitrin:shared/region_settings_dialog.jinja" %}
+    <div id="atheer-overlay" class="overlay" hidden></div>
+    <div id="atheer-toast" class="toast" hidden role="status"></div>
+    <div id="atheer-live" class="live-region" aria-live="polite"></div>
+    <script>
+      window.AtheerConfig = {
+        profileUrl: "{{ url_for('profile') }}",
+        cartUrl: "{{ url_for('cart_page') }}",
+        productsUrl: "{{ url_for('list_products') }}",
+        promoEnabled: {{ 'true' if safeget(settings, "promo_popup_enabled", true) else 'false' }},
+        lang: "{{ session.lang | default('ar') }}",
+        dir: "{{ session.locale.language.direction | default('rtl') }}",
+        currency: {
+          code: "{{ session.currency.code if session.currency and session.currency.code is defined else (session.currency if session.currency is string else '') }}",
+          symbol: "{{ session.currency.symbol if session.currency and session.currency.symbol is defined else (session.currency.code if session.currency and session.currency.code is defined else '') }}"
+        },
+        i18n: {
+          copied: "{{ _('Copied') }}",
+          addedToCart: "{{ _('Added to cart') }}",
+          emptyCart: "{{ _('Your cart is empty') }}",
+          addToCart: "{{ _('Add to cart') }}",
+          fullDetails: "{{ _('View full details') }}",
+          quickViewError: "{{ _('Could not load this product') }}",
+          cartUnavailable: "{{ _('Cart is unavailable right now') }}",
+          freeShippingUnlocked: "{{ _('You unlocked free shipping') }}",
+          freeShippingRemaining: "{{ _('Add more to unlock free shipping') }}",
+          decrease: "{{ _('Decrease quantity') }}",
+          increase: "{{ _('Increase quantity') }}",
+          remove: "{{ _('Remove item') }}",
+          saved: "{{ _('Changes saved') }}",
+          questionSent: "{{ _('Your question has been sent') }}"
+        }
+      };
+      window.zidOpenRegionSettingDialog = function () {
+        if (window.atheerCloseLayers) window.atheerCloseLayers();
+        if (window.region_settings_dialog && window.region_settings_dialog.open) {
+          window.region_settings_dialog.open();
+        }
+      };
+      window.zidCustomStyles = {
+        auth_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        gift_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        region_settings_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        checkout_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        address_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        progressive_discount: { fontFamily: "var(--atheer-font-body)" },
+        customer_wallet_progress: { fontFamily: "var(--atheer-font-body)" },
+        bundle_progress: { fontFamily: "var(--atheer-font-body)" },
+        bundle_selection: { fontFamily: "var(--atheer-font-body)" }
+      };
+    </script>
+    <script defer src="{{ 'js/theme.js' | asset_url }}"></script>
+    {% vitrin_body %}
+    {% block footer_scripts %}{% endblock %}
+  </body>
+</html>

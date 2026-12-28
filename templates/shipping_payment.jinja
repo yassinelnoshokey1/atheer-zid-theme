@@ -1,0 +1,74 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ _("Shipping and payment") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('Shipping and payment')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("Shipping and payment") }}</h1>
+
+    <section>
+      <h2>{{ _("Shipping options") }}</h2>
+      {% if shipping_methods %}
+        {% for method in shipping_methods %}
+          <article class="shipping-card">
+            <div style="display:flex;gap:12px;align-items:center">
+              {% if method.image %}
+                <img src="{{ image_url(method.image, w=84, q=80, f='auto') }}" alt="{{ method.name }}" width="42" height="42" loading="lazy">
+              {% endif %}
+              <h3>{{ method.name }}</h3>
+            </div>
+            {% if method.delivery_option_cities %}
+              <p>{{ _("Cities") }}:
+                {% for city in method.delivery_option_cities[:6] %}{{ city.name or city.city_name }}{% if not loop.last %}, {% endif %}{% endfor %}
+              </p>
+            {% endif %}
+            {% if method.cost %}
+              <p>{{ _("Shipping cost") }}: {{ method.cost.amount or method.cost }}</p>
+            {% endif %}
+            <p>{{ _("Cash on delivery") }}: {% if method.cod_enabled %}{{ _("Available") }}{% if method.cod_fee %} ({{ method.cod_fee }}){% endif %}{% else %}{{ _("Unavailable") }}{% endif %}</p>
+          </article>
+        {% endfor %}
+      {% else %}
+        <p>{{ _("No shipping methods available") }}</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>{{ _("Payment methods") }}</h2>
+      <div class="pay-row">
+        {% for method in payment_methods or [] %}
+          {% if method.icons %}
+            {% for icon in method.icons %}
+              <img src="{{ image_url(icon, w=96, q=80, f='auto') }}" alt="{{ method.name or _('Payment method') }}" width="64" height="32" loading="lazy">
+            {% endfor %}
+          {% elif method.name %}
+            <span class="pill">{{ method.name }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if banks %}
+      <section>
+        <h2>{{ _("Bank accounts") }}</h2>
+        {% for bank in banks %}
+          <article class="bank-card">
+            <h3>{{ bank.bank.name }}</h3>
+            {% if bank.beneficiary_name %}<p>{{ _("Account holder") }}: {{ bank.beneficiary_name }}</p>{% endif %}
+            {% if bank.account_number %}
+              <p>{{ _("Account number") }}: <span dir="ltr">{{ bank.account_number }}</span>
+                <button class="btn btn-outline copy-btn" type="button" data-copy="{{ bank.account_number }}">{{ _("Copy") }}</button>
+              </p>
+            {% endif %}
+            {% if bank.iban %}
+              <p>{{ _("IBAN") }}: <span dir="ltr">{{ bank.iban }}</span>
+                <button class="btn btn-outline copy-btn" type="button" data-copy="{{ bank.iban }}">{{ _("Copy IBAN") }}</button>
+              </p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{
+  "name": { "ar": "تذييل الصفحة", "en": "Footer" },
+  "icon": "layout-bottom-line",
+  "groups": [
+    {
+      "id": "about_us",
+      "icon": "information-line",
+      "name": { "ar": "عن المتجر", "en": "About the store" },
+      "settings": [
+        { "id": "text", "type": "richtext", "label": { "ar": "النص", "en": "Text" } }
+      ]
+    },
+    {
+      "id": "link_groups",
+      "icon": "links-line",
+      "name": { "ar": "مجموعات الروابط", "en": "Link groups" },
+      "settings": [
+        {
+          "id": "items",
+          "type": "list",
+          "label": { "ar": "المجموعات", "en": "Groups" },
+          "settings": [
+            { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء", "en": "Hide" } },
+            { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" } },
+            {
+              "id": "links",
+              "type": "list",
+              "label": { "ar": "الروابط", "en": "Links" },
+              "settings": [
+                { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" } },
+                { "id": "url", "type": "url", "label": { "ar": "الرابط", "en": "URL" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

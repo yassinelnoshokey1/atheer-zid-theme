@@ -1,0 +1,154 @@
+{
+  "name": { "ar": "إعدادات أثير", "en": "Atheer settings" },
+  "icon": "palette-line",
+  "groups": [
+    {
+      "id": "theme",
+      "icon": "palette-line",
+      "name": { "ar": "الألوان والرموز البصرية", "en": "Colors and design tokens" },
+      "settings": [
+        { "id": "primary", "type": "color", "label": { "ar": "اللون الأساسي", "en": "Primary brand color" }, "default": "#3B1323" },
+        { "id": "primary_hover", "type": "color", "label": { "ar": "اللون الأساسي عند التحويم", "en": "Primary hover" }, "default": "#2A0E19" },
+        { "id": "primary_foreground", "type": "color", "label": { "ar": "نص اللون الأساسي", "en": "Primary text" }, "default": "#FFFFFF" },
+        { "id": "secondary", "type": "color", "label": { "ar": "اللون الثانوي / التمييز", "en": "Secondary / accent" }, "default": "#C4A574" },
+        { "id": "surface", "type": "color", "label": { "ar": "خلفية الصفحة", "en": "Page background" }, "default": "#FAF7F5" },
+        { "id": "card", "type": "color", "label": { "ar": "خلفية البطاقات", "en": "Card / surface background" }, "default": "#FFFFFF" },
+        { "id": "text", "type": "color", "label": { "ar": "لون النص الأساسي", "en": "Primary text" }, "default": "#1C1917" },
+        { "id": "muted", "type": "color", "label": { "ar": "النص الثانوي", "en": "Muted text" }, "default": "#6B6560" },
+        { "id": "border", "type": "color", "label": { "ar": "لون الحدود", "en": "Border color" }, "default": "#E7E0DA" },
+        { "id": "announce_bg", "type": "color", "label": { "ar": "خلفية شريط الإعلان", "en": "Announcement bar background" }, "default": "#3B1323" },
+        { "id": "announce_fg", "type": "color", "label": { "ar": "نص شريط الإعلان", "en": "Announcement bar text" }, "default": "#FFFFFF" },
+        { "id": "header_bg", "type": "color", "label": { "ar": "خلفية الرأس", "en": "Header background" }, "default": "#FAF7F5" },
+        { "id": "header_fg", "type": "color", "label": { "ar": "نص الرأس", "en": "Header text" }, "default": "#1C1917" },
+        { "id": "footer_bg", "type": "color", "label": { "ar": "خلفية التذييل", "en": "Footer background" }, "default": "#3B1323" },
+        { "id": "footer_fg", "type": "color", "label": { "ar": "نص التذييل", "en": "Footer text" }, "default": "#FFFFFF" },
+        { "id": "sale", "type": "color", "label": { "ar": "لون شارة التخفيض", "en": "Sale / discount badge" }, "default": "#3B1323" },
+        { "id": "button_bg", "type": "color", "label": { "ar": "خلفية الزر", "en": "Button background" }, "default": "#3B1323" },
+        { "id": "button_fg", "type": "color", "label": { "ar": "نص الزر", "en": "Button text" }, "default": "#FFFFFF" },
+        { "id": "button_hover", "type": "color", "label": { "ar": "خلفية الزر عند التحويم", "en": "Button hover" }, "default": "#2A0E19" },
+        { "id": "success", "type": "color", "label": { "ar": "لون النجاح", "en": "Success color" }, "default": "#2F6B4F" },
+        { "id": "danger", "type": "color", "label": { "ar": "لون التنبيه", "en": "Danger color" }, "default": "#9F2D3A" },
+        { "id": "radius", "type": "range", "label": { "ar": "استدارة البطاقات", "en": "Card border radius" }, "min": 0, "max": 28, "step": 1, "unit": "px", "default": 16 },
+        { "id": "button_radius", "type": "range", "label": { "ar": "استدارة الأزرار", "en": "Button border radius" }, "min": 0, "max": 999, "step": 1, "unit": "px", "default": 999 }
+      ]
+    },
+    {
+      "id": "font",
+      "icon": "font-size",
+      "name": { "ar": "الخطوط والطباعة", "en": "Typography" },
+      "settings": [
+        {
+          "id": "body",
+          "type": "select",
+          "label": { "ar": "خط النص العربي", "en": "Arabic body font" },
+          "default": "IBM+Plex+Sans+Arabic",
+          "options": [
+            { "value": "IBM+Plex+Sans+Arabic", "label": { "ar": "IBM Plex Sans Arabic", "en": "IBM Plex Sans Arabic" } },
+            { "value": "Cairo", "label": { "ar": "القاهرة", "en": "Cairo" } },
+            { "value": "Tajawal", "label": { "ar": "تجوال", "en": "Tajawal" } },
+            { "value": "Almarai", "label": { "ar": "المرعي", "en": "Almarai" } },
+            { "value": "Alexandria", "label": { "ar": "الإسكندرية", "en": "Alexandria" } },
+            { "value": "Readex+Pro", "label": { "ar": "ريدكس برو", "en": "Readex Pro" } },
+            { "value": "Noto+Kufi+Arabic", "label": { "ar": "نوتو كوفي عربي", "en": "Noto Kufi Arabic" } },
+            { "value": "El+Messiri", "label": { "ar": "المسيري", "en": "El Messiri" } },
+            { "value": "Changa", "label": { "ar": "تشانجا", "en": "Changa" } },
+            { "value": "Rubik", "label": { "ar": "روبيك", "en": "Rubik" } }
+          ]
+        },
+        {
+          "id": "heading",
+          "type": "select",
+          "label": { "ar": "خط العناوين", "en": "Heading font" },
+          "default": "IBM+Plex+Sans+Arabic",
+          "options": [
+            { "value": "IBM+Plex+Sans+Arabic", "label": { "ar": "IBM Plex Sans Arabic", "en": "IBM Plex Sans Arabic" } },
+            { "value": "Cairo", "label": { "ar": "القاهرة", "en": "Cairo" } },
+            { "value": "Tajawal", "label": { "ar": "تجوال", "en": "Tajawal" } },
+            { "value": "Almarai", "label": { "ar": "المرعي", "en": "Almarai" } },
+            { "value": "Alexandria", "label": { "ar": "الإسكندرية", "en": "Alexandria" } },
+            { "value": "Readex+Pro", "label": { "ar": "ريدكس برو", "en": "Readex Pro" } },
+            { "value": "Noto+Kufi+Arabic", "label": { "ar": "نوتو كوفي عربي", "en": "Noto Kufi Arabic" } },
+            { "value": "El+Messiri", "label": { "ar": "المسيري", "en": "El Messiri" } },
+            { "value": "Changa", "label": { "ar": "تشانجا", "en": "Changa" } },
+            { "value": "Rubik", "label": { "ar": "روبيك", "en": "Rubik" } }
+          ]
+        },
+        {
+          "id": "latin",
+          "type": "select",
+          "label": { "ar": "الخط اللاتيني الاحتياطي", "en": "English / Latin fallback" },
+          "default": "Inter",
+          "options": [
+            { "value": "Inter", "label": { "ar": "Inter", "en": "Inter" } },
+            { "value": "Manrope", "label": { "ar": "Manrope", "en": "Manrope" } },
+            { "value": "DM+Sans", "label": { "ar": "DM Sans", "en": "DM Sans" } },
+            { "value": "Source+Sans+3", "label": { "ar": "Source Sans 3", "en": "Source Sans 3" } },
+            { "value": "system", "label": { "ar": "خط النظام", "en": "System font" } }
+          ]
+        },
+        { "id": "size", "type": "range", "label": { "ar": "حجم الخط الأساسي", "en": "Base font size" }, "min": 14, "max": 18, "step": 1, "unit": "px", "default": 16 },
+        {
+          "id": "heading_weight",
+          "type": "select",
+          "label": { "ar": "سُمك العناوين", "en": "Heading weight" },
+          "default": "700",
+          "options": [
+            { "value": "500", "label": { "ar": "متوسط", "en": "Medium" } },
+            { "value": "600", "label": { "ar": "شبه عريض", "en": "Semibold" } },
+            { "value": "700", "label": { "ar": "عريض", "en": "Bold" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product_card",
+      "icon": "layout-grid-line",
+      "name": { "ar": "بطاقة المنتج", "en": "Product card" },
+      "settings": [
+        {
+          "id": "columns_desktop",
+          "type": "select",
+          "label": { "ar": "أعمدة سطح المكتب", "en": "Desktop columns" },
+          "default": "4",
+          "options": [
+            { "value": "3", "label": { "ar": "3", "en": "3" } },
+            { "value": "4", "label": { "ar": "4", "en": "4" } },
+            { "value": "5", "label": { "ar": "5", "en": "5" } }
+          ]
+        },
+        {
+          "id": "columns_mobile",
+          "type": "select",
+          "label": { "ar": "أعمدة الجوال", "en": "Mobile columns" },
+          "default": "2",
+          "options": [
+            { "value": "1", "label": { "ar": "1", "en": "1" } },
+            { "value": "2", "label": { "ar": "2", "en": "2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "icon": "truck-line",
+      "name": { "ar": "التجارة والتحويل", "en": "Commerce and conversion" },
+      "settings": [
+        { "id": "free_shipping_threshold", "type": "number", "label": { "ar": "حد الشحن المجاني", "en": "Free shipping threshold" }, "default": 300 },
+        { "id": "show_quick_view", "type": "checkbox", "label": { "ar": "تفعيل العرض السريع", "en": "Enable quick view" }, "default": true },
+        { "id": "show_recently_viewed", "type": "checkbox", "label": { "ar": "عرض المنتجات التي شوهدت مؤخراً", "en": "Show recently viewed products" }, "default": true }
+      ]
+    },
+    {
+      "id": "promo_popup",
+      "icon": "gift-line",
+      "name": { "ar": "نافذة الترحيب", "en": "Welcome popup" },
+      "settings": [
+        { "id": "enabled", "type": "checkbox", "label": { "ar": "إظهار نافذة الترحيب", "en": "Show welcome popup" }, "default": true },
+        { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" }, "default": "خصم ترحيبي" },
+        { "id": "text", "type": "textarea", "label": { "ar": "النص", "en": "Text" }, "default": "استخدم الكود واحصل على خصم على طلبك الأول." },
+        { "id": "code", "type": "text", "label": { "ar": "كود الخصم", "en": "Coupon code" }, "default": "ATHEER10" },
+        { "id": "image", "type": "image", "label": { "ar": "الصورة", "en": "Image" } }
+      ]
+    }
+  ]
+}

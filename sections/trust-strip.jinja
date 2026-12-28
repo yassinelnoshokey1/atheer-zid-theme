@@ -1,0 +1,24 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="trust-strip">
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          <div class="trust-item">
+            <div aria-hidden="true">{{ item.icon or "✦" }}</div>
+            <div>
+              <strong>{{ item.title }}</strong>
+              <span>{{ item.text }}</span>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="trust-item"><div aria-hidden="true">🚚</div><div><strong>{{ _("Fast shipping") }}</strong><span>{{ _("Delivery across the Kingdom") }}</span></div></div>
+        <div class="trust-item"><div aria-hidden="true">✔</div><div><strong>{{ _("Authentic products") }}</strong><span>{{ _("Original fragrances guaranteed") }}</span></div></div>
+        <div class="trust-item"><div aria-hidden="true">↩</div><div><strong>{{ _("Easy returns") }}</strong><span>{{ _("Simple return policy") }}</span></div></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

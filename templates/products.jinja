@@ -1,0 +1,13 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ _("All products") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section" style="padding-bottom:0">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('All products')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("All products") }}</h1>
+  </div>
+  {% with listing_title=_("All products"), show_search=true %}
+    {% include "components/catalog.jinja" %}
+  {% endwith %}
+{% endblock %}

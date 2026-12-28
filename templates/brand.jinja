@@ -1,0 +1,27 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ brand.display_name or brand.name }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'href': '/brands', 'label': _('Brands')}, {'label': brand.display_name or brand.name}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <section class="page-hero">
+      <div class="copy" style="display:flex;gap:16px;align-items:center">
+        <div class="brand-mono">
+          {% if brand.logo %}
+            <img src="{{ image_url(brand.logo, w=144, q=80, f='auto') }}" alt="{{ brand.name }}" width="72" height="72">
+          {% else %}
+            {{ (brand.display_name or brand.name or 'A')[:1] }}
+          {% endif %}
+        </div>
+        <div>
+          <h1>{{ brand.display_name or brand.name }}</h1>
+          {% if brand.description %}<p>{{ brand.description }}</p>{% endif %}
+        </div>
+      </div>
+    </section>
+  </div>
+  {% with listing_title=brand.name, show_search=false %}
+    {% include "components/catalog.jinja" %}
+  {% endwith %}
+{% endblock %}

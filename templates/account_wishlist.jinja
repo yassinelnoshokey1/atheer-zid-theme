@@ -1,0 +1,30 @@
+{% extends "layout.jinja" %}
+{% set wish_products = products.results if products is defined and products.results else (wishlist.results if wishlist is defined and wishlist.results else (wishlist.products if wishlist is defined and wishlist.products else [])) %}
+{% set totalPages = products.pages_count if products is defined and products.pages_count else (wishlist.pages_count if wishlist is defined and wishlist.pages_count else 1) %}
+{% set currentPage = products.page if products is defined and products.page else (wishlist.page if wishlist is defined and wishlist.page else 1) %}
+{% block title %}{{ _("Wishlist") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('Wishlist')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("Wishlist") }}</h1>
+    {% include "components/account-nav.jinja" %}
+    <p><button class="btn btn-outline" type="button" data-share-wishlist>{{ _("Share wishlist") }}</button></p>
+    {% if wish_products and wish_products | length > 0 %}
+      <div class="product-grid">
+        {% for product in wish_products %}
+          {% with product=product, index=loop.index0 %}
+            {% include "components/product-card.jinja" %}
+          {% endwith %}
+        {% endfor %}
+      </div>
+      {% include "components/pagination.jinja" %}
+    {% else %}
+      <div class="empty-state">
+        <h2>{{ _("Your wishlist is empty") }}</h2>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
