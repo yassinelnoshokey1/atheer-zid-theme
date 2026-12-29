@@ -2,15 +2,20 @@
 {% set product_pick = settings.products %}
 {% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
 {% include "components/product-source.jinja" %}
+{% set text_x = safeget(settings, "text_x", "start") %}
+{% set text_y = safeget(settings, "text_y", "bottom") %}
+{% set text_panel = safeget(settings, "text_panel", true) %}
+{% set panel_style = safeget(settings, "text_panel_style", "glass") %}
+{% set overlay = safeget(settings, "overlay_strength", 46) %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container banner-edit">
-    <a class="promo-banner-card" href="{{ safeget(settings, 'url', url_for('list_products')) }}">
+    <a class="promo-banner-card banner-media" href="{{ safeget(settings, 'url', url_for('list_products')) }}" style="--banner-overlay: calc({{ overlay }} / 100)">
       {% if safeget(settings, "image", none) %}
         <img src="{{ image_url(settings.image, w=900, q=80, f='auto') }}" alt="{{ safeget(settings, 'title', '') }}" width="640" height="420" loading="lazy">
       {% else %}
         <img src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="" width="640" height="420" loading="lazy">
       {% endif %}
-      <span class="promo-banner-copy"><strong>{{ safeget(settings, "title", _("The evening edit")) }}</strong><span>{{ safeget(settings, "text", _("A banner beside the bottles it belongs with.")) }}</span></span>
+      <span class="promo-banner-copy banner-copy banner-copy--{{ text_x }} banner-copy--{{ text_y }}{% if text_panel %} banner-copy--panel banner-copy--{{ panel_style }}{% endif %}"><strong>{{ safeget(settings, "title", _("The evening edit")) }}</strong><span>{{ safeget(settings, "text", _("A banner beside the bottles it belongs with.")) }}</span></span>
     </a>
     <div>
       {% if product_pick_state.products %}

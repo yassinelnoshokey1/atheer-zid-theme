@@ -1,12 +1,18 @@
 {% if not safeget(settings, "hide", false) %}
 {% set items = safeget(settings, "items", []) %}
+{% set text_x = safeget(settings, "text_x", "start") %}
+{% set text_y = safeget(settings, "text_y", "bottom") %}
+{% set text_panel = safeget(settings, "text_panel", true) %}
+{% set panel_style = safeget(settings, "text_panel_style", "glass") %}
+{% set overlay = safeget(settings, "overlay_strength", 46) %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
     <div class="editorial-grid">
       {% if items and items | length > 0 %}
         {% for item in items %}
-          <a class="editorial-card" href="{{ item.url or url_for('list_products') }}">
-            {% if item.image or item.image_mobile %}
+          {% set has_image = item.image or item.image_mobile %}
+          <a class="editorial-card{% if has_image %} banner-media{% endif %}" href="{{ item.url or url_for('list_products') }}"{% if has_image %} style="--banner-overlay: calc({{ overlay }} / 100)"{% endif %}>
+            {% if has_image %}
               <picture>
                 {% if item.image_mobile %}
                   <source media="(max-width: 767px)" srcset="{{ image_url(item.image_mobile, w=800, q=80, f='auto') }}">
@@ -14,7 +20,7 @@
                 <img src="{{ image_url(item.image or item.image_mobile, w=800, q=80, f='auto') }}" alt="{{ item.title }}" width="640" height="360" loading="lazy">
               </picture>
             {% endif %}
-            <div class="copy">
+            <div class="copy{% if has_image %} banner-copy banner-copy--{{ text_x }} banner-copy--{{ text_y }}{% if text_panel %} banner-copy--panel banner-copy--{{ panel_style }}{% endif %}{% endif %}">
               <h2>{{ item.title }}</h2>
               {% if item.text %}<p>{{ item.text }}</p>{% endif %}
             </div>

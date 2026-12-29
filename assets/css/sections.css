@@ -365,10 +365,95 @@ html[dir="ltr"] .hero-slide::before {
   min-height: 220px;
   position: relative;
   background: var(--media-bg);
+  display: grid;
 }
 .editorial-card picture, .editorial-card img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 .editorial-card picture { display: block; }
-.editorial-card .copy { position: relative; padding: 24px; }
+.editorial-card .copy { position: relative; padding: 24px; z-index: 1; }
+.banner-media { position: relative; overflow: hidden; }
+.banner-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 16, 20, var(--banner-overlay, .46));
+  pointer-events: none;
+  z-index: 0;
+}
+.banner-copy {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  justify-self: start;
+  margin: 16px;
+  max-width: min(20rem, calc(100% - 32px));
+  color: #fff;
+}
+.banner-copy h2, .banner-copy p, .banner-copy strong, .banner-copy span { color: inherit; }
+.banner-copy--center { justify-self: center; text-align: center; }
+.banner-copy--end { justify-self: end; }
+.banner-copy--top { align-self: start; }
+.banner-copy--middle { align-self: center; }
+.banner-copy--bottom { align-self: end; }
+.banner-copy--panel {
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+.editorial-card .banner-copy--panel,
+.promo-banner-card .banner-copy--panel {
+  max-width: min(15.5rem, 58%);
+}
+@media (max-width: 767px) {
+  .editorial-card .banner-copy--panel {
+    max-width: min(13.5rem, 64%);
+  }
+}
+.banner-copy--glass {
+  background: color-mix(in srgb, #1c1014 64%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+.banner-copy--solid {
+  background: #1c1014;
+}
+.promo-banner-card.banner-media {
+  display: grid;
+  min-height: 240px;
+}
+.promo-banner-card.banner-media picture,
+.promo-banner-card.banner-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.promo-banner-card.banner-media .promo-banner-copy {
+  inset: auto;
+  bottom: auto;
+  background: none;
+  text-shadow: none;
+}
+.promo-dark.banner-media,
+.gift-banner-media {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  color: #fff;
+}
+.gift-banner-media .btn { background: var(--atheer-card); color: var(--color-primary); }
+.promo-dark.banner-media > picture,
+.promo-dark.banner-media > img,
+.gift-banner-media > picture,
+.gift-banner-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .brand-grid {
   display: grid;

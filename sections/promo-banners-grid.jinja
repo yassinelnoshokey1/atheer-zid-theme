@@ -1,5 +1,10 @@
 {% if not safeget(settings, "hide", false) %}
 {% set banners = safeget(settings, "banners", []) %}
+{% set text_x = safeget(settings, "text_x", "start") %}
+{% set text_y = safeget(settings, "text_y", "bottom") %}
+{% set text_panel = safeget(settings, "text_panel", true) %}
+{% set panel_style = safeget(settings, "text_panel_style", "glass") %}
+{% set overlay = safeget(settings, "overlay_strength", 46) %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
     {% if safeget(settings, "title", _("Selected offers")) %}
@@ -8,7 +13,7 @@
     <div class="promo-banners-grid">
       {% if banners and banners | length > 0 %}
         {% for banner in banners %}
-          <a class="promo-banner-card" href="{{ banner.url or url_for('list_products') }}">
+          <a class="promo-banner-card banner-media" href="{{ banner.url or url_for('list_products') }}" style="--banner-overlay: calc({{ overlay }} / 100)">
             <picture>
               {% if banner.image_mobile %}
                 <source media="(max-width: 767px)" srcset="{{ image_url(banner.image_mobile, w=720, q=78, f='auto') }}">
@@ -19,24 +24,24 @@
                 <img src="{{ 'images/bottle-rose.svg' | asset_url }}" alt="{{ banner.title or '' }}" width="480" height="320" loading="lazy">
               {% endif %}
             </picture>
-            <span class="promo-banner-copy">
+            <span class="promo-banner-copy banner-copy banner-copy--{{ text_x }} banner-copy--{{ text_y }}{% if text_panel %} banner-copy--panel banner-copy--{{ panel_style }}{% endif %}">
               {% if banner.title %}<strong>{{ banner.title }}</strong>{% endif %}
               {% if banner.subtitle %}<span>{{ banner.subtitle }}</span>{% endif %}
             </span>
           </a>
         {% endfor %}
       {% else %}
-        <a class="promo-banner-card" href="{{ url_for('list_products') }}">
+        <a class="promo-banner-card banner-media" href="{{ url_for('list_products') }}" style="--banner-overlay: calc({{ overlay }} / 100)">
           <img src="{{ 'images/bottle-burgundy.svg' | asset_url }}" alt="" width="480" height="320" loading="lazy">
-          <span class="promo-banner-copy"><strong>{{ _("Evening oils") }}</strong><span>{{ _("Deep notes for after dark.") }}</span></span>
+          <span class="promo-banner-copy banner-copy banner-copy--{{ text_x }} banner-copy--{{ text_y }}{% if text_panel %} banner-copy--panel banner-copy--{{ panel_style }}{% endif %}"><strong>{{ _("Evening oils") }}</strong><span>{{ _("Deep notes for after dark.") }}</span></span>
         </a>
-        <a class="promo-banner-card" href="{{ url_for('list_products') }}">
+        <a class="promo-banner-card banner-media" href="{{ url_for('list_products') }}" style="--banner-overlay: calc({{ overlay }} / 100)">
           <img src="{{ 'images/bottle-amber.svg' | asset_url }}" alt="" width="480" height="320" loading="lazy">
-          <span class="promo-banner-copy"><strong>{{ _("Daily rituals") }}</strong><span>{{ _("Light scents for every morning.") }}</span></span>
+          <span class="promo-banner-copy banner-copy banner-copy--{{ text_x }} banner-copy--{{ text_y }}{% if text_panel %} banner-copy--panel banner-copy--{{ panel_style }}{% endif %}"><strong>{{ _("Daily rituals") }}</strong><span>{{ _("Light scents for every morning.") }}</span></span>
         </a>
-        <a class="promo-banner-card" href="{{ url_for('list_products') }}">
+        <a class="promo-banner-card banner-media" href="{{ url_for('list_products') }}" style="--banner-overlay: calc({{ overlay }} / 100)">
           <img src="{{ 'images/bottle-teal.svg' | asset_url }}" alt="" width="480" height="320" loading="lazy">
-          <span class="promo-banner-copy"><strong>{{ _("Gift edit") }}</strong><span>{{ _("Ready-to-gift fragrance boxes.") }}</span></span>
+          <span class="promo-banner-copy banner-copy banner-copy--{{ text_x }} banner-copy--{{ text_y }}{% if text_panel %} banner-copy--panel banner-copy--{{ panel_style }}{% endif %}"><strong>{{ _("Gift edit") }}</strong><span>{{ _("Ready-to-gift fragrance boxes.") }}</span></span>
         </a>
       {% endif %}
     </div>

@@ -67,6 +67,117 @@
       ]
     },
     {
+      "id": "text_x",
+      "type": "select",
+      "label": {
+        "ar": "موضع النص أفقياً",
+        "en": "Text position"
+      },
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": {
+            "ar": "البداية",
+            "en": "Start"
+          }
+        },
+        {
+          "value": "center",
+          "label": {
+            "ar": "الوسط",
+            "en": "Center"
+          }
+        },
+        {
+          "value": "end",
+          "label": {
+            "ar": "النهاية",
+            "en": "End"
+          }
+        }
+      ]
+    },
+    {
+      "id": "text_y",
+      "type": "select",
+      "label": {
+        "ar": "موضع النص رأسياً",
+        "en": "Text vertical position"
+      },
+      "default": "bottom",
+      "options": [
+        {
+          "value": "top",
+          "label": {
+            "ar": "أعلى",
+            "en": "Top"
+          }
+        },
+        {
+          "value": "middle",
+          "label": {
+            "ar": "الوسط",
+            "en": "Middle"
+          }
+        },
+        {
+          "value": "bottom",
+          "label": {
+            "ar": "أسفل",
+            "en": "Bottom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "text_panel",
+      "type": "checkbox",
+      "label": {
+        "ar": "لوحة خلف النص",
+        "en": "Text background panel"
+      },
+      "default": true
+    },
+    {
+      "id": "text_panel_style",
+      "type": "select",
+      "label": {
+        "ar": "نمط لوحة النص",
+        "en": "Text panel style"
+      },
+      "default": "glass",
+      "options": [
+        {
+          "value": "glass",
+          "label": {
+            "ar": "زجاجي",
+            "en": "Glass"
+          }
+        },
+        {
+          "value": "solid",
+          "label": {
+            "ar": "مصمت",
+            "en": "Solid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overlay_strength",
+      "type": "range",
+      "label": {
+        "ar": "قوة التعتيم",
+        "en": "Overlay strength"
+      },
+      "min": 0,
+      "max": 90,
+      "step": 2,
+      "unit": "%",
+      "default": 46
+    },
+    {
       "id": "padding_top",
       "type": "range",
       "label": {

@@ -173,6 +173,8 @@ html[data-motion="off"] [data-reveal] { opacity: 1; transform: none; transition:
 
 .back-top {
   position: fixed;
+  top: auto;
+  transform: none;
   inset-inline-end: 16px;
   bottom: calc(var(--bottom-nav-h) + 16px + var(--float-lift, 0px));
   z-index: 62;
@@ -196,8 +198,10 @@ html[data-motion="off"] [data-reveal] { opacity: 1; transform: none; transition:
 
 .whatsapp-float {
   position: fixed;
+  top: auto;
   inset-inline-start: 16px;
   bottom: calc(var(--bottom-nav-h) + 16px + var(--float-lift, 0px));
+  transform: none;
   z-index: 40;
   display: inline-flex;
   align-items: center;
