@@ -196,6 +196,10 @@ html[data-motion="off"] [data-reveal] { opacity: 1; transform: none; transition:
   transform-origin: 50% 50%;
 }
 
+.whatsapp-float.is-hero-clear {
+  opacity: 0;
+  pointer-events: none;
+}
 .whatsapp-float {
   position: fixed;
   top: auto;

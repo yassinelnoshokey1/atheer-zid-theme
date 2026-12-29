@@ -184,6 +184,11 @@ html[data-custom-colors="false"][data-style="minimal"] { --motion-distance: 8px;
   display: grid;
   gap: 8px;
 }
+.chat-stack.is-hero-clear,
+.whatsapp-float.is-hero-clear {
+  opacity: 0;
+  pointer-events: none;
+}
 .chat-stack a {
   display: inline-flex;
   min-height: 44px;

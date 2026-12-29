@@ -65,41 +65,39 @@ export function initChrome() {
     });
   }
 
-  function floatBaseBottom() {
-    const chat = document.querySelector(".chat-stack, .whatsapp-float");
-    if (!chat) return 20;
-    const previous = document.documentElement.style.getPropertyValue("--float-lift");
-    document.documentElement.style.setProperty("--float-lift", "0px");
-    const bottom = parseFloat(window.getComputedStyle(chat).bottom) || 20;
-    if (previous) document.documentElement.style.setProperty("--float-lift", previous);
-    else document.documentElement.style.removeProperty("--float-lift");
-    return bottom;
+  const MAX_FLOAT_LIFT = 140;
+
+  function cappedLift(value) {
+    return Math.min(MAX_FLOAT_LIFT, Math.max(0, value));
   }
 
-  function maxFloatLift() {
-    const header = document.querySelector(".site-header");
-    const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-    const floats = [...document.querySelectorAll(".chat-stack, .whatsapp-float, .back-top")].filter((node) => {
-      if (node.hidden) return false;
-      const style = window.getComputedStyle(node);
-      return style.display !== "none" && style.visibility !== "hidden";
+  function rectsOverlap(a, b) {
+    return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+  }
+
+  function syncHeroClearance() {
+    const floats = [...document.querySelectorAll(".chat-stack, .whatsapp-float")];
+    const cta = document.querySelector(".hero-slide.is-active .hero-copy .btn, .hero .hero-copy .btn");
+    const ctaRect = cta && cta.getBoundingClientRect().width > 1 ? cta.getBoundingClientRect() : null;
+    floats.forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      const hide = !!(ctaRect && rect.width > 1 && rect.height > 1 && rectsOverlap(rect, ctaRect));
+      node.classList.toggle("is-hero-clear", hide);
+      node.style.pointerEvents = hide ? "none" : "";
+      node.style.opacity = hide ? "0" : "";
     });
-    const height = Math.max(44, ...floats.map((node) => node.getBoundingClientRect().height || 0));
-    return Math.max(0, window.innerHeight - floatBaseBottom() - height - headerBottom - 12);
   }
 
   function syncFloatOffsets() {
     anchorFloats();
     let lift = 0;
     const cookie = visibleBox("[data-cookie-bar]");
-    const compare = visibleBox("[data-compare-bar]");
     const stickyBar = document.querySelector("[data-sticky-atc].is-visible");
-    if (cookie) lift += cookie.getBoundingClientRect().height + 12;
-    if (compare) lift += compare.getBoundingClientRect().height + 12;
+    if (cookie) lift += cappedLift(cookie.getBoundingClientRect().height + 12);
     if (stickyBar) {
       const rect = stickyBar.getBoundingClientRect();
       const occupied = Math.max(stickyBar.offsetHeight || 0, rect.height || 0, window.innerHeight - rect.top);
-      lift += Math.max(0, occupied) + 12;
+      lift += cappedLift(Math.max(0, occupied) + 12);
     }
     const chat = document.querySelector(".chat-stack");
     const footer = document.querySelector(".site-footer");
@@ -108,37 +106,23 @@ export function initChrome() {
       const footerInView = footerRect.top < window.innerHeight && footerRect.bottom > 0;
       document.documentElement.toggleAttribute("data-footer-in-view", footerInView);
     }
-    document.documentElement.style.setProperty("--float-lift", Math.min(lift, maxFloatLift()) + "px");
+    lift = cappedLift(lift);
+    document.documentElement.style.setProperty("--float-lift", lift + "px");
     if (chat && footer && document.documentElement.hasAttribute("data-footer-in-view")) {
       const stack = chat.getBoundingClientRect();
-      let blockTop = Infinity;
-      footer.querySelectorAll("a, summary, .footer-bottom, .legal-badge, .pay-row").forEach((node) => {
-        const rect = node.getBoundingClientRect();
-        if (rect.width < 2 || rect.height < 2) return;
-        const overlaps = !(rect.right < stack.left || rect.left > stack.right || rect.bottom < stack.top || rect.top > stack.bottom);
-        if (overlaps) blockTop = Math.min(blockTop, rect.top);
-      });
       const credit = footer.querySelector(".footer-bottom");
       if (credit) {
         const creditRect = credit.getBoundingClientRect();
         if (creditRect.top < window.innerHeight && stack.bottom > creditRect.top - 12) {
-          blockTop = Math.min(blockTop, creditRect.top);
+          lift += cappedLift(stack.bottom - creditRect.top + 12);
         }
       }
-      if (blockTop < Infinity) lift += Math.max(0, stack.bottom - blockTop + 12);
     }
-    const heroTarget = document.querySelector(".hero-slide.is-active .hero-copy .btn, .hero .hero-copy .btn, .hero-slide.is-active .hero-copy, .hero .hero-copy");
-    if (heroTarget && chat && window.scrollY < 80) {
-      document.documentElement.style.setProperty("--float-lift", Math.min(lift, maxFloatLift()) + "px");
-      const target = heroTarget.getBoundingClientRect();
-      const stack = chat.getBoundingClientRect();
-      const overlaps = !(target.right < stack.left || target.left > stack.right || target.bottom < stack.top || target.top > stack.bottom);
-      if (overlaps) lift += Math.max(0, stack.bottom - target.top + 12);
-    }
-    lift = Math.min(Math.max(0, lift), maxFloatLift());
+    lift = cappedLift(lift);
     document.documentElement.style.setProperty("--float-lift", lift + "px");
     document.documentElement.toggleAttribute("data-sticky-atc-visible", !!stickyBar);
     anchorFloats();
+    syncHeroClearance();
   }
 
   let floatFrame = 0;
