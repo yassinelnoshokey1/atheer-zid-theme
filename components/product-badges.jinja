@@ -1,0 +1,53 @@
+{% set badge_state = namespace(labels=[]) %}
+{% if product.badge and product.badge.name %}
+  {% set badge_state.labels = badge_state.labels + [product.badge.name] %}
+{% endif %}
+{% if product.effective_preorder_campaign %}
+  {% set badge_state.labels = badge_state.labels + [_("Preorder")] %}
+{% elif product.in_stock == false %}
+  {% set badge_state.labels = badge_state.labels + [_("Coming soon")] %}
+{% endif %}
+{% set rules = safeget(settings, "commerce_badge_rules", []) %}
+{% set haystack = namespace(text=(product.name or "") ~ " ") %}
+{% if product.categories %}
+  {% for category in product.categories %}
+    {% set haystack.text = haystack.text ~ " " ~ (category.name or "") %}
+  {% endfor %}
+{% endif %}
+{% if product.keywords %}
+  {% for tag in product.keywords %}
+    {% set haystack.text = haystack.text ~ " " ~ (tag.name or tag) %}
+  {% endfor %}
+{% endif %}
+{% for rule in rules %}
+  {% if rule.match and rule.label and rule.match in haystack.text %}
+    {% set badge_state.labels = badge_state.labels + [rule.label] %}
+  {% endif %}
+{% endfor %}
+{% if badge_state.labels %}
+  <div class="badge-row">
+    {% for label in badge_state.labels[:4] %}
+      <span class="product-chip">{{ label }}</span>
+    {% endfor %}
+  </div>
+{% endif %}
+{% if safeget(settings, "product_card_show_platforms", false) or safeget(settings, "style_preset", "luxury") == "gaming" %}
+  {% set platform_state = namespace(items=[]) %}
+  {% set platform_text = haystack.text | lower %}
+  {% if "ps5" in platform_text or "playstation" in platform_text or "ps4" in platform_text %}
+    {% set platform_state.items = platform_state.items + ["PS"] %}
+  {% endif %}
+  {% if "xbox" in platform_text %}
+    {% set platform_state.items = platform_state.items + ["Xbox"] %}
+  {% endif %}
+  {% if " pc" in platform_text or platform_text.endswith("pc") or "windows" in platform_text %}
+    {% set platform_state.items = platform_state.items + ["PC"] %}
+  {% endif %}
+  {% if platform_state.items %}
+    <div class="badge-row" aria-label="{{ _('Platforms') }}">
+      {% for platform in platform_state.items %}
+        <span class="product-chip product-chip--platform">{{ platform }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endif %}

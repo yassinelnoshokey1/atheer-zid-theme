@@ -1,0 +1,198 @@
+/* Store style presets. Merchant color overrides win when data-custom-colors=true. */
+html[data-style="luxury"][data-custom-colors="false"]:not([data-theme="dark"]) {
+  --atheer-primary: #3B1323;
+  --atheer-primary-hover: #2A0E19;
+  --atheer-secondary: #C4A574;
+  --atheer-surface: #FAF7F5;
+  --atheer-radius: 16px;
+  --atheer-button-radius: 999px;
+  --atheer-shadow: 0 18px 40px color-mix(in srgb, #3B1323 10%, transparent);
+}
+html[data-style="fashion"][data-custom-colors="false"]:not([data-theme="dark"]) {
+  --atheer-primary: #1F1A17;
+  --atheer-primary-hover: #3A312C;
+  --atheer-secondary: #A6845A;
+  --atheer-surface: #F7F4F1;
+  --atheer-radius: 2px;
+  --atheer-button-radius: 2px;
+  --atheer-shadow: 0 10px 24px rgba(31, 26, 23, .08);
+}
+html[data-style="electronics"][data-custom-colors="false"]:not([data-theme="dark"]) {
+  --atheer-primary: #0F3D5E;
+  --atheer-primary-hover: #0B2C44;
+  --atheer-secondary: #2F80ED;
+  --atheer-surface: #F4F7FA;
+  --atheer-radius: 10px;
+  --atheer-button-radius: 8px;
+  --atheer-shadow: 0 8px 20px rgba(15, 61, 94, .1);
+}
+html[data-style="gaming"][data-custom-colors="false"],
+html[data-style="gaming"][data-custom-colors="false"][data-theme="dark"] {
+  --atheer-primary: #8B7CFF;
+  --atheer-primary-hover: #A99BFF;
+  --atheer-primary-fg: #0B0D14;
+  --atheer-secondary: #3DFFC8;
+  --atheer-secondary-ink: #3DFFC8;
+  --atheer-surface: #0B0D14;
+  --atheer-card: #141824;
+  --atheer-text: #F4F6FF;
+  --atheer-muted: #C5CBE3;
+  --atheer-border: #2A3148;
+  --atheer-header-bg: #10131C;
+  --atheer-header-fg: #F4F6FF;
+  --atheer-announce-bg: #8B7CFF;
+  --atheer-announce-fg: #0B0D14;
+  --atheer-footer-bg: #08090F;
+  --atheer-footer-fg: #F4F6FF;
+  --atheer-button-bg: #8B7CFF;
+  --atheer-button-fg: #0B0D14;
+  --atheer-radius: 4px;
+  --atheer-button-radius: 4px;
+  --atheer-shadow: 0 0 0 1px #8B7CFF, 0 0 22px rgba(139, 124, 255, .28);
+  --media-bg: #1B2133;
+  --color-primary: var(--atheer-primary);
+  --color-primary-fg: var(--atheer-primary-fg);
+  --color-surface: var(--atheer-surface);
+  --color-text: var(--atheer-text);
+  --color-card: var(--atheer-card);
+  --color-muted: var(--atheer-muted);
+  --color-border: var(--atheer-border);
+  --color-gold: var(--atheer-secondary);
+  --header-bg: var(--atheer-header-bg);
+  --header-fg: var(--atheer-header-fg);
+}
+html[data-theme="dark"] .hero-bg {
+  filter: brightness(.46) saturate(.92);
+}
+html[data-theme="dark"] .hero-slide::before {
+  background: linear-gradient(to left, color-mix(in srgb, var(--atheer-surface) 42%, transparent), color-mix(in srgb, var(--atheer-surface) 88%, transparent) 74%);
+}
+html[data-theme="dark"][dir="ltr"] .hero-slide::before {
+  background: linear-gradient(to right, color-mix(in srgb, var(--atheer-surface) 88%, transparent) 26%, color-mix(in srgb, var(--atheer-surface) 42%, transparent));
+}
+html[data-style="gaming"][data-custom-colors="false"] .hero-bg {
+  filter: brightness(.42) saturate(1.15);
+}
+html[data-style="gaming"][data-custom-colors="false"] .hero-copy,
+html[data-style="gaming"][data-custom-colors="false"] .hero-title {
+  color: var(--atheer-text);
+}
+html[data-style="beauty"][data-custom-colors="false"]:not([data-theme="dark"]) {
+  --atheer-primary: #8C3A4E;
+  --atheer-primary-hover: #6E2C3C;
+  --atheer-secondary: #E7B7C4;
+  --atheer-surface: #FFF8F8;
+  --atheer-radius: 22px;
+  --atheer-button-radius: 999px;
+  --atheer-shadow: 0 16px 36px rgba(140, 58, 78, .1);
+}
+html[data-style="minimal"][data-custom-colors="false"]:not([data-theme="dark"]) {
+  --atheer-primary: #111111;
+  --atheer-primary-hover: #333333;
+  --atheer-secondary: #111111;
+  --atheer-surface: #FFFFFF;
+  --atheer-card: #FFFFFF;
+  --atheer-border: #E6E6E6;
+  --atheer-radius: 0px;
+  --atheer-button-radius: 0px;
+  --atheer-shadow: none;
+}
+html[data-style="gaming"] .product-card:hover,
+html[data-style="gaming"] .product-card:focus-within {
+  box-shadow: var(--atheer-shadow);
+}
+html[data-style="fashion"] .product-card,
+html[data-style="minimal"] .product-card { border-radius: var(--atheer-radius); }
+html[data-style="electronics"] .product-card { border-radius: 10px; }
+html[data-custom-colors="false"][data-style="fashion"] { --motion-distance: 10px; --motion-reveal: 480ms; }
+html[data-custom-colors="false"][data-style="electronics"] { --atheer-font-size: 15px; --motion-fast: 140ms; }
+html[data-custom-colors="false"][data-style="gaming"] { --motion-ease: cubic-bezier(.16, 1, .3, 1); --motion-fast: 120ms; }
+html[data-custom-colors="false"][data-style="beauty"] { --motion-reveal: 720ms; }
+html[data-custom-colors="false"][data-style="minimal"] { --motion-distance: 8px; --atheer-shadow: none; }
+.product-chip--platform { border-radius: 4px; letter-spacing: .04em; }
+.fbt .choice { display: flex; gap: 8px; align-items: center; }
+
+.ship-bar, .store-closed, .cookie-bar, .age-gate, .maintenance-screen, .compare-bar {
+  border-bottom: 1px solid var(--atheer-border);
+}
+.ship-bar {
+  background: var(--atheer-card);
+  color: var(--atheer-text);
+  padding: 8px 16px;
+  font-size: 13px;
+}
+.ship-bar .progress-bar { margin-top: 6px; }
+.store-closed {
+  background: var(--atheer-primary);
+  color: var(--atheer-primary-fg);
+  text-align: center;
+  padding: 8px 16px;
+}
+.cookie-bar, .compare-bar {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: calc(var(--bottom-nav-h) + 12px);
+  z-index: 60;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--atheer-card);
+  border: 1px solid var(--atheer-border);
+  border-radius: var(--atheer-radius);
+  box-shadow: var(--atheer-shadow);
+}
+.age-gate, .maintenance-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--atheer-surface) 92%, transparent);
+  padding: 24px;
+}
+.age-gate[hidden], .maintenance-screen[hidden], .cookie-bar[hidden], .compare-bar[hidden] { display: none !important; }
+.age-gate__card, .maintenance-screen__card {
+  width: min(100%, 460px);
+  background: var(--atheer-card);
+  border: 1px solid var(--atheer-border);
+  border-radius: var(--atheer-radius);
+  padding: 24px;
+}
+.commerce-note, .stock-note, .delivery-note, .proof-note, .badge-row {
+  margin: 8px 0;
+  font-size: 14px;
+}
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.product-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 1px solid var(--atheer-border);
+  border-radius: 999px;
+  font-size: 12px;
+}
+.chat-stack {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: calc(var(--bottom-nav-h) + 16px);
+  z-index: 40;
+  display: grid;
+  gap: 8px;
+}
+.chat-stack a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--atheer-primary);
+  color: var(--atheer-primary-fg);
+}
+.compare-toggle { margin-top: 8px; }
+.fbt { display: grid; gap: 12px; }
+@media (min-width: 992px) {
+  .cookie-bar, .compare-bar, .chat-stack { bottom: 20px; }
+}

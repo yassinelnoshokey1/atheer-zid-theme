@@ -1,5 +1,7 @@
 {
   "ar": {
+    "style_preset": "luxury",
+    "style_custom_colors": false,
     "theme_primary": "#3B1323",
     "theme_primary_hover": "#2A0E19",
     "theme_primary_foreground": "#FFFFFF",
@@ -42,6 +44,8 @@
     "promo_popup_code": "ATHEER10"
   },
   "en": {
+    "style_preset": "luxury",
+    "style_custom_colors": false,
     "theme_primary": "#3B1323",
     "theme_primary_hover": "#2A0E19",
     "theme_primary_foreground": "#FFFFFF",

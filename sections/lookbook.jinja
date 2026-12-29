@@ -1,10 +1,14 @@
 {% if not safeget(settings, "hide", false) %}
 {% set looks = safeget(settings, "looks", []) %}
-{% set selected_list = settings.products.results if settings.products and settings.products.results else [] %}
+{% set product_pick = settings.products %}
+{% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+{% include "components/product-source.jinja" %}
+{% set selected_list = product_pick_state.products %}
+{% set selected_ids = product_pick_state.ids %}
 {% set category_list = settings.category.results if settings.category and settings.category.results else [] %}
 {% set product_list = selected_list if selected_list else category_list %}
 {% set use_looks = looks and looks | length > 0 %}
-{% set use_default_looks = not use_looks and product_list | length == 0 %}
+{% set use_default_looks = not use_looks and product_list | length == 0 and not selected_ids %}
 {% set total = looks | length if use_looks else (2 if use_default_looks else product_list | length) %}
 <section
   class="section lookbook"
@@ -31,7 +35,11 @@
     <div class="lookbook-stage" data-lookbook-stage>
       {% if use_looks %}
         {% for look in looks %}
-          {% set look_products = look.products.results if look.products and look.products.results else [] %}
+          {% set product_pick = look.products %}
+          {% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+          {% include "components/product-source.jinja" %}
+          {% set look_products = product_pick_state.products %}
+          {% set look_ids = product_pick_state.ids %}
           <article class="lookbook-card lookbook-look{% if loop.first %} is-active{% endif %}" data-lookbook-card data-index="{{ loop.index0 }}">
             <div class="lookbook-media lookbook-look-media">
               {% if look.image or look.image_mobile %}
@@ -59,7 +67,15 @@
               {% if look.text %}<p class="lookbook-desc">{{ look.text }}</p>{% endif %}
               <div
                 class="look-products"
-                {% if look_products | length == 0 %}
+                {% if look_products | length == 0 and look_ids %}
+                  data-selected-look-products
+                  data-selected-ids="{{ look_ids | join(',') }}"
+                  data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+                  data-label-add="{{ _('Add to cart') }}"
+                  data-label-options="{{ _('Choose options') }}"
+                  data-label-details="{{ _('View product') }}"
+                  aria-busy="true"
+                {% elif look_products | length == 0 %}
                   data-look-products
                   data-limit="3"
                   data-offset="{{ loop.index0 * 3 }}"
@@ -146,6 +162,8 @@
         <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
       </div>
     </div>
+  {% elif selected_ids and product_list | length == 0 %}
+    <div class="lookbook-stage" data-lookbook-stage data-selected-lookbook data-selected-ids="{{ selected_ids | join(',') }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" aria-busy="true"></div>
   {% elif product_list | length > 0 %}
     <div class="lookbook-stage" data-lookbook-stage>
       {% for product in product_list %}

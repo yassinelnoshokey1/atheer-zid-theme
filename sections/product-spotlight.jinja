@@ -1,5 +1,9 @@
 {% if not safeget(settings, "hide", false) %}
-{% set product_list = settings.products.results if settings.products and settings.products.results else [] %}
+{% set product_pick = settings.products %}
+{% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+{% include "components/product-source.jinja" %}
+{% set product_list = product_pick_state.products %}
+{% set product_ids = product_pick_state.ids %}
 {% set product = product_list[0] if product_list | length > 0 else none %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
@@ -60,7 +64,7 @@
       <article
         class="product-spotlight"
         data-product-spotlight
-        data-home-spotlight
+        {% if product_ids %}data-selected-ids="{{ product_ids[0] }}"{% else %}data-home-spotlight{% endif %}
         data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
         data-label-add="{{ _('Add to cart') }}"
         data-label-options="{{ _('Choose options') }}"

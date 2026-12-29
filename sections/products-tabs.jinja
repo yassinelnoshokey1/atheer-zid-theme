@@ -23,22 +23,27 @@
     {% if tabs and tabs | length > 0 %}
       {% for tab in tabs %}
         {% set source = tab.source or "recent" %}
-        {% set selected_list = tab.products.results if tab.products and tab.products.results else [] %}
+        {% set product_pick = tab.products %}
+        {% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+        {% include "components/product-source.jinja" %}
+        {% set selected_list = product_pick_state.products %}
+        {% set selected_ids = product_pick_state.ids %}
         {% set category_list = tab.category.results if tab.category and tab.category.results else [] %}
-        {% set product_list = selected_list if source == "selected" and selected_list else (category_list if source == "category" and category_list else (selected_list or category_list)) %}
+        {% set product_list = selected_list if source == "selected" else (category_list if source == "category" else []) %}
         <div class="tab-panel collection-panel{% if loop.first %} is-active{% endif %}" role="tabpanel" id="panel-{{ sectionId }}-{{ loop.index0 }}" aria-labelledby="tab-{{ sectionId }}-{{ loop.index0 }}" data-tab-panel="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
           <div
             class="product-carousel"
             data-tab-products
             data-source="{{ source }}"
             data-category-id="{{ tab.category.id if tab.category and tab.category.id is defined and tab.category.id else '' }}"
+            {% if source == "selected" and selected_ids %}data-selected-ids="{{ selected_ids | join(',') }}"{% endif %}
             data-limit="8"
             data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
             data-label-add="{{ _('Add to cart') }}"
             data-label-quick="{{ _('Quick view') }}"
             data-label-sale="{{ _('Sale') }}"
             data-label-view="{{ _('View product') }}"
-            {% if product_list | length == 0 %}aria-busy="true"{% endif %}
+            {% if product_list | length == 0 and not (source == "selected" and not selected_ids) %}aria-busy="true"{% endif %}
           >
             {% for product in product_list %}
               {% with product=product, index=loop.index0 %}

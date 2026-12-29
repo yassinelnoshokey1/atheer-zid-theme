@@ -1,0 +1,21 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 28) }}px {{ safeget(settings, 'padding_bottom', 28) }}px;">
+  <div class="container trust-payments">
+    {% include "components/section-divider.jinja" %}
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Trust and payment")) }}</h2></div>
+    <div class="trust-payments__row">
+      {% if items %}
+        {% for item in items %}
+          <div class="payment-chip">{{ item.label }}</div>
+        {% endfor %}
+      {% else %}
+        <div class="payment-chip">{{ _("Authentic bottles") }}</div>
+        <div class="payment-chip">{{ _("Secure checkout") }}</div>
+        <div class="payment-chip">{{ _("Card and wallet") }}</div>
+        <div class="payment-chip">{{ _("Cash on delivery") }}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

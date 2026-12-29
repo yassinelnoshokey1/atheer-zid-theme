@@ -5,7 +5,9 @@
     <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
   </div>
   <div class="drawer-body">
-    {% include "components/free-shipping.jinja" %}
+    {% if safeget(settings, "commerce_cart_shipping", true) %}
+      {% include "components/free-shipping.jinja" %}
+    {% endif %}
     <div data-cart-drawer-items>
       <div class="empty-state">
         <p>{{ _("Your cart is empty") }}</p>
@@ -47,7 +49,14 @@
               {% for child in children %}
                 {% set child_href = child.url | localized_url if child.url and child.resource_type != 'url' else (child.url or (url_for('category_details', category_id=child.id, slug=child.slug) if child.id and child.slug else '#')) %}
                 {% set grandchildren = (child.get('items') or child.get('children') or child.get('sub_categories') or []) if child is mapping else (child.items or child.children or child.sub_categories or []) %}
-                <p><a href="{{ child_href }}">{{ child.label or child.name }}</a></p>
+                <p class="menu-drawer-link">
+                  <a href="{{ child_href }}">
+                    {% if child.image_thumbnail or child.image or child.cover_image %}
+                      <img src="{{ image_url(child.image_thumbnail or child.image or child.cover_image, w=80, q=78, f='auto') }}" alt="" width="36" height="36" loading="lazy">
+                    {% endif %}
+                    <span>{{ child.label or child.name }}</span>
+                  </a>
+                </p>
                 {% if grandchildren and grandchildren | length > 0 %}
                   {% for grand in grandchildren %}
                     {% set grand_href = grand.url | localized_url if grand.url and grand.resource_type != 'url' else (grand.url or (url_for('category_details', category_id=grand.id, slug=grand.slug) if grand.id and grand.slug else '#')) %}
@@ -66,27 +75,45 @@
         </div>
       {% endif %}
     </nav>
+    <button class="btn btn-outline btn-block" type="button" data-open-layer="search-veil" data-open-search>{{ _("Search products") }}</button>
     {% with variant='menu' %}
       {% include "components/region-switcher.jinja" %}
     {% endwith %}
   </div>
 </aside>
 
-{# Search drawer #}
-<aside id="search-drawer" class="drawer drawer-bottom" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="search-drawer-title">
-  <div class="drawer-header">
-    <h2 id="search-drawer-title">{{ _("Search") }}</h2>
-    <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
-  </div>
-  <div class="drawer-body">
-    <form class="search-form" action="{{ url_for('list_products') }}" method="get" role="search">
-      <label class="visually-hidden" for="drawer-search-input">{{ _("Search products") }}</label>
-      <input id="drawer-search-input" type="search" name="q" placeholder="{{ _('Search for a perfume or brand') }}" data-live-search>
+{# Search veil — Atheer house search, not a copied storefront modal #}
+<div id="search-veil" class="search-veil" data-layer data-search-veil hidden role="dialog" aria-modal="true" aria-labelledby="search-veil-title" data-empty-label="{{ _('No matching products') }}">
+  <div class="search-veil__panel">
+    <div class="search-veil__head">
+      <p class="lookbook-eyebrow">{{ _("Store search") }}</p>
+      <h2 id="search-veil-title">{{ _("Find a product") }}</h2>
+      <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+    </div>
+    <form class="search-veil__form" action="{{ url_for('list_products') }}" method="get" role="search">
+      <label class="visually-hidden" for="veil-search-input">{{ _("Search products") }}</label>
+      <input id="veil-search-input" type="search" name="q" placeholder="{{ _('Search products or brands') }}" data-search-input autocomplete="off">
+      <label class="visually-hidden" for="veil-search-category">{{ _('Category') }}</label>
+      <select id="veil-search-category" data-search-category>
+        <option value="">{{ _("All categories") }}</option>
+      </select>
       <button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
     </form>
-    <div data-search-suggest class="pill-row" style="margin-top:12px"></div>
+    <div class="search-veil__recent" data-search-recent hidden></div>
+    {% set popular = safeget(settings, "search_popular", []) %}
+    {% if popular %}
+      <div class="search-veil__popular">
+        <p>{{ _("Popular searches") }}</p>
+        {% for item in popular %}
+          {% if item.text %}
+            <a class="search-chip" href="{{ url_for('list_products') }}?q={{ item.text | urlencode }}">{{ item.text }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+    <div class="search-veil__results" data-search-results aria-live="polite"></div>
   </div>
-</aside>
+</div>
 
 {# Filter drawer for mobile #}
 <aside id="filter-drawer" class="drawer drawer-end" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="filter-drawer-title">
@@ -102,6 +129,19 @@
     {% endif %}
   </div>
 </aside>
+
+{# Size guide #}
+<div id="size-guide-modal" class="modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="size-guide-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="size-guide-title">{{ _("Size guide") }}</h2>
+      <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+    </div>
+    <div class="modal-body">
+      {% include "components/size-guide-body.jinja" %}
+    </div>
+  </div>
+</div>
 
 {# Quick view #}
 <div id="quick-view" class="modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="quick-view-title">
@@ -131,6 +171,22 @@
       <p>{{ safeget(settings, "promo_popup_text", _("Use this code for a discount on your first order.")) }}</p>
       {% set promo_code = safeget(settings, "promo_popup_code", "ATHEER10") %}
       <button class="btn btn-primary btn-block" type="button" data-copy="{{ promo_code }}">{{ _("Copy code") }} {{ promo_code }}</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% if safeget(settings, "promo_popup_exit_enabled", false) %}
+<div id="exit-popup" class="modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="exit-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="exit-title">{{ safeget(settings, "promo_popup_exit_title", _("Before you leave")) }}</h2>
+      <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+    </div>
+    <div class="modal-body">
+      <p>{{ safeget(settings, "promo_popup_exit_text", _("Use this code before you finish your order.")) }}</p>
+      {% set exit_code = safeget(settings, "promo_popup_exit_code", "ATHEER10") %}
+      <button class="btn btn-primary btn-block" type="button" data-copy="{{ exit_code }}">{{ _("Copy code") }} {{ exit_code }}</button>
     </div>
   </div>
 </div>

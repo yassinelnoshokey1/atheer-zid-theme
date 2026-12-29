@@ -1,4 +1,4 @@
-<div class="progress" data-free-shipping {% if not (cart is defined and cart.free_shipping_rule) %}hidden{% endif %}>
+<div class="progress" data-free-shipping>
   <p data-free-shipping-message>
     {% if cart is defined and cart.free_shipping_rule and cart.free_shipping_rule.subtotal_condition %}
       {% set cond = cart.free_shipping_rule.subtotal_condition %}

@@ -15,6 +15,7 @@
               <img src="{{ 'images/bottle-olive.svg' | asset_url }}" alt="{{ item.title }}" width="320" height="320" loading="lazy">
             {% endif %}
             <h3>{{ item.title }}</h3>
+            {% if item.note %}<p>{{ item.note }}</p>{% endif %}
           </a>
         {% endfor %}
       {% else %}

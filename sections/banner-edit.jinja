@@ -1,0 +1,30 @@
+{% if not safeget(settings, "hide", false) %}
+{% set product_pick = settings.products %}
+{% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+{% include "components/product-source.jinja" %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container banner-edit">
+    <a class="promo-banner-card" href="{{ safeget(settings, 'url', url_for('list_products')) }}">
+      {% if safeget(settings, "image", none) %}
+        <img src="{{ image_url(settings.image, w=900, q=80, f='auto') }}" alt="{{ safeget(settings, 'title', '') }}" width="640" height="420" loading="lazy">
+      {% else %}
+        <img src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="" width="640" height="420" loading="lazy">
+      {% endif %}
+      <span class="promo-banner-copy"><strong>{{ safeget(settings, "title", _("The evening edit")) }}</strong><span>{{ safeget(settings, "text", _("A banner beside the bottles it belongs with.")) }}</span></span>
+    </a>
+    <div>
+      {% if product_pick_state.products %}
+        <div class="product-grid">
+          {% for product in product_pick_state.products[:2] %}
+            {% with product=product, index=loop.index0 %}{% include "components/product-card.jinja" %}{% endwith %}
+          {% endfor %}
+        </div>
+      {% elif product_pick_state.ids %}
+        <div class="product-grid" data-selected-products data-selected-ids="{{ product_pick_state.ids | join(',') }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
+      {% else %}
+        <div class="product-grid" data-home-products data-limit="2" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

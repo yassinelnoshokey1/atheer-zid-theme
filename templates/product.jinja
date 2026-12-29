@@ -1,5 +1,8 @@
 {% extends "layout.jinja" %}
 {% set selected = product.selected_product if product.selected_product is defined else product %}
+{% set can_preorder = product.can_be_preordered %}
+{% set can_buy = selected.in_stock != false or can_preorder %}
+{% set buy_label = _("Preorder now") if product.effective_preorder_campaign else _("Add to cart") %}
 {% set gallery = selected.media if selected.media else (product.images or []) %}
 {% set main_img = none %}
 {% if product.main_image and product.main_image.image %}
@@ -72,6 +75,10 @@
           {% endif %}
         </div>
         {% if product.short_description %}<div class="prose">{{ product.short_description | safe }}</div>{% endif %}
+        {% if safeget(settings, "product_card_show_notes", true) %}
+          {% include "components/fragrance-notes.jinja" %}
+        {% endif %}
+        {% include "components/product-commerce.jinja" %}
 
         <form id="product-form">
           <input type="hidden" name="product_id" id="product-id" value="{{ selected.id or product.id }}">
@@ -86,7 +93,9 @@
                 </div>
               </div>
             {% endfor %}
-            <p><a href="#size-guide">{{ _("Size guide") }}</a></p>
+            {% if safeget(settings, "commerce_size_guide", true) %}
+              <p><button class="btn btn-ghost" type="button" data-open-layer="size-guide-modal" aria-controls="size-guide-modal">{{ _("Size guide") }}</button></p>
+            {% endif %}
           {% endif %}
           {% if product.has_options or product.has_fields %}
             {% include "vitrin:v2/products/options/variant_options.jinja" %}
@@ -97,7 +106,9 @@
           {% endif %}
 
           <p>
-            {% if selected.in_stock != false %}
+            {% if product.effective_preorder_campaign %}
+              <span class="stock-badge">{{ _("Preorder") }}</span>
+            {% elif selected.in_stock != false %}
               <span class="stock-badge">{{ _("In stock") }}</span>
             {% else %}
               <span class="stock-badge">{{ _("Out of stock") }}</span>
@@ -114,8 +125,8 @@
           </div>
 
           <div class="pdp-actions">
-            {% if selected.in_stock != false %}
-              <button class="btn btn-primary" type="button" data-add-to-cart="{{ selected.id or product.id }}" data-product-form="product-form" data-testid="add-to-cart">{{ _("Add to cart") }}</button>
+            {% if can_buy %}
+              <button class="btn btn-primary" type="button" data-add-to-cart="{{ selected.id or product.id }}" data-product-form="product-form" data-testid="add-to-cart">{{ buy_label }}</button>
             {% else %}
               <button class="btn btn-ghost" type="button" disabled>{{ _("Out of stock") }}</button>
             {% endif %}
@@ -125,6 +136,19 @@
             <button class="btn btn-outline" type="button" data-copy="{{ product.html_url or (store.permalink ~ 'products/' ~ product.slug) }}">{{ _("Share") }}</button>
           </div>
         </form>
+
+        {% if safeget(settings, "commerce_gift_options", true) %}
+          <div class="gift-options" data-gift-options>
+            <label class="gift-options__toggle">
+              <input type="checkbox" data-gift-wrap>
+              <span>{{ _("Add gift wrapping") }}</span>
+            </label>
+            <label>
+              <span>{{ _("Gift message") }}</span>
+              <textarea data-gift-message rows="3" maxlength="180" placeholder="{{ _('Write a short note for the recipient') }}"></textarea>
+            </label>
+          </div>
+        {% endif %}
 
         {% include "vitrin:checkout/checkout_dialog.jinja" %}
         {% include "vitrin:products/loyalty_points_widget.jinja" %}
@@ -136,17 +160,33 @@
         {% include "vitrin:checkout/apple-pay-quick-checkout.jinja" %}
 
         <ul class="trust-mini">
-          <li>{{ _("Authentic products") }}</li>
-          <li>{{ _("Fast shipping") }}</li>
-          <li>{{ _("Easy returns") }}</li>
+          <li>{{ safeget(settings, "commerce_trust_one", _("Authentic products")) }}</li>
+          <li>{{ safeget(settings, "commerce_trust_two", _("Fast shipping")) }}</li>
+          <li>{{ safeget(settings, "commerce_trust_three", _("Easy returns")) }}</li>
         </ul>
+        {% if safeget(settings, "commerce_payment_icons", true) %}
+          <div class="pay-row" aria-label="{{ _('Payment methods') }}">
+            {% set methods = safeget(store, "settings.checkout.payment_methods", []) %}
+            {% if methods %}
+              {% for method in methods %}
+                <span class="payment-chip">{{ method.name or method.title or method }}</span>
+              {% endfor %}
+            {% else %}
+              <span class="payment-chip">{{ _("Secure checkout") }}</span>
+            {% endif %}
+          </div>
+        {% endif %}
       </div>
     </div>
 
     <div class="tabs" data-tabs>
       <div class="tab-list" role="tablist" aria-label="{{ _('Product information') }}">
         <button type="button" role="tab" data-tab aria-selected="true" aria-controls="tab-description" id="tab-btn-description">{{ _("Description") }}</button>
-        <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-notes" id="tab-btn-notes">{{ _("Notes") }}</button>
+        <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-notes" id="tab-btn-notes">{{ _("Details") }}</button>
+        {% if safeget(settings, "commerce_product_tabs", true) %}
+          <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-shipping" id="tab-btn-shipping">{{ _("Shipping") }}</button>
+          <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-faq" id="tab-btn-faq">{{ _("FAQ") }}</button>
+        {% endif %}
         {% if store.settings.products.questions_enabled %}
           <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-questions" id="tab-btn-questions">{{ _("Questions") }}</button>
         {% endif %}
@@ -163,20 +203,33 @@
             <p><strong>{{ field.name or field.key }}:</strong> {{ field.value }}</p>
           {% endfor %}
         {% else %}
-          <p>{{ _("Fragrance notes and ingredients appear here when provided by the store.") }}</p>
+          <p>{{ _("Product details appear here when the store adds them.") }}</p>
         {% endif %}
-        <div id="size-guide">
-          <h2>{{ _("Size guide") }}</h2>
-          <table>
-            <thead><tr><th>{{ _("Size") }}</th><th>{{ _("Best for") }}</th></tr></thead>
-            <tbody>
-              <tr><td>30 {{ _("ml") }}</td><td>{{ _("Travel and trial") }}</td></tr>
-              <tr><td>50 {{ _("ml") }}</td><td>{{ _("Everyday wear") }}</td></tr>
-              <tr><td>100 {{ _("ml") }}</td><td>{{ _("Signature bottle") }}</td></tr>
-            </tbody>
-          </table>
-        </div>
+        {% if safeget(settings, "commerce_size_guide", true) %}
+          <div id="size-guide">
+            <h2>{{ _("Size guide") }}</h2>
+            {% include "components/size-guide-body.jinja" %}
+          </div>
+        {% endif %}
       </div>
+      {% if safeget(settings, "commerce_product_tabs", true) %}
+        <div class="tab-panel prose" role="tabpanel" id="tab-shipping" aria-labelledby="tab-btn-shipping" hidden>
+          <p>{{ safeget(settings, "commerce_shipping_text", _("Shipping options appear at checkout.")) }}</p>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tab-faq" aria-labelledby="tab-btn-faq" hidden>
+          {% set faqs = safeget(settings, "commerce_product_faq", []) %}
+          {% if faqs %}
+            {% for item in faqs %}
+              <article class="qa-card">
+                <strong>{{ item.question }}</strong>
+                <p>{{ item.answer }}</p>
+              </article>
+            {% endfor %}
+          {% else %}
+            <p><a href="{{ url_for('faqs') }}">{{ _("See store FAQs") }}</a></p>
+          {% endif %}
+        </div>
+      {% endif %}
       {% if store.settings.products.questions_enabled %}
         <div class="tab-panel" role="tabpanel" id="tab-questions" aria-labelledby="tab-btn-questions" hidden>
           <p><a class="btn btn-outline" href="{{ url_for('product_questions', slug=product.slug) }}">{{ _("Ask about this product") }}</a></p>
@@ -210,6 +263,30 @@
       {% endif %}
     </div>
 
+    {% if safeget(settings, "commerce_upsell", true) and product.related_products and product.related_products | length > 0 %}
+      <section class="section">
+        <div class="section-head"><h2>{{ _("You may also like") }}</h2></div>
+        <div class="product-grid">
+          {% with product=product.related_products[0], index=0 %}
+            {% include "components/product-card.jinja" %}
+          {% endwith %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if safeget(settings, "commerce_cross_sell", true) and product.related_products and product.related_products | length > 1 %}
+      <section class="section fbt">
+        <div class="section-head"><h2>{{ _("Frequently bought together") }}</h2></div>
+        {% for related in product.related_products[1:4] %}
+          <label class="choice">
+            <input type="checkbox" data-fbt-item value="{{ related.id }}" checked>
+            <span>{{ related.name }} — {{ related.formatted_sale_price or related.formatted_price }}</span>
+          </label>
+        {% endfor %}
+        <button class="btn btn-primary" type="button" data-fbt-add>{{ _("Add selected products") }}</button>
+      </section>
+    {% endif %}
+
     {% if product.related_products and product.related_products | length > 0 %}
       <section class="section">
         <div class="section-head"><h2>{{ _("Related products") }}</h2></div>
@@ -223,7 +300,7 @@
       </section>
     {% endif %}
 
-    {% if product.bundle_offer and product.bundle_offer.products and product.bundle_offer.products.results %}
+    {% if safeget(settings, "commerce_bundles", true) and product.bundle_offer and product.bundle_offer.products and product.bundle_offer.products.results %}
       <section class="section">
         <div class="section-head"><h2>{{ _("Complete your collection") }}</h2></div>
         <div class="product-grid">
@@ -234,6 +311,18 @@
           {% endfor %}
         </div>
       </section>
+    {% endif %}
+
+    {% if safeget(settings, "commerce_sticky_atc", true) %}
+      <div class="sticky-atc" data-sticky-atc>
+        <div>
+          <strong>{{ product.name }}</strong>
+          <div class="price">{{ selected.formatted_sale_price or product.formatted_sale_price or selected.formatted_price or product.formatted_price }}</div>
+        </div>
+        {% if can_buy %}
+          <button class="btn btn-primary" type="button" data-add-to-cart="{{ selected.id or product.id }}" data-product-form="product-form">{{ buy_label }}</button>
+        {% endif %}
+      </div>
     {% endif %}
 
     {% if safeget(settings, "commerce_show_recently_viewed", true) %}

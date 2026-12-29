@@ -1,0 +1,44 @@
+{% if not safeget(settings, "hide", false) %}
+{% set questions = safeget(settings, "questions", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 48) }}px {{ safeget(settings, 'padding_bottom', 48) }}px;">
+  <div class="container scent-finder">
+    {% include "components/section-divider.jinja" %}
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Find your scent")) }}</h2>
+      <p>{{ safeget(settings, "text", _("Answer three quiet questions and we will suggest fragrances from the house.")) }}</p>
+    </div>
+    <form data-scent-finder data-loading-label="{{ _('Looking through the catalog') }}" data-empty-label="{{ _('No matching products') }}">
+      {% if questions %}
+        {% for question in questions %}
+          <fieldset>
+            <legend>{{ question.prompt }}</legend>
+            {% if question.choice_one %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_one }}" checked> <span>{{ question.choice_one }}</span></label>{% endif %}
+            {% if question.choice_two %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_two }}"> <span>{{ question.choice_two }}</span></label>{% endif %}
+            {% if question.choice_three %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_three }}"> <span>{{ question.choice_three }}</span></label>{% endif %}
+          </fieldset>
+        {% endfor %}
+      {% else %}
+        <fieldset>
+          <legend>{{ _("How should it feel?") }}</legend>
+          <label class="choice"><input type="radio" name="mood" value="{{ _('fresh') }}" checked> <span>{{ _("Fresh") }}</span></label>
+          <label class="choice"><input type="radio" name="mood" value="{{ _('warm') }}"> <span>{{ _("Warm") }}</span></label>
+          <label class="choice"><input type="radio" name="mood" value="{{ _('deep') }}"> <span>{{ _("Deep") }}</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>{{ _("Which family?") }}</legend>
+          <label class="choice"><input type="radio" name="family" value="{{ _('oud') }}" checked> <span>{{ _("Oud") }}</span></label>
+          <label class="choice"><input type="radio" name="family" value="{{ _('floral') }}"> <span>{{ _("Floral") }}</span></label>
+          <label class="choice"><input type="radio" name="family" value="{{ _('musk') }}"> <span>{{ _("Musk") }}</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>{{ _("When will you wear it?") }}</legend>
+          <label class="choice"><input type="radio" name="time" value="{{ _('day') }}" checked> <span>{{ _("Day") }}</span></label>
+          <label class="choice"><input type="radio" name="time" value="{{ _('evening') }}"> <span>{{ _("Evening") }}</span></label>
+        </fieldset>
+      {% endif %}
+      <button class="btn btn-primary" type="submit">{{ _("Suggest products") }}</button>
+    </form>
+    <div class="scent-finder__result" data-scent-result hidden></div>
+  </div>
+</section>
+{% endif %}

@@ -1,28 +1,61 @@
 {
-  "name": { "ar": "رأس الصفحة", "en": "Header" },
+  "name": {
+    "ar": "رأس الصفحة",
+    "en": "Header"
+  },
   "icon": "layout-top-line",
   "groups": [
     {
       "id": "logo",
       "icon": "image-line",
-      "name": { "ar": "الشعار", "en": "Logo" },
+      "name": {
+        "ar": "الشعار",
+        "en": "Logo"
+      },
       "settings": [
         {
           "id": "desktop",
           "type": "image",
-          "label": { "ar": "شعار سطح المكتب", "en": "Desktop logo" },
-          "info": { "ar": "يفضّل صورة بعرض 220 بكسل وخلفية شفافة.", "en": "Prefer a 220px-wide image with a transparent background." }
+          "label": {
+            "ar": "شعار سطح المكتب",
+            "en": "Desktop logo"
+          },
+          "info": {
+            "ar": "يفضّل صورة بعرض 220 بكسل وخلفية شفافة.",
+            "en": "Prefer a 220px-wide image with a transparent background."
+          }
         },
         {
           "id": "mobile",
           "type": "image",
-          "label": { "ar": "شعار الجوال", "en": "Mobile logo" },
-          "info": { "ar": "يفضّل صورة بعرض 160 بكسل.", "en": "Prefer a 160px-wide image." }
+          "label": {
+            "ar": "شعار الجوال",
+            "en": "Mobile logo"
+          },
+          "info": {
+            "ar": "يفضّل صورة بعرض 160 بكسل.",
+            "en": "Prefer a 160px-wide image."
+          }
+        },
+        {
+          "id": "dark",
+          "type": "image",
+          "label": {
+            "ar": "شعار الوضع الداكن",
+            "en": "Dark mode logo"
+          },
+          "info": {
+            "ar": "يظهر عند تفعيل الوضع الداكن.",
+            "en": "Shown when dark mode is active."
+          }
         },
         {
           "id": "height",
           "type": "range",
-          "label": { "ar": "ارتفاع الشعار على سطح المكتب", "en": "Desktop logo height" },
+          "label": {
+            "ar": "ارتفاع الشعار على سطح المكتب",
+            "en": "Desktop logo height"
+          },
           "min": 32,
           "max": 80,
           "step": 2,
@@ -32,7 +65,10 @@
         {
           "id": "height_mobile",
           "type": "range",
-          "label": { "ar": "ارتفاع الشعار على الجوال", "en": "Mobile logo height" },
+          "label": {
+            "ar": "ارتفاع الشعار على الجوال",
+            "en": "Mobile logo height"
+          },
           "min": 28,
           "max": 56,
           "step": 2,
@@ -44,56 +80,209 @@
     {
       "id": "header",
       "icon": "search-line",
-      "name": { "ar": "خيارات الرأس", "en": "Header options" },
+      "name": {
+        "ar": "خيارات الرأس",
+        "en": "Header options"
+      },
       "settings": [
-        { "id": "hide_search", "type": "checkbox", "label": { "ar": "إخفاء البحث", "en": "Hide search" }, "default": false },
-        { "id": "hide_language", "type": "checkbox", "label": { "ar": "إخفاء اللغة والعملة", "en": "Hide language and currency" }, "default": false },
-        { "id": "sticky", "type": "checkbox", "label": { "ar": "تثبيت الرأس عند التمرير", "en": "Stick header on scroll" }, "default": true },
-        { "id": "background", "type": "color", "label": { "ar": "خلفية الرأس", "en": "Header background" }, "info": { "ar": "اتركه فارغاً لاستخدام لون إعدادات الثيم.", "en": "Leave empty to use the Theme Settings header color." } },
-        { "id": "text_color", "type": "color", "label": { "ar": "لون نص الرأس", "en": "Header text color" }, "info": { "ar": "اتركه فارغاً لاستخدام لون إعدادات الثيم.", "en": "Leave empty to use the Theme Settings header text color." } }
+        {
+          "id": "hide_search",
+          "type": "checkbox",
+          "label": {
+            "ar": "إخفاء البحث",
+            "en": "Hide search"
+          },
+          "default": false
+        },
+        {
+          "id": "hide_language",
+          "type": "checkbox",
+          "label": {
+            "ar": "إخفاء اللغة والعملة",
+            "en": "Hide language and currency"
+          },
+          "default": false
+        },
+        {
+          "id": "sticky",
+          "type": "checkbox",
+          "label": {
+            "ar": "تثبيت الرأس عند التمرير",
+            "en": "Stick header on scroll"
+          },
+          "default": true
+        },
+        {
+          "id": "background",
+          "type": "color",
+          "label": {
+            "ar": "خلفية الرأس",
+            "en": "Header background"
+          },
+          "info": {
+            "ar": "اتركه فارغاً لاستخدام لون إعدادات الثيم.",
+            "en": "Leave empty to use the Theme Settings header color."
+          }
+        },
+        {
+          "id": "text_color",
+          "type": "color",
+          "label": {
+            "ar": "لون نص الرأس",
+            "en": "Header text color"
+          },
+          "info": {
+            "ar": "اتركه فارغاً لاستخدام لون إعدادات الثيم.",
+            "en": "Leave empty to use the Theme Settings header text color."
+          }
+        }
       ]
     },
     {
       "id": "menu",
       "icon": "menu-line",
-      "name": { "ar": "القائمة الرئيسية", "en": "Main menu" },
+      "name": {
+        "ar": "القائمة الرئيسية",
+        "en": "Main menu"
+      },
       "settings": [
         {
           "id": "style",
           "type": "select",
-          "label": { "ar": "نمط القائمة", "en": "Menu style" },
+          "label": {
+            "ar": "نمط القائمة",
+            "en": "Menu style"
+          },
           "default": "mega",
           "options": [
-            { "value": "mega", "label": { "ar": "قائمة ضخمة مع أعمدة وبانرات", "en": "Mega menu with columns and banners" } },
-            { "value": "dropdown", "label": { "ar": "قائمة منسدلة", "en": "Dropdown menu" } },
-            { "value": "simple", "label": { "ar": "روابط مباشرة", "en": "Direct links" } }
+            {
+              "value": "mega",
+              "label": {
+                "ar": "قائمة ضخمة مع أعمدة وبانرات",
+                "en": "Mega menu with columns and banners"
+              }
+            },
+            {
+              "value": "dropdown",
+              "label": {
+                "ar": "قائمة منسدلة",
+                "en": "Dropdown menu"
+              }
+            },
+            {
+              "value": "simple",
+              "label": {
+                "ar": "روابط مباشرة",
+                "en": "Direct links"
+              }
+            }
           ]
         },
         {
           "id": "columns",
           "type": "select",
-          "label": { "ar": "أعمدة القائمة الضخمة", "en": "Mega menu columns" },
+          "label": {
+            "ar": "أعمدة القائمة الضخمة",
+            "en": "Mega menu columns"
+          },
           "default": "3",
-          "visible_if": { "style": "mega" },
+          "visible_if": {
+            "style": "mega"
+          },
           "options": [
-            { "value": "2", "label": { "ar": "عمودان", "en": "2 columns" } },
-            { "value": "3", "label": { "ar": "3 أعمدة", "en": "3 columns" } },
-            { "value": "4", "label": { "ar": "4 أعمدة", "en": "4 columns" } }
+            {
+              "value": "2",
+              "label": {
+                "ar": "عمودان",
+                "en": "2 columns"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "ar": "3 أعمدة",
+                "en": "3 columns"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "ar": "4 أعمدة",
+                "en": "4 columns"
+              }
+            }
           ]
         },
-        { "id": "show_images", "type": "checkbox", "label": { "ar": "إظهار صور عناصر القائمة إن وُجدت", "en": "Show menu item images when available" }, "default": true },
-        { "id": "open_on_hover", "type": "checkbox", "label": { "ar": "فتح القائمة عند التحويم", "en": "Open menu on hover" }, "default": true },
+        {
+          "id": "show_images",
+          "type": "checkbox",
+          "label": {
+            "ar": "إظهار صور عناصر القائمة إن وُجدت",
+            "en": "Show menu item images when available"
+          },
+          "default": true
+        },
+        {
+          "id": "open_on_hover",
+          "type": "checkbox",
+          "label": {
+            "ar": "فتح القائمة عند التحويم",
+            "en": "Open menu on hover"
+          },
+          "default": true
+        },
         {
           "id": "banners",
           "type": "list",
-          "label": { "ar": "بانرات القائمة الضخمة", "en": "Mega menu banners" },
+          "label": {
+            "ar": "بانرات القائمة الضخمة",
+            "en": "Mega menu banners"
+          },
           "max_items": 4,
-          "visible_if": { "style": "mega" },
+          "visible_if": {
+            "style": "mega"
+          },
           "settings": [
-            { "id": "image", "type": "image", "label": { "ar": "الصورة", "en": "Image" }, "info": { "ar": "مقاس مقترح 520 × 680.", "en": "Suggested size 520 × 680." } },
-            { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" } },
-            { "id": "url", "type": "url", "label": { "ar": "الرابط", "en": "URL" } },
-            { "id": "menu_label", "type": "text", "label": { "ar": "اسم عنصر القائمة المرتبط", "en": "Linked menu item label" }, "info": { "ar": "اتركه فارغاً ليظهر البانر مع كل قائمة فرعية.", "en": "Leave empty to show the banner with every submenu." } }
+            {
+              "id": "image",
+              "type": "image",
+              "label": {
+                "ar": "الصورة",
+                "en": "Image"
+              },
+              "info": {
+                "ar": "مقاس مقترح 520 × 680.",
+                "en": "Suggested size 520 × 680."
+              }
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "label": {
+                "ar": "العنوان",
+                "en": "Title"
+              }
+            },
+            {
+              "id": "url",
+              "type": "url",
+              "label": {
+                "ar": "الرابط",
+                "en": "URL"
+              }
+            },
+            {
+              "id": "menu_label",
+              "type": "text",
+              "label": {
+                "ar": "اسم عنصر القائمة المرتبط",
+                "en": "Linked menu item label"
+              },
+              "info": {
+                "ar": "اتركه فارغاً ليظهر البانر مع كل قائمة فرعية.",
+                "en": "Leave empty to show the banner with every submenu."
+              }
+            }
           ]
         }
       ]
@@ -101,70 +290,248 @@
     {
       "id": "announcement_bar",
       "icon": "megaphone-line",
-      "name": { "ar": "شريط الإعلانات", "en": "Announcement bar" },
+      "name": {
+        "ar": "شريط الإعلانات",
+        "en": "Announcement bar"
+      },
       "settings": [
-        { "id": "display", "type": "checkbox", "label": { "ar": "إظهار الشريط", "en": "Show announcement bar" }, "default": true },
+        {
+          "id": "display",
+          "type": "checkbox",
+          "label": {
+            "ar": "إظهار الشريط",
+            "en": "Show announcement bar"
+          },
+          "default": true
+        },
         {
           "id": "page_display",
           "type": "select",
-          "label": { "ar": "عرض الشريط في", "en": "Show the bar on" },
+          "label": {
+            "ar": "عرض الشريط في",
+            "en": "Show the bar on"
+          },
           "default": "all",
           "options": [
-            { "value": "all", "label": { "ar": "جميع الصفحات", "en": "All pages" } },
-            { "value": "home", "label": { "ar": "الصفحة الرئيسية فقط", "en": "Home page only" } }
+            {
+              "value": "all",
+              "label": {
+                "ar": "جميع الصفحات",
+                "en": "All pages"
+              }
+            },
+            {
+              "value": "home",
+              "label": {
+                "ar": "الصفحة الرئيسية فقط",
+                "en": "Home page only"
+              }
+            }
           ]
         },
         {
           "id": "behavior",
           "type": "select",
-          "label": { "ar": "سلوك الشريط", "en": "Bar behavior" },
+          "label": {
+            "ar": "سلوك الشريط",
+            "en": "Bar behavior"
+          },
           "default": "marquee",
           "options": [
-            { "value": "marquee", "label": { "ar": "تمرير متحرك", "en": "Scrolling marquee" } },
-            { "value": "slider", "label": { "ar": "تبديل الرسائل", "en": "Rotating messages" } },
-            { "value": "static", "label": { "ar": "رسالة ثابتة", "en": "Static message" } }
+            {
+              "value": "marquee",
+              "label": {
+                "ar": "تمرير متحرك",
+                "en": "Scrolling marquee"
+              }
+            },
+            {
+              "value": "slider",
+              "label": {
+                "ar": "تبديل الرسائل",
+                "en": "Rotating messages"
+              }
+            },
+            {
+              "value": "static",
+              "label": {
+                "ar": "رسالة ثابتة",
+                "en": "Static message"
+              }
+            }
           ]
         },
         {
           "id": "speed",
           "type": "range",
-          "label": { "ar": "سرعة التمرير", "en": "Scroll speed" },
+          "label": {
+            "ar": "سرعة التمرير",
+            "en": "Scroll speed"
+          },
           "min": 12,
           "max": 60,
           "step": 2,
           "unit": "s",
           "default": 28,
-          "visible_if": { "behavior": "marquee" }
+          "visible_if": {
+            "behavior": "marquee"
+          }
         },
         {
           "id": "interval",
           "type": "range",
-          "label": { "ar": "مدة ظهور الرسالة", "en": "Message interval" },
+          "label": {
+            "ar": "مدة ظهور الرسالة",
+            "en": "Message interval"
+          },
           "min": 3,
           "max": 12,
           "step": 1,
           "unit": "s",
           "default": 5,
-          "visible_if": { "behavior": "slider" }
+          "visible_if": {
+            "behavior": "slider"
+          }
         },
-        { "id": "pause_on_hover", "type": "checkbox", "label": { "ar": "إيقاف الحركة عند التحويم", "en": "Pause motion on hover" }, "default": true },
-        { "id": "background", "type": "color", "label": { "ar": "خلفية الشريط", "en": "Bar background" }, "info": { "ar": "اتركه فارغاً لاستخدام لون إعدادات الثيم.", "en": "Leave empty to use the Theme Settings announcement color." } },
-        { "id": "text_color", "type": "color", "label": { "ar": "لون النص", "en": "Text color" }, "info": { "ar": "اتركه فارغاً لاستخدام لون إعدادات الثيم.", "en": "Leave empty to use the Theme Settings announcement text color." } },
-        { "id": "height", "type": "range", "label": { "ar": "ارتفاع الشريط", "en": "Bar height" }, "min": 32, "max": 56, "step": 2, "unit": "px", "default": 40 },
-        { "id": "font_size", "type": "range", "label": { "ar": "حجم الخط", "en": "Font size" }, "min": 12, "max": 18, "step": 1, "unit": "px", "default": 14 },
+        {
+          "id": "pause_on_hover",
+          "type": "checkbox",
+          "label": {
+            "ar": "إيقاف الحركة عند التحويم",
+            "en": "Pause motion on hover"
+          },
+          "default": true
+        },
+        {
+          "id": "background",
+          "type": "color",
+          "label": {
+            "ar": "خلفية الشريط",
+            "en": "Bar background"
+          },
+          "info": {
+            "ar": "اتركه فارغاً لاستخدام لون إعدادات الثيم.",
+            "en": "Leave empty to use the Theme Settings announcement color."
+          }
+        },
+        {
+          "id": "text_color",
+          "type": "color",
+          "label": {
+            "ar": "لون النص",
+            "en": "Text color"
+          },
+          "info": {
+            "ar": "اتركه فارغاً لاستخدام لون إعدادات الثيم.",
+            "en": "Leave empty to use the Theme Settings announcement text color."
+          }
+        },
+        {
+          "id": "height",
+          "type": "range",
+          "label": {
+            "ar": "ارتفاع الشريط",
+            "en": "Bar height"
+          },
+          "min": 32,
+          "max": 56,
+          "step": 2,
+          "unit": "px",
+          "default": 40
+        },
+        {
+          "id": "font_size",
+          "type": "range",
+          "label": {
+            "ar": "حجم الخط",
+            "en": "Font size"
+          },
+          "min": 12,
+          "max": 18,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
         {
           "id": "texts",
           "type": "list",
-          "label": { "ar": "الرسائل", "en": "Messages" },
+          "label": {
+            "ar": "الرسائل",
+            "en": "Messages"
+          },
           "max_items": 8,
           "settings": [
-            { "id": "text", "type": "text", "label": { "ar": "النص", "en": "Text" }, "default": "شحن مجاني للطلبات المؤهلة" },
-            { "id": "url", "type": "url", "label": { "ar": "الرابط", "en": "Link" } },
-            { "id": "icon", "type": "image", "label": { "ar": "أيقونة", "en": "Icon" }, "info": { "ar": "يفضّل PNG أو SVG بارتفاع 26 بكسل.", "en": "Prefer a 26px-tall PNG or SVG." } },
-            { "id": "color", "type": "color", "label": { "ar": "لون الرسالة", "en": "Message color" } }
+            {
+              "id": "text",
+              "type": "text",
+              "label": {
+                "ar": "النص",
+                "en": "Text"
+              },
+              "default": "شحن مجاني للطلبات المؤهلة"
+            },
+            {
+              "id": "url",
+              "type": "url",
+              "label": {
+                "ar": "الرابط",
+                "en": "Link"
+              }
+            },
+            {
+              "id": "icon",
+              "type": "image",
+              "label": {
+                "ar": "أيقونة",
+                "en": "Icon"
+              },
+              "info": {
+                "ar": "يفضّل PNG أو SVG بارتفاع 26 بكسل.",
+                "en": "Prefer a 26px-tall PNG or SVG."
+              }
+            },
+            {
+              "id": "color",
+              "type": "color",
+              "label": {
+                "ar": "لون الرسالة",
+                "en": "Message color"
+              }
+            }
           ]
         },
-        { "id": "url", "type": "url", "label": { "ar": "رابط احتياطي لكل الرسائل", "en": "Fallback link for all messages" } }
+        {
+          "id": "url",
+          "type": "url",
+          "label": {
+            "ar": "رابط احتياطي لكل الرسائل",
+            "en": "Fallback link for all messages"
+          }
+        },
+        {
+          "id": "start_at",
+          "type": "text",
+          "label": {
+            "ar": "بداية الظهور",
+            "en": "Show from"
+          },
+          "info": {
+            "ar": "مثال: 2026-12-01T00:00:00. اتركه فارغاً للظهور فوراً.",
+            "en": "Example: 2026-12-01T00:00:00. Leave empty to show immediately."
+          }
+        },
+        {
+          "id": "end_at",
+          "type": "text",
+          "label": {
+            "ar": "نهاية الظهور",
+            "en": "Show until"
+          },
+          "info": {
+            "ar": "مثال: 2026-12-31T23:59:00. اتركه فارغاً بلا نهاية.",
+            "en": "Example: 2026-12-31T23:59:00. Leave empty for no end."
+          }
+        }
       ]
     }
   ]

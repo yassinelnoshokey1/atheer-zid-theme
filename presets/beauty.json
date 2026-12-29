@@ -1,0 +1,297 @@
+{
+  "type": "preset",
+  "name": {
+    "en": "Beauty",
+    "ar": "تجميل"
+  },
+  "presets": [
+    {
+      "path": "sections/hero-slider.jinja",
+      "settings": {
+        "slides": [
+          {
+            "heading": "عطور تحكي حضورك",
+            "text": "اكتشف عطوراً أصلية لكل مزاج ومناسبة.",
+            "button_text": "تسوق الآن"
+          }
+        ]
+      }
+    },
+    {
+      "path": "sections/trust-strip.jinja",
+      "settings": {}
+    },
+    {
+      "path": "sections/features-icons.jinja",
+      "settings": {
+        "title": "لماذا أثير"
+      }
+    },
+    {
+      "path": "sections/categories-strip.jinja",
+      "settings": {
+        "title": "التصنيفات"
+      }
+    },
+    {
+      "path": "sections/products-tabs.jinja",
+      "settings": {
+        "title": "تسوق حسب التشكيلة",
+        "tabs": [
+          {
+            "title": "وصل حديثاً",
+            "source": "recent"
+          },
+          {
+            "title": "الأكثر مبيعاً",
+            "source": "best_sellers"
+          },
+          {
+            "title": "العروض",
+            "source": "sale"
+          }
+        ]
+      }
+    },
+    {
+      "path": "sections/products-grid.jinja",
+      "settings": {
+        "title": "أحدث المنتجات",
+        "products": {
+          "id": 0,
+          "type": "recent_products"
+        },
+        "display_more": true,
+        "more_text": "عرض الكل"
+      }
+    },
+    {
+      "path": "sections/promo-banners-grid.jinja",
+      "settings": {
+        "title": "عروض مختارة"
+      }
+    },
+    {
+      "path": "sections/image-with-text.jinja",
+      "settings": {
+        "title": "عطر يُصنع على مهل",
+        "image_side": "start"
+      }
+    },
+    {
+      "path": "sections/product-spotlight.jinja",
+      "settings": {
+        "title": "منتج مميز",
+        "products": {
+          "id": 0,
+          "type": "recent_products"
+        }
+      }
+    },
+    {
+      "path": "sections/fragrance-families.jinja",
+      "settings": {
+        "title": "تسوق حسب الروتين"
+      }
+    },
+    {
+      "path": "sections/countdown-offer.jinja",
+      "settings": {
+        "title": "عرض لفترة محدودة"
+      }
+    },
+    {
+      "path": "sections/lookbook.jinja",
+      "settings": {
+        "title": "قطع تليق بإطلالتك",
+        "looks": [
+          {
+            "title": "إطلالة المساء",
+            "text": "تشكيلة منسقة مع القطع التي تكمل العطر.",
+            "hotspot_x": 42,
+            "hotspot_y": 58
+          },
+          {
+            "title": "إطلالة النهار",
+            "text": "تشكيلة منسقة مع القطع التي تكمل العطر.",
+            "hotspot_x": 48,
+            "hotspot_y": 52
+          }
+        ]
+      }
+    },
+    {
+      "path": "sections/video-banner.jinja",
+      "settings": {
+        "title": "شاهد حضور العطر"
+      }
+    },
+    {
+      "path": "sections/shop-by-need.jinja",
+      "settings": {
+        "title": "تسوق حسب الاحتياج"
+      }
+    },
+    {
+      "path": "sections/gift-banner.jinja",
+      "settings": {
+        "title": "أطقم الهدايا"
+      }
+    },
+    {
+      "path": "sections/bundles.jinja",
+      "settings": {
+        "title": "الأطقم والمجموعات"
+      }
+    },
+    {
+      "path": "sections/brands-grid.jinja",
+      "settings": {
+        "title": "الماركات"
+      }
+    },
+    {
+      "path": "sections/authenticity.jinja",
+      "settings": {
+        "title": "أصالة مضمونة"
+      }
+    },
+    {
+      "path": "sections/watch-live.jinja",
+      "settings": {
+        "title": "شاهده مباشرة"
+      }
+    },
+    {
+      "path": "sections/editorial-cards.jinja",
+      "settings": {}
+    },
+    {
+      "path": "sections/rich-text.jinja",
+      "settings": {
+        "title": "عطر يرافق حضورك"
+      }
+    },
+    {
+      "path": "sections/instagram-gallery.jinja",
+      "settings": {
+        "title": "من إنستغرام",
+        "handle": "@atheer"
+      }
+    },
+    {
+      "path": "sections/testimonials.jinja",
+      "settings": {
+        "title": "ماذا يقول عملاؤنا"
+      }
+    },
+    {
+      "path": "sections/branches.jinja",
+      "settings": {
+        "title": "زوروا بوتيكاتنا"
+      }
+    },
+    {
+      "path": "sections/newsletter.jinja",
+      "settings": {
+        "title": "انضم إلى نشرة أثير"
+      }
+    },
+    {
+      "path": "sections/faq.jinja",
+      "settings": {
+        "title": "الأسئلة الشائعة"
+      }
+    },
+    {
+      "path": "sections/scent-finder.jinja",
+      "settings": {
+        "title": "اعثر على روتينك"
+      }
+    },
+    {
+      "path": "sections/note-compare.jinja",
+      "settings": {
+        "title": "قارن المكونات"
+      }
+    },
+    {
+      "path": "sections/trust-payments.jinja",
+      "settings": {
+        "title": "الثقة والدفع"
+      }
+    },
+    {
+      "path": "sections/stats-atelier.jinja",
+      "settings": {
+        "title": "الدار في أرقام"
+      }
+    },
+    {
+      "path": "sections/scent-stories.jinja",
+      "settings": {
+        "title": "حكايات العناية"
+      }
+    },
+    {
+      "path": "sections/journal-rail.jinja",
+      "settings": {
+        "title": "من المجلة"
+      }
+    },
+    {
+      "path": "sections/house-links.jinja",
+      "settings": {
+        "title": "روابط الدار"
+      }
+    },
+    {
+      "path": "sections/brands-marquee.jinja",
+      "settings": {
+        "title": "أسماء الدار"
+      }
+    },
+    {
+      "path": "sections/atelier-products.jinja",
+      "settings": {
+        "title": "قوارير على أرض هادئة"
+      }
+    },
+    {
+      "path": "sections/banner-edit.jinja",
+      "settings": {
+        "title": "تشكيلة المساء"
+      }
+    },
+    {
+      "path": "sections/film-edit.jinja",
+      "settings": {
+        "title": "فيلم وقوارير"
+      }
+    },
+    {
+      "path": "sections/stagger-looks.jinja",
+      "settings": {
+        "title": "إطلالات متدرجة"
+      }
+    },
+    {
+      "path": "sections/image-tabs.jinja",
+      "settings": {
+        "title": "إطلالات حسب الساعة"
+      }
+    },
+    {
+      "path": "sections/atelier-contact.jinja",
+      "settings": {
+        "title": "اكتب إلى الدار"
+      }
+    }
+  ],
+  "settings": {
+    "style_preset": "beauty",
+    "style_custom_colors": false,
+    "product_card_show_platforms": false,
+    "storefront_age_gate": false
+  }
+}

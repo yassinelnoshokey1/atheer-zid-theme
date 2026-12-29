@@ -9,7 +9,7 @@
   {% if show_search %}
     <form class="search-form" action="{{ url_for('list_products') }}" method="get" role="search" style="margin-bottom:16px">
       <label class="visually-hidden" for="catalog-search">{{ _("Search products") }}</label>
-      <input id="catalog-search" type="search" name="q" value="{{ query }}" placeholder="{{ _('Search for a perfume or brand') }}">
+      <input id="catalog-search" type="search" name="q" value="{{ query }}" placeholder="{{ _('Search products or brands') }}">
       <button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
     </form>
   {% endif %}

@@ -152,13 +152,14 @@ def validate_jinja() -> None:
 
 
 def validate_js_css() -> None:
-    js = ROOT / "assets/js/theme.js"
-    result = subprocess.run(["node", "--check", str(js)], capture_output=True, text=True)
-    if result.returncode != 0:
-        fail(f"JS syntax error: {result.stderr.strip()}")
-    css = (ROOT / "assets/css/theme.css").read_text(encoding="utf-8")
-    if css.count("{") != css.count("}"):
-        fail("CSS brace mismatch in assets/css/theme.css")
+    for js in sorted((ROOT / "assets/js").rglob("*.js")):
+        result = subprocess.run(["node", "--check", str(js)], capture_output=True, text=True)
+        if result.returncode != 0:
+            fail(f"JS syntax error in {js.relative_to(ROOT)}: {result.stderr.strip()}")
+    for css_path in sorted((ROOT / "assets/css").glob("*.css")):
+        css = css_path.read_text(encoding="utf-8")
+        if css.count("{") != css.count("}"):
+            fail(f"CSS brace mismatch in {css_path.relative_to(ROOT)}")
 
 
 def validate_required() -> None:
@@ -233,6 +234,10 @@ def validate_required() -> None:
         fail("layout.jinja must inject Atheer font and color tokens")
     if "fonts.googleapis.com" not in layout or "display=swap" not in layout or "preconnect" not in layout:
         fail("layout.jinja must load selected fonts with preconnect and display=swap")
+    if 'rel="icon"' not in layout or "data-theme" not in layout or "atheer_theme" not in layout:
+        fail("layout.jinja must include a favicon and an early theme-mode script")
+    if "css/tokens.css" not in layout or "css/components.css" not in layout or "css/sections.css" not in layout:
+        fail("layout.jinja must load the split Atheer stylesheets")
     home = (ROOT / "templates/home.jinja").read_text(encoding="utf-8")
     if "{% template_components %}" not in home or "components/home-fallback.jinja" not in home:
         fail("templates/home.jinja must render Theme Editor sections and the starter homepage fallback")

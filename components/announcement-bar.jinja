@@ -17,6 +17,8 @@
     data-announcement-bar
     data-ab-style="{{ behavior }}"
     data-ab-interval="{{ interval }}"
+    data-ab-start="{{ safeget(settings, 'announcement_bar_start_at', '') }}"
+    data-ab-end="{{ safeget(settings, 'announcement_bar_end_at', '') }}"
     style="{% if ab_bg %}--ab-bg: {{ ab_bg }};{% endif %}{% if ab_fg %} --ab-fg: {{ ab_fg }};{% endif %} --ab-h: {{ ab_h }}px; --ab-font: {{ ab_font }}px; --ab-speed: {{ speed }}s;"
     role="region"
     aria-label="{{ _('Announcements') }}"

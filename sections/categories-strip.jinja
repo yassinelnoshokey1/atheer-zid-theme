@@ -7,8 +7,9 @@
     {% if item.url and "/categories/" in item.url %}
       {% set category_nav.links = category_nav.links + [{"name": item.label, "url": item.url, "image": item.image_thumbnail if item.image_thumbnail is defined else none}] %}
     {% endif %}
-    {% if item.items %}
-      {% for child in item.items %}
+    {% set children = (item.get('items') or item.get('children') or item.get('sub_categories') or []) if item is mapping else (item.items or item.children or item.sub_categories or []) %}
+    {% if children %}
+      {% for child in children %}
         {% if child.url and "/categories/" in child.url %}
           {% set category_nav.links = category_nav.links + [{"name": child.label, "url": child.url, "image": child.image_thumbnail if child.image_thumbnail is defined else none}] %}
         {% endif %}

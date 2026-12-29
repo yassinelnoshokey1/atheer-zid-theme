@@ -1,0 +1,25 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section image-tabs" section-id="{{ sectionId }}" data-image-tabs style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    {% include "components/section-divider.jinja" %}
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Looks by hour")) }}</h2></div>
+    <div class="image-tabs__nav" role="tablist">
+      {% set tabs = items if items else [{"title": _("Morning")}, {"title": _("Majlis")}, {"title": _("Night")}] %}
+      {% for item in tabs %}
+        <button class="btn btn-outline" type="button" role="tab" data-image-tab="{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ item.title }}</button>
+      {% endfor %}
+    </div>
+    {% for item in tabs %}
+      <div class="image-tabs__panel{% if loop.first %} is-active{% endif %}" data-image-panel="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+        {% if item.image %}
+          <img src="{{ image_url(item.image, w=960, q=80, f='auto') }}" alt="{{ item.title or '' }}" width="960" height="420" loading="lazy">
+        {% else %}
+          <img src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="" width="960" height="420" loading="lazy">
+        {% endif %}
+        {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

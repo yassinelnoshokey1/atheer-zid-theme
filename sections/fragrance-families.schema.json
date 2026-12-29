@@ -1,8 +1,8 @@
 {
   "template": "sections/fragrance-families.jinja",
   "name": {
-    "ar": "العائلات العطرية",
-    "en": "Fragrance families"
+    "ar": "التشكيلات وبطاقات المزايا",
+    "en": "Collections and feature cards"
   },
   "icon": "flask-line",
   "settings": [
@@ -22,14 +22,14 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "تسوق حسب العائلة العطرية"
+      "default": "تسوق حسب التشكيلة"
     },
     {
       "id": "items",
       "type": "list",
       "label": {
-        "ar": "العائلات",
-        "en": "Families"
+        "ar": "البطاقات",
+        "en": "Cards"
       },
       "max_items": 8,
       "settings": [
@@ -55,6 +55,14 @@
           "label": {
             "ar": "الرابط",
             "en": "URL"
+          }
+        },
+        {
+          "id": "note",
+          "type": "text",
+          "label": {
+            "ar": "ملاحظة اختيارية",
+            "en": "Optional note"
           }
         }
       ]

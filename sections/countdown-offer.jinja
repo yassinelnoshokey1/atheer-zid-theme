@@ -31,7 +31,11 @@
         <img src="{{ 'images/bottle-burgundy.svg' | asset_url }}" alt="" width="280" height="320" loading="lazy">
       {% endif %}
     </div>
-    {% set product_list = settings.products.results if settings.products and settings.products.results else [] %}
+    {% set product_pick = settings.products %}
+    {% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+    {% include "components/product-source.jinja" %}
+    {% set product_list = product_pick_state.products %}
+    {% set product_ids = product_pick_state.ids %}
     {% if product_list | length > 0 %}
       <div class="product-grid countdown-products">
         {% for product in product_list %}
@@ -40,6 +44,8 @@
           {% endwith %}
         {% endfor %}
       </div>
+    {% elif product_ids %}
+      <div class="product-grid countdown-products" data-selected-products data-selected-ids="{{ product_ids | join(',') }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
     {% endif %}
   </div>
 </section>
