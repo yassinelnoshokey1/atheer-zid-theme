@@ -1,240 +1,127 @@
 # Atheer (أثير) — Zid Vitrin Theme
 
-Atheer is a production-ready Zid Vitrin storefront theme for any store type: fashion, perfume, electronics, gaming, beauty, food, furniture, kids, and digital products. It is Arabic-first (RTL) with English localization, a merchant-controlled Theme Editor, and conversion-focused shopping flows. The default demo stays perfume and thobes.
+**Version 1.0.14** · Arabic-first storefront theme for Zid · Apache License 2.0
 
-## Theme structure
+This repository is the source of truth for the Atheer theme.
 
-```text
-atheer-zid-theme/
-├── layout.jinja / layout.schema.json / layout.json
-├── header.jinja / header.schema.json / header.json
-├── footer.jinja / footer.schema.json / footer.json
-├── theme.json
-├── sections/          # Homepage modules + matching *.schema.json
-├── components/        # Product card, filters, drawers, JSON-LD, pagination
-├── templates/         # Overridable Vitrin routes and account pages
-├── assets/            # CSS, JS, SVG placeholders (use asset_url)
-├── locale/ar|en/LC_MESSAGES/messages.po
-└── scripts/validate.py
-```
+- [English](#english)
+- [العربية](#العربية)
 
-Templates extend `layout.jinja`, which includes `{% vitrin_head %}` and `{% vitrin_body %}`. Homepage content is assembled with `{% template_components %}`.
+---
 
-`templates/home.json` is the preview settings file Zid uploads during `vitrin preview`. A Partner Dashboard zip install does not apply that file, and a fresh store then has no saved homepage sections. `templates/home.jinja` therefore renders the starter sections in `components/home-fallback.jinja` when the platform returns no homepage sections. After the merchant adds, removes, or reorders sections in the Theme Editor, those saved sections replace the starter homepage.
+## English
 
-`presets/default.json` is the default preset payload (`type: default`). Upload it in the Partner Dashboard, or with `vitrin presets create`, if the Theme Editor should open with the same starter sections already listed. Product and category sections fall back to the store catalog when the merchant has not picked items yet.
+### What Atheer is
 
-## Theme Editor settings
+Atheer is a production-ready Zid Vitrin storefront theme for any catalog: fashion, perfume, electronics, gaming, beauty, food, furniture, kids, and digital products. It is Arabic-first with right-to-left layout, full English localization, a merchant-controlled Theme Editor, and conversion-focused shopping flows. The default demo stays perfume and thobes.
 
-Layout settings (Theme Settings) control the full Atheer design system:
+Merchants change colors, type, homepage sections, header, and footer from the Theme Editor. Developers keep the Jinja templates, schemas, locales, and assets in this repository, then package a ZIP for Zid Partners.
 
-- Colors: primary `#3B1323`, primary hover, secondary/accent, page background `#FAF7F5`, cards, text, muted text, borders, announcement bar, header, footer, sale badge, buttons, success, and danger
-- Radii: card/surface radius and button radius
-- Typography: Arabic body font, heading font, Latin fallback, base size, and heading weight. Curated Google Fonts include IBM Plex Sans Arabic, Cairo, Tajawal, Almarai, Alexandria, Readex Pro, Noto Kufi Arabic, El Messiri, Changa, and Rubik
-- Store style preset: Luxury/Perfume, Fashion/Thobes, Electronics, Gaming, Beauty, or Minimal. The preset switches colors, radius, shadow, type scale, and motion. Turn on the color override to keep merchant tokens.
-- Product-card columns, ratings, sale badge, quick add, product notes, color swatches, spec chips, badges, compare, countdown, and platform tags
-- Free-shipping threshold, quick view, recently viewed, sticky add-to-cart, a separate Buy now button, empty-cart recommendations, and gift wrapping with a gift message
-- Light, dark, or device color mode, header toggle, and browser icon
-- Reveal motion on/off and subtle or full intensity
-- Optional preloader, back-to-top progress ring, section dividers, WhatsApp button, and popular searches
-- Welcome popup title, copy, coupon code, and image
+### Features
 
-`layout.jinja` loads only the selected font families with `preconnect` and `display=swap`, then injects every token as a CSS custom property (`--atheer-primary`, `--atheer-font-body`, and the rest) through `safeget(...)`. Changing a Theme Settings value updates the storefront without hardcoded color or font overrides.
+- Arabic-first RTL storefront with English localization and LTR when the active language is left-to-right
+- Theme Editor control of colors, radii, fonts, store style, product cards, commerce tools, and motion
+- Six store style presets: Luxury/Perfume, Fashion/Thobes, Electronics, Gaming, Beauty, and Minimal
+- 41 homepage section types, each with bilingual labels and its own schema
+- Product cards with ratings, sale badges, quick add, swatches, spec chips, compare, countdown, and platform tags
+- Header with desktop, mobile, and dark-mode logos, search, sticky behavior, mega/dropdown/simple menus, and an announcement bar
+- Official Zid language and currency switcher in the header and mobile menu
+- Cart, product, listing, account, blog, brand, FAQ, and legal pages for Vitrin
+- Built-in storefront tools that replace common paid apps, each as a Theme Editor toggle
+- Light, dark, or device color mode, optional preloader, WhatsApp button, and welcome popup
+- Local validation script and Vitrin CLI packaging for Partner Dashboard upload
 
-Header settings control desktop, mobile, and dark-mode logos, logo height, search visibility, sticky behavior, mega/dropdown/simple menu, and announcement bar behavior, messages, height, and speed. The header uses two Atheer rows: a brand row with the house search, and a centered menu row. The mega menu and mobile drawer render `store.settings.menus.main_menu.items`, including child images when the menu provides them, and fall back to categories only when that menu is empty. Search opens an Atheer veil with recent searches, optional popular phrases, a category filter, live product suggestions with thumbnails and prices from `/api/v1/products/search`, and toggleable best-seller and brand rails. Header and announcement colors follow Theme Settings unless a header override is set. Footer settings control the about text, extra link groups, commercial registration, and the Saudi Business Center number. On phones the footer columns collapse into accordions. Each homepage section has bilingual labels, a Remixicon parent icon, hide/spacing controls, and its own schema.
+The theme does not invent viewer counts, recent orders, or stock. Tracking pixels stay in Zid store settings or official apps. Custom JavaScript belongs in Partner Dashboard storefront snippets, not in a theme field.
 
-Homepage modules:
+### The 41 section types
 
-- Existing house sections: hero slider, trust strip, why-us icons, categories, tabbed products, product grid, promo banners, image with text, product spotlight, collections and feature cards, countdown offer, lookbook, video banner, shop by need, gift banner, bundles, brands, authenticity, watch live, editorial cards, brand story, Instagram gallery, testimonials, branches, newsletter, and FAQ
-- Added house sections: product finder, compare features, before and after, trust and payment, house numbers, collection stories, journal rail, house links, house names, products on a quiet ground, banner with products, film with products, staggered looks, looks by hour, and house contact
-- Branches and house contact can embed a map from an https embed URL
-- Product listings sort with Zid `sort_by` and `order`: featured, newest (`created_at`), most popular (`popularity_order`), and price ascending or descending
+Add, remove, and reorder these homepage modules in the Theme Editor. Each section has bilingual labels, hide and spacing controls, and its own schema.
 
-Starter preset files live in `presets/`: `default.json` and `luxury.json` keep the perfume and thobe demo. `fashion.json`, `electronics.json`, `gaming.json`, `beauty.json`, and `minimal.json` start from the same sections with niche titles and the matching style preset. Upload a preset from the Partner Dashboard after export, as Zid documents.
+| # | File | English | العربية |
+| --- | --- | --- | --- |
+| 1 | `sections/hero-slider.jinja` | Hero slider | سلايدر الواجهة |
+| 2 | `sections/trust-strip.jinja` | Trust strip | شريط الثقة |
+| 3 | `sections/features-icons.jinja` | Why us | لماذا نحن |
+| 4 | `sections/categories-strip.jinja` | Categories strip | شريط التصنيفات |
+| 5 | `sections/products-tabs.jinja` | Tabbed products | منتجات بتبويبات |
+| 6 | `sections/products-grid.jinja` | Products grid | شبكة المنتجات |
+| 7 | `sections/promo-banners-grid.jinja` | Promo banners grid | شبكة البانرات |
+| 8 | `sections/image-with-text.jinja` | Image with text | صورة مع نص |
+| 9 | `sections/product-spotlight.jinja` | Product spotlight | منتج مميز |
+| 10 | `sections/fragrance-families.jinja` | Collections and feature cards | التشكيلات وبطاقات المزايا |
+| 11 | `sections/countdown-offer.jinja` | Countdown offer | عرض بعدّاد |
+| 12 | `sections/lookbook.jinja` | Pieces that suit your look | قطع تليق بإطلالتك |
+| 13 | `sections/video-banner.jinja` | Video banner | بانر فيديو |
+| 14 | `sections/shop-by-need.jinja` | Shop by need | تسوق حسب الاحتياج |
+| 15 | `sections/gift-banner.jinja` | Gift banner | بانر الهدايا |
+| 16 | `sections/bundles.jinja` | Bundles | الباقات |
+| 17 | `sections/brands-grid.jinja` | Brands grid | شبكة الماركات |
+| 18 | `sections/authenticity.jinja` | Authenticity banner | بانر الأصالة |
+| 19 | `sections/watch-live.jinja` | Watch it live | شاهده مباشرة |
+| 20 | `sections/editorial-cards.jinja` | Editorial cards | بطاقات تحريرية |
+| 21 | `sections/rich-text.jinja` | Brand story | قصة العلامة |
+| 22 | `sections/instagram-gallery.jinja` | Instagram gallery | معرض إنستغرام |
+| 23 | `sections/testimonials.jinja` | Testimonials | آراء العملاء |
+| 24 | `sections/branches.jinja` | Store branches | فروع المتجر |
+| 25 | `sections/newsletter.jinja` | Newsletter | النشرة البريدية |
+| 26 | `sections/faq.jinja` | FAQ | الأسئلة الشائعة |
+| 27 | `sections/scent-finder.jinja` | Product finder | باحث المنتج |
+| 28 | `sections/note-compare.jinja` | Compare features | مقارنة المزايا |
+| 29 | `sections/before-after.jinja` | Before and after | قبل وبعد |
+| 30 | `sections/trust-payments.jinja` | Trust and payment | الثقة والدفع |
+| 31 | `sections/stats-atelier.jinja` | House numbers | أرقام الدار |
+| 32 | `sections/scent-stories.jinja` | Collection stories | حكايات التشكيلة |
+| 33 | `sections/journal-rail.jinja` | Journal rail | من المجلة |
+| 34 | `sections/house-links.jinja` | House links | روابط الدار |
+| 35 | `sections/brands-marquee.jinja` | House names | أسماء الدار |
+| 36 | `sections/atelier-products.jinja` | Products on a quiet ground | منتجات على أرض هادئة |
+| 37 | `sections/banner-edit.jinja` | Banner with products | بانر مع منتجات |
+| 38 | `sections/film-edit.jinja` | Film with products | فيلم مع منتجات |
+| 39 | `sections/stagger-looks.jinja` | Staggered looks | إطلالات متدرجة |
+| 40 | `sections/image-tabs.jinja` | Looks by hour | إطلالات حسب الساعة |
+| 41 | `sections/atelier-contact.jinja` | House contact | تواصل مع الدار |
 
-## Store style presets
+A Partner Dashboard ZIP install does not apply `templates/home.json`. Until the merchant saves homepage sections, `templates/home.jinja` renders the starter homepage in `components/home-fallback.jinja`. Upload `presets/default.json` in the Partner Dashboard if the Theme Editor should open with those starter sections already listed.
 
-| Preset | What it changes | File |
-| --- | --- | --- |
-| Luxury / Perfume | Burgundy, gold, cream, pill buttons. Default demo. | `presets/luxury.json` |
-| Fashion / Thobes | Near-black and warm metal, square cards, quieter motion | `presets/fashion.json` |
-| Electronics | Deep blue, tighter type, compact cards | `presets/electronics.json` |
-| Gaming | Dark neon accents, glow hover, angular cards, platform tags | `presets/gaming.json` |
-| Beauty | Rose palette, softer radius and reveal | `presets/beauty.json` |
-| Minimal | Black and white, no radius, no shadow | `presets/minimal.json` |
+### Theme Editor settings
 
-Theme Settings → Store style chooses the preset. Colors, radius, fonts, and motion stay editable. Enable “Use my color and radius settings instead of the preset” when the merchant tokens should win.
+Open the store Theme Editor after the theme is installed. Settings are grouped as follows.
 
-## Free built-in app replacements
+**Theme Settings** (`layout.schema.json`)
 
-These tools replace common paid conversion, urgency, chat, popup, and catalog apps. Each one is a Theme Editor toggle. The theme does not invent viewer counts, recent orders, or stock.
+- **Colors and design tokens:** primary `#3B1323`, hover, accent, page background `#FAF7F5`, cards, text, muted text, borders, announcement bar, header, footer, sale badge, buttons, success, danger, card radius, and button radius
+- **Store style:** Luxury/Perfume, Fashion/Thobes, Electronics, Gaming, Beauty, or Minimal. The preset switches colors, radius, shadow, type scale, and motion. Turn on the color override to keep merchant tokens
+- **Typography:** Arabic body font, heading font, Latin fallback, base size, and heading weight. Curated fonts include IBM Plex Sans Arabic, Cairo, Tajawal, Almarai, Alexandria, Readex Pro, Noto Kufi Arabic, El Messiri, Changa, and Rubik
+- **Product card:** columns, ratings, sale badge, quick add, notes, swatches, spec chips, badges, compare, countdown, and platform tags
+- **Commerce and conversion:** free-shipping threshold, quick view, recently viewed, sticky add-to-cart, Buy now, empty-cart recommendations, gift wrap, low-stock note, sale countdown, related products, size charts, delivery estimate, badges, product tabs, payment icons, WhatsApp order, and back-in-stock notify
+- **Welcome popup:** title, copy, coupon, image, delay, and exit intent
+- **Light and dark mode:** light, dark, or device, plus header toggle and browser icon
+- **Motion:** reveal on or off, subtle or full intensity
+- **Atheer experience:** preloader, back-to-top, section dividers, mobile bottom navigation, and related chrome
+- **WhatsApp button:** number, message, and Telegram option
+- **Search:** popular phrases, best-seller rail, and brand strip
+- **Storefront tools:** cookie bar, age gate, coming-soon screen, and store-closed banner
+- **Extra customization:** custom CSS. Platform `user_custom_css` still loads
 
-| Option | Replaces this kind of paid app | Where to configure |
-| --- | --- | --- |
-| Free-shipping progress in the header | Free-shipping bar apps | Theme Settings → Commerce and conversion |
-| Free-shipping progress in the cart and cart drawer | Cart drawer shipping apps | Theme Settings → Commerce and conversion |
-| Sticky add-to-cart | Sticky cart / buy bar apps | Theme Settings → Commerce and conversion |
-| Separate Buy now button | Buy now apps | Theme Settings → Commerce and conversion |
-| Empty-cart recommendations | Empty cart upsell apps | Theme Settings → Commerce and conversion |
-| Spec chips on product cards | Specification chip apps | Theme Settings → Product card. Uses product attributes, then options when attributes are empty. |
-| Listing sort | Sort apps | Product listing toolbar. Uses Zid `sort_by` and `order`. |
-| Search best-seller rail and brand strip | Search merchandising apps | Theme Settings → Search |
-| Before and after slider | Before/after apps | Homepage section |
-| Map embed | Store map apps | Branches and house contact sections |
-| Mobile footer accordions | Mobile footer apps | Footer |
-| Commercial registration and Saudi Business Center badges | Legal badge apps | Footer → Legal details |
-| Low-stock note from the real quantity | Scarcity / low-stock apps | Theme Settings → Commerce and conversion |
-| Sale countdown on the product and cards | Countdown timer apps | Theme Settings → Commerce and conversion, sale end date |
-| Merchant-written social proof text | “X people viewing” / recently sold apps | Theme Settings → Commerce and conversion. Off by default. |
-| Frequently bought together | Cross-sell apps | Theme Settings → Commerce and conversion. Uses related products only. |
-| Upgrade suggestion | Upsell apps | Theme Settings → Commerce and conversion. Uses the first related product. |
-| Bundle display | Bundle apps | Theme Settings → Commerce and conversion. Uses the store bundle offer. |
-| Size charts by category | Size chart apps | Theme Settings → Commerce and conversion |
-| Delivery date estimate | Delivery estimate apps | Theme Settings → Commerce and conversion |
-| Preorder and coming-soon badges | Preorder badge apps | Product page, from Zid preorder fields and stock |
-| Custom badges by tag or category | Product label apps | Theme Settings → Commerce and conversion |
-| Platform tags PS / Xbox / PC | Gaming badge apps | Theme Settings → Product card, or the Gaming preset |
-| Product tabs for description, details, shipping, and FAQ | Product tab apps | Theme Settings → Commerce and conversion |
-| Product-page FAQ and trust badges | Trust badge apps | Theme Settings → Commerce and conversion |
-| Payment icons | Payment icon apps | Theme Settings → Commerce and conversion. Uses store payment methods when present. |
-| WhatsApp floating chat | WhatsApp button apps | Theme Settings → WhatsApp button |
-| Telegram floating chat | Telegram chat apps | Theme Settings → WhatsApp button |
-| Order via WhatsApp | WhatsApp order apps | Theme Settings → Commerce and conversion |
-| Back-in-stock notify via WhatsApp or email | Back-in-stock apps | Theme Settings → Commerce and conversion |
-| Timed welcome popup with coupon | Popup apps | Theme Settings → Welcome popup |
-| Exit-intent popup with coupon | Exit popup apps | Theme Settings → Welcome popup |
-| Announcement bar start and end dates | Scheduled announcement apps | Header → Announcement bar |
-| Cookie consent bar | Cookie bar apps | Theme Settings → Storefront tools |
-| Age verification gate | Age gate apps | Theme Settings → Storefront tools |
-| Theme coming-soon screen | Coming-soon apps | Theme Settings → Storefront tools. Official maintenance stays in store settings. |
-| Store-closed banner | Store closed notice apps | Theme Settings → Storefront tools. Reads Zid store availability. |
-| Custom CSS | Custom CSS apps | Theme Settings → Extra customization. Platform `user_custom_css` still loads. |
-| Quick view | Quick view apps | Theme Settings → Commerce and conversion |
-| Wishlist | Wishlist apps | Shown when the store enables wishlist |
-| Compare products | Compare apps | Theme Settings → Commerce and conversion |
-| Recently viewed | Recently viewed apps | Theme Settings → Commerce and conversion |
-| Mega menu | Mega menu apps | Header menu settings, from the store menu |
-| Smart search with suggestions | Search apps | Header search and Theme Settings → Search |
-| Sticky header | Sticky header apps | Header settings |
-| Back to top | Back-to-top apps | Theme Settings → Atheer experience |
-| Mobile bottom navigation | Mobile nav apps | Theme Settings → Atheer experience |
-| Gift wrap and gift message | Gift wrap apps | Theme Settings → Commerce and conversion |
-| Language and currency switcher | Currency / language apps | Header, using Zid’s official region dialog |
+**Header** (`header.schema.json`): logos and height, search, sticky behavior, menu style, and announcement bar messages, height, speed, and schedule.
 
-Skipped on purpose:
+**Footer** (`footer.schema.json`): about text, extra link groups, commercial registration, and Saudi Business Center number. On phones the footer columns collapse into accordions.
 
-- Google, Meta, TikTok, and Snap pixel ID fields. Zid already loads the store pixels, and extra tracking belongs in storefront snippets or official tracking apps.
-- A theme Custom JS field. Zid’s documented path for scripts is Partner Dashboard storefront snippets or app scripts, not theme-injected JavaScript.
-- Automatic “X people viewing” or “recently sold” counters. Those need real order or analytics data. The merchant can publish an honest sentence, or leave the block off.
+`layout.jinja` injects every token as a CSS custom property such as `--atheer-primary` and `--atheer-font-body`. Changing a Theme Settings value updates the storefront without hardcoded color or font overrides.
 
-## بدائل التطبيقات المدفوعة
+Starter presets live in `presets/`: `default.json` and `luxury.json` keep the perfume and thobe demo. `fashion.json`, `electronics.json`, `gaming.json`, `beauty.json`, and `minimal.json` use the matching style preset.
 
-كل خيار أدناه يعمل من محرر الثيم ويمكن إيقافه. الثيم لا يخترع عدد المشاهدات أو الطلبات أو المخزون.
+### Multi-language and multi-currency
 
-| الخيار | نوع التطبيق المدفوع الذي يستبدله | مكان الضبط |
-| --- | --- | --- |
-| شريط الشحن المجاني في الرأس | تطبيقات شريط الشحن المجاني | إعدادات الثيم ← التجارة والتحويل |
-| شريط الشحن المجاني في السلة ودرج السلة | تطبيقات درج السلة | إعدادات الثيم ← التجارة والتحويل |
-| شريط إضافة ثابت | تطبيقات زر الشراء الثابت | إعدادات الثيم ← التجارة والتحويل |
-| زر اشتر الآن منفصل | تطبيقات اشتر الآن | إعدادات الثيم ← التجارة والتحويل |
-| اقتراحات السلة الفارغة | تطبيقات ترقية السلة الفارغة | إعدادات الثيم ← التجارة والتحويل |
-| شرائح المواصفات على البطاقة | تطبيقات مواصفات المنتج | إعدادات الثيم ← بطاقة المنتج. من خصائص المنتج، ثم الخيارات إن لم توجد خصائص. |
-| ترتيب قائمة المنتجات | تطبيقات الترتيب | شريط القائمة. يستخدم `sort_by` و`order` في زد. |
-| الأكثر مبيعاً وشريط العلامات في البحث | تطبيقات ترويج البحث | إعدادات الثيم ← البحث |
-| شريط قبل وبعد | تطبيقات قبل وبعد | قسم في الصفحة الرئيسية |
-| تضمين الخريطة | تطبيقات خريطة المتجر | أقسام الفروع والتواصل |
-| قوائم التذييل على الجوال | تطبيقات تذييل الجوال | التذييل |
-| شارة السجل التجاري والمركز السعودي للأعمال | تطبيقات الشارات النظامية | التذييل ← البيانات النظامية |
-| تنبيه المخزون المنخفض من الكمية الحقيقية | تطبيقات الندرة والمخزون | إعدادات الثيم ← التجارة والتحويل |
-| عداد انتهاء العرض في المنتج والبطاقة | تطبيقات العد التنازلي | إعدادات الثيم ← التجارة والتحويل |
-| نص إثبات اجتماعي يكتبه التاجر | تطبيقات «يشاهد الآن» و«بيع مؤخراً» | إعدادات الثيم ← التجارة والتحويل. متوقف افتراضياً. |
-| منتجات تُشترى معاً | تطبيقات البيع المتقاطع | إعدادات الثيم ← التجارة والتحويل. من المنتجات المرتبطة فقط. |
-| اقتراح ترقية | تطبيقات البيع الإضافي | إعدادات الثيم ← التجارة والتحويل |
-| عرض الحزم | تطبيقات الحزم | إعدادات الثيم ← التجارة والتحويل |
-| جداول المقاسات حسب التصنيف | تطبيقات جدول المقاسات | إعدادات الثيم ← التجارة والتحويل |
-| تقدير موعد التوصيل | تطبيقات تقدير التوصيل | إعدادات الثيم ← التجارة والتحويل |
-| شارات الطلب المسبق وقريباً | تطبيقات شارات الطلب المسبق | صفحة المنتج، من حقول زد والمخزون |
-| شارات حسب الوسم أو التصنيف | تطبيقات ملصقات المنتج | إعدادات الثيم ← التجارة والتحويل |
-| شارات المنصة PS وXbox وPC | تطبيقات شارات الألعاب | إعدادات الثيم ← بطاقة المنتج، أو أسلوب الألعاب |
-| تبويبات الوصف والتفاصيل والشحن والأسئلة | تطبيقات تبويبات المنتج | إعدادات الثيم ← التجارة والتحويل |
-| أسئلة صفحة المنتج وشارات الثقة | تطبيقات شارات الثقة | إعدادات الثيم ← التجارة والتحويل |
-| أيقونات الدفع | تطبيقات أيقونات الدفع | إعدادات الثيم ← التجارة والتحويل |
-| زر واتساب العائم | تطبيقات زر واتساب | إعدادات الثيم ← زر واتساب |
-| زر تيليجرام العائم | تطبيقات محادثة تيليجرام | إعدادات الثيم ← زر واتساب |
-| اطلب عبر واتساب | تطبيقات الطلب عبر واتساب | إعدادات الثيم ← التجارة والتحويل |
-| أبلغني عند التوفر | تطبيقات التنبيه عند التوفر | إعدادات الثيم ← التجارة والتحويل |
-| نافذة ترحيب مؤجلة مع كود | تطبيقات النوافذ المنبثقة | إعدادات الثيم ← نافذة الترحيب |
-| نافذة نية المغادرة مع كود | تطبيقات نافذة المغادرة | إعدادات الثيم ← نافذة الترحيب |
-| جدولة شريط الإعلان | تطبيقات جدولة الإعلان | الرأس ← شريط الإعلانات |
-| شريط ملفات الارتباط | تطبيقات شريط الارتباط | إعدادات الثيم ← أدوات المتجر |
-| بوابة التحقق من العمر | تطبيقات التحقق من العمر | إعدادات الثيم ← أدوات المتجر |
-| شاشة قريباً داخل الثيم | تطبيقات صفحة قريباً | إعدادات الثيم ← أدوات المتجر. الصيانة الرسمية تبقى في إعدادات المتجر. |
-| شريط المتجر مغلق | تطبيقات تنبيه إغلاق المتجر | إعدادات الثيم ← أدوات المتجر. يقرأ حالة توفر المتجر في زد. |
-| CSS مخصص | تطبيقات CSS المخصص | إعدادات الثيم ← تخصيص إضافي |
-| العرض السريع | تطبيقات العرض السريع | إعدادات الثيم ← التجارة والتحويل |
-| المفضلة | تطبيقات المفضلة | تظهر عندما يفعّل المتجر المفضلة |
-| مقارنة المنتجات | تطبيقات المقارنة | إعدادات الثيم ← التجارة والتحويل |
-| شوهد مؤخراً | تطبيقات المنتجات المشاهدة | إعدادات الثيم ← التجارة والتحويل |
-| القائمة الضخمة | تطبيقات القائمة الضخمة | إعدادات الرأس، من قائمة المتجر |
-| بحث مع اقتراحات | تطبيقات البحث | بحث الرأس وإعدادات الثيم ← البحث |
-| رأس ثابت | تطبيقات الرأس الثابت | إعدادات الرأس |
-| العودة للأعلى | تطبيقات زر الأعلى | إعدادات الثيم ← تجربة أثير |
-| شريط تنقل الجوال | تطبيقات شريط الجوال | إعدادات الثيم ← تجربة أثير |
-| تغليف الهدية ورسالتها | تطبيقات تغليف الهدايا | إعدادات الثيم ← التجارة والتحويل |
-| مبدّل اللغة والعملة | تطبيقات اللغة والعملة | الرأس، عبر نافذة المنطقة الرسمية في زد |
+Source strings live in templates as `_("English phrase")`. Arabic and English catalogs are in `locale/ar/LC_MESSAGES/messages.po` and `locale/en/LC_MESSAGES/messages.po`.
 
-ما تم تجاوزه عمداً:
+`layout.jinja` sets `<html lang>` and `dir` from `session.lang` and `session.locale.language.direction`, so Arabic renders RTL and English or other LTR languages render LTR. CSS uses logical properties such as `margin-inline`, `padding-inline`, and `inset-inline`.
 
-- حقول معرّفات بكسل Google وMeta وTikTok وSnap. زد يحمّل بكسلات المتجر، والتتبع الإضافي يتم عبر مقتطفات المتجر أو تطبيقات التتبع الرسمية.
-- حقل JavaScript مخصص داخل الثيم. المسار الموثق للسكربتات هو مقتطفات لوحة الشريك أو سكربتات التطبيقات.
-- عدادات تلقائية لعدد المشاهدين أو المبيعات الأخيرة. هذه تحتاج بيانات طلبات أو تحليلات حقيقية.
+Prices always come from Zid formatted fields (`formatted_price`, `formatted_sale_price`, cart `value_string`) and the active `session.currency`. The header globe and the mobile language/currency row open Zid’s official Region & Language dialog. The control shows the active language and currency and hides when the store has only one language and one currency or country.
 
-## Atheer-original ideas
+### How to build the upload ZIP
 
-These features were designed for Atheer. They are not taken from another storefront theme.
-
-- Product finder: three short questions, then live product suggestions. The perfume demo keeps scent questions, and the merchant can rewrite every question.
-- Compare features on product cards, the product page, and a homepage section. The perfume demo can still show top, heart, and base notes.
-- Sticky add-to-cart bar on the product page
-- Recently viewed products
-- Free-shipping progress in the cart drawer
-- Gift wrapping and gift message controls
-- Size guide, with the demo thobe and bottle chart, a generic chart, or charts by category
-- Color swatches on product cards
-- Wishlist heart with a short press animation
-- Product quick view
-- Calligraphy-style section dividers
-- Optional elegant preloader
-- Trust and payment row
-- Back-to-top control with a scroll progress ring
-- WhatsApp floating button, off until the merchant adds a number
-
-Shofy was used only as a capability checklist for menu, search, and section coverage. Atheer keeps its own burgundy, gold, and cream language, card shapes, and motion.
-
-## Architecture and motion
-
-CSS is split into `tokens.css`, `base.css`, `components.css`, `sections.css`, `identity.css`, `motion.css`, and `styles.css` for store presets and storefront tools. Theme colors still arrive as CSS custom properties from Theme Settings. Dark mode remaps those tokens and is applied before paint from the saved choice or the Theme Editor default.
-
-JavaScript stays vanilla. `assets/js/theme.js` handles cart, menu, sliders, and selected-product hydration by product ID. `assets/js/app.js` loads ES modules for color mode, chrome, search, and storefront tools.
-
-Motion uses `cubic-bezier(.22, 1, .36, 1)` and animates transform and opacity. Scroll reveal runs once through `IntersectionObserver`, can be turned off or softened in Theme Settings, and stays still when the visitor prefers reduced motion.
-
-Settings are flattened as `settings.{group_id}_{setting_id}` (for example `settings.theme_primary`). Lists are read with `safeget(settings, "id", [])`.
-
-## Pages
-
-The theme implements the Vitrin library templates: home, product, cart, category, products, categories, page, blogs, blog, FAQs, reviews, questions, shipping and payment, 404, brands, and brand. Account overrides cover profile, orders, wishlist, and loyalty.
-
-Platform features are included where Zid documents them:
-
-- Login, gift, address, checkout, and region popups
-- Apple Pay quick checkout (once per page)
-- Progressive discounts, bank discounts, wallet cashback, bundle progress, and dynamic bundles
-- Coupon form visibility via `store.settings.checkout.is_coupon_form_enabled != false`
-
-## Preview, validate, and package
-
-Local checks (no Zid credentials required):
+From the repository root:
 
 ```bash
 python3 scripts/validate.py
@@ -242,32 +129,250 @@ msgfmt --check -o /tmp/atheer-ar.mo locale/ar/LC_MESSAGES/messages.po
 msgfmt --check -o /tmp/atheer-en.mo locale/en/LC_MESSAGES/messages.po
 ```
 
-Vitrin CLI:
+Preferred package, with the Vitrin CLI:
 
 ```bash
+npm install -g @zidsa/vitrin-cli
 vitrin login
-vitrin preview <store-id> --build
 vitrin build
-vitrin push --store <dev-store-email>
 ```
 
-You can also zip the theme folder and upload it from the Zid Partner Dashboard. After preview, append `/validate` to the preview URL to open Zid’s theme validation report.
+`vitrin build` validates the theme and writes a distributable `.zip`. You can also preview on a development store:
 
-## Localization, direction, and currency
+```bash
+vitrin preview <store-id> --build
+```
 
-Source strings live in templates as `_("English phrase")`. Arabic and English catalogs are in `locale/*/LC_MESSAGES/messages.po`. Keep every `msgid` unique.
+Manual ZIP, if you are not using the CLI: zip the theme files so `theme.json`, `layout.jinja`, `header.jinja`, `footer.jinja`, `sections/`, `templates/`, `components/`, `assets/`, `locale/`, and `presets/` sit at the **root of the archive**. Do not wrap them in an extra folder, and do not include `.git`.
 
-`layout.jinja` sets `<html lang>` and `dir` from `session.lang` and `session.locale.language.direction`, so Arabic renders RTL and English (and other LTR languages) render LTR. CSS uses logical properties such as `margin-inline`, `padding-inline`, and `inset-inline`.
+```bash
+zip -r atheer-zid-theme-1.0.14.zip \
+  theme.json layout.jinja layout.json layout.schema.json \
+  header.jinja header.json header.schema.json \
+  footer.jinja footer.json footer.schema.json \
+  assets components locale presets sections templates
+```
 
-Prices always come from Zid formatted fields (`formatted_price`, `formatted_sale_price`, cart `value_string`) and the active `session.currency`. The header globe and the mobile menu language/currency row open Zid’s official Region & Language popup (`vitrin:shared/region_settings_dialog.jinja` and `window.zidOpenRegionSettingDialog`). The control shows the active language and currency from the session and hides when the store has only one language and one currency/country.
+After preview, append `/validate` to the preview URL to open Zid’s theme validation report.
 
-## Motion
+### How to upload via Zid Partners
 
-Hover and open/close motion uses transform and opacity. `prefers-reduced-motion` disables animation, and content stays visible when JavaScript is unavailable.
+1. Sign in to the [Zid Partner Dashboard](https://partner.zid.sa).
+2. Open **My Themes → Themes Management**.
+3. Click **Create New Theme**.
+4. Enter the theme name and upload the ZIP package.
+5. Fill Theme Details: price, description, display information, industries, and catalog sizes.
+6. Upload 3–9 theme images: desktop 4:3 (800×600 to 1600×1200) and mobile 9:16 (360×640 to 720×1280).
+7. Accept the Zid terms, then **Save Draft** or **Submit to Publish**.
 
-## Notes
+To ship a later version of a published theme: open the theme, go to **Update Theme**, choose Major, Minor, or Patch, upload the new ZIP, describe the changes, then save or submit.
 
-- Brand listing and detail URLs use `/brands` and `/brands/{slug}` because `url_for()` does not currently support brand routes.
-- Server errors are handled by the Zid SDK. This theme does not render custom server-error pages.
-- Assets are referenced with `{{ 'css/tokens.css' | asset_url }}` and the same pattern for the other stylesheets, JS, and images.
-- Selected Theme Editor products are resolved by product ID through `/api/v1/products/{id}` because the catalog `ids` query does not filter the list.
+Upload `presets/default.json` (and any niche preset you want merchants to start from) with the theme version, as Zid documents for theme presets.
+
+A public theme goes through Zid review. A private theme for a specific merchant can be installed on that store from the Partner Dashboard. You can also push from the CLI with `vitrin push --store <dev-store-email>` after `vitrin login`.
+
+### Theme structure
+
+```text
+atheer-zid-theme/
+├── layout.jinja / layout.schema.json / layout.json
+├── header.jinja / header.schema.json / header.json
+├── footer.jinja / footer.schema.json / footer.json
+├── theme.json
+├── sections/          # 41 homepage modules + matching *.schema.json
+├── components/        # Product card, filters, drawers, JSON-LD, pagination
+├── templates/         # Vitrin routes and account pages
+├── assets/            # CSS, JS, SVG placeholders
+├── locale/ar|en/LC_MESSAGES/messages.po
+├── presets/           # Default and niche Theme Editor presets
+└── scripts/validate.py
+```
+
+### License
+
+This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
+
+---
+
+## العربية
+
+### ما هو أثير
+
+أثير ثيم واجهة متجر جاهز للإنتاج على منصة زد Vitrin، ويصلح لأي كتالوج: الأزياء، العطور، الإلكترونيات، الألعاب، التجميل، الأغذية، الأثاث، مستلزمات الأطفال، والمنتجات الرقمية. الثيم عربي أولاً باتجاه من اليمين إلى اليسار، مع تعريب إنجليزي كامل، ومحرر ثيم يتحكم فيه التاجر، ومسارات شراء تركّز على التحويل. العرض الافتراضي يبقى للعطور والأثواب.
+
+يغيّر التاجر الألوان والخطوط وأقسام الصفحة الرئيسية والرأس والتذييل من محرر الثيم. ويحتفظ المطوّر بقوالب Jinja والمخططات وملفات اللغة والأصول في هذا المستودع، ثم يجهّز ملف ZIP للرفع عبر شركاء زد.
+
+### المزايا
+
+- واجهة عربية أولاً مع دعم الإنجليزية واتجاه من اليسار إلى اليمين عندما تكون اللغة النشطة كذلك
+- تحكم كامل من محرر الثيم في الألوان والانحناءات والخطوط وأسلوب المتجر وبطاقة المنتج وأدوات التجارة والحركة
+- ستة أساليب جاهزة: فاخر/عطور، أزياء/أثواب، إلكترونيات، ألعاب، تجميل، وبسيط
+- 41 نوع قسم للصفحة الرئيسية، ولكل قسم تسميات ثنائية اللغة ومخطط خاص
+- بطاقة منتج مع التقييم وشارة التخفيض والإضافة السريعة وعينات الألوان وشرائح المواصفات والمقارنة والعدّاد وشارات المنصة
+- رأس الصفحة مع شعار سطح المكتب والجوال والوضع الداكن، والبحث، والتثبيت، والقائمة الضخمة أو المنسدلة أو البسيطة، وشريط الإعلانات
+- مبدّل اللغة والعملة الرسمي من زد في الرأس وقائمة الجوال
+- صفحات السلة والمنتج والقوائم والحساب والمدونة والعلامات والأسئلة والصفحات النظامية
+- أدوات متجر مدمجة تغني عن تطبيقات مدفوعة شائعة، وكل أداة خيار يمكن إيقافه من محرر الثيم
+- وضع فاتح أو داكن أو حسب الجهاز، وشاشة تحميل اختيارية، وزر واتساب، ونافذة ترحيب
+- سكربت تحقق محلي وتغليف عبر أداة Vitrin لرفع الملف في لوحة الشريك
+
+الثيم لا يخترع عدد المشاهدات أو الطلبات الأخيرة أو المخزون. بكسلات التتبع تبقى في إعدادات المتجر أو التطبيقات الرسمية. JavaScript المخصص يُضاف عبر مقتطفات لوحة الشريك، وليس عبر حقل داخل الثيم.
+
+### أنواع الأقسام الـ 41
+
+أضف هذه الوحدات أو احذفها أو أعد ترتيبها من محرر الثيم. لكل قسم تسميات بالعربية والإنجليزية، وخيارات إخفاء ومسافات، ومخطط خاص.
+
+| # | الملف | العربية | English |
+| --- | --- | --- | --- |
+| 1 | `sections/hero-slider.jinja` | سلايدر الواجهة | Hero slider |
+| 2 | `sections/trust-strip.jinja` | شريط الثقة | Trust strip |
+| 3 | `sections/features-icons.jinja` | لماذا نحن | Why us |
+| 4 | `sections/categories-strip.jinja` | شريط التصنيفات | Categories strip |
+| 5 | `sections/products-tabs.jinja` | منتجات بتبويبات | Tabbed products |
+| 6 | `sections/products-grid.jinja` | شبكة المنتجات | Products grid |
+| 7 | `sections/promo-banners-grid.jinja` | شبكة البانرات | Promo banners grid |
+| 8 | `sections/image-with-text.jinja` | صورة مع نص | Image with text |
+| 9 | `sections/product-spotlight.jinja` | منتج مميز | Product spotlight |
+| 10 | `sections/fragrance-families.jinja` | التشكيلات وبطاقات المزايا | Collections and feature cards |
+| 11 | `sections/countdown-offer.jinja` | عرض بعدّاد | Countdown offer |
+| 12 | `sections/lookbook.jinja` | قطع تليق بإطلالتك | Pieces that suit your look |
+| 13 | `sections/video-banner.jinja` | بانر فيديو | Video banner |
+| 14 | `sections/shop-by-need.jinja` | تسوق حسب الاحتياج | Shop by need |
+| 15 | `sections/gift-banner.jinja` | بانر الهدايا | Gift banner |
+| 16 | `sections/bundles.jinja` | الباقات | Bundles |
+| 17 | `sections/brands-grid.jinja` | شبكة الماركات | Brands grid |
+| 18 | `sections/authenticity.jinja` | بانر الأصالة | Authenticity banner |
+| 19 | `sections/watch-live.jinja` | شاهده مباشرة | Watch it live |
+| 20 | `sections/editorial-cards.jinja` | بطاقات تحريرية | Editorial cards |
+| 21 | `sections/rich-text.jinja` | قصة العلامة | Brand story |
+| 22 | `sections/instagram-gallery.jinja` | معرض إنستغرام | Instagram gallery |
+| 23 | `sections/testimonials.jinja` | آراء العملاء | Testimonials |
+| 24 | `sections/branches.jinja` | فروع المتجر | Store branches |
+| 25 | `sections/newsletter.jinja` | النشرة البريدية | Newsletter |
+| 26 | `sections/faq.jinja` | الأسئلة الشائعة | FAQ |
+| 27 | `sections/scent-finder.jinja` | باحث المنتج | Product finder |
+| 28 | `sections/note-compare.jinja` | مقارنة المزايا | Compare features |
+| 29 | `sections/before-after.jinja` | قبل وبعد | Before and after |
+| 30 | `sections/trust-payments.jinja` | الثقة والدفع | Trust and payment |
+| 31 | `sections/stats-atelier.jinja` | أرقام الدار | House numbers |
+| 32 | `sections/scent-stories.jinja` | حكايات التشكيلة | Collection stories |
+| 33 | `sections/journal-rail.jinja` | من المجلة | Journal rail |
+| 34 | `sections/house-links.jinja` | روابط الدار | House links |
+| 35 | `sections/brands-marquee.jinja` | أسماء الدار | House names |
+| 36 | `sections/atelier-products.jinja` | منتجات على أرض هادئة | Products on a quiet ground |
+| 37 | `sections/banner-edit.jinja` | بانر مع منتجات | Banner with products |
+| 38 | `sections/film-edit.jinja` | فيلم مع منتجات | Film with products |
+| 39 | `sections/stagger-looks.jinja` | إطلالات متدرجة | Staggered looks |
+| 40 | `sections/image-tabs.jinja` | إطلالات حسب الساعة | Looks by hour |
+| 41 | `sections/atelier-contact.jinja` | تواصل مع الدار | House contact |
+
+رفع ملف ZIP من لوحة الشريك لا يطبّق `templates/home.json`. إلى أن يحفظ التاجر أقسام الصفحة الرئيسية، يعرض `templates/home.jinja` الصفحة الافتتاحية من `components/home-fallback.jinja`. ارفع `presets/default.json` من لوحة الشريك إذا أردت أن يفتح محرر الثيم وهذه الأقسام ظاهرة مسبقاً.
+
+### إعدادات محرر الثيم
+
+بعد تثبيت الثيم افتح محرر الثيم في المتجر. الإعدادات مجمّعة كالتالي.
+
+**إعدادات الثيم** (`layout.schema.json`)
+
+- **الألوان والرموز البصرية:** اللون الأساسي `#3B1323`، ولون التحويم، واللون المساعد، وخلفية الصفحة `#FAF7F5`، والبطاقات، والنص، والنص الخافت، والحدود، وشريط الإعلان، والرأس، والتذييل، وشارة التخفيض، والأزرار، والنجاح، والخطر، وانحناء البطاقة، وانحناء الزر
+- **أسلوب المتجر:** فاخر/عطور، أزياء/أثواب، إلكترونيات، ألعاب، تجميل، أو بسيط. الأسلوب يبدّل الألوان والانحناء والظل ومقياس الخط والحركة. فعّل تجاوز الألوان للإبقاء على رموز التاجر
+- **الخطوط والطباعة:** خط النص العربي، وخط العناوين، والخط اللاتيني الاحتياطي، والحجم الأساسي، ووزن العنوان. الخطوط المتاحة تشمل IBM Plex Sans Arabic وCairo وTajawal وAlmarai وAlexandria وReadex Pro وNoto Kufi Arabic وEl Messiri وChanga وRubik
+- **بطاقة المنتج:** الأعمدة، والتقييم، وشارة التخفيض، والإضافة السريعة، والملاحظات، وعينات الألوان، وشرائح المواصفات، والشارات، والمقارنة، والعدّاد، وشارات المنصة
+- **التجارة والتحويل:** حد الشحن المجاني، والعرض السريع، وشوهد مؤخراً، وشريط الإضافة الثابت، واشتر الآن، واقتراحات السلة الفارغة، وتغليف الهدية، وتنبيه المخزون المنخفض، وعدّاد العرض، والمنتجات المرتبطة، وجداول المقاسات، وتقدير التوصيل، والشارات، وتبويبات المنتج، وأيقونات الدفع، والطلب عبر واتساب، والتنبيه عند التوفر
+- **نافذة الترحيب:** العنوان، والنص، والكود، والصورة، والتأخير، ونية المغادرة
+- **الوضع الفاتح والداكن:** فاتح أو داكن أو حسب الجهاز، مع زر في الرأس وأيقونة المتصفح
+- **الحركة:** تشغيل الظهور أو إيقافه، وكثافة خفيفة أو كاملة
+- **تجربة أثير:** شاشة التحميل، والعودة للأعلى، وفواصل الأقسام، وشريط تنقل الجوال، وعناصر الواجهة المرتبطة
+- **زر واتساب:** الرقم، والرسالة، وخيار تيليجرام
+- **البحث:** العبارات الشائعة، وشريط الأكثر مبيعاً، وشريط العلامات
+- **أدوات المتجر:** شريط ملفات الارتباط، وبوابة العمر، وشاشة قريباً، وشريط المتجر مغلق
+- **تخصيص إضافي:** CSS مخصص. ملف `user_custom_css` في المنصة يبقى محمّلاً
+
+**رأس الصفحة** (`header.schema.json`): الشعارات والارتفاع، والبحث، والتثبيت، ونمط القائمة، ورسائل شريط الإعلان وارتفاعه وسرعته وجدولته.
+
+**تذييل الصفحة** (`footer.schema.json`): نص عن المتجر، ومجموعات روابط إضافية، ورقم السجل التجاري، ورقم المركز السعودي للأعمال. على الجوال تتحول أعمدة التذييل إلى قوائم قابلة للطي.
+
+`layout.jinja` يحقن كل رمز كخاصية CSS مثل `--atheer-primary` و`--atheer-font-body`. تغيير قيمة في إعدادات الثيم يحدّث الواجهة دون ألوان أو خطوط ثابتة في القوالب.
+
+ملفات الأساليب في `presets/`: `default.json` و`luxury.json` يبقيان عرض العطور والأثواب. و`fashion.json` و`electronics.json` و`gaming.json` و`beauty.json` و`minimal.json` تستخدم أسلوب المجال المطابق.
+
+### دعم تعدد اللغات والعملات
+
+النصوص المصدرية في القوالب بالشكل `_("English phrase")`. كتالوج العربية والإنجليزية في `locale/ar/LC_MESSAGES/messages.po` و`locale/en/LC_MESSAGES/messages.po`.
+
+`layout.jinja` يضبط `<html lang>` و`dir` من `session.lang` و`session.locale.language.direction`، فتظهر العربية من اليمين إلى اليسار، وتظهر الإنجليزية أو أي لغة أخرى من اليسار إلى اليمين. CSS يستخدم خصائص منطقية مثل `margin-inline` و`padding-inline` و`inset-inline`.
+
+الأسعار تأتي دائماً من حقول زد المنسّقة (`formatted_price` و`formatted_sale_price` و`value_string` في السلة) ومن `session.currency` النشطة. كرة اللغة في الرأس وصف اللغة والعملة في قائمة الجوال يفتحان نافذة المنطقة واللغة الرسمية في زد. يظهر الزر اللغة والعملة الحاليتين، ويختفي عندما يكون للمتجر لغة واحدة وعملة أو دولة واحدة فقط.
+
+### تجهيز ملف ZIP للرفع
+
+من جذر المستودع:
+
+```bash
+python3 scripts/validate.py
+msgfmt --check -o /tmp/atheer-ar.mo locale/ar/LC_MESSAGES/messages.po
+msgfmt --check -o /tmp/atheer-en.mo locale/en/LC_MESSAGES/messages.po
+```
+
+الطريقة المفضلة عبر أداة Vitrin:
+
+```bash
+npm install -g @zidsa/vitrin-cli
+vitrin login
+vitrin build
+```
+
+الأمر `vitrin build` يتحقق من الثيم ويكتب ملف `.zip` جاهزاً للتوزيع. يمكن أيضاً المعاينة على متجر تطوير:
+
+```bash
+vitrin preview <store-id> --build
+```
+
+إن لم تستخدم الأداة: اضغط ملفات الثيم بحيث تكون `theme.json` و`layout.jinja` و`header.jinja` و`footer.jinja` و`sections/` و`templates/` و`components/` و`assets/` و`locale/` و`presets/` في **جذر الأرشيف**. لا تضعها داخل مجلد إضافي، ولا تضمّن `.git`.
+
+```bash
+zip -r atheer-zid-theme-1.0.14.zip \
+  theme.json layout.jinja layout.json layout.schema.json \
+  header.jinja header.json header.schema.json \
+  footer.jinja footer.json footer.schema.json \
+  assets components locale presets sections templates
+```
+
+بعد المعاينة أضف `/validate` إلى رابط المعاينة لفتح تقرير تحقق زد.
+
+### الرفع عبر شركاء زد
+
+1. سجّل الدخول إلى [لوحة شركاء زد](https://partner.zid.sa).
+2. افتح **ثيماتي ← إدارة الثيمات**.
+3. اضغط **إنشاء ثيم جديد**.
+4. أدخل اسم الثيم وارفع حزمة ZIP.
+5. أكمل تفاصيل الثيم: السعر، والوصف، ومعلومات العرض، والمجالات، وأحجام الكتالوج.
+6. ارفع من 3 إلى 9 صور: سطح المكتب بنسبة 4:3 (من 800×600 إلى 1600×1200) والجوال بنسبة 9:16 (من 360×640 إلى 720×1280).
+7. وافق على شروط زد، ثم **حفظ كمسودة** أو **إرسال للنشر**.
+
+لإصدار لاحق من ثيم منشور: افتح الثيم، ثم تبويب **تحديث الثيم**، واختر نوع التغيير رئيسي أو ثانوي أو إصلاح، وارفع ملف ZIP الجديد، واكتب وصف التغييرات، ثم احفظ أو أرسل.
+
+ارفع `presets/default.json` وأي أسلوب مجال تريد أن يبدأ منه التاجر مع إصدار الثيم، كما توثّق زد لإعدادات الثيم المسبقة.
+
+الثيم العام يمر بمراجعة زد. الثيم الخاص لتاجر محدد يمكن تثبيته على ذلك المتجر من لوحة الشريك. ويمكن أيضاً الرفع من الأداة بالأمر `vitrin push --store <dev-store-email>` بعد `vitrin login`.
+
+### هيكل الثيم
+
+```text
+atheer-zid-theme/
+├── layout.jinja / layout.schema.json / layout.json
+├── header.jinja / header.schema.json / header.json
+├── footer.jinja / footer.schema.json / footer.json
+├── theme.json
+├── sections/          # 41 وحدة للصفحة الرئيسية مع مخطط كل قسم
+├── components/        # بطاقة المنتج والفلاتر والأدراج وJSON-LD وترقيم الصفحات
+├── templates/         # مسارات Vitrin وصفحات الحساب
+├── assets/            # CSS وJS وصور SVG
+├── locale/ar|en/LC_MESSAGES/messages.po
+├── presets/           # إعدادات افتراضية ومجالية لمحرر الثيم
+└── scripts/validate.py
+```
+
+### الترخيص
+
+هذا المشروع مرخّص برخصة Apache 2.0. راجع ملف [LICENSE](LICENSE).
