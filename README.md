@@ -18,7 +18,11 @@ atheer-zid-theme/
 └── scripts/validate.py
 ```
 
-Templates extend `layout.jinja`, which includes `{% vitrin_head %}` and `{% vitrin_body %}`. Homepage content is assembled with `{% template_components %}` from `templates/home.json`.
+Templates extend `layout.jinja`, which includes `{% vitrin_head %}` and `{% vitrin_body %}`. Homepage content is assembled with `{% template_components %}`.
+
+`templates/home.json` is the preview settings file Zid uploads during `vitrin preview`. A Partner Dashboard zip install does not apply that file, and a fresh store then has no saved homepage sections. `templates/home.jinja` therefore renders the starter sections in `components/home-fallback.jinja` when the platform returns no homepage sections. After the merchant adds, removes, or reorders sections in the Theme Editor, those saved sections replace the starter homepage.
+
+`presets/default.json` is the default preset payload (`type: default`). Upload it in the Partner Dashboard, or with `vitrin presets create`, if the Theme Editor should open with the same starter sections already listed. Product and category sections fall back to the store catalog when the merchant has not picked items yet.
 
 ## Theme Editor settings
 

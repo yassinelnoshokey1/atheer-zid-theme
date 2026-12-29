@@ -1,0 +1,43 @@
+{# Starter homepage used only when the store has no saved Theme Editor sections. #}
+{% with settings={}, sectionId="atheer-hero" %}
+  {% include "sections/hero-slider.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-trust" %}
+  {% include "sections/trust-strip.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-categories" %}
+  {% include "sections/categories-strip.jinja" %}
+{% endwith %}
+{% with settings={"display_more": true}, sectionId="atheer-products" %}
+  {% include "sections/products-grid.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-families" %}
+  {% include "sections/fragrance-families.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-countdown" %}
+  {% include "sections/countdown-offer.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-lookbook" %}
+  {% include "sections/lookbook.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-needs" %}
+  {% include "sections/shop-by-need.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-gifts" %}
+  {% include "sections/gift-banner.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-authenticity" %}
+  {% include "sections/authenticity.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-live" %}
+  {% include "sections/watch-live.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-editorial" %}
+  {% include "sections/editorial-cards.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-testimonials" %}
+  {% include "sections/testimonials.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-faq" %}
+  {% include "sections/faq.jinja" %}
+{% endwith %}

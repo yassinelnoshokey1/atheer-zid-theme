@@ -5,7 +5,7 @@
       <div class="copy">
         <h2>{{ safeget(settings, "title", _("Authenticity guaranteed")) }}</h2>
         <p>{{ safeget(settings, "text", _("Every bottle is sourced and stored with care so you receive the original fragrance.")) }}</p>
-        <a class="btn btn-primary" href="{{ safeget(settings, 'button_url', url_for('pages', slug='about')) }}">{{ safeget(settings, "button_text", _("Learn more")) }}</a>
+        <a class="btn btn-primary" href="{{ safeget(settings, 'button_url', url_for('faqs')) }}">{{ safeget(settings, "button_text", _("Learn more")) }}</a>
       </div>
       {% if safeget(settings, "image", none) %}
         <img src="{{ image_url(settings.image, w=800, q=80, f='auto') }}" alt="{{ settings.title }}" width="640" height="420" loading="lazy">

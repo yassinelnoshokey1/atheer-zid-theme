@@ -20,7 +20,26 @@
         {% endfor %}
       </div>
     {% else %}
-      <p>{{ _("Select products in the theme editor to show this section.") }}</p>
+      <div
+        class="product-grid"
+        data-home-products
+        data-limit="8"
+        data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+        data-label-add="{{ _('Add to cart') }}"
+        data-label-quick="{{ _('Quick view') }}"
+        data-label-sale="{{ _('Sale') }}"
+        data-label-view="{{ _('View product') }}"
+        aria-busy="true"
+        aria-label="{{ _('Loading products') }}"
+      ></div>
+      <div class="empty-state" data-home-products-empty hidden>
+        <h2>{{ _("No products yet") }}</h2>
+        <p>{{ _("New fragrances will appear here as soon as they are published.") }}</p>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
+      </div>
+      <noscript>
+        <p><a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a></p>
+      </noscript>
     {% endif %}
   </div>
 </section>

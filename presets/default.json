@@ -1,0 +1,105 @@
+{
+  "type": "default",
+  "name": {
+    "en": "Atheer",
+    "ar": "أثير"
+  },
+  "presets": [
+    {
+      "path": "sections/hero-slider.jinja",
+      "settings": {
+        "slides": [
+          {
+            "heading": "عطور تحكي حضورك",
+            "text": "اكتشف عطوراً أصلية لكل مزاج ومناسبة.",
+            "button_text": "تسوق الآن"
+          }
+        ]
+      }
+    },
+    {
+      "path": "sections/trust-strip.jinja",
+      "settings": {}
+    },
+    {
+      "path": "sections/categories-strip.jinja",
+      "settings": {
+        "title": "التصنيفات"
+      }
+    },
+    {
+      "path": "sections/products-grid.jinja",
+      "settings": {
+        "title": "أحدث المنتجات",
+        "products": {
+          "id": 0,
+          "type": "recent_products"
+        },
+        "display_more": true,
+        "more_text": "عرض الكل"
+      }
+    },
+    {
+      "path": "sections/fragrance-families.jinja",
+      "settings": {
+        "title": "تسوق حسب العائلة العطرية"
+      }
+    },
+    {
+      "path": "sections/countdown-offer.jinja",
+      "settings": {
+        "title": "عرض لفترة محدودة"
+      }
+    },
+    {
+      "path": "sections/lookbook.jinja",
+      "settings": {
+        "title": "قطع تليق بإطلالتك",
+        "products": {
+          "id": 0,
+          "type": "recent_products"
+        }
+      }
+    },
+    {
+      "path": "sections/shop-by-need.jinja",
+      "settings": {
+        "title": "تسوق حسب الاحتياج"
+      }
+    },
+    {
+      "path": "sections/gift-banner.jinja",
+      "settings": {
+        "title": "أطقم الهدايا"
+      }
+    },
+    {
+      "path": "sections/authenticity.jinja",
+      "settings": {
+        "title": "أصالة مضمونة"
+      }
+    },
+    {
+      "path": "sections/watch-live.jinja",
+      "settings": {
+        "title": "شاهده مباشرة"
+      }
+    },
+    {
+      "path": "sections/editorial-cards.jinja",
+      "settings": {}
+    },
+    {
+      "path": "sections/testimonials.jinja",
+      "settings": {
+        "title": "ماذا يقول عملاؤنا"
+      }
+    },
+    {
+      "path": "sections/faq.jinja",
+      "settings": {
+        "title": "الأسئلة الشائعة"
+      }
+    }
+  ]
+}

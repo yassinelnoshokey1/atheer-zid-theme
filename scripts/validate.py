@@ -170,6 +170,9 @@ def validate_required() -> None:
         "footer.jinja",
         "footer.schema.json",
         "templates/home.jinja",
+        "templates/home.json",
+        "components/home-fallback.jinja",
+        "presets/default.json",
         "templates/product.jinja",
         "templates/cart.jinja",
         "templates/category.jinja",
@@ -212,6 +215,15 @@ def validate_required() -> None:
         fail("layout.jinja must inject Atheer font and color tokens")
     if "fonts.googleapis.com" not in layout or "display=swap" not in layout or "preconnect" not in layout:
         fail("layout.jinja must load selected fonts with preconnect and display=swap")
+    home = (ROOT / "templates/home.jinja").read_text(encoding="utf-8")
+    if "{% template_components %}" not in home or "components/home-fallback.jinja" not in home:
+        fail("templates/home.jinja must render Theme Editor sections and the starter homepage fallback")
+    home_json = load_json(ROOT / "templates/home.json")
+    if not home_json or not home_json.get("components", {}).get("ar") or not home_json.get("components", {}).get("en"):
+        fail("templates/home.json must list default homepage sections for ar and en")
+    preset = load_json(ROOT / "presets/default.json")
+    if not preset or preset.get("type") != "default" or not preset.get("presets"):
+        fail("presets/default.json must be a default theme preset with starter sections")
     schema = (ROOT / "layout.schema.json").read_text(encoding="utf-8")
     for token in ("IBM+Plex+Sans+Arabic", "Cairo", "Tajawal", "Almarai", "Alexandria", "Readex+Pro", "Noto+Kufi+Arabic", "El+Messiri", "Changa", "Rubik"):
         if token not in schema:

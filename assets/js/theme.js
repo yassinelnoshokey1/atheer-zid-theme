@@ -764,10 +764,184 @@
     });
   }
 
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function productImage(product) {
+    if (product.main_image && product.main_image.image) {
+      return product.main_image.image.medium || product.main_image.image.large || product.main_image.image.full_size || "";
+    }
+    if (product.images && product.images[0] && product.images[0].image) {
+      return product.images[0].image.medium || product.images[0].image.large || product.images[0].image.full_size || "";
+    }
+    return "";
+  }
+
+  function productHref(product) {
+    return product.html_url || ("/products/" + encodeURIComponent(product.slug || ""));
+  }
+
+  function renderProductCard(product, mount) {
+    var href = escapeHtml(productHref(product));
+    var name = escapeHtml(product.name || "");
+    var img = productImage(product) || mount.getAttribute("data-placeholder") || "";
+    var sale = product.formatted_sale_price;
+    var price = sale
+      ? '<span class="price">' + escapeHtml(sale) + '</span><span class="price-old">' + escapeHtml(product.formatted_price || "") + "</span>"
+      : '<span class="price">' + escapeHtml(product.formatted_price || "") + "</span>";
+    var action;
+    if (product.has_options || product.has_fields || product.product_class === "dynamic_bundle") {
+      action = '<button class="btn btn-outline btn-block" type="button" data-quick-view="' + escapeHtml(product.id) + '">' + escapeHtml(mount.getAttribute("data-label-quick") || "") + "</button>";
+    } else if (product.in_stock === false) {
+      action = '<a class="btn btn-ghost btn-block" href="' + href + '">' + escapeHtml(mount.getAttribute("data-label-view") || "") + "</a>";
+    } else {
+      action = '<button class="btn btn-primary btn-block" type="button" data-add-to-cart="' + escapeHtml(product.id) + '">' + escapeHtml(mount.getAttribute("data-label-add") || "") + "</button>";
+    }
+    return (
+      '<article class="product-card" data-product-card="' + escapeHtml(product.id) + '">' +
+        '<div class="product-media">' +
+          '<a href="' + href + '" aria-label="' + name + '"><img src="' + escapeHtml(img) + '" alt="' + name + '" width="320" height="400" loading="lazy"></a>' +
+          (sale ? '<span class="sale-badge">' + escapeHtml(mount.getAttribute("data-label-sale") || "") + "</span>" : "") +
+        "</div>" +
+        '<div class="product-body">' +
+          (product.brand && product.brand.name ? '<div class="product-brand">' + escapeHtml(product.brand.name) + "</div>" : "") +
+          '<h3 class="product-title"><a href="' + href + '">' + name + "</a></h3>" +
+          '<div class="price-row">' + price + "</div>" +
+          action +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function renderLookbookCard(product, mount, index, total) {
+    var href = escapeHtml(productHref(product));
+    var name = escapeHtml(product.name || "");
+    var img = productImage(product) || mount.getAttribute("data-placeholder") || "";
+    var sale = product.formatted_sale_price;
+    var price = sale
+      ? '<span class="price">' + escapeHtml(sale) + '</span><span class="price-old">' + escapeHtml(product.formatted_price || "") + "</span>"
+      : '<span class="price">' + escapeHtml(product.formatted_price || "") + "</span>";
+    var badge = product.has_options || product.has_fields
+      ? mount.getAttribute("data-label-options-badge")
+      : product.in_stock === false
+        ? mount.getAttribute("data-label-out")
+        : mount.getAttribute("data-label-stock");
+    var action = product.has_options || product.has_fields || product.product_class === "dynamic_bundle"
+      ? '<button class="btn btn-primary" type="button" data-quick-view="' + escapeHtml(product.id) + '">' + escapeHtml(mount.getAttribute("data-label-options") || "") + "</button>"
+      : product.in_stock === false
+        ? ""
+        : '<button class="btn btn-primary" type="button" data-add-to-cart="' + escapeHtml(product.id) + '">' + escapeHtml(mount.getAttribute("data-label-add") || "") + "</button>";
+    return (
+      '<article class="lookbook-card' + (index === 0 ? " is-active" : "") + '" data-lookbook-card data-index="' + index + '">' +
+        '<a class="lookbook-media" href="' + href + '"><img src="' + escapeHtml(img) + '" alt="' + name + '" width="640" height="800" loading="lazy"></a>' +
+        '<div class="lookbook-copy">' +
+          "<h3>" + name + "</h3>" +
+          '<div class="price-row">' + price + "</div>" +
+          (product.short_description ? '<p class="lookbook-desc">' + escapeHtml(String(product.short_description).replace(/<[^>]+>/g, "")) + "</p>" : "") +
+          '<p class="lookbook-badge">' + escapeHtml(badge || "") + "</p>" +
+          '<div class="lookbook-actions">' + action + '<a class="btn btn-outline" href="' + href + '">' + escapeHtml(mount.getAttribute("data-label-details") || "") + "</a></div>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function fetchJson(url) {
+    return fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } }).then(function (res) {
+      if (!res.ok) throw new Error("request failed");
+      return res.json();
+    });
+  }
+
+  function listFromPayload(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (payload && Array.isArray(payload.results)) return payload.results;
+    if (payload && Array.isArray(payload.categories)) return payload.categories;
+    return [];
+  }
+
+  function initHomeCatalogFallbacks() {
+    var productMounts = $all("[data-home-products], [data-home-lookbook]");
+    var categoryMounts = $all("[data-home-categories]");
+    var productRequest = null;
+    function loadProducts() {
+      if (!productRequest) {
+        var sdk = window.zid && window.zid.products && window.zid.products.list;
+        productRequest = sdk
+          ? Promise.resolve(window.zid.products.list({ page_size: 8 })).catch(function () {
+              return fetchJson("/api/v1/products?page_size=8");
+            })
+          : fetchJson("/api/v1/products?page_size=8");
+      }
+      return productRequest.then(listFromPayload);
+    }
+    productMounts.forEach(function (mount) {
+      var limit = parseInt(mount.getAttribute("data-limit") || "8", 10);
+      loadProducts().then(function (products) {
+        var slice = products.slice(0, limit);
+        mount.removeAttribute("aria-busy");
+        if (mount.hasAttribute("data-home-products")) {
+          var empty = mount.parentNode.querySelector("[data-home-products-empty]");
+          if (!slice.length) {
+            mount.hidden = true;
+            if (empty) empty.hidden = false;
+            return;
+          }
+          mount.innerHTML = slice.map(function (product) { return renderProductCard(product, mount); }).join("");
+          return;
+        }
+        var lookbook = mount.closest("[data-lookbook]");
+        var emptyLook = lookbook ? lookbook.querySelector("[data-home-lookbook-empty]") : null;
+        if (!slice.length) {
+          mount.hidden = true;
+          if (emptyLook) emptyLook.hidden = false;
+          return;
+        }
+        mount.innerHTML = slice.map(function (product, index) {
+          return renderLookbookCard(product, mount, index, slice.length);
+        }).join("");
+        var nav = lookbook ? lookbook.querySelector("[data-lookbook-nav]") : null;
+        if (nav) nav.hidden = slice.length < 2;
+        initLookbook();
+      }).catch(function () {
+        mount.removeAttribute("aria-busy");
+        var empty = mount.parentNode.querySelector("[data-home-products-empty], [data-home-lookbook-empty]");
+        if (!empty && mount.closest("[data-lookbook]")) empty = mount.closest("[data-lookbook]").querySelector("[data-home-lookbook-empty]");
+        mount.hidden = true;
+        if (empty) empty.hidden = false;
+      });
+    });
+    categoryMounts.forEach(function (mount) {
+      if (mount.querySelector(".circle-item")) return;
+      var sdk = window.zid && window.zid.categories && window.zid.categories.list;
+      var request = sdk
+        ? Promise.resolve(window.zid.categories.list()).catch(function () { return fetchJson("/api/v1/categories"); })
+        : fetchJson("/api/v1/categories");
+      request.then(listFromPayload).then(function (categories) {
+        var base = (mount.getAttribute("data-categories-url") || "/categories").replace(/\/$/, "");
+        mount.innerHTML = categories.slice(0, 12).map(function (cat) {
+          var href = escapeHtml(base + "/" + cat.id + "/" + encodeURIComponent(cat.slug || ""));
+          var name = escapeHtml(cat.name || "");
+          var img = cat.cover_image || cat.image || "";
+          var media = img
+            ? '<img src="' + escapeHtml(img) + '" alt="' + name + '" width="84" height="84" loading="lazy">'
+            : '<div class="circle-fallback" aria-hidden="true">' + escapeHtml((cat.name || "A").slice(0, 1)) + "</div>";
+          return '<a class="circle-item" href="' + href + '">' + media + "<span>" + name + "</span></a>";
+        }).join("");
+      }).catch(function () {});
+    });
+  }
+
   function initLookbook() {
     $all("[data-lookbook]").forEach(function (root) {
+      if (root.getAttribute("data-lookbook-ready")) return;
       var cards = $all("[data-lookbook-card]", root);
       if (!cards.length) return;
+      root.setAttribute("data-lookbook-ready", "1");
       var index = 0;
       var count = $("[data-lookbook-count]", root);
       function show(next) {
@@ -786,7 +960,7 @@
   function initCountdown() {
     $all("[data-countdown]").forEach(function (root) {
       var end = Date.parse(root.getAttribute("data-countdown-end") || "");
-      if (!end) return;
+      if (!end) end = Date.now() + 3 * 86400000;
       var days = $("[data-cd-days]", root);
       var hours = $("[data-cd-hours]", root);
       var minutes = $("[data-cd-minutes]", root);
@@ -811,6 +985,7 @@
     initReveal();
     initAnnouncement();
     initMainNav();
+    initHomeCatalogFallbacks();
     initLookbook();
     initCountdown();
     syncRegionSwitcher();

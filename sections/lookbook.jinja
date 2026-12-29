@@ -13,10 +13,10 @@
         {% if safeget(settings, "eyebrow", "") %}<p class="lookbook-eyebrow">{{ settings.eyebrow }}</p>{% endif %}
         <h2>{{ safeget(settings, "title", _("Pieces that suit your look")) }}</h2>
       </div>
-      {% if total > 1 %}
-        <div class="lookbook-nav">
+      {% if total != 1 %}
+        <div class="lookbook-nav" {% if total == 0 %}hidden data-lookbook-nav{% endif %}>
           <button class="icon-btn" type="button" data-lookbook-prev aria-label="{{ _('Previous piece') }}"><svg class="chevron chevron-prev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <p class="lookbook-count" data-lookbook-count dir="ltr">1 / {{ total }}</p>
+          <p class="lookbook-count" data-lookbook-count dir="ltr">1 / {{ total if total else 1 }}</p>
           <button class="icon-btn" type="button" data-lookbook-next aria-label="{{ _('Next piece') }}"><svg class="chevron chevron-next" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       {% endif %}
@@ -41,7 +41,6 @@
             {% endif %}
           </a>
           <div class="lookbook-copy">
-            <p class="lookbook-count" dir="ltr">{{ loop.index }} / {{ total }}</p>
             <h3>{{ product.name }}</h3>
             <div class="price-row">
               {% if product.formatted_sale_price %}
@@ -76,7 +75,27 @@
       {% endfor %}
     </div>
   {% else %}
-    <div class="container"><p>{{ _("Select products in the theme editor to show this section.") }}</p></div>
+    <div
+      class="lookbook-stage"
+      data-lookbook-stage
+      data-home-lookbook
+      data-limit="6"
+      data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+      data-label-add="{{ _('Add to cart') }}"
+      data-label-options="{{ _('Choose options') }}"
+      data-label-details="{{ _('View all details') }}"
+      data-label-stock="{{ _('In stock') }}"
+      data-label-out="{{ _('Out of stock') }}"
+      data-label-options-badge="{{ _('Available in options') }}"
+      aria-busy="true"
+    ></div>
+    <div class="container">
+      <div class="empty-state" data-home-lookbook-empty hidden>
+        <h2>{{ _("No products yet") }}</h2>
+        <p>{{ _("New fragrances will appear here as soon as they are published.") }}</p>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
+      </div>
+    </div>
   {% endif %}
 </section>
 {% endif %}
