@@ -5,11 +5,12 @@
     {% set cart_count = cart.products | length %}
   {% endif %}
 {% endif %}
+{% set show_progress = shipping_show_progress | default(false) %}
 {% set pct = 0 %}
-{% if cart is defined and cart.free_shipping_rule and cart.free_shipping_rule.subtotal_condition %}
+{% if show_progress and cart is defined and cart.free_shipping_rule and cart.free_shipping_rule.subtotal_condition %}
   {% set pct = 100 if cart.free_shipping_rule.subtotal_condition.status == 'applied' else (cart.free_shipping_rule.subtotal_condition.products_subtotal_percentage_from_min or 0) %}
 {% endif %}
-<div class="progress" data-free-shipping data-cart-count="{{ cart_count }}">
+<div class="progress" data-free-shipping data-cart-count="{{ cart_count }}" data-show-progress="{{ '1' if show_progress else '0' }}">
   <p data-free-shipping-message>
     {% if cart is defined and cart.free_shipping_rule and cart.free_shipping_rule.subtotal_condition %}
       {% set cond = cart.free_shipping_rule.subtotal_condition %}
@@ -17,9 +18,11 @@
         {{ _("You unlocked free shipping") }}
       {% else %}
         {{ _("Add more to unlock free shipping") }}
-        {{ cond.remaining_string or cond.formatted_remaining or cond.remaining }}
-        {% if not (cond.remaining_string or cond.formatted_remaining) and session.currency %}
-          {{ session.currency.symbol or session.currency.code or session.currency }}
+        {% set remaining_label = cond.remaining_string or cond.formatted_remaining or cond.remaining %}
+        {{ remaining_label }}
+        {% set currency_label = session.currency.symbol or session.currency.code or session.currency if session.currency else "" %}
+        {% if currency_label and remaining_label is not none and currency_label not in (remaining_label | string) %}
+          {{ currency_label }}
         {% endif %}
       {% endif %}
     {% else %}
@@ -28,7 +31,9 @@
       {% if session.currency %}{{ session.currency.symbol or session.currency.code or session.currency }}{% endif %}
     {% endif %}
   </p>
-  <div class="progress-bar" data-free-shipping-track aria-hidden="true"{% if cart_count < 1 %} hidden{% endif %}>
-    <span data-free-shipping-bar style="--progress: {{ (pct / 100) if pct else 0 }}"></span>
-  </div>
+  {% if show_progress %}
+    <div class="progress-bar" data-free-shipping-track aria-hidden="true"{% if cart_count < 1 %} hidden{% endif %}>
+      <span data-free-shipping-bar style="--progress: {{ (pct / 100) if pct else 0 }}"></span>
+    </div>
+  {% endif %}
 </div>

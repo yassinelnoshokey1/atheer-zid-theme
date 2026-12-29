@@ -47,7 +47,7 @@
 {% set font_href = font_href ~ "&display=swap" %}
 {% set latin_stack = "sans-serif" if font_latin == "system" else ('"' ~ (font_latin | replace('+', ' ')) ~ '", sans-serif') %}
 <!DOCTYPE html>
-<html lang="{{ session.lang | default('ar') }}" dir="{{ session.locale.language.direction | default('rtl') }}" data-currency="{{ session.currency.code if session.currency and session.currency.code is defined else (session.currency if session.currency is string else '') }}" data-theme="{{ 'dark' if color_mode == 'dark' else 'light' }}" data-motion="{{ 'off' if not motion_on else motion_intensity }}" data-style="{{ style_preset }}" data-custom-colors="{{ 'true' if style_custom else 'false' }}">
+<html lang="{{ session.lang | default('ar') }}" dir="{{ session.locale.language.direction | default('rtl') }}" data-currency="{{ session.currency.code if session.currency and session.currency.code is defined else (session.currency if session.currency is string else '') }}" data-theme="{{ 'dark' if color_mode == 'dark' else 'light' }}" data-motion="{{ 'off' if not motion_on else motion_intensity }}" data-style="{{ style_preset }}" data-custom-colors="{{ 'true' if style_custom else 'false' }}" data-header-shipping-progress="{{ 'on' if safeget(settings, 'commerce_header_shipping_progress', false) else 'off' }}" data-cart-shipping-progress="{{ 'on' if safeget(settings, 'commerce_cart_shipping_progress', false) else 'off' }}" data-scroll-progress="{{ 'on' if safeget(settings, 'experience_scroll_progress', false) else 'off' }}" data-slider-progress="{{ 'on' if safeget(settings, 'experience_slider_progress', false) else 'off' }}" data-loading-bar="{{ 'on' if safeget(settings, 'experience_loading_bar', false) else 'off' }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -179,6 +179,12 @@
     </script>
   </head>
   <body data-template="{{ session.template | default('') }}" class="{% if not safeget(settings, 'product_card_show_rating', true) %}hide-card-rating {% endif %}{% if not safeget(settings, 'product_card_show_sale_badge', true) %}hide-card-sale {% endif %}{% if not safeget(settings, 'product_card_show_quick_add', true) %}hide-card-quick-add{% endif %}">
+    {% if safeget(settings, "experience_loading_bar", false) %}
+      <div class="loading-bar" data-loading-bar aria-hidden="true"><span></span></div>
+    {% endif %}
+    {% if safeget(settings, "experience_scroll_progress", false) %}
+      <div class="scroll-progress" data-scroll-progress aria-hidden="true"><span></span></div>
+    {% endif %}
     {% if safeget(settings, "experience_preloader", false) %}
       <div class="preloader" data-preloader aria-hidden="true"><span class="preloader__mark"></span></div>
     {% endif %}

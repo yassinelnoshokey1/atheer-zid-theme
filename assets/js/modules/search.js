@@ -19,13 +19,21 @@ function productImage(product) {
 function remember(query) {
   const key = "atheer_recent_searches";
   let list = [];
-  try { list = JSON.parse(localStorage.getItem(key) || "[]"); } catch (err) { list = []; }
+  try {
+    list = JSON.parse(localStorage.getItem(key) || "[]");
+  } catch (err) {
+    list = [];
+  }
   list = [query].concat(list.filter((item) => item !== query)).slice(0, 6);
   localStorage.setItem(key, JSON.stringify(list));
 }
 
 function recentList() {
-  try { return JSON.parse(localStorage.getItem("atheer_recent_searches") || "[]"); } catch (err) { return []; }
+  try {
+    return JSON.parse(localStorage.getItem("atheer_recent_searches") || "[]");
+  } catch (err) {
+    return [];
+  }
 }
 
 export function initSearchOverlay() {
@@ -57,27 +65,38 @@ export function initSearchOverlay() {
       try {
         const response = await fetch("/api/v1/brands?page_size=12", { headers: { Accept: "application/json" } });
         const payload = await response.json();
-        const brands = Array.isArray(payload) ? payload : (payload.results || []);
-        brandsList.innerHTML = brands.slice(0, 12).map((brand) => {
-          const href = brand.url || ("/brands/" + encodeURIComponent(brand.slug || ""));
-          const name = brand.display_name || brand.name || "";
-          const logo = brand.logo || "";
-          return `<a class="search-brand" href="${escapeHtml(href)}">${logo ? `<img src="${escapeHtml(logo)}" alt="" width="48" height="48" loading="lazy">` : ""}<span>${escapeHtml(name)}</span></a>`;
-        }).join("");
-      } catch (err) { brandsList.innerHTML = ""; }
+        const brands = Array.isArray(payload) ? payload : payload.results || [];
+        brandsList.innerHTML = brands
+          .slice(0, 12)
+          .map((brand) => {
+            const href = brand.url || "/brands/" + encodeURIComponent(brand.slug || "");
+            const name = brand.display_name || brand.name || "";
+            const logo = brand.logo || "";
+            return `<a class="search-brand" href="${escapeHtml(href)}">${logo ? `<img src="${escapeHtml(logo)}" alt="" width="48" height="48" loading="lazy">` : ""}<span>${escapeHtml(name)}</span></a>`;
+          })
+          .join("");
+      } catch (err) {
+        brandsList.innerHTML = "";
+      }
     }
     if (bestList) {
       try {
-        const response = await fetch("/api/v1/products?page_size=8&sort_by=popularity_order&order=desc", { headers: { Accept: "application/json" } });
+        const response = await fetch("/api/v1/products?page_size=8&sort_by=popularity_order&order=desc", {
+          headers: { Accept: "application/json" },
+        });
         const payload = await response.json();
         const products = (payload && payload.results) || [];
-        bestList.innerHTML = products.map((product) => {
-          const href = product.html_url || ("/products/" + encodeURIComponent(product.slug || ""));
-          const price = product.formatted_sale_price || product.formatted_price || "";
-          const img = productImage(product);
-          return `<a class="search-best" href="${escapeHtml(href)}">${img ? `<img src="${escapeHtml(img)}" alt="" width="88" height="110" loading="lazy">` : ""}<strong>${escapeHtml(product.name || "")}</strong><em>${escapeHtml(price)}</em></a>`;
-        }).join("");
-      } catch (err) { bestList.innerHTML = ""; }
+        bestList.innerHTML = products
+          .map((product) => {
+            const href = product.html_url || "/products/" + encodeURIComponent(product.slug || "");
+            const price = product.formatted_sale_price || product.formatted_price || "";
+            const img = productImage(product);
+            return `<a class="search-best" href="${escapeHtml(href)}">${img ? `<img src="${escapeHtml(img)}" alt="" width="88" height="110" loading="lazy">` : ""}<strong>${escapeHtml(product.name || "")}</strong><em>${escapeHtml(price)}</em></a>`;
+          })
+          .join("");
+      } catch (err) {
+        bestList.innerHTML = "";
+      }
     }
     setDiscoverVisible(!(input && input.value.trim().length >= 2));
   }
@@ -85,7 +104,12 @@ export function initSearchOverlay() {
   function renderRecent() {
     if (!recent) return;
     const items = recentList();
-    recent.innerHTML = items.map((item) => `<button type="button" class="search-chip" data-search-recent-item="${escapeHtml(item)}">${escapeHtml(item)}</button>`).join("");
+    recent.innerHTML = items
+      .map(
+        (item) =>
+          `<button type="button" class="search-chip" data-search-recent-item="${escapeHtml(item)}">${escapeHtml(item)}</button>`,
+      )
+      .join("");
     recent.hidden = items.length === 0;
   }
 
@@ -101,18 +125,23 @@ export function initSearchOverlay() {
     if (category && category.value) params.set("categories", category.value);
     results.setAttribute("aria-busy", "true");
     try {
-      const response = await fetch("/api/v1/products/search?" + params.toString(), { headers: { Accept: "application/json" } });
+      const response = await fetch("/api/v1/products/search?" + params.toString(), {
+        headers: { Accept: "application/json" },
+      });
       const payload = await response.json();
       const items = (payload && payload.results) || [];
-      results.innerHTML = items.map((product) => {
-        const href = product.html_url || ("/products/" + encodeURIComponent(product.slug || ""));
-        const price = product.formatted_sale_price || product.formatted_price || "";
-        const img = productImage(product);
-        return `<a class="search-hit" href="${escapeHtml(href)}">
+      results.innerHTML =
+        items
+          .map((product) => {
+            const href = product.html_url || "/products/" + encodeURIComponent(product.slug || "");
+            const price = product.formatted_sale_price || product.formatted_price || "";
+            const img = productImage(product);
+            return `<a class="search-hit" href="${escapeHtml(href)}">
           ${img ? `<img src="${escapeHtml(img)}" alt="" width="56" height="70" loading="lazy">` : ""}
           <span><strong>${escapeHtml(product.name || "")}</strong><em>${escapeHtml(price)}</em></span>
         </a>`;
-      }).join("") || `<p class="search-empty">${escapeHtml(root.dataset.emptyLabel || "")}</p>`;
+          })
+          .join("") || `<p class="search-empty">${escapeHtml(root.dataset.emptyLabel || "")}</p>`;
     } catch (err) {
       results.innerHTML = "";
     }
@@ -144,7 +173,7 @@ export function initSearchOverlay() {
     fetch("/api/v1/categories", { headers: { Accept: "application/json" } })
       .then((response) => response.json())
       .then((payload) => {
-        const list = Array.isArray(payload) ? payload : (payload.results || payload.categories || []);
+        const list = Array.isArray(payload) ? payload : payload.results || payload.categories || [];
         list.slice(0, 24).forEach((item) => {
           const option = document.createElement("option");
           option.value = item.id || "";

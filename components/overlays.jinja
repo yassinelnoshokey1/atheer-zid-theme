@@ -7,6 +7,7 @@
   <div class="drawer-body">
     {% set shipping_placement = safeget(settings, "commerce_shipping_placement", "both") %}
     {% if safeget(settings, "commerce_cart_shipping", true) and shipping_placement != "header" %}
+      {% set shipping_show_progress = safeget(settings, "commerce_cart_shipping_progress", false) %}
       {% include "components/free-shipping.jinja" %}
     {% endif %}
     <div data-cart-drawer-items data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}">

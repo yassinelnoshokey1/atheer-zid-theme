@@ -5,7 +5,7 @@
     minute: { zero: "دقائق", one: "دقيقة", two: "دقيقتان", few: "دقائق", many: "دقيقة", other: "دقيقة" },
     second: { zero: "ثوانٍ", one: "ثانية", two: "ثانيتان", few: "ثوانٍ", many: "ثانية", other: "ثانية" },
     product: { zero: "منتجات", one: "منتج", two: "منتجان", few: "منتجات", many: "منتجًا", other: "منتج" },
-    review: { zero: "تقييمات", one: "تقييم", two: "تقييمان", few: "تقييمات", many: "تقييمًا", other: "تقييم" }
+    review: { zero: "تقييمات", one: "تقييم", two: "تقييمان", few: "تقييمات", many: "تقييمًا", other: "تقييم" },
   };
   var EN = {
     day: ["day", "days"],
@@ -13,7 +13,7 @@
     minute: ["minute", "minutes"],
     second: ["second", "seconds"],
     product: ["product", "products"],
-    review: ["review", "reviews"]
+    review: ["review", "reviews"],
   };
 
   function localeOf(locale) {

@@ -44,6 +44,9 @@
     </div>
   {% endif %}
   {% if slides and slides | length > 1 %}
+    <div class="hero-progress" data-slider-progress aria-hidden="true"><span style="--progress: {{ 1 / (slides | length) }}"></span></div>
+  {% endif %}
+  {% if slides and slides | length > 1 %}
     <div class="hero-dots">
       {% for slide in slides %}
         <button type="button" data-hero-dot aria-current="{{ 'true' if loop.first else 'false' }}" aria-label="{{ _('Go to slide') }} {{ loop.index }}"></button>

@@ -19,7 +19,11 @@ export function initThemeMode() {
     const button = event.target.closest("[data-theme-toggle]");
     if (!button) return;
     const next = currentTheme() === "dark" ? "light" : "dark";
-    try { localStorage.setItem(STORAGE_KEY, next); } catch (err) { /* private mode */ }
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch (err) {
+      /* private mode */
+    }
     applyTheme(next);
   });
   applyTheme(currentTheme());

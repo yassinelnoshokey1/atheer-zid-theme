@@ -1,7 +1,11 @@
 const COMPARE_KEY = "atheer_compare";
 
 function readCompare() {
-  try { return JSON.parse(localStorage.getItem(COMPARE_KEY) || "[]"); } catch (err) { return []; }
+  try {
+    return JSON.parse(localStorage.getItem(COMPARE_KEY) || "[]");
+  } catch (err) {
+    return [];
+  }
 }
 
 function writeCompare(list) {
@@ -75,15 +79,19 @@ async function fillProductRail(list, limit) {
   if (!list || list.dataset.loaded === "1") return;
   list.dataset.loaded = "1";
   try {
-    const response = await fetch("/api/v1/products?page_size=" + limit + "&sort_by=popularity_order&order=desc", { headers: { Accept: "application/json" } });
+    const response = await fetch("/api/v1/products?page_size=" + limit + "&sort_by=popularity_order&order=desc", {
+      headers: { Accept: "application/json" },
+    });
     const payload = await response.json();
     const products = (payload && payload.results) || [];
-    list.innerHTML = products.map((product) => {
-      const href = product.html_url || ("/products/" + encodeURIComponent(product.slug || ""));
-      const price = product.formatted_sale_price || product.formatted_price || "";
-      const img = productImage(product);
-      return `<a class="cart-rec" href="${escapeHtml(href)}">${img ? `<img src="${escapeHtml(img)}" alt="" width="72" height="90" loading="lazy">` : ""}<span><strong>${escapeHtml(product.name || "")}</strong><em>${escapeHtml(price)}</em></span></a>`;
-    }).join("");
+    list.innerHTML = products
+      .map((product) => {
+        const href = product.html_url || "/products/" + encodeURIComponent(product.slug || "");
+        const price = product.formatted_sale_price || product.formatted_price || "";
+        const img = productImage(product);
+        return `<a class="cart-rec" href="${escapeHtml(href)}">${img ? `<img src="${escapeHtml(img)}" alt="" width="72" height="90" loading="lazy">` : ""}<span><strong>${escapeHtml(product.name || "")}</strong><em>${escapeHtml(price)}</em></span></a>`;
+      })
+      .join("");
   } catch (err) {
     list.innerHTML = "";
   }
@@ -113,34 +121,43 @@ function initCartRecs() {
 
 async function initSpecHydration() {
   const mounts = Array.from(document.querySelectorAll("[data-specs-hydrate]")).slice(0, 12);
-  await Promise.all(mounts.map(async (mount) => {
-    const id = mount.getAttribute("data-specs-hydrate");
-    if (!id) return;
-    try {
-      const response = await fetch("/api/v1/products/" + encodeURIComponent(id), { headers: { Accept: "application/json" } });
-      const payload = await response.json();
-      const product = payload.product || payload;
-      const chips = [];
-      (product.attributes || []).forEach((attribute) => {
-        if (attribute && attribute.value && chips.length < 4) chips.push(String(attribute.value));
-      });
-      if (!chips.length) {
-        (product.options || []).slice(0, 3).forEach((option) => {
-          const choice = (option.choices || option.values || [])[0];
-          const label = choice && (choice.name || choice.value || choice);
-          if (option.name && label) chips.push(option.name + " · " + label);
+  await Promise.all(
+    mounts.map(async (mount) => {
+      const id = mount.getAttribute("data-specs-hydrate");
+      if (!id) return;
+      try {
+        const response = await fetch("/api/v1/products/" + encodeURIComponent(id), {
+          headers: { Accept: "application/json" },
         });
+        const payload = await response.json();
+        const product = payload.product || payload;
+        const chips = [];
+        (product.attributes || []).forEach((attribute) => {
+          if (attribute && attribute.value && chips.length < 4) chips.push(String(attribute.value));
+        });
+        if (!chips.length) {
+          (product.options || []).slice(0, 3).forEach((option) => {
+            const choice = (option.choices || option.values || [])[0];
+            const label = choice && (choice.name || choice.value || choice);
+            if (option.name && label) chips.push(option.name + " · " + label);
+          });
+        }
+        if (!chips.length) return;
+        mount.hidden = false;
+        mount.innerHTML = chips.map((chip) => `<span class="product-chip">${escapeHtml(chip)}</span>`).join("");
+      } catch (err) {
+        /* listing cards stay without chips */
       }
-      if (!chips.length) return;
-      mount.hidden = false;
-      mount.innerHTML = chips.map((chip) => `<span class="product-chip">${escapeHtml(chip)}</span>`).join("");
-    } catch (err) { /* listing cards stay without chips */ }
-  }));
+    }),
+  );
 }
 
 function escapeHtml(value) {
   return String(value == null ? "" : value)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function renderCompareBar() {
@@ -154,7 +171,12 @@ function renderCompareBar() {
 
 function openCompare() {
   const list = readCompare();
-  const body = list.map((item) => `<article class="stat-card"><strong>${escapeHtml(item.name)}</strong><span>${escapeHtml(item.price)}</span><a href="${escapeHtml(item.url || "#")}">${escapeHtml(item.name)}</a></article>`).join("");
+  const body = list
+    .map(
+      (item) =>
+        `<article class="stat-card"><strong>${escapeHtml(item.name)}</strong><span>${escapeHtml(item.price)}</span><a href="${escapeHtml(item.url || "#")}">${escapeHtml(item.name)}</a></article>`,
+    )
+    .join("");
   const modal = document.getElementById("quick-view");
   const mount = document.querySelector("[data-quick-view-body]");
   if (!modal || !mount) return;

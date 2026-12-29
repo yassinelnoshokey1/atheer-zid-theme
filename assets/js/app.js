@@ -11,7 +11,9 @@ function versionedModule(path) {
 
 function scentImage(product) {
   if (product.main_image && product.main_image.image) {
-    return product.main_image.image.medium || product.main_image.image.thumbnail || product.main_image.image.full_size || "";
+    return (
+      product.main_image.image.medium || product.main_image.image.thumbnail || product.main_image.image.full_size || ""
+    );
   }
   const first = product.images && product.images[0];
   if (first && first.image) return first.image.medium || first.image.thumbnail || first.image.full_size || "";
@@ -31,7 +33,7 @@ async function scentCategories() {
   try {
     const response = await fetch("/api/v1/categories");
     const payload = await response.json();
-    return Array.isArray(payload) ? payload : (payload.results || payload.categories || []);
+    return Array.isArray(payload) ? payload : payload.results || payload.categories || [];
   } catch (err) {
     return [];
   }
@@ -50,16 +52,21 @@ function initScentFinder() {
       root.querySelectorAll("fieldset").forEach((fieldset, index) => {
         const checked = fieldset.querySelector("input:checked");
         if (!checked) return;
-        const kind = fieldset.getAttribute("data-filter") || ["category", "family", "intensity", "budget"][index] || "family";
+        const kind =
+          fieldset.getAttribute("data-filter") || ["category", "family", "intensity", "budget"][index] || "family";
         if (kind === "budget") {
           answers.budgetMin = checked.getAttribute("data-price-min") || "";
           answers.budgetMax = checked.getAttribute("data-price-max") || "";
           if (!answers.budgetMin && !answers.budgetMax) {
-            const numbers = String(checked.value + " " + (checked.parentElement?.textContent || "")).match(/\d+/g) || [];
+            const numbers =
+              String(checked.value + " " + (checked.parentElement?.textContent || "")).match(/\d+/g) || [];
             if (numbers.length >= 2) {
               answers.budgetMin = numbers[0];
               answers.budgetMax = numbers[1];
-            } else if (numbers.length === 1 && /under|أقل|تحت/i.test(checked.parentElement?.textContent || checked.value)) {
+            } else if (
+              numbers.length === 1 &&
+              /under|أقل|تحت/i.test(checked.parentElement?.textContent || checked.value)
+            ) {
               answers.budgetMax = numbers[0];
             } else if (numbers.length === 1) {
               answers.budgetMin = numbers[0];
@@ -69,8 +76,12 @@ function initScentFinder() {
           answers[kind] = checked.value;
         }
       });
-      const escapeHtml = (value) => String(value == null ? "" : value)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const escapeHtml = (value) =>
+        String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       try {
         const categories = answers.category ? await scentCategories() : [];
         const matched = categories.find((category) => {
@@ -82,7 +93,9 @@ function initScentFinder() {
           if (opts.category && matched && matched.id) params.set("categories", String(matched.id));
           if (answers.budgetMin) params.set("price_min", answers.budgetMin);
           if (answers.budgetMax) params.set("price_max", answers.budgetMax);
-          const query = [opts.family ? answers.family : "", opts.category || matched ? "" : answers.category].filter(Boolean).join(" ");
+          const query = [opts.family ? answers.family : "", opts.category || matched ? "" : answers.category]
+            .filter(Boolean)
+            .join(" ");
           if (query) params.set("q", query);
           const response = await fetch("/api/v1/products?" + params.toString());
           const payload = await response.json();
@@ -93,7 +106,11 @@ function initScentFinder() {
         if (!products.length) products = await load({ category: false, family: true });
         if (!products.length) products = await load({ category: false, family: false });
         if (answers.intensity && products.length) {
-          const intense = products.filter((product) => String(product.name || "").includes(answers.intensity) || String(product.short_description || "").includes(answers.intensity));
+          const intense = products.filter(
+            (product) =>
+              String(product.name || "").includes(answers.intensity) ||
+              String(product.short_description || "").includes(answers.intensity),
+          );
           if (intense.length) products = intense;
         }
         if (answers.budgetMin || answers.budgetMax) {
@@ -111,12 +128,15 @@ function initScentFinder() {
           result.textContent = root.dataset.emptyLabel || "";
           return;
         }
-        result.innerHTML = products.slice(0, 4).map((product) => {
-          const href = product.html_url || ("/products/" + encodeURIComponent(product.slug || ""));
-          const price = product.formatted_sale_price || product.formatted_price || "";
-          const image = scentImage(product);
-          return `<a class="scent-hit" href="${escapeHtml(href)}">${image ? `<img src="${escapeHtml(image)}" alt="" width="72" height="72" loading="lazy">` : ""}<strong>${escapeHtml(product.name || "")}</strong><span>${escapeHtml(price)}</span></a>`;
-        }).join("");
+        result.innerHTML = products
+          .slice(0, 4)
+          .map((product) => {
+            const href = product.html_url || "/products/" + encodeURIComponent(product.slug || "");
+            const price = product.formatted_sale_price || product.formatted_price || "";
+            const image = scentImage(product);
+            return `<a class="scent-hit" href="${escapeHtml(href)}">${image ? `<img src="${escapeHtml(image)}" alt="" width="72" height="72" loading="lazy">` : ""}<strong>${escapeHtml(product.name || "")}</strong><span>${escapeHtml(price)}</span></a>`;
+          })
+          .join("");
       } catch (err) {
         result.textContent = root.dataset.emptyLabel || "";
       }
@@ -130,14 +150,22 @@ function initJournalRail() {
     rail.querySelectorAll("[data-blog-date]").forEach((node) => {
       const date = new Date(node.getAttribute("datetime") || node.textContent || "");
       if (!Number.isNaN(date.getTime())) {
-        node.textContent = date.toLocaleDateString(lang === "ar" ? "ar" : "en", { year: "numeric", month: "long", day: "numeric" });
+        node.textContent = date.toLocaleDateString(lang === "ar" ? "ar" : "en", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
       }
     });
     if (rail.querySelector("a[href^='/blogs/']")) return;
     const limit = parseInt(rail.getAttribute("data-limit") || "3", 10) || 3;
     const endpoint = rail.getAttribute("data-blogs-url") || "/api/v1/blogs-posts";
-    const escapeHtml = (value) => String(value == null ? "" : value)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const escapeHtml = (value) =>
+      String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     try {
       const response = await fetch(endpoint + "?page_size=" + encodeURIComponent(String(limit)));
       if (!response.ok) return;
@@ -145,18 +173,31 @@ function initJournalRail() {
       const posts = (payload && payload.results) || (Array.isArray(payload) ? payload : []);
       if (!posts.length) return;
       const lang = document.documentElement.lang || "ar";
-      rail.innerHTML = posts.slice(0, limit).map((post) => {
-        const image = post.cover && post.cover.image
-          ? (post.cover.image.medium || post.cover.image.large || post.cover.image.thumbnail || post.cover.image.full_size || "")
-          : "";
-        const date = post.published_at ? new Date(post.published_at) : null;
-        const dateLabel = date && !Number.isNaN(date.getTime())
-          ? date.toLocaleDateString(lang === "ar" ? "ar" : "en", { year: "numeric", month: "long", day: "numeric" })
-          : "";
-        const snippet = String(post.snippet || "").replace(/<[^>]+>/g, "").slice(0, 140);
-        return `<article class="journal-card"><a href="/blogs/${encodeURIComponent(post.slug || "")}">${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(post.title || "")}" width="400" height="240" loading="lazy">` : ""}${dateLabel ? `<time datetime="${escapeHtml(post.published_at)}">${escapeHtml(dateLabel)}</time>` : ""}<h3>${escapeHtml(post.title || "")}</h3>${snippet ? `<p>${escapeHtml(snippet)}</p>` : ""}</a></article>`;
-      }).join("");
-    } catch (err) { /* keep fallback articles */ }
+      rail.innerHTML = posts
+        .slice(0, limit)
+        .map((post) => {
+          const image =
+            post.cover && post.cover.image
+              ? post.cover.image.medium ||
+                post.cover.image.large ||
+                post.cover.image.thumbnail ||
+                post.cover.image.full_size ||
+                ""
+              : "";
+          const date = post.published_at ? new Date(post.published_at) : null;
+          const dateLabel =
+            date && !Number.isNaN(date.getTime())
+              ? date.toLocaleDateString(lang === "ar" ? "ar" : "en", { year: "numeric", month: "long", day: "numeric" })
+              : "";
+          const snippet = String(post.snippet || "")
+            .replace(/<[^>]+>/g, "")
+            .slice(0, 140);
+          return `<article class="journal-card"><a href="/blogs/${encodeURIComponent(post.slug || "")}">${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(post.title || "")}" width="400" height="240" loading="lazy">` : ""}${dateLabel ? `<time datetime="${escapeHtml(post.published_at)}">${escapeHtml(dateLabel)}</time>` : ""}<h3>${escapeHtml(post.title || "")}</h3>${snippet ? `<p>${escapeHtml(snippet)}</p>` : ""}</a></article>`;
+        })
+        .join("");
+    } catch (err) {
+      /* keep fallback articles */
+    }
   });
 }
 
@@ -172,13 +213,20 @@ function initMegaBuilder() {
       const category = payload.category || payload;
       const subs = category.sub_categories || [];
       if (!subs.length) return;
-      cols.innerHTML = subs.map((child) => {
-        const href = child.url || ("/categories/" + encodeURIComponent(child.id) + "/" + encodeURIComponent(child.slug || ""));
-        return `<div class="mega-col"><a class="mega-col-title" href="${href}">${String(child.name || child.label || "").replace(/</g, "")}</a></div>`;
-      }).join("");
-    } catch (err) { /* leave custom links */ }
+      cols.innerHTML = subs
+        .map((child) => {
+          const href =
+            child.url || "/categories/" + encodeURIComponent(child.id) + "/" + encodeURIComponent(child.slug || "");
+          return `<div class="mega-col"><a class="mega-col-title" href="${href}">${String(child.name || child.label || "").replace(/</g, "")}</a></div>`;
+        })
+        .join("");
+    } catch (err) {
+      /* leave custom links */
+    }
   };
-  document.querySelectorAll("[data-mega-category]").forEach((panel) => { fill(panel); });
+  document.querySelectorAll("[data-mega-category]").forEach((panel) => {
+    fill(panel);
+  });
 }
 
 function initImageTabs() {
@@ -209,7 +257,9 @@ function initGiftOptions() {
     const saved = JSON.parse(localStorage.getItem(key) || "{}");
     if (wrap) wrap.checked = !!saved.wrap;
     if (message && saved.message) message.value = saved.message;
-  } catch (err) { /* ignore */ }
+  } catch (err) {
+    /* ignore */
+  }
   const save = () => {
     localStorage.setItem(key, JSON.stringify({ wrap: !!wrap?.checked, message: message?.value || "" }));
   };
@@ -218,12 +268,7 @@ function initGiftOptions() {
 }
 
 async function boot() {
-  const [
-    { initThemeMode },
-    { initChrome },
-    { initSearchOverlay },
-    { initCommerce },
-  ] = await Promise.all([
+  const [{ initThemeMode }, { initChrome }, { initSearchOverlay }, { initCommerce }] = await Promise.all([
     import(versionedModule("./modules/theme-mode.js")),
     import(versionedModule("./modules/chrome.js")),
     import(versionedModule("./modules/search.js")),

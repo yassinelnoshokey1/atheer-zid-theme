@@ -11,6 +11,8 @@ export function initChrome() {
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const progress = Math.min(1, window.scrollY / max);
     if (ring) ring.style.strokeDashoffset = String(113 - 113 * progress);
+    const scrollBar = document.querySelector("[data-scroll-progress] span");
+    if (scrollBar) scrollBar.style.setProperty("--progress", String(progress));
     const back = document.querySelector("[data-back-top]");
     if (back) back.hidden = window.scrollY < 480;
   };
@@ -29,6 +31,13 @@ export function initChrome() {
     window.addEventListener("load", hide, { once: true });
   }
 
+  const loadingBar = document.querySelector("[data-loading-bar]");
+  if (loadingBar) {
+    const hideBar = () => loadingBar.classList.add("is-done");
+    window.addEventListener("load", hideBar, { once: true });
+    window.setTimeout(hideBar, 1200);
+  }
+
   const badge = document.querySelector("[data-cart-badge]");
   if (badge) {
     const observer = new MutationObserver(() => {
@@ -42,10 +51,13 @@ export function initChrome() {
   const sticky = document.querySelector("[data-sticky-atc]");
   const anchor = document.querySelector("[data-add-to-cart]");
   if (sticky && anchor && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      sticky.classList.toggle("is-visible", !entries[0].isIntersecting);
-      scheduleFloatOffsets();
-    }, { threshold: 0 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        sticky.classList.toggle("is-visible", !entries[0].isIntersecting);
+        scheduleFloatOffsets();
+      },
+      { threshold: 0 },
+    );
     observer.observe(anchor);
   }
 
@@ -174,9 +186,12 @@ export function initChrome() {
   }
   const footer = document.querySelector(".site-footer");
   if (footer && "IntersectionObserver" in window) {
-    const footerObserver = new IntersectionObserver(() => {
-      scheduleFloatOffsets();
-    }, { threshold: 0 });
+    const footerObserver = new IntersectionObserver(
+      () => {
+        scheduleFloatOffsets();
+      },
+      { threshold: 0 },
+    );
     footerObserver.observe(footer);
   }
 }

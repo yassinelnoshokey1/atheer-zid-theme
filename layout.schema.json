@@ -816,6 +816,24 @@
           "default": true
         },
         {
+          "id": "header_shipping_progress",
+          "type": "checkbox",
+          "label": {
+            "ar": "خط تقدم الشحن المجاني في الرأس",
+            "en": "Free-shipping progress line in the header"
+          },
+          "default": false
+        },
+        {
+          "id": "cart_shipping_progress",
+          "type": "checkbox",
+          "label": {
+            "ar": "خط تقدم الشحن المجاني في السلة",
+            "en": "Free-shipping progress line in the cart"
+          },
+          "default": false
+        },
+        {
           "id": "shipping_placement",
           "type": "select",
           "label": {
@@ -1386,6 +1404,33 @@
           "label": {
             "ar": "شاشة تحميل أنيقة",
             "en": "Elegant preloader"
+          },
+          "default": false
+        },
+        {
+          "id": "scroll_progress",
+          "type": "checkbox",
+          "label": {
+            "ar": "شريط تقدم القراءة أعلى الصفحة",
+            "en": "Reading progress bar at the top of the page"
+          },
+          "default": false
+        },
+        {
+          "id": "slider_progress",
+          "type": "checkbox",
+          "label": {
+            "ar": "شريط تقدم شريط الصور",
+            "en": "Slider progress bar"
+          },
+          "default": false
+        },
+        {
+          "id": "loading_bar",
+          "type": "checkbox",
+          "label": {
+            "ar": "شريط التحميل أعلى الصفحة",
+            "en": "Loading bar at the top of the page"
           },
           "default": false
         },
