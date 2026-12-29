@@ -286,6 +286,27 @@
     return label ? (String(cond.remaining) + " " + label) : String(cond.remaining);
   }
 
+  function mediaUrl(value) {
+    if (!value) return "";
+    if (typeof value === "string") return value;
+    if (value.image) return mediaUrl(value.image);
+    return value.thumbnail || value.thumbs || value.small || value.medium || value.origin || value.large || value.full_size || "";
+  }
+
+  function cartItemImage(item) {
+    if (!item) return "";
+    return mediaUrl(item.images && item.images[0]) || mediaUrl(item.image) || mediaUrl(item.main_image) || mediaUrl(item.thumbnail) || "";
+  }
+
+  function selectedProductIds(raw) {
+    var text = String(raw || "");
+    var uuids = text.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi);
+    if (uuids && uuids.length) return uuids;
+    return text.split(",").map(function (id) { return id.trim(); }).filter(function (id) {
+      return /^[A-Za-z0-9_-]+$/.test(id);
+    });
+  }
+
   function renderCartItems(cart, target) {
     if (!target) return;
     var products = (cart && cart.products) || [];
@@ -294,7 +315,7 @@
       return;
     }
     target.innerHTML = products.map(function (item) {
-      var img = (item.images && item.images[0] && (item.images[0].thumbs || item.images[0].origin)) || item.image || "";
+      var img = cartItemImage(item);
       return (
         '<article class="cart-item" data-cart-item="' + item.id + '">' +
           (img ? '<img src="' + img + '" alt="' + (item.name || "") + '" width="88" height="88">' : "<div></div>") +
@@ -1291,7 +1312,7 @@
         var source = mount.getAttribute("data-source") || "recent";
         var limit = parseInt(mount.getAttribute("data-limit") || "8", 10);
         var categoryId = mount.getAttribute("data-category-id") || "";
-        var selectedIds = (mount.getAttribute("data-selected-ids") || "").split(",").map(function (id) { return id.trim(); }).filter(Boolean);
+        var selectedIds = selectedProductIds(mount.getAttribute("data-selected-ids"));
         if (source === "selected") {
           if (!selectedIds.length) {
             mount.removeAttribute("aria-busy");
@@ -1339,7 +1360,7 @@
 
   function initSelectedProducts() {
     $all("[data-selected-products]").forEach(function (mount) {
-      var ids = (mount.getAttribute("data-selected-ids") || "").split(",").map(function (id) { return id.trim(); }).filter(Boolean);
+      var ids = selectedProductIds(mount.getAttribute("data-selected-ids"));
       if (!ids.length) return;
       fetchSelectedProducts(ids).then(function (products) {
         mount.removeAttribute("aria-busy");
@@ -1349,7 +1370,7 @@
       });
     });
     $all("[data-selected-look-products]").forEach(function (mount) {
-      var ids = (mount.getAttribute("data-selected-ids") || "").split(",").map(function (id) { return id.trim(); }).filter(Boolean);
+      var ids = selectedProductIds(mount.getAttribute("data-selected-ids"));
       if (!ids.length) return;
       fetchSelectedProducts(ids).then(function (products) {
         mount.removeAttribute("aria-busy");
@@ -1359,7 +1380,7 @@
       });
     });
     $all("[data-product-spotlight][data-selected-ids]").forEach(function (mount) {
-      var id = (mount.getAttribute("data-selected-ids") || "").split(",")[0];
+      var id = selectedProductIds(mount.getAttribute("data-selected-ids"))[0];
       if (!id) return;
       fetchJson("/api/v1/products/" + encodeURIComponent(id)).then(function (product) {
         mount.removeAttribute("aria-busy");
@@ -1369,7 +1390,7 @@
       });
     });
     $all("[data-selected-lookbook]").forEach(function (mount) {
-      var ids = (mount.getAttribute("data-selected-ids") || "").split(",").map(function (id) { return id.trim(); }).filter(Boolean);
+      var ids = selectedProductIds(mount.getAttribute("data-selected-ids"));
       if (!ids.length) return;
       fetchSelectedProducts(ids).then(function (products) {
         mount.removeAttribute("aria-busy");

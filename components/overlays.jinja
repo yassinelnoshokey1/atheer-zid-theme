@@ -49,6 +49,10 @@
             {% if item_href.endswith('/blog') %}{% set item_href = item_href[:-5] ~ '/blogs' %}{% endif %}
             {% if item_href.endswith('/blog/') %}{% set item_href = item_href[:-6] ~ '/blogs' %}{% endif %}
           {% endif %}
+          {% set item_label = item.label or item.name %}
+          {% set mega_match = namespace(panel=none) %}
+          {% include "components/mega-builder-match.jinja" %}
+          {% set builder = mega_match.panel %}
           {% if children and children | length > 0 %}
             <details class="menu-drawer-group">
               <summary>{{ item.label or item.name }}</summary>
@@ -68,6 +72,19 @@
                     {% set grand_href = grand.url | localized_url if grand.url and grand.resource_type != 'url' else (grand.url or (url_for('category_details', category_id=grand.id, slug=grand.slug) if grand.id and grand.slug else '#')) %}
                     <p><a href="{{ grand_href }}">{{ grand.label or grand.name }}</a></p>
                   {% endfor %}
+                {% endif %}
+              {% endfor %}
+            </details>
+          {% elif builder %}
+            <details class="menu-drawer-group">
+              <summary>{{ item_label }}</summary>
+              <p class="menu-drawer-link"><a href="{{ item_href }}"><span>{{ item_label }}</span></a></p>
+              {% set link_lines = (builder.column_one_links or "") ~ "\n" ~ (builder.column_two_links or "") ~ "\n" ~ (builder.column_three_links or "") %}
+              {% for line in link_lines.split("\n") %}
+                {% set clean = line.strip() %}
+                {% if clean %}
+                  {% set parts = clean.split("|") %}
+                  <p><a href="{{ parts[1].strip() if parts | length > 1 else item_href }}">{{ parts[0].strip() }}</a></p>
                 {% endif %}
               {% endfor %}
             </details>

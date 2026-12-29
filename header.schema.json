@@ -50,6 +50,15 @@
           }
         },
         {
+          "id": "dark_invert",
+          "type": "checkbox",
+          "label": {
+            "ar": "عكس سطوع الشعار في الوضع الداكن عند غياب شعار داكن",
+            "en": "Invert logo brightness in dark mode when no dark logo is uploaded"
+          },
+          "default": true
+        },
+        {
           "id": "height",
           "type": "range",
           "label": {
@@ -281,6 +290,121 @@
               "info": {
                 "ar": "اتركه فارغاً ليظهر البانر مع كل قائمة فرعية.",
                 "en": "Leave empty to show the banner with every submenu."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mega_panels",
+          "type": "list",
+          "label": {
+            "ar": "منشئ القائمة الضخمة",
+            "en": "Mega menu builder"
+          },
+          "max_items": 8,
+          "info": {
+            "ar": "أنشئ لوحة لكل عنصر رئيسي حتى لو كانت قائمة المتجر بلا عناصر فرعية. العناصر المتداخلة في قائمة زد تبقى كما هي.",
+            "en": "Build a panel for each top-level item even when the store menu is flat. Nested Zid menu children still take priority."
+          },
+          "visible_if": {
+            "style": "mega"
+          },
+          "settings": [
+            {
+              "id": "menu_label",
+              "type": "text",
+              "label": {
+                "ar": "اسم عنصر القائمة",
+                "en": "Menu item label"
+              }
+            },
+            {
+              "id": "category",
+              "type": "category",
+              "label": {
+                "ar": "التصنيف",
+                "en": "Category"
+              }
+            },
+            {
+              "id": "use_subcategories",
+              "type": "checkbox",
+              "label": {
+                "ar": "املأ الأعمدة من التصنيفات الفرعية",
+                "en": "Fill columns from subcategories"
+              },
+              "default": true
+            },
+            {
+              "id": "column_one_title",
+              "type": "text",
+              "label": {
+                "ar": "عنوان العمود الأول",
+                "en": "First column title"
+              }
+            },
+            {
+              "id": "column_one_links",
+              "type": "textarea",
+              "label": {
+                "ar": "روابط العمود الأول، كل سطر: الاسم | الرابط",
+                "en": "First column links, each line: label | URL"
+              }
+            },
+            {
+              "id": "column_two_title",
+              "type": "text",
+              "label": {
+                "ar": "عنوان العمود الثاني",
+                "en": "Second column title"
+              }
+            },
+            {
+              "id": "column_two_links",
+              "type": "textarea",
+              "label": {
+                "ar": "روابط العمود الثاني، كل سطر: الاسم | الرابط",
+                "en": "Second column links, each line: label | URL"
+              }
+            },
+            {
+              "id": "column_three_title",
+              "type": "text",
+              "label": {
+                "ar": "عنوان العمود الثالث",
+                "en": "Third column title"
+              }
+            },
+            {
+              "id": "column_three_links",
+              "type": "textarea",
+              "label": {
+                "ar": "روابط العمود الثالث، كل سطر: الاسم | الرابط",
+                "en": "Third column links, each line: label | URL"
+              }
+            },
+            {
+              "id": "promo_image",
+              "type": "image",
+              "label": {
+                "ar": "صورة ترويجية",
+                "en": "Promo image"
+              }
+            },
+            {
+              "id": "promo_url",
+              "type": "url",
+              "label": {
+                "ar": "رابط الصورة الترويجية",
+                "en": "Promo link"
+              }
+            },
+            {
+              "id": "promo_title",
+              "type": "text",
+              "label": {
+                "ar": "عنوان الصورة الترويجية",
+                "en": "Promo title"
               }
             }
           ]

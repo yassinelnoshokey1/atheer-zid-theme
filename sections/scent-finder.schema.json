@@ -31,7 +31,7 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "أجب عن ثلاثة أسئلة قصيرة وسنقترح منتجات من المتجر."
+      "default": "أجب عن أربعة أسئلة قصيرة وسنقترح منتجات من المتجر."
     },
     {
       "id": "questions",
@@ -40,7 +40,7 @@
         "ar": "الأسئلة والخيارات",
         "en": "Questions and choices"
       },
-      "max_items": 3,
+      "max_items": 4,
       "settings": [
         {
           "id": "prompt",
@@ -49,6 +49,21 @@
             "ar": "السؤال",
             "en": "Question"
           }
+        },
+        {
+          "id": "filter",
+          "type": "select",
+          "label": {
+            "ar": "عامل التصفية",
+            "en": "Filter"
+          },
+          "default": "family",
+          "options": [
+            { "value": "category", "label": { "ar": "التصنيف أو الجنس", "en": "Category or gender" } },
+            { "value": "family", "label": { "ar": "العائلة العطرية", "en": "Scent family" } },
+            { "value": "intensity", "label": { "ar": "التركيز", "en": "Intensity" } },
+            { "value": "budget", "label": { "ar": "الميزانية", "en": "Budget" } }
+          ]
         },
         {
           "id": "choice_one",
@@ -72,6 +87,14 @@
           "label": {
             "ar": "الخيار الثالث",
             "en": "Third choice"
+          }
+        },
+        {
+          "id": "choice_four",
+          "type": "text",
+          "label": {
+            "ar": "الخيار الرابع",
+            "en": "Fourth choice"
           }
         }
       ]

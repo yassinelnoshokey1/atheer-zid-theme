@@ -1,7 +1,7 @@
 # English translations for Atheer Zid Vitrin theme
 msgid ""
 msgstr ""
-"Project-Id-Version: 1.0.7\n"
+"Project-Id-Version: 1.0.8\n"
 "PO-Revision-Date: 2026-12-29 00:00+0000\n"
 "Last-Translator: Atheer\n"
 "Language: en\n"
@@ -113,9 +113,6 @@ msgstr "Amber morning"
 msgid "Announcements"
 msgstr "Announcements"
 
-msgid "Answer three quiet questions and we will suggest fragrances from the house."
-msgstr "Answer three quiet questions and we will suggest fragrances from the house."
-
 msgid "Apply"
 msgstr "Apply"
 
@@ -173,17 +170,11 @@ msgstr "Beautiful gift set. I will order again."
 msgid "Before you leave"
 msgstr "Before you leave"
 
-msgid "Best for"
-msgstr "Best for"
-
 msgid "Best sellers"
 msgstr "Best sellers"
 
 msgid "Blog"
 msgstr "Blog"
-
-msgid "Bottle"
-msgstr "Bottle"
 
 msgid "Bottles on a quiet ground"
 msgstr "Bottles on a quiet ground"
@@ -235,9 +226,6 @@ msgstr "Chat on WhatsApp"
 
 msgid "Checkout"
 msgstr "Checkout"
-
-msgid "Chest"
-msgstr "Chest"
 
 msgid "Choose options"
 msgstr "Choose options"
@@ -311,9 +299,6 @@ msgstr "Cut for presence"
 msgid "Daily rituals"
 msgstr "Daily rituals"
 
-msgid "Day"
-msgstr "Day"
-
 msgid "Day cloth"
 msgstr "Day cloth"
 
@@ -325,9 +310,6 @@ msgstr "Days"
 
 msgid "Decrease quantity"
 msgstr "Decrease quantity"
-
-msgid "Deep"
-msgstr "Deep"
 
 msgid "Deep notes for after dark."
 msgstr "Deep notes for after dark."
@@ -391,12 +373,6 @@ msgstr "Every bottle is sourced and stored with care so you receive the original
 
 msgid "Everyday"
 msgstr "Everyday"
-
-msgid "Everyday wear"
-msgstr "Everyday wear"
-
-msgid "Extra large"
-msgstr "Extra large"
 
 msgid "FAQ"
 msgstr "FAQ"
@@ -509,9 +485,6 @@ msgstr "Grid view"
 msgid "Guaranteed authentic"
 msgstr "Guaranteed authentic"
 
-msgid "Guide"
-msgstr "Guide"
-
 msgid "Heart notes"
 msgstr "Heart notes"
 
@@ -541,9 +514,6 @@ msgstr "House pick"
 
 msgid "How long does delivery take?"
 msgstr "How long does delivery take?"
-
-msgid "How should it feel?"
-msgstr "How should it feel?"
 
 msgid "How to choose a signature scent"
 msgstr "How to choose a signature scent"
@@ -581,17 +551,11 @@ msgstr "Keep both away from direct heat."
 msgid "Lama"
 msgstr "Lama"
 
-msgid "Large"
-msgstr "Large"
-
 msgid "Latest products"
 msgstr "Latest products"
 
 msgid "Learn more"
 msgstr "Learn more"
-
-msgid "Length"
-msgstr "Length"
 
 msgid "Licenses"
 msgstr "Licenses"
@@ -631,9 +595,6 @@ msgstr "Make it a gift"
 
 msgid "Maximum"
 msgstr "Maximum"
-
-msgid "Measurements are in centimetres. Choose the size that matches the chest first."
-msgstr "Measurements are in centimetres. Choose the size that matches the chest first."
 
 msgid "Medium"
 msgstr "Medium"
@@ -1004,23 +965,14 @@ msgstr "Sign in to save this subscription to your account, or use the contact op
 msgid "Signature"
 msgstr "Signature"
 
-msgid "Signature bottle"
-msgstr "Signature bottle"
-
 msgid "Simple return policy"
 msgstr "Simple return policy"
-
-msgid "Size"
-msgstr "Size"
 
 msgid "Size guide"
 msgstr "Size guide"
 
 msgid "Skip to content"
 msgstr "Skip to content"
-
-msgid "Small"
-msgstr "Small"
 
 msgid "Snapchat"
 msgstr "Snapchat"
@@ -1109,9 +1061,6 @@ msgstr "Top notes"
 msgid "Total"
 msgstr "Total"
 
-msgid "Travel and trial"
-msgstr "Travel and trial"
-
 msgid "Travel size"
 msgstr "Travel size"
 
@@ -1126,9 +1075,6 @@ msgstr "Try another search or browse all products."
 
 msgid "Unavailable"
 msgstr "Unavailable"
-
-msgid "Use the chart that matches this product category."
-msgstr "Use the chart that matches this product category."
 
 msgid "Use this code before you finish your order."
 msgstr "Use this code before you finish your order."
@@ -1166,9 +1112,6 @@ msgstr "View product"
 msgid "Visit our boutiques"
 msgstr "Visit our boutiques"
 
-msgid "Warm"
-msgstr "Warm"
-
 msgid "Warm light for the first hour."
 msgstr "Warm light for the first hour."
 
@@ -1192,9 +1135,6 @@ msgstr "Welcome offer"
 
 msgid "What customers say"
 msgstr "What customers say"
-
-msgid "When will you wear it?"
-msgstr "When will you wear it?"
 
 msgid "Which family?"
 msgstr "Which family?"
@@ -1250,38 +1190,11 @@ msgstr "Your question has been sent"
 msgid "Your wishlist is empty"
 msgstr "Your wishlist is empty"
 
-msgid "day"
-msgstr "day"
-
 msgid "days"
 msgstr "days"
 
-msgid "deep"
-msgstr "deep"
-
-msgid "evening"
-msgstr "evening"
-
-msgid "floral"
-msgstr "floral"
-
-msgid "fresh"
-msgstr "fresh"
-
-msgid "ml"
-msgstr "ml"
-
-msgid "musk"
-msgstr "musk"
-
-msgid "oud"
-msgstr "oud"
-
 msgid "products"
 msgstr "products"
-
-msgid "warm"
-msgstr "warm"
 
 msgid "After"
 msgstr "After"
@@ -1324,3 +1237,70 @@ msgstr "Sort by"
 
 msgid "Store legal details"
 msgstr "Store legal details"
+
+
+msgid "200 to 400"
+msgstr "200 to 400"
+
+msgid "Above 400"
+msgstr "Above 400"
+
+msgid "American Express"
+msgstr "American Express"
+
+msgid "Answer four short questions and we will suggest products from the store."
+msgstr "Answer four short questions and we will suggest products from the store."
+
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+msgid "Bank transfer"
+msgstr "Bank transfer"
+
+msgid "How strong should it be?"
+msgstr "How strong should it be?"
+
+msgid "Light"
+msgstr "Light"
+
+msgid "Mastercard"
+msgstr "Mastercard"
+
+msgid "Men"
+msgstr "Men"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Strong"
+msgstr "Strong"
+
+msgid "Tabby"
+msgstr "Tabby"
+
+msgid "Tamara"
+msgstr "Tamara"
+
+msgid "Under 200"
+msgstr "Under 200"
+
+msgid "Unisex"
+msgstr "Unisex"
+
+msgid "Visa"
+msgstr "Visa"
+
+msgid "What is your budget?"
+msgstr "What is your budget?"
+
+msgid "Who is it for?"
+msgstr "Who is it for?"
+
+msgid "Women"
+msgstr "Women"
+
+msgid "mada"
+msgstr "mada"
+
+msgid "stc pay"
+msgstr "stc pay"

@@ -135,12 +135,10 @@
         {{ store.name }} © {{ _("All rights reserved") }}
       {% endif %}
     </div>
-    <div class="pay-row">
-      {% for payment_method in store.settings.checkout.payment_methods or [] %}
-        {% if payment_method.icons %}
-          <img src="{{ payment_method.icons[0] }}" alt="{{ payment_method.name | default(_('Payment method')) }}" width="40" height="24" loading="lazy">
-        {% endif %}
-      {% endfor %}
+    <div class="pay-row" aria-label="{{ _('Payment methods') }}">
+      {% if store.settings.checkout.payment_methods %}
+        {% include "components/payment-icons.jinja" %}
+      {% endif %}
     </div>
   </div>
 </footer>

@@ -1,6 +1,7 @@
 {% set logo_desktop = safeget(settings, "logo_desktop", none) %}
 {% set logo_mobile = safeget(settings, "logo_mobile", none) %}
 {% set logo_dark = safeget(settings, "logo_dark", none) %}
+{% set logo_dark_invert = safeget(settings, "logo_dark_invert", true) %}
 {% set logo_height = safeget(settings, "logo_height", 56) %}
 {% set logo_height_mobile = safeget(settings, "logo_height_mobile", 40) %}
 {% set hide_search = safeget(settings, "header_hide_search", false) %}
@@ -18,7 +19,7 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14M5 12h10M5 16h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
 
-    <a class="logo" href="{{ url_for('home') }}" aria-label="{{ store.name }}">
+    <a class="logo{% if logo_dark %} logo--has-dark{% elif logo_src and logo_dark_invert %} logo--invert-fallback{% endif %}" href="{{ url_for('home') }}" aria-label="{{ store.name }}">
       {% if logo_src or logo_dark %}
         <span class="logo-light">
           <picture>
@@ -31,6 +32,10 @@
         {% if logo_dark %}
           <span class="logo-dark">
             <img src="{{ image_url(logo_dark, w=440, q=90, f='auto') }}" alt="{{ store.name }}" width="180" height="{{ logo_height }}">
+          </span>
+        {% elif logo_src and logo_dark_invert %}
+          <span class="logo-dark logo-dark--invert">
+            <img src="{{ image_url(logo_desktop or logo_src, w=440, q=90, f='auto') }}" alt="{{ store.name }}" width="180" height="{{ logo_height }}">
           </span>
         {% endif %}
       {% else %}

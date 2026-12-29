@@ -47,9 +47,8 @@
 
 .logo picture { display: flex; align-items: center; }
 .logo img {
-  height: auto;
+  height: var(--logo-h, 56px);
   width: auto;
-  max-height: var(--logo-h, 56px);
   max-width: min(220px, 46vw);
   object-fit: contain;
 }
@@ -62,7 +61,7 @@
   .header-row > .header-search { display: none; }
   .logo { justify-content: center; }
   .logo img {
-    max-height: var(--logo-h-mobile, 40px);
+    height: var(--logo-h-mobile, 40px);
     max-width: min(148px, 38vw);
   }
   .icon-btn { width: 40px; height: 40px; }

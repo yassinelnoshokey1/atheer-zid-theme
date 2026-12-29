@@ -11,7 +11,6 @@
     {% if menu_items and menu_items | length > 0 %}
       {% for item in menu_items %}
         {% set children = (item.get('items') or item.get('children') or item.get('sub_categories') or []) if item is mapping else (item.items or item.children or item.sub_categories or []) %}
-        {% set has_children = children | length > 0 and menu_style != "simple" %}
         {% set item_label = item.label or item.name %}
         {% set item_href = item.url | localized_url if item.url and item.resource_type != 'url' else (item.url or '#') %}
         {% set item_path = (item_href or '').split('?')[0].split('#')[0] %}
@@ -20,12 +19,18 @@
           {% if item_href.endswith('/blog') %}{% set item_href = item_href[:-5] ~ '/blogs' %}{% endif %}
           {% if item_href.endswith('/blog/') %}{% set item_href = item_href[:-6] ~ '/blogs' %}{% endif %}
         {% endif %}
+        {% set mega_match = namespace(panel=none) %}
+        {% include "components/mega-builder-match.jinja" %}
+        {% set builder = mega_match.panel %}
+        {% set has_nested = children | length > 0 and menu_style != "simple" %}
+        {% set has_builder = builder and menu_style != "simple" and not has_nested %}
+        {% set has_children = has_nested or has_builder %}
         <li class="nav-item{% if has_children %} has-children{% endif %}">
           <a href="{{ item_href }}" {% if has_children %}aria-haspopup="true" aria-expanded="false" data-nav-toggle{% endif %}>
             {{ item_label }}
             {% if has_children %}<span class="nav-caret" aria-hidden="true"></span>{% endif %}
           </a>
-          {% if has_children %}
+          {% if has_nested %}
             <div class="{{ 'mega-panel' if menu_style == 'mega' else 'dropdown-panel' }}" data-nav-panel>
               {% if menu_style == "mega" %}
                 <div class="container mega-panel-inner" style="--mega-cols: {{ menu_columns }}">
@@ -52,8 +57,14 @@
                       </div>
                     {% endfor %}
                   </div>
-                  {% if mega_banners %}
+                  {% if mega_banners or (builder and builder.promo_image) %}
                     <div class="mega-banners">
+                      {% if builder and builder.promo_image %}
+                        <a class="mega-banner" href="{{ builder.promo_url or item_href }}">
+                          <img src="{{ image_url(builder.promo_image, w=520, q=82, f='auto') }}" alt="{{ builder.promo_title or item_label }}" width="220" height="280" loading="lazy">
+                          {% if builder.promo_title %}<span>{{ builder.promo_title }}</span>{% endif %}
+                        </a>
+                      {% endif %}
                       {% for banner in mega_banners %}
                         {% if not banner.menu_label or banner.menu_label == item_label %}
                           <a class="mega-banner" href="{{ banner.url or item_href }}">
@@ -84,6 +95,67 @@
                       {% endif %}
                     </li>
                   {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          {% elif has_builder %}
+            {% set builder_category = builder.category %}
+            {% set builder_category_id = builder_category.id if builder_category and builder_category.id is defined else builder_category %}
+            <div class="{{ 'mega-panel' if menu_style == 'mega' else 'dropdown-panel' }}" data-nav-panel data-mega-builder{% if builder_category_id and builder.use_subcategories != false %} data-mega-category="{{ builder_category_id }}"{% endif %}>
+              {% if menu_style == "mega" %}
+                <div class="container mega-panel-inner" style="--mega-cols: {{ menu_columns }}">
+                  <div class="mega-cols" data-mega-cols>
+                    {% if builder.column_one_title or builder.column_one_links %}
+                      <div class="mega-col">
+                        {% if builder.column_one_title %}<a class="mega-col-title" href="{{ item_href }}">{{ builder.column_one_title }}</a>{% endif %}
+                        <ul>{% set link_lines = builder.column_one_links %}{% include "components/mega-builder-links.jinja" %}</ul>
+                      </div>
+                    {% endif %}
+                    {% if builder.column_two_title or builder.column_two_links %}
+                      <div class="mega-col">
+                        {% if builder.column_two_title %}<a class="mega-col-title" href="{{ item_href }}">{{ builder.column_two_title }}</a>{% endif %}
+                        <ul>{% set link_lines = builder.column_two_links %}{% include "components/mega-builder-links.jinja" %}</ul>
+                      </div>
+                    {% endif %}
+                    {% if builder.column_three_title or builder.column_three_links %}
+                      <div class="mega-col">
+                        {% if builder.column_three_title %}<a class="mega-col-title" href="{{ item_href }}">{{ builder.column_three_title }}</a>{% endif %}
+                        <ul>{% set link_lines = builder.column_three_links %}{% include "components/mega-builder-links.jinja" %}</ul>
+                      </div>
+                    {% endif %}
+                    {% if builder.use_subcategories != false and builder_category and builder_category.sub_categories %}
+                      {% for child in builder_category.sub_categories %}
+                        <div class="mega-col">
+                          <a class="mega-col-title" href="{{ child.url or url_for('category_details', category_id=child.id, slug=child.slug) }}">{{ child.name or child.label }}</a>
+                        </div>
+                      {% endfor %}
+                    {% endif %}
+                  </div>
+                  {% if builder.promo_image or mega_banners %}
+                    <div class="mega-banners">
+                      {% if builder.promo_image %}
+                        <a class="mega-banner" href="{{ builder.promo_url or item_href }}">
+                          <img src="{{ image_url(builder.promo_image, w=520, q=82, f='auto') }}" alt="{{ builder.promo_title or item_label }}" width="220" height="280" loading="lazy">
+                          {% if builder.promo_title %}<span>{{ builder.promo_title }}</span>{% endif %}
+                        </a>
+                      {% endif %}
+                      {% for banner in mega_banners %}
+                        {% if not banner.menu_label or banner.menu_label == item_label %}
+                          <a class="mega-banner" href="{{ banner.url or item_href }}">
+                            {% if banner.image %}
+                              <img src="{{ image_url(banner.image, w=520, q=82, f='auto') }}" alt="{{ banner.title or item_label }}" width="220" height="280" loading="lazy">
+                            {% endif %}
+                            {% if banner.title %}<span>{{ banner.title }}</span>{% endif %}
+                          </a>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% else %}
+                <ul class="dropdown-list" data-mega-cols>
+                  {% set link_lines = (builder.column_one_links or "") ~ "\n" ~ (builder.column_two_links or "") ~ "\n" ~ (builder.column_three_links or "") %}
+                  {% include "components/mega-builder-links.jinja" %}
                 </ul>
               {% endif %}
             </div>

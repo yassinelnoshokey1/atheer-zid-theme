@@ -177,8 +177,8 @@ html[data-custom-colors="false"][data-style="minimal"] { --motion-distance: 8px;
 .chat-stack {
   position: fixed;
   inset-inline-start: 16px;
-  bottom: calc(var(--bottom-nav-h) + 16px);
-  z-index: 40;
+  bottom: calc(var(--bottom-nav-h) + 16px + var(--float-lift, 0px));
+  z-index: 62;
   display: grid;
   gap: 8px;
 }
@@ -300,5 +300,6 @@ html[data-custom-colors="false"][data-style="minimal"] { --motion-distance: 8px;
 }
 .fbt { display: grid; gap: 12px; }
 @media (min-width: 992px) {
-  .cookie-bar, .compare-bar, .chat-stack { bottom: 20px; }
+  .cookie-bar, .compare-bar { bottom: 20px; }
+  .chat-stack { bottom: calc(20px + var(--float-lift, 0px)); }
 }

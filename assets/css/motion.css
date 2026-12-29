@@ -174,8 +174,8 @@ html[data-motion="off"] [data-reveal] { opacity: 1; transform: none; transition:
 .back-top {
   position: fixed;
   inset-inline-end: 16px;
-  bottom: calc(var(--bottom-nav-h) + 16px);
-  z-index: 40;
+  bottom: calc(var(--bottom-nav-h) + 16px + var(--float-lift, 0px));
+  z-index: 62;
   width: 48px;
   height: 48px;
   border: 0;
@@ -197,7 +197,7 @@ html[data-motion="off"] [data-reveal] { opacity: 1; transform: none; transition:
 .whatsapp-float {
   position: fixed;
   inset-inline-start: 16px;
-  bottom: calc(var(--bottom-nav-h) + 16px);
+  bottom: calc(var(--bottom-nav-h) + 16px + var(--float-lift, 0px));
   z-index: 40;
   display: inline-flex;
   align-items: center;
@@ -227,7 +227,7 @@ html[data-motion="off"] [data-reveal] { opacity: 1; transform: none; transition:
 .sticky-atc.is-visible { display: flex; }
 
 @media (min-width: 992px) {
-  .back-top, .whatsapp-float { bottom: 20px; }
+  .back-top, .whatsapp-float { bottom: calc(20px + var(--float-lift, 0px)); }
   .product-card__actions { display: flex; }
 }
 @media (max-width: 991px) {

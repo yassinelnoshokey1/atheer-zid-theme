@@ -99,7 +99,7 @@
       <div class="stars" aria-label="{{ product.rating.average }} / 5">★★★★★ <span class="product-brand">({{ product.rating.total_count or 0 }})</span></div>
     {% endif %}
     {% if safeget(settings, "product_card_show_countdown", true) and product.formatted_sale_price and safeget(settings, "commerce_sale_ends_at", "") %}
-      <p class="product-chip" data-sale-countdown data-ends="{{ settings.commerce_sale_ends_at }}" data-label="{{ _('Offer ends in') }}">{{ _("Offer ends in") }}</p>
+      <p class="product-chip" data-sale-countdown data-ends="{{ settings.commerce_sale_ends_at }}" data-label="{{ _('Offer ends in') }}" data-unit-day="{{ _('Days') }}" data-unit-hour="{{ _('Hours') }}" data-unit-minute="{{ _('Minutes') }}" data-unit-second="{{ _('Seconds') }}">{{ _("Offer ends in") }}</p>
     {% endif %}
     {% if safeget(settings, "product_card_show_compare", true) and safeget(settings, "commerce_compare", true) %}
       <button class="btn btn-ghost compare-toggle" type="button" data-compare-add="{{ product.id }}" data-compare-name="{{ product.name }}" data-compare-price="{{ product.formatted_sale_price or product.formatted_price }}" data-compare-url="{{ product_url }}">{{ _("Add to compare") }}</button>

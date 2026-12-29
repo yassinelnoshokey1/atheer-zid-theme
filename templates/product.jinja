@@ -93,7 +93,9 @@
                 </div>
               </div>
             {% endfor %}
-            {% if safeget(settings, "commerce_size_guide", true) %}
+            {% set size_guide_state = namespace(show=false, chart=none) %}
+            {% include "components/size-guide-match.jinja" %}
+            {% if size_guide_state.show %}
               <p><button class="btn btn-ghost" type="button" data-open-layer="size-guide-modal" aria-controls="size-guide-modal">{{ _("Size guide") }}</button></p>
             {% endif %}
           {% endif %}
@@ -170,13 +172,7 @@
         {% if safeget(settings, "commerce_payment_icons", true) %}
           <div class="pay-row" aria-label="{{ _('Payment methods') }}">
             {% set methods = safeget(store, "settings.checkout.payment_methods", []) %}
-            {% if methods %}
-              {% for method in methods %}
-                <span class="payment-chip">{{ method.name or method.title or method }}</span>
-              {% endfor %}
-            {% else %}
-              <span class="payment-chip">{{ _("Secure checkout") }}</span>
-            {% endif %}
+            {% include "components/payment-icons.jinja" %}
           </div>
         {% endif %}
       </div>
@@ -208,7 +204,9 @@
         {% else %}
           <p>{{ _("Product details appear here when the store adds them.") }}</p>
         {% endif %}
-        {% if safeget(settings, "commerce_size_guide", true) %}
+        {% set size_guide_state = namespace(show=false, chart=none) %}
+        {% include "components/size-guide-match.jinja" %}
+        {% if size_guide_state.show %}
           <div id="size-guide">
             <h2>{{ _("Size guide") }}</h2>
             {% include "components/size-guide-body.jinja" %}

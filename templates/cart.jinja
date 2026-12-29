@@ -16,12 +16,9 @@
         <div>
           {% for item in cart.products %}
             <article class="cart-item" data-cart-item="{{ item.id }}">
-              {% set item_img = none %}
-              {% if item.images and item.images | length > 0 %}
-                {% set item_img = item.images[0].thumbs or item.images[0].origin or item.images[0] %}
-              {% elif item.image %}
-                {% set item_img = item.image %}
-              {% endif %}
+              {% set cart_image_state = namespace(src="") %}
+              {% include "components/cart-item-image.jinja" %}
+              {% set item_img = cart_image_state.src %}
               {% if item_img %}
                 <img src="{{ item_img }}" alt="{{ item.name }}" width="88" height="88">
               {% else %}

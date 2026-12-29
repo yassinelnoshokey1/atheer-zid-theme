@@ -9,7 +9,7 @@
 {% include "components/product-badges.jinja" %}
 
 {% if safeget(settings, "commerce_sale_countdown", true) and (selected.formatted_sale_price or product.formatted_sale_price) and safeget(settings, "commerce_sale_ends_at", "") %}
-  <p class="product-chip" data-sale-countdown data-ends="{{ settings.commerce_sale_ends_at }}" data-label="{{ _('Offer ends in') }}">{{ _("Offer ends in") }}</p>
+  <p class="product-chip" data-sale-countdown data-ends="{{ settings.commerce_sale_ends_at }}" data-label="{{ _('Offer ends in') }}" data-unit-day="{{ _('Days') }}" data-unit-hour="{{ _('Hours') }}" data-unit-minute="{{ _('Minutes') }}" data-unit-second="{{ _('Seconds') }}">{{ _("Offer ends in") }}</p>
 {% endif %}
 
 {% if low_enabled and qty is number and qty > 0 and qty <= low_limit %}

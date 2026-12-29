@@ -1,44 +1,67 @@
 {% if not safeget(settings, "hide", false) %}
 {% set questions = safeget(settings, "questions", []) %}
+{% set questions_repeat = namespace(yes=false) %}
+{% if questions and questions | length > 1 %}
+  {% set questions_repeat.yes = true %}
+  {% for question in questions[1:] %}
+    {% if question.choice_one != questions[0].choice_one or question.choice_two != questions[0].choice_two or question.choice_three != questions[0].choice_three %}
+      {% set questions_repeat.yes = false %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% if questions_repeat.yes %}
+  {% set questions = [] %}
+{% endif %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 48) }}px {{ safeget(settings, 'padding_bottom', 48) }}px;">
-  <div class="container scent-finder">
+  <div class="container scent-finder" data-scent-finder-root>
     {% include "components/section-divider.jinja" %}
     <div class="section-head">
       <h2>{{ safeget(settings, "title", _("Find your scent")) }}</h2>
-      <p>{{ safeget(settings, "text", _("Answer three quiet questions and we will suggest fragrances from the house.")) }}</p>
+      <p>{{ safeget(settings, "text", _("Answer four short questions and we will suggest products from the store.")) }}</p>
     </div>
     <form data-scent-finder data-loading-label="{{ _('Looking through the catalog') }}" data-empty-label="{{ _('No matching products') }}">
       {% if questions %}
         {% for question in questions %}
-          <fieldset>
+          {% set inferred = ["category", "family", "intensity", "budget"] %}
+          {% set filter_name = question.filter or inferred[loop.index0] or "family" %}
+          <fieldset data-filter="{{ filter_name }}">
             <legend>{{ question.prompt }}</legend>
-            {% if question.choice_one %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_one }}" checked> <span>{{ question.choice_one }}</span></label>{% endif %}
-            {% if question.choice_two %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_two }}"> <span>{{ question.choice_two }}</span></label>{% endif %}
-            {% if question.choice_three %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_three }}"> <span>{{ question.choice_three }}</span></label>{% endif %}
+            {% if question.choice_one %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_one }}" data-price-min="{{ question.price_min or '' }}" data-price-max="{{ question.price_max or '' }}" checked> <span>{{ question.choice_one }}</span></label>{% endif %}
+            {% if question.choice_two %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_two }}" data-price-min="{{ question.price_min_two or question.price_min or '' }}" data-price-max="{{ question.price_max_two or question.price_max or '' }}"> <span>{{ question.choice_two }}</span></label>{% endif %}
+            {% if question.choice_three %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_three }}" data-price-min="{{ question.price_min_three or '' }}" data-price-max="{{ question.price_max_three or '' }}"> <span>{{ question.choice_three }}</span></label>{% endif %}
+            {% if question.choice_four %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_four }}"> <span>{{ question.choice_four }}</span></label>{% endif %}
           </fieldset>
         {% endfor %}
       {% else %}
-        <fieldset>
-          <legend>{{ _("How should it feel?") }}</legend>
-          <label class="choice"><input type="radio" name="mood" value="{{ _('fresh') }}" checked> <span>{{ _("Fresh") }}</span></label>
-          <label class="choice"><input type="radio" name="mood" value="{{ _('warm') }}"> <span>{{ _("Warm") }}</span></label>
-          <label class="choice"><input type="radio" name="mood" value="{{ _('deep') }}"> <span>{{ _("Deep") }}</span></label>
+        <fieldset data-filter="category">
+          <legend>{{ _("Who is it for?") }}</legend>
+          <label class="choice"><input type="radio" name="category" value="{{ _('Women') }}" checked> <span>{{ _("Women") }}</span></label>
+          <label class="choice"><input type="radio" name="category" value="{{ _('Men') }}"> <span>{{ _("Men") }}</span></label>
+          <label class="choice"><input type="radio" name="category" value="{{ _('Unisex') }}"> <span>{{ _("Unisex") }}</span></label>
         </fieldset>
-        <fieldset>
+        <fieldset data-filter="family">
           <legend>{{ _("Which family?") }}</legend>
-          <label class="choice"><input type="radio" name="family" value="{{ _('oud') }}" checked> <span>{{ _("Oud") }}</span></label>
-          <label class="choice"><input type="radio" name="family" value="{{ _('floral') }}"> <span>{{ _("Floral") }}</span></label>
-          <label class="choice"><input type="radio" name="family" value="{{ _('musk') }}"> <span>{{ _("Musk") }}</span></label>
+          <label class="choice"><input type="radio" name="family" value="{{ _('Oud') }}" checked> <span>{{ _("Oud") }}</span></label>
+          <label class="choice"><input type="radio" name="family" value="{{ _('Floral') }}"> <span>{{ _("Floral") }}</span></label>
+          <label class="choice"><input type="radio" name="family" value="{{ _('Musk') }}"> <span>{{ _("Musk") }}</span></label>
+          <label class="choice"><input type="radio" name="family" value="{{ _('Amber') }}"> <span>{{ _("Amber") }}</span></label>
         </fieldset>
-        <fieldset>
-          <legend>{{ _("When will you wear it?") }}</legend>
-          <label class="choice"><input type="radio" name="time" value="{{ _('day') }}" checked> <span>{{ _("Day") }}</span></label>
-          <label class="choice"><input type="radio" name="time" value="{{ _('evening') }}"> <span>{{ _("Evening") }}</span></label>
+        <fieldset data-filter="intensity">
+          <legend>{{ _("How strong should it be?") }}</legend>
+          <label class="choice"><input type="radio" name="intensity" value="{{ _('Light') }}" checked> <span>{{ _("Light") }}</span></label>
+          <label class="choice"><input type="radio" name="intensity" value="{{ _('Medium') }}"> <span>{{ _("Medium") }}</span></label>
+          <label class="choice"><input type="radio" name="intensity" value="{{ _('Strong') }}"> <span>{{ _("Strong") }}</span></label>
+        </fieldset>
+        <fieldset data-filter="budget">
+          <legend>{{ _("What is your budget?") }}</legend>
+          <label class="choice"><input type="radio" name="budget" value="under" data-price-max="200" checked> <span>{{ _("Under 200") }}</span></label>
+          <label class="choice"><input type="radio" name="budget" value="mid" data-price-min="200" data-price-max="400"> <span>{{ _("200 to 400") }}</span></label>
+          <label class="choice"><input type="radio" name="budget" value="above" data-price-min="400"> <span>{{ _("Above 400") }}</span></label>
         </fieldset>
       {% endif %}
       <button class="btn btn-primary" type="submit">{{ _("Suggest products") }}</button>
+      <div class="scent-finder__result" data-scent-result hidden></div>
     </form>
-    <div class="scent-finder__result" data-scent-result hidden></div>
   </div>
 </section>
 {% endif %}

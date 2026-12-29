@@ -1,0 +1,10 @@
+{# Render custom mega-menu links. Input: link_lines #}
+{% for line in (link_lines or "").split("\n") %}
+  {% set clean = line.strip() %}
+  {% if clean %}
+    {% set parts = clean.split("|") %}
+    {% set link_label = parts[0].strip() %}
+    {% set link_href = parts[1].strip() if parts | length > 1 else item_href %}
+    <li><a href="{{ link_href }}">{{ link_label }}</a></li>
+  {% endif %}
+{% endfor %}

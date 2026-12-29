@@ -201,13 +201,24 @@ export function initCommerce() {
         node.hidden = true;
         return;
       }
-      const hours = Math.floor(left / 36e5);
+      const days = Math.floor(left / 864e5);
+      const hours = Math.floor((left % 864e5) / 36e5);
       const mins = Math.floor((left % 36e5) / 6e4);
+      const seconds = Math.floor((left % 6e4) / 1000);
       const label = node.getAttribute("data-label") || "";
-      node.textContent = `${label} ${hours}h ${mins}m`.trim();
+      const dayUnit = node.getAttribute("data-unit-day") || "";
+      const hourUnit = node.getAttribute("data-unit-hour") || "";
+      const minuteUnit = node.getAttribute("data-unit-minute") || "";
+      const secondUnit = node.getAttribute("data-unit-second") || "";
+      const parts = [];
+      if (days) parts.push(`${days} ${dayUnit}`.trim());
+      parts.push(`${hours} ${hourUnit}`.trim());
+      parts.push(`${mins} ${minuteUnit}`.trim());
+      if (!days) parts.push(`${seconds} ${secondUnit}`.trim());
+      node.textContent = `${label} ${parts.join(" ")}`.trim();
     };
     tick();
-    window.setInterval(tick, 30000);
+    window.setInterval(tick, 1000);
   });
 
   const announce = document.querySelector("[data-announcement-bar]");

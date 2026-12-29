@@ -1,0 +1,14 @@
+{# Find a Theme Editor mega panel for a top-level menu item.
+   Input: item_label, item_href
+   Output: mega_match.panel #}
+{% set mega_match.panel = none %}
+{% set panels = safeget(settings, "menu_mega_panels", []) %}
+{% for panel in panels %}
+  {% set cat = panel.category %}
+  {% set cat_id = cat.id if cat and cat.id is defined else cat %}
+  {% if panel.menu_label and item_label and panel.menu_label == item_label %}
+    {% set mega_match.panel = panel %}
+  {% elif cat_id and item_href and ("/categories/" ~ cat_id) in (item_href | string) %}
+    {% set mega_match.panel = panel %}
+  {% endif %}
+{% endfor %}

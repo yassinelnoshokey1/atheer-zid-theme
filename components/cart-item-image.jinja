@@ -1,0 +1,24 @@
+{# Resolve a cart line image from live Zid cart shapes. Input: item. Output: cart_image_state.src #}
+{% set cart_image_state.src = "" %}
+{% set candidates = [] %}
+{% if item.images and item.images | length > 0 %}
+  {% set candidates = candidates + [item.images[0]] %}
+{% endif %}
+{% if item.image %}{% set candidates = candidates + [item.image] %}{% endif %}
+{% if item.main_image %}{% set candidates = candidates + [item.main_image] %}{% endif %}
+{% if item.thumbnail %}{% set candidates = candidates + [item.thumbnail] %}{% endif %}
+{% for candidate in candidates %}
+  {% if not cart_image_state.src %}
+    {% if candidate is string %}
+      {% set cart_image_state.src = candidate %}
+    {% elif candidate.image is defined and candidate.image %}
+      {% if candidate.image is string %}
+        {% set cart_image_state.src = candidate.image %}
+      {% else %}
+        {% set cart_image_state.src = candidate.image.thumbnail or candidate.image.small or candidate.image.medium or candidate.image.large or candidate.image.full_size or "" %}
+      {% endif %}
+    {% else %}
+      {% set cart_image_state.src = candidate.thumbnail or candidate.thumbs or candidate.small or candidate.medium or candidate.origin or candidate.full_size or candidate.large or "" %}
+    {% endif %}
+  {% endif %}
+{% endfor %}

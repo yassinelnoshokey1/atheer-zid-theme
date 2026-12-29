@@ -1,0 +1,57 @@
+{% set methods = safeget(store, "settings.checkout.payment_methods", []) %}
+{% if methods %}
+  {% for method in methods %}
+    {% set raw_name = method.name or method.title or method.code or method %}
+    {% set code = (raw_name | string | lower | replace(" ", "_") | replace("-", "_")) %}
+    {% set label = raw_name %}
+    {% if "apple" in code %}
+      {% set label = _("Apple Pay") %}
+    {% elif code in ["visa"] or "visa" in code %}
+      {% set label = _("Visa") %}
+    {% elif "master" in code %}
+      {% set label = _("Mastercard") %}
+    {% elif "mada" in code or code == "مدى" %}
+      {% set label = _("mada") %}
+    {% elif "amex" in code or "american" in code %}
+      {% set label = _("American Express") %}
+    {% elif "stc" in code %}
+      {% set label = _("stc pay") %}
+    {% elif "tabby" in code %}
+      {% set label = _("Tabby") %}
+    {% elif "tamara" in code %}
+      {% set label = _("Tamara") %}
+    {% elif "paypal" in code %}
+      {% set label = _("PayPal") %}
+    {% elif "cod" in code or "cash" in code or "استلام" in (raw_name | string) %}
+      {% set label = method.name or method.title or _("Cash on delivery") %}
+    {% elif "bank" in code or "transfer" in code or "تحويل" in (raw_name | string) %}
+      {% set label = method.name or method.title or _("Bank transfer") %}
+    {% endif %}
+    <span class="payment-chip payment-icon" title="{{ label }}">
+      {% if method.icons %}
+        <img src="{{ method.icons[0] }}" alt="{{ label }}" width="40" height="24" loading="lazy">
+      {% elif "apple" in code %}
+        <svg viewBox="0 0 56 24" width="48" height="20" aria-hidden="true"><path fill="currentColor" d="M12.2 6.2c.6-.8 1-1.8.9-2.9-1 .1-2.1.7-2.7 1.5-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.4zm.9 1.5c-1.5-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.3c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-3.6 0-2.3 1.9-3.3 2-3.4-1.1-1.6-2.8-1.8-3.5-1.9z"></path><text x="36" y="16" text-anchor="middle" font-size="9" font-family="Arial, sans-serif" fill="currentColor">Pay</text></svg>
+      {% elif "visa" in code %}
+        <svg viewBox="0 0 48 24" width="40" height="20" aria-hidden="true"><text x="24" y="16" text-anchor="middle" font-size="11" font-weight="700" font-family="Arial, sans-serif" fill="currentColor">VISA</text></svg>
+      {% elif "master" in code %}
+        <svg viewBox="0 0 48 24" width="40" height="20" aria-hidden="true"><circle cx="19" cy="12" r="7" fill="#EB001B"></circle><circle cx="29" cy="12" r="7" fill="#F79E1B"></circle></svg>
+      {% elif "mada" in code %}
+        <svg viewBox="0 0 48 24" width="40" height="20" aria-hidden="true"><text x="24" y="16" text-anchor="middle" font-size="10" font-weight="700" font-family="Arial, sans-serif" fill="currentColor">mada</text></svg>
+      {% elif "amex" in code or "american" in code %}
+        <svg viewBox="0 0 48 24" width="40" height="20" aria-hidden="true"><text x="24" y="16" text-anchor="middle" font-size="9" font-weight="700" font-family="Arial, sans-serif" fill="currentColor">AMEX</text></svg>
+      {% elif "stc" in code %}
+        <svg viewBox="0 0 48 24" width="40" height="20" aria-hidden="true"><text x="24" y="16" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial, sans-serif" fill="currentColor">stc pay</text></svg>
+      {% elif "tabby" in code %}
+        <svg viewBox="0 0 48 24" width="40" height="20" aria-hidden="true"><text x="24" y="16" text-anchor="middle" font-size="10" font-weight="700" font-family="Arial, sans-serif" fill="currentColor">tabby</text></svg>
+      {% elif "tamara" in code %}
+        <svg viewBox="0 0 48 24" width="40" height="20" aria-hidden="true"><text x="24" y="16" text-anchor="middle" font-size="9" font-weight="700" font-family="Arial, sans-serif" fill="currentColor">tamara</text></svg>
+      {% else %}
+        <span class="payment-icon__label">{{ label }}</span>
+      {% endif %}
+      <span class="visually-hidden">{{ label }}</span>
+    </span>
+  {% endfor %}
+{% else %}
+  <span class="payment-chip">{{ _("Secure checkout") }}</span>
+{% endif %}

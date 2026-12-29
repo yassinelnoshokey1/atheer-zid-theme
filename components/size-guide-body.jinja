@@ -1,19 +1,9 @@
-{% set mode = safeget(settings, "commerce_size_guide_mode", "demo") %}
-{% set charts = safeget(settings, "commerce_size_charts", []) %}
-{% set matched = namespace(chart=none) %}
-{% if mode == "category" and product is defined and product.categories %}
-  {% for chart in charts %}
-    {% for category in product.categories %}
-      {% if chart.category and category.name and chart.category in category.name %}
-        {% set matched.chart = chart %}
-      {% endif %}
-    {% endfor %}
-  {% endfor %}
-{% endif %}
-{% if matched.chart and matched.chart.rows %}
+{% set size_guide_state = namespace(show=false, chart=none) %}
+{% include "components/size-guide-match.jinja" %}
+{% if size_guide_state.chart and size_guide_state.chart.rows %}
   <table class="size-guide-table">
     <tbody>
-      {% for line in matched.chart.rows.split('\n') %}
+      {% for line in size_guide_state.chart.rows.split('\n') %}
         {% if line.strip() %}
           <tr>
             {% for cell in line.split('|') %}
@@ -22,37 +12,6 @@
           </tr>
         {% endif %}
       {% endfor %}
-    </tbody>
-  </table>
-{% elif mode == "generic" %}
-  <table class="size-guide-table">
-    <thead><tr><th>{{ _("Size") }}</th><th>{{ _("Guide") }}</th></tr></thead>
-    <tbody>
-      <tr><td>S</td><td>{{ _("Small") }}</td></tr>
-      <tr><td>M</td><td>{{ _("Medium") }}</td></tr>
-      <tr><td>L</td><td>{{ _("Large") }}</td></tr>
-      <tr><td>XL</td><td>{{ _("Extra large") }}</td></tr>
-    </tbody>
-  </table>
-  <p class="note-empty">{{ _("Use the chart that matches this product category.") }}</p>
-{% else %}
-  <table class="size-guide-table">
-    <thead><tr><th>{{ _("Size") }}</th><th>{{ _("Chest") }}</th><th>{{ _("Length") }}</th></tr></thead>
-    <tbody>
-      <tr><td>S</td><td>96–100</td><td>140</td></tr>
-      <tr><td>M</td><td>100–106</td><td>144</td></tr>
-      <tr><td>L</td><td>106–112</td><td>148</td></tr>
-      <tr><td>XL</td><td>112–118</td><td>152</td></tr>
-      <tr><td>XXL</td><td>118–124</td><td>156</td></tr>
-    </tbody>
-  </table>
-  <p class="note-empty">{{ _("Measurements are in centimetres. Choose the size that matches the chest first.") }}</p>
-  <table class="size-guide-table">
-    <thead><tr><th>{{ _("Bottle") }}</th><th>{{ _("Best for") }}</th></tr></thead>
-    <tbody>
-      <tr><td>30 {{ _("ml") }}</td><td>{{ _("Travel and trial") }}</td></tr>
-      <tr><td>50 {{ _("ml") }}</td><td>{{ _("Everyday wear") }}</td></tr>
-      <tr><td>100 {{ _("ml") }}</td><td>{{ _("Signature bottle") }}</td></tr>
     </tbody>
   </table>
 {% endif %}

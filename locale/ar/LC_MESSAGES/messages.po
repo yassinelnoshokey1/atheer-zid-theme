@@ -1,7 +1,7 @@
 # Arabic translations for Atheer Zid Vitrin theme
 msgid ""
 msgstr ""
-"Project-Id-Version: 1.0.7\n"
+"Project-Id-Version: 1.0.8\n"
 "PO-Revision-Date: 2026-12-29 00:00+0000\n"
 "Last-Translator: Atheer\n"
 "Language: ar\n"
@@ -113,9 +113,6 @@ msgstr "عنبر الصباح"
 msgid "Announcements"
 msgstr "الإعلانات"
 
-msgid "Answer three quiet questions and we will suggest fragrances from the house."
-msgstr "أجب عن ثلاثة أسئلة هادئة وسنقترح عطوراً من الدار."
-
 msgid "Apply"
 msgstr "تطبيق"
 
@@ -173,17 +170,11 @@ msgstr "طقم هدية جميل وسأطلب مرة أخرى."
 msgid "Before you leave"
 msgstr "قبل أن تغادر"
 
-msgid "Best for"
-msgstr "الأنسب لـ"
-
 msgid "Best sellers"
 msgstr "الأكثر مبيعاً"
 
 msgid "Blog"
 msgstr "المدونة"
-
-msgid "Bottle"
-msgstr "القارورة"
 
 msgid "Bottles on a quiet ground"
 msgstr "قوارير على أرض هادئة"
@@ -235,9 +226,6 @@ msgstr "راسلنا على واتساب"
 
 msgid "Checkout"
 msgstr "إتمام الطلب"
-
-msgid "Chest"
-msgstr "الصدر"
 
 msgid "Choose options"
 msgstr "اختر الخيارات"
@@ -311,9 +299,6 @@ msgstr "مفصلة للحضور"
 msgid "Daily rituals"
 msgstr "طقوس يومية"
 
-msgid "Day"
-msgstr "نهار"
-
 msgid "Day cloth"
 msgstr "قماش النهار"
 
@@ -325,9 +310,6 @@ msgstr "أيام"
 
 msgid "Decrease quantity"
 msgstr "إنقاص الكمية"
-
-msgid "Deep"
-msgstr "عميق"
 
 msgid "Deep notes for after dark."
 msgstr "نوتات عميقة لما بعد الغروب."
@@ -391,12 +373,6 @@ msgstr "كل زجاجة تُحفظ بعناية ليصلك العطر الأصل
 
 msgid "Everyday"
 msgstr "يومي"
-
-msgid "Everyday wear"
-msgstr "الاستخدام اليومي"
-
-msgid "Extra large"
-msgstr "كبير جداً"
 
 msgid "FAQ"
 msgstr "الأسئلة الشائعة"
@@ -509,9 +485,6 @@ msgstr "عرض شبكي"
 msgid "Guaranteed authentic"
 msgstr "أصالة مضمونة"
 
-msgid "Guide"
-msgstr "الدليل"
-
 msgid "Heart notes"
 msgstr "القلب"
 
@@ -541,9 +514,6 @@ msgstr "اختيار الدار"
 
 msgid "How long does delivery take?"
 msgstr "كم مدة التوصيل؟"
-
-msgid "How should it feel?"
-msgstr "كيف تريده أن يكون؟"
 
 msgid "How to choose a signature scent"
 msgstr "كيف تختار عطرك الخاص"
@@ -581,17 +551,11 @@ msgstr "أبعدهما عن الحرارة المباشرة."
 msgid "Lama"
 msgstr "لمى"
 
-msgid "Large"
-msgstr "كبير"
-
 msgid "Latest products"
 msgstr "أحدث المنتجات"
 
 msgid "Learn more"
 msgstr "اعرف المزيد"
-
-msgid "Length"
-msgstr "الطول"
 
 msgid "Licenses"
 msgstr "التراخيص"
@@ -631,9 +595,6 @@ msgstr "اجعلها هدية"
 
 msgid "Maximum"
 msgstr "الحد الأعلى"
-
-msgid "Measurements are in centimetres. Choose the size that matches the chest first."
-msgstr "القياسات بالسنتيمتر. اختر المقاس المطابق للصدر أولاً."
 
 msgid "Medium"
 msgstr "متوسط"
@@ -1004,23 +965,14 @@ msgstr "سجّل الدخول لحفظ الاشتراك في حسابك، أو �
 msgid "Signature"
 msgstr "التوقيع"
 
-msgid "Signature bottle"
-msgstr "الزجاجة الأساسية"
-
 msgid "Simple return policy"
 msgstr "سياسة إرجاع واضحة"
-
-msgid "Size"
-msgstr "الحجم"
 
 msgid "Size guide"
 msgstr "دليل المقاسات"
 
 msgid "Skip to content"
 msgstr "تخطي إلى المحتوى"
-
-msgid "Small"
-msgstr "صغير"
 
 msgid "Snapchat"
 msgstr "سناب شات"
@@ -1109,9 +1061,6 @@ msgstr "المقدمة"
 msgid "Total"
 msgstr "الإجمالي"
 
-msgid "Travel and trial"
-msgstr "السفر والتجربة"
-
 msgid "Travel size"
 msgstr "حجم السفر"
 
@@ -1126,9 +1075,6 @@ msgstr "جرّب بحثاً آخر أو تصفح كل المنتجات."
 
 msgid "Unavailable"
 msgstr "غير متاح"
-
-msgid "Use the chart that matches this product category."
-msgstr "استخدم الجدول المطابق لتصنيف هذا المنتج."
 
 msgid "Use this code before you finish your order."
 msgstr "استخدم هذا الكود قبل إكمال طلبك."
@@ -1166,9 +1112,6 @@ msgstr "عرض المنتج"
 msgid "Visit our boutiques"
 msgstr "زوروا بوتيكاتنا"
 
-msgid "Warm"
-msgstr "دافئ"
-
 msgid "Warm light for the first hour."
 msgstr "دفء خفيف لأول الساعة."
 
@@ -1192,9 +1135,6 @@ msgstr "عرض ترحيبي"
 
 msgid "What customers say"
 msgstr "ماذا يقول عملاؤنا"
-
-msgid "When will you wear it?"
-msgstr "متى سترتديه؟"
 
 msgid "Which family?"
 msgstr "أي عائلة؟"
@@ -1250,38 +1190,11 @@ msgstr "تم إرسال سؤالك"
 msgid "Your wishlist is empty"
 msgstr "قائمة المفضلة فارغة"
 
-msgid "day"
-msgstr "نهار"
-
 msgid "days"
 msgstr "أيام"
 
-msgid "deep"
-msgstr "عميق"
-
-msgid "evening"
-msgstr "مساء"
-
-msgid "floral"
-msgstr "زهري"
-
-msgid "fresh"
-msgstr "منعش"
-
-msgid "ml"
-msgstr "مل"
-
-msgid "musk"
-msgstr "مسك"
-
-msgid "oud"
-msgstr "عود"
-
 msgid "products"
 msgstr "منتجات"
-
-msgid "warm"
-msgstr "دافئ"
 
 msgid "After"
 msgstr "بعد"
@@ -1324,3 +1237,70 @@ msgstr "ترتيب حسب"
 
 msgid "Store legal details"
 msgstr "البيانات النظامية للمتجر"
+
+
+msgid "200 to 400"
+msgstr "من 200 إلى 400"
+
+msgid "Above 400"
+msgstr "أكثر من 400"
+
+msgid "American Express"
+msgstr "أمريكان إكسبريس"
+
+msgid "Answer four short questions and we will suggest products from the store."
+msgstr "أجب عن أربعة أسئلة قصيرة وسنقترح منتجات من المتجر."
+
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+msgid "Bank transfer"
+msgstr "تحويل بنكي"
+
+msgid "How strong should it be?"
+msgstr "ما قوة العطر التي تفضلها؟"
+
+msgid "Light"
+msgstr "خفيف"
+
+msgid "Mastercard"
+msgstr "ماستركارد"
+
+msgid "Men"
+msgstr "رجالي"
+
+msgid "PayPal"
+msgstr "باي بال"
+
+msgid "Strong"
+msgstr "قوي"
+
+msgid "Tabby"
+msgstr "تابي"
+
+msgid "Tamara"
+msgstr "تمارا"
+
+msgid "Under 200"
+msgstr "أقل من 200"
+
+msgid "Unisex"
+msgstr "للجنسين"
+
+msgid "Visa"
+msgstr "فيزا"
+
+msgid "What is your budget?"
+msgstr "ما ميزانيتك؟"
+
+msgid "Who is it for?"
+msgstr "لمن هذا المنتج؟"
+
+msgid "Women"
+msgstr "نسائي"
+
+msgid "mada"
+msgstr "مدى"
+
+msgid "stc pay"
+msgstr "STC Pay"
