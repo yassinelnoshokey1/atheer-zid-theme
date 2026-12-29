@@ -25,6 +25,23 @@
       "default": "شاهده مباشرة"
     },
     {
+      "id": "overlay_opacity",
+      "type": "range",
+      "label": {
+        "ar": "شفافية طبقة التعليق",
+        "en": "Caption overlay opacity"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 72,
+      "info": {
+        "ar": "طبقة داكنة خلف عنوان المقطع حتى يبقى واضحاً على الصور الفاتحة.",
+        "en": "Dark layer behind the reel caption so it stays readable on light covers."
+      }
+    },
+    {
       "id": "items",
       "type": "list",
       "label": {
@@ -47,6 +64,14 @@
           "label": {
             "ar": "صورة الغلاف",
             "en": "Cover image"
+          }
+        },
+        {
+          "id": "image_mobile",
+          "type": "image",
+          "label": {
+            "ar": "صورة الغلاف للجوال",
+            "en": "Mobile cover image"
           }
         },
         {

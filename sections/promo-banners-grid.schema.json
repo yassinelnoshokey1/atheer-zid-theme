@@ -1,0 +1,24 @@
+{
+  "template": "sections/promo-banners-grid.jinja",
+  "name": { "ar": "شبكة البانرات", "en": "Promo banners grid" },
+  "icon": "image-line",
+  "settings": [
+    { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء القسم", "en": "Hide section" }, "default": false },
+    { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" }, "default": "عروض مختارة" },
+    {
+      "id": "banners",
+      "type": "list",
+      "label": { "ar": "البانرات", "en": "Banners" },
+      "max_items": 3,
+      "settings": [
+        { "id": "image", "type": "image", "label": { "ar": "صورة سطح المكتب", "en": "Desktop image" } },
+        { "id": "image_mobile", "type": "image", "label": { "ar": "صورة الجوال", "en": "Mobile image" } },
+        { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" } },
+        { "id": "subtitle", "type": "text", "label": { "ar": "العنوان الفرعي", "en": "Subtitle" } },
+        { "id": "url", "type": "url", "label": { "ar": "الرابط", "en": "Link" } }
+      ]
+    },
+    { "id": "padding_top", "type": "range", "label": { "ar": "المسافة العلوية", "en": "Top spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 },
+    { "id": "padding_bottom", "type": "range", "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 }
+  ]
+}

@@ -51,6 +51,24 @@
       "default": "عرض الكل"
     },
     {
+      "id": "show_rating",
+      "type": "checkbox",
+      "label": { "ar": "عرض التقييم", "en": "Show rating" },
+      "default": true
+    },
+    {
+      "id": "show_sale_badge",
+      "type": "checkbox",
+      "label": { "ar": "عرض شارة التخفيض", "en": "Show sale badge" },
+      "default": true
+    },
+    {
+      "id": "show_quick_add",
+      "type": "checkbox",
+      "label": { "ar": "عرض الإضافة السريعة للسلة", "en": "Show quick add to cart" },
+      "default": true
+    },
+    {
       "id": "padding_top",
       "type": "range",
       "label": {

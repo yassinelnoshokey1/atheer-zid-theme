@@ -6,8 +6,13 @@
       {% if items and items | length > 0 %}
         {% for item in items %}
           <a class="editorial-card" href="{{ item.url or url_for('list_products') }}">
-            {% if item.image %}
-              <img src="{{ image_url(item.image, w=800, q=80, f='auto') }}" alt="{{ item.title }}" width="640" height="360" loading="lazy">
+            {% if item.image or item.image_mobile %}
+              <picture>
+                {% if item.image_mobile %}
+                  <source media="(max-width: 767px)" srcset="{{ image_url(item.image_mobile, w=800, q=80, f='auto') }}">
+                {% endif %}
+                <img src="{{ image_url(item.image or item.image_mobile, w=800, q=80, f='auto') }}" alt="{{ item.title }}" width="640" height="360" loading="lazy">
+              </picture>
             {% endif %}
             <div class="copy">
               <h2>{{ item.title }}</h2>

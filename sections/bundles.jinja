@@ -1,6 +1,6 @@
 {% if not safeget(settings, "hide", false) %}
 {% set product_list = settings.products.results if settings.products and settings.products.results else [] %}
-<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+<section class="section{% if not safeget(settings, 'show_rating', true) %} hide-rating{% endif %}{% if not safeget(settings, 'show_sale_badge', true) %} hide-sale-badge{% endif %}{% if not safeget(settings, 'show_quick_add', true) %} hide-quick-add{% endif %}" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
     <div class="section-head">
       <h2>{{ safeget(settings, "title", _("Bundles and sets")) }}</h2>

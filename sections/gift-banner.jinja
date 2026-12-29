@@ -7,8 +7,13 @@
         <p>{{ safeget(settings, "text", _("Ready-to-gift fragrance boxes for every occasion.")) }}</p>
         <p><a class="btn" href="{{ safeget(settings, 'button_url', url_for('list_products')) }}">{{ safeget(settings, "button_text", _("Shop gifts")) }}</a></p>
       </div>
-      {% if safeget(settings, "image", none) %}
-        <img src="{{ image_url(settings.image, w=640, q=80, f='auto') }}" alt="{{ settings.title }}" width="420" height="280" loading="lazy">
+      {% if safeget(settings, "image", none) or safeget(settings, "image_mobile", none) %}
+        <picture>
+          {% if safeget(settings, "image_mobile", none) %}
+            <source media="(max-width: 767px)" srcset="{{ image_url(settings.image_mobile, w=720, q=80, f='auto') }}">
+          {% endif %}
+          <img src="{{ image_url(settings.image or settings.image_mobile, w=640, q=80, f='auto') }}" alt="{{ settings.title }}" width="420" height="280" loading="lazy">
+        </picture>
       {% else %}
         <img src="{{ 'images/bottle-burgundy.svg' | asset_url }}" alt="" width="280" height="320" loading="lazy">
       {% endif %}

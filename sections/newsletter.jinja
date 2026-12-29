@@ -1,0 +1,40 @@
+{% if not safeget(settings, "hide", false) %}
+{% set fallback_email = safeget(settings, "fallback_email", "") or (store.settings.contact.email if store.settings.contact and store.settings.contact.email else "") %}
+{% set fallback_whatsapp = safeget(settings, "fallback_whatsapp", "") or (store.settings.contact.phone if store.settings.contact and store.settings.contact.phone else "") %}
+<section
+  class="section newsletter-section"
+  section-id="{{ sectionId }}"
+  style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;"
+>
+  <div class="container">
+    <div class="newsletter-card"{% if safeget(settings, "image", none) or safeget(settings, "image_mobile", none) %} style="--newsletter-image: url('{{ image_url(settings.image or settings.image_mobile, w=1400, q=78, f='auto') }}'); --newsletter-image-mobile: url('{{ image_url(settings.image_mobile or settings.image, w=800, q=78, f='auto') }}')"{% endif %}>
+      <div class="newsletter-copy">
+        <h2>{{ safeget(settings, "title", _("Join the Atheer letter")) }}</h2>
+        <p>{{ safeget(settings, "text", _("Be first to hear about new releases and private offers.")) }}</p>
+      </div>
+      <form
+        class="newsletter-form"
+        data-newsletter
+        data-subscribe-url="{{ safeget(settings, 'subscribe_url', '') }}"
+        data-email-field="{{ safeget(settings, 'email_field', 'EMAIL') }}"
+        data-fallback-email="{{ fallback_email }}"
+        data-fallback-whatsapp="{{ fallback_whatsapp }}"
+        data-success="{{ _('You are subscribed.') }}"
+        data-login="{{ _('Sign in to save this subscription to your account, or use the contact option below.') }}"
+        data-error="{{ _('Could not complete the subscription.') }}"
+      >
+        <label class="visually-hidden" for="newsletter-email-{{ sectionId }}">{{ _("Email") }}</label>
+        <div class="newsletter-row">
+          <input id="newsletter-email-{{ sectionId }}" type="email" name="email" required autocomplete="email" placeholder="{{ safeget(settings, 'placeholder', _('Your email')) }}">
+          <button class="btn btn-primary" type="submit">{{ safeget(settings, "button_text", _("Subscribe")) }}</button>
+        </div>
+        <label class="newsletter-consent">
+          <input type="checkbox" name="consent" required>
+          <span>{{ safeget(settings, "consent", _("I agree to receive marketing messages and can unsubscribe at any time.")) }}</span>
+        </label>
+        <p class="newsletter-status" data-newsletter-status role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endif %}

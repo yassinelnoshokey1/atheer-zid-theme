@@ -5,11 +5,26 @@
 {% with settings={}, sectionId="atheer-trust" %}
   {% include "sections/trust-strip.jinja" %}
 {% endwith %}
+{% with settings={}, sectionId="atheer-features" %}
+  {% include "sections/features-icons.jinja" %}
+{% endwith %}
 {% with settings={}, sectionId="atheer-categories" %}
   {% include "sections/categories-strip.jinja" %}
 {% endwith %}
+{% with settings={}, sectionId="atheer-tabs" %}
+  {% include "sections/products-tabs.jinja" %}
+{% endwith %}
 {% with settings={"display_more": true}, sectionId="atheer-products" %}
   {% include "sections/products-grid.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-promos" %}
+  {% include "sections/promo-banners-grid.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-story-split" %}
+  {% include "sections/image-with-text.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-spotlight" %}
+  {% include "sections/product-spotlight.jinja" %}
 {% endwith %}
 {% with settings={}, sectionId="atheer-families" %}
   {% include "sections/fragrance-families.jinja" %}
@@ -20,11 +35,20 @@
 {% with settings={}, sectionId="atheer-lookbook" %}
   {% include "sections/lookbook.jinja" %}
 {% endwith %}
+{% with settings={}, sectionId="atheer-video" %}
+  {% include "sections/video-banner.jinja" %}
+{% endwith %}
 {% with settings={}, sectionId="atheer-needs" %}
   {% include "sections/shop-by-need.jinja" %}
 {% endwith %}
 {% with settings={}, sectionId="atheer-gifts" %}
   {% include "sections/gift-banner.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-bundles" %}
+  {% include "sections/bundles.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-brands" %}
+  {% include "sections/brands-grid.jinja" %}
 {% endwith %}
 {% with settings={}, sectionId="atheer-authenticity" %}
   {% include "sections/authenticity.jinja" %}
@@ -35,8 +59,20 @@
 {% with settings={}, sectionId="atheer-editorial" %}
   {% include "sections/editorial-cards.jinja" %}
 {% endwith %}
+{% with settings={}, sectionId="atheer-brand-story" %}
+  {% include "sections/rich-text.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-gallery" %}
+  {% include "sections/instagram-gallery.jinja" %}
+{% endwith %}
 {% with settings={}, sectionId="atheer-testimonials" %}
   {% include "sections/testimonials.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-branches" %}
+  {% include "sections/branches.jinja" %}
+{% endwith %}
+{% with settings={}, sectionId="atheer-newsletter" %}
+  {% include "sections/newsletter.jinja" %}
 {% endwith %}
 {% with settings={}, sectionId="atheer-faq" %}
   {% include "sections/faq.jinja" %}

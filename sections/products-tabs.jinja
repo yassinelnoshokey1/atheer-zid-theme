@@ -1,0 +1,71 @@
+{% if not safeget(settings, "hide", false) %}
+{% set tabs = safeget(settings, "tabs", []) %}
+<section class="section products-tabs{% if not safeget(settings, 'show_rating', true) %} hide-rating{% endif %}{% if not safeget(settings, 'show_sale_badge', true) %} hide-sale-badge{% endif %}{% if not safeget(settings, 'show_quick_add', true) %} hide-quick-add{% endif %}" section-id="{{ sectionId }}" data-products-tabs style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Shop by collection")) }}</h2>
+      <div class="carousel-nav">
+        <button class="icon-btn" type="button" data-tabs-prev aria-label="{{ _('Previous products') }}"><svg class="chevron chevron-prev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="icon-btn" type="button" data-tabs-next aria-label="{{ _('Next products') }}"><svg class="chevron chevron-next" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="collection-tabs" role="tablist" aria-label="{{ _('Product collections') }}">
+      {% if tabs and tabs | length > 0 %}
+        {% for tab in tabs %}
+          <button class="pill{% if loop.first %} is-active{% endif %}" type="button" role="tab" id="tab-{{ sectionId }}-{{ loop.index0 }}" aria-controls="panel-{{ sectionId }}-{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-tab-target="{{ loop.index0 }}">{{ tab.title or _("Collection") }}</button>
+        {% endfor %}
+      {% else %}
+        <button class="pill is-active" type="button" role="tab" id="tab-{{ sectionId }}-0" aria-controls="panel-{{ sectionId }}-0" aria-selected="true" data-tab-target="0">{{ _("New arrivals") }}</button>
+        <button class="pill" type="button" role="tab" id="tab-{{ sectionId }}-1" aria-controls="panel-{{ sectionId }}-1" aria-selected="false" data-tab-target="1">{{ _("Best sellers") }}</button>
+        <button class="pill" type="button" role="tab" id="tab-{{ sectionId }}-2" aria-controls="panel-{{ sectionId }}-2" aria-selected="false" data-tab-target="2">{{ _("Offers") }}</button>
+      {% endif %}
+    </div>
+    {% if tabs and tabs | length > 0 %}
+      {% for tab in tabs %}
+        {% set source = tab.source or "recent" %}
+        {% set selected_list = tab.products.results if tab.products and tab.products.results else [] %}
+        {% set category_list = tab.category.results if tab.category and tab.category.results else [] %}
+        {% set product_list = selected_list if source == "selected" and selected_list else (category_list if source == "category" and category_list else (selected_list or category_list)) %}
+        <div class="tab-panel collection-panel{% if loop.first %} is-active{% endif %}" role="tabpanel" id="panel-{{ sectionId }}-{{ loop.index0 }}" aria-labelledby="tab-{{ sectionId }}-{{ loop.index0 }}" data-tab-panel="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+          <div
+            class="product-carousel"
+            data-tab-products
+            data-source="{{ source }}"
+            data-category-id="{{ tab.category.id if tab.category and tab.category.id is defined and tab.category.id else '' }}"
+            data-limit="8"
+            data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+            data-label-add="{{ _('Add to cart') }}"
+            data-label-quick="{{ _('Quick view') }}"
+            data-label-sale="{{ _('Sale') }}"
+            data-label-view="{{ _('View product') }}"
+            {% if product_list | length == 0 %}aria-busy="true"{% endif %}
+          >
+            {% for product in product_list %}
+              {% with product=product, index=loop.index0 %}
+                {% include "components/product-card.jinja" %}
+              {% endwith %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      {% for source in ["recent", "best_sellers", "sale"] %}
+        <div class="tab-panel collection-panel{% if loop.first %} is-active{% endif %}" role="tabpanel" id="panel-{{ sectionId }}-{{ loop.index0 }}" aria-labelledby="tab-{{ sectionId }}-{{ loop.index0 }}" data-tab-panel="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+          <div
+            class="product-carousel"
+            data-tab-products
+            data-source="{{ source }}"
+            data-limit="8"
+            data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+            data-label-add="{{ _('Add to cart') }}"
+            data-label-quick="{{ _('Quick view') }}"
+            data-label-sale="{{ _('Sale') }}"
+            data-label-view="{{ _('View product') }}"
+            aria-busy="true"
+          ></div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+{% endif %}

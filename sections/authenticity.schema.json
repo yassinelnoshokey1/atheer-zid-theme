@@ -57,6 +57,14 @@
       }
     },
     {
+      "id": "image_mobile",
+      "type": "image",
+      "label": {
+        "ar": "صورة الجوال",
+        "en": "Mobile image"
+      }
+    },
+    {
       "id": "padding_top",
       "type": "range",
       "label": {

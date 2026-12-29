@@ -9,58 +9,66 @@
     {
       "id": "hide",
       "type": "checkbox",
-      "label": {
-        "ar": "إخفاء القسم",
-        "en": "Hide section"
-      },
+      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
       "default": false
     },
     {
       "id": "eyebrow",
       "type": "text",
-      "label": {
-        "ar": "سطر تمهيدي",
-        "en": "Eyebrow"
-      },
+      "label": { "ar": "سطر تمهيدي", "en": "Eyebrow" },
       "default": "تشكيلة مختارة"
     },
     {
       "id": "title",
       "type": "text",
-      "label": {
-        "ar": "العنوان",
-        "en": "Title"
-      },
+      "label": { "ar": "العنوان", "en": "Title" },
       "default": "قطع تليق بإطلالتك"
     },
     {
       "id": "products",
       "type": "products",
-      "label": {
-        "ar": "المنتجات",
-        "en": "Products"
-      },
+      "label": { "ar": "المنتجات", "en": "Products" },
       "info": {
-        "ar": "اختر حتى 12 منتجاً لعرضها في المعرض التفاعلي.",
-        "en": "Choose up to 12 products for the interactive showcase."
+        "ar": "يُستخدم إذا لم تُضف إطلالات. اختر حتى 12 منتجاً.",
+        "en": "Used when no looks are added. Choose up to 12 products."
       }
+    },
+    {
+      "id": "category",
+      "type": "category_products",
+      "label": { "ar": "منتجات التصنيف", "en": "Category products" },
+      "info": {
+        "ar": "مصدر بديل إذا لم تُضف إطلالات ولم تُختر منتجات.",
+        "en": "Fallback source when no looks or selected products are set."
+      }
+    },
+    {
+      "id": "looks",
+      "type": "list",
+      "label": { "ar": "الإطلالات", "en": "Looks" },
+      "max_items": 8,
+      "settings": [
+        { "id": "image", "type": "image", "label": { "ar": "صورة الإطلالة", "en": "Look image" } },
+        { "id": "image_mobile", "type": "image", "label": { "ar": "صورة الإطلالة للجوال", "en": "Mobile look image" } },
+        { "id": "title", "type": "text", "label": { "ar": "عنوان الإطلالة", "en": "Look title" } },
+        { "id": "text", "type": "textarea", "label": { "ar": "وصف الإطلالة", "en": "Look text" } },
+        { "id": "products", "type": "products", "label": { "ar": "منتجات الإطلالة", "en": "Look products" } },
+        { "id": "hotspot_x", "type": "number", "label": { "ar": "موضع النقطة أفقياً %", "en": "Hotspot horizontal %" } },
+        { "id": "hotspot_y", "type": "number", "label": { "ar": "موضع النقطة رأسياً %", "en": "Hotspot vertical %" } },
+        { "id": "hotspot_x_2", "type": "number", "label": { "ar": "موضع النقطة الثانية أفقياً %", "en": "Second hotspot horizontal %" } },
+        { "id": "hotspot_y_2", "type": "number", "label": { "ar": "موضع النقطة الثانية رأسياً %", "en": "Second hotspot vertical %" } }
+      ]
     },
     {
       "id": "background",
       "type": "color",
-      "label": {
-        "ar": "خلفية القسم",
-        "en": "Section background"
-      },
+      "label": { "ar": "خلفية القسم", "en": "Section background" },
       "default": "#F3EBE4"
     },
     {
       "id": "padding_top",
       "type": "range",
-      "label": {
-        "ar": "المسافة العلوية",
-        "en": "Top spacing"
-      },
+      "label": { "ar": "المسافة العلوية", "en": "Top spacing" },
       "min": 16,
       "max": 96,
       "step": 4,
@@ -70,10 +78,7 @@
     {
       "id": "padding_bottom",
       "type": "range",
-      "label": {
-        "ar": "المسافة السفلية",
-        "en": "Bottom spacing"
-      },
+      "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" },
       "min": 16,
       "max": 96,
       "step": 4,

@@ -1,7 +1,7 @@
 # English translations for Atheer Zid Vitrin theme
 msgid ""
 msgstr ""
-"Project-Id-Version: 1.0.3\n"
+"Project-Id-Version: 1.0.4\n"
 "PO-Revision-Date: 2026-12-28 00:00+0000\n"
 "Last-Translator: Atheer\n"
 "Language: en\n"
@@ -741,3 +741,156 @@ msgstr "Complaints and suggestions"
 
 msgid "Licenses"
 msgstr "Licenses"
+
+msgid "A clear return path if the scent is not the right one."
+msgstr "A clear return path if the scent is not the right one."
+
+msgid "A fragrance made slowly"
+msgstr "A fragrance made slowly"
+
+msgid "A fragrance that follows your presence"
+msgstr "A fragrance that follows your presence"
+
+msgid "A short look at the world of Atheer before you choose your scent."
+msgstr "A short look at the world of Atheer before you choose your scent."
+
+msgid "A styled edit with the pieces that complete the fragrance."
+msgstr "A styled edit with the pieces that complete the fragrance."
+
+msgid "Ask for a gift finish on any fragrance order."
+msgstr "Ask for a gift finish on any fragrance order."
+
+msgid "Atheer"
+msgstr "Atheer"
+
+msgid "Be first to hear about new releases and private offers."
+msgstr "Be first to hear about new releases and private offers."
+
+msgid "Collection"
+msgstr "Collection"
+
+msgid "Could not complete the subscription."
+msgstr "Could not complete the subscription."
+
+msgid "Daily rituals"
+msgstr "Daily rituals"
+
+msgid "Day look"
+msgstr "Day look"
+
+msgid "Discover the story"
+msgstr "Discover the story"
+
+msgid "Easy exchange"
+msgstr "Easy exchange"
+
+msgid "Evening look"
+msgstr "Evening look"
+
+msgid "Evening oils"
+msgstr "Evening oils"
+
+msgid "Every bottle is original and stored with care."
+msgstr "Every bottle is original and stored with care."
+
+msgid "Fast delivery"
+msgstr "Fast delivery"
+
+msgid "Featured product"
+msgstr "Featured product"
+
+msgid "Fragrance story"
+msgstr "Fragrance story"
+
+msgid "From Instagram"
+msgstr "From Instagram"
+
+msgid "Gift edit"
+msgstr "Gift edit"
+
+msgid "Gift wrapping"
+msgstr "Gift wrapping"
+
+msgid "Guaranteed authentic"
+msgstr "Guaranteed authentic"
+
+msgid "House pick"
+msgstr "House pick"
+
+msgid "I agree to receive marketing messages and can unsubscribe at any time."
+msgstr "I agree to receive marketing messages and can unsubscribe at any time."
+
+msgid "Join the Atheer letter"
+msgstr "Join the Atheer letter"
+
+msgid "Look"
+msgstr "Look"
+
+msgid "Next products"
+msgstr "Next products"
+
+msgid "Offers"
+msgstr "Offers"
+
+msgid "Orders leave the boutique quickly and arrive carefully packed."
+msgstr "Orders leave the boutique quickly and arrive carefully packed."
+
+msgid "Pause video"
+msgstr "Pause video"
+
+msgid "Play video"
+msgstr "Play video"
+
+msgid "Previous products"
+msgstr "Previous products"
+
+msgid "Product collections"
+msgstr "Product collections"
+
+msgid "Read the story"
+msgstr "Read the story"
+
+msgid "Ready-to-gift fragrance boxes."
+msgstr "Ready-to-gift fragrance boxes."
+
+msgid "See the fragrance in motion"
+msgstr "See the fragrance in motion"
+
+msgid "Selected offers"
+msgstr "Selected offers"
+
+msgid "Shop by collection"
+msgstr "Shop by collection"
+
+msgid "Shop this piece"
+msgstr "Shop this piece"
+
+msgid "Show image"
+msgstr "Show image"
+
+msgid "Sign in to save this subscription to your account, or use the contact option below."
+msgstr "Sign in to save this subscription to your account, or use the contact option below."
+
+msgid "Signature"
+msgstr "Signature"
+
+msgid "Subscribe"
+msgstr "Subscribe"
+
+msgid "The look"
+msgstr "The look"
+
+msgid "We choose oils with care and blend them to stay quietly on the skin."
+msgstr "We choose oils with care and blend them to stay quietly on the skin."
+
+msgid "We craft a quiet fragrance experience, from choosing the oil to the bottle reaching you."
+msgstr "We craft a quiet fragrance experience, from choosing the oil to the bottle reaching you."
+
+msgid "Why Atheer"
+msgstr "Why Atheer"
+
+msgid "You are subscribed."
+msgstr "You are subscribed."
+
+msgid "Your email"
+msgstr "Your email"

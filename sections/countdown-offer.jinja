@@ -1,6 +1,6 @@
 {% if not safeget(settings, "hide", false) %}
 <section
-  class="section countdown-offer"
+  class="section countdown-offer{% if not safeget(settings, 'show_rating', true) %} hide-rating{% endif %}{% if not safeget(settings, 'show_sale_badge', true) %} hide-sale-badge{% endif %}{% if not safeget(settings, 'show_quick_add', true) %} hide-quick-add{% endif %}"
   section-id="{{ sectionId }}"
   data-countdown
   data-countdown-end="{{ safeget(settings, 'ends_at', '') }}"
@@ -20,8 +20,13 @@
         </div>
         <a class="btn" href="{{ safeget(settings, 'button_url', url_for('list_products') ~ '?on_sale=true') }}">{{ safeget(settings, "button_text", _("Shop the offer")) }}</a>
       </div>
-      {% if safeget(settings, "image", none) %}
-        <img src="{{ image_url(settings.image, w=720, q=82, f='auto') }}" alt="{{ safeget(settings, 'title', store.name) }}" width="420" height="320" loading="lazy">
+      {% if safeget(settings, "image", none) or safeget(settings, "image_mobile", none) %}
+        <picture>
+          {% if safeget(settings, "image_mobile", none) %}
+            <source media="(max-width: 767px)" srcset="{{ image_url(settings.image_mobile, w=720, q=80, f='auto') }}">
+          {% endif %}
+          <img src="{{ image_url(settings.image or settings.image_mobile, w=720, q=82, f='auto') }}" alt="{{ safeget(settings, 'title', store.name) }}" width="420" height="320" loading="lazy">
+        </picture>
       {% else %}
         <img src="{{ 'images/bottle-burgundy.svg' | asset_url }}" alt="" width="280" height="320" loading="lazy">
       {% endif %}

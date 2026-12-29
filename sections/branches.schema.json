@@ -92,6 +92,14 @@
             "ar": "مقاس مقترح 840 × 480.",
             "en": "Suggested size 840 × 480."
           }
+        },
+        {
+          "id": "image_mobile",
+          "type": "image",
+          "label": {
+            "ar": "صورة الجوال",
+            "en": "Mobile image"
+          }
         }
       ]
     },

@@ -49,6 +49,14 @@
           }
         },
         {
+          "id": "image_mobile",
+          "type": "image",
+          "label": {
+            "ar": "صورة الجوال",
+            "en": "Mobile image"
+          }
+        },
+        {
           "id": "url",
           "type": "url",
           "label": {

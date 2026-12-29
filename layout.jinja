@@ -143,7 +143,7 @@
       })();
     </script>
   </head>
-  <body data-template="{{ session.template | default('') }}">
+  <body data-template="{{ session.template | default('') }}" class="{% if not safeget(settings, 'product_card_show_rating', true) %}hide-card-rating {% endif %}{% if not safeget(settings, 'product_card_show_sale_badge', true) %}hide-card-sale {% endif %}{% if not safeget(settings, 'product_card_show_quick_add', true) %}hide-card-quick-add{% endif %}">
     <a class="skip-link" href="#main">{{ _("Skip to content") }}</a>
     {% include "header.jinja" %}
     <main id="main">

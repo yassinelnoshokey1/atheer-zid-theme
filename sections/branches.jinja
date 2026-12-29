@@ -9,8 +9,13 @@
       {% if items and items | length > 0 %}
         {% for item in items %}
           <article class="branch-card">
-            {% if item.image %}
-              <img src="{{ image_url(item.image, w=720, q=80, f='auto') }}" alt="{{ item.name }}" width="420" height="240" loading="lazy">
+            {% if item.image or item.image_mobile %}
+              <picture>
+                {% if item.image_mobile %}
+                  <source media="(max-width: 767px)" srcset="{{ image_url(item.image_mobile, w=720, q=80, f='auto') }}">
+                {% endif %}
+                <img src="{{ image_url(item.image or item.image_mobile, w=720, q=80, f='auto') }}" alt="{{ item.name }}" width="420" height="240" loading="lazy">
+              </picture>
             {% endif %}
             <div class="branch-copy">
               <h3>{{ item.name }}</h3>

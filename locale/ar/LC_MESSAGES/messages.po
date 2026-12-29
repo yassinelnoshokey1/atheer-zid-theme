@@ -1,7 +1,7 @@
 # Arabic translations for Atheer Zid Vitrin theme
 msgid ""
 msgstr ""
-"Project-Id-Version: 1.0.3\n"
+"Project-Id-Version: 1.0.4\n"
 "PO-Revision-Date: 2026-12-28 00:00+0000\n"
 "Last-Translator: Atheer\n"
 "Language: ar\n"
@@ -741,3 +741,156 @@ msgstr "الشكاوى والاقتراحات"
 
 msgid "Licenses"
 msgstr "التراخيص"
+
+msgid "A clear return path if the scent is not the right one."
+msgstr "مسار إرجاع واضح إذا لم يكن العطر مناسباً."
+
+msgid "A fragrance made slowly"
+msgstr "عطر يُصنع على مهل"
+
+msgid "A fragrance that follows your presence"
+msgstr "عطر يرافق حضورك"
+
+msgid "A short look at the world of Atheer before you choose your scent."
+msgstr "لقطة قصيرة من عالم أثير قبل أن تختار عطرك."
+
+msgid "A styled edit with the pieces that complete the fragrance."
+msgstr "تشكيلة منسقة مع القطع التي تكمل العطر."
+
+msgid "Ask for a gift finish on any fragrance order."
+msgstr "اطلب تغليف هدية مع أي طلب عطر."
+
+msgid "Atheer"
+msgstr "أثير"
+
+msgid "Be first to hear about new releases and private offers."
+msgstr "كن أول من يعرف بالإصدارات الجديدة والعروض الخاصة."
+
+msgid "Collection"
+msgstr "تشكيلة"
+
+msgid "Could not complete the subscription."
+msgstr "تعذر إكمال الاشتراك."
+
+msgid "Daily rituals"
+msgstr "طقوس يومية"
+
+msgid "Day look"
+msgstr "إطلالة النهار"
+
+msgid "Discover the story"
+msgstr "اكتشف القصة"
+
+msgid "Easy exchange"
+msgstr "استبدال سهل"
+
+msgid "Evening look"
+msgstr "إطلالة المساء"
+
+msgid "Evening oils"
+msgstr "زيوت المساء"
+
+msgid "Every bottle is original and stored with care."
+msgstr "كل زجاجة أصلية ومحفوظة بعناية."
+
+msgid "Fast delivery"
+msgstr "توصيل سريع"
+
+msgid "Featured product"
+msgstr "منتج مميز"
+
+msgid "Fragrance story"
+msgstr "قصة العطر"
+
+msgid "From Instagram"
+msgstr "من إنستغرام"
+
+msgid "Gift edit"
+msgstr "تشكيلة الهدايا"
+
+msgid "Gift wrapping"
+msgstr "تغليف الهدايا"
+
+msgid "Guaranteed authentic"
+msgstr "أصالة مضمونة"
+
+msgid "House pick"
+msgstr "اختيار الدار"
+
+msgid "I agree to receive marketing messages and can unsubscribe at any time."
+msgstr "أوافق على استلام رسائل تسويقية ويمكنني إلغاء الاشتراك في أي وقت."
+
+msgid "Join the Atheer letter"
+msgstr "انضم إلى نشرة أثير"
+
+msgid "Look"
+msgstr "إطلالة"
+
+msgid "Next products"
+msgstr "المنتجات التالية"
+
+msgid "Offers"
+msgstr "العروض"
+
+msgid "Orders leave the boutique quickly and arrive carefully packed."
+msgstr "تغادر الطلبات البوتيك بسرعة وتصل بتغليف بعناية."
+
+msgid "Pause video"
+msgstr "إيقاف الفيديو مؤقتاً"
+
+msgid "Play video"
+msgstr "تشغيل الفيديو"
+
+msgid "Previous products"
+msgstr "المنتجات السابقة"
+
+msgid "Product collections"
+msgstr "تشكيلات المنتجات"
+
+msgid "Read the story"
+msgstr "اقرأ القصة"
+
+msgid "Ready-to-gift fragrance boxes."
+msgstr "علب عطور جاهزة للإهداء."
+
+msgid "See the fragrance in motion"
+msgstr "شاهد حضور العطر"
+
+msgid "Selected offers"
+msgstr "عروض مختارة"
+
+msgid "Shop by collection"
+msgstr "تسوق حسب التشكيلة"
+
+msgid "Shop this piece"
+msgstr "تسوق هذه القطعة"
+
+msgid "Show image"
+msgstr "عرض الصورة"
+
+msgid "Sign in to save this subscription to your account, or use the contact option below."
+msgstr "سجّل الدخول لحفظ الاشتراك في حسابك، أو استخدم خيار التواصل أدناه."
+
+msgid "Signature"
+msgstr "التوقيع"
+
+msgid "Subscribe"
+msgstr "اشترك"
+
+msgid "The look"
+msgstr "الإطلالة"
+
+msgid "We choose oils with care and blend them to stay quietly on the skin."
+msgstr "نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة."
+
+msgid "We craft a quiet fragrance experience, from choosing the oil to the bottle reaching you."
+msgstr "نصنع تجربة عطرية هادئة، من اختيار الزيت حتى وصول الزجاجة إليك."
+
+msgid "Why Atheer"
+msgstr "لماذا أثير"
+
+msgid "You are subscribed."
+msgstr "تم اشتراكك."
+
+msgid "Your email"
+msgstr "بريدك الإلكتروني"

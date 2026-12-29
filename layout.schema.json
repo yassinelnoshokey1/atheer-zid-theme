@@ -125,7 +125,10 @@
             { "value": "1", "label": { "ar": "1", "en": "1" } },
             { "value": "2", "label": { "ar": "2", "en": "2" } }
           ]
-        }
+        },
+        { "id": "show_rating", "type": "checkbox", "label": { "ar": "عرض التقييم على البطاقة", "en": "Show rating on card" }, "default": true },
+        { "id": "show_sale_badge", "type": "checkbox", "label": { "ar": "عرض شارة التخفيض", "en": "Show sale badge" }, "default": true },
+        { "id": "show_quick_add", "type": "checkbox", "label": { "ar": "عرض زر الإضافة السريعة للسلة", "en": "Show quick add to cart" }, "default": true }
       ]
     },
     {

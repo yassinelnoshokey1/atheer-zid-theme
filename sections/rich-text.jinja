@@ -1,0 +1,19 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="brand-story">
+      {% if safeget(settings, "eyebrow", _("Atheer")) %}<p class="lookbook-eyebrow">{{ safeget(settings, "eyebrow", _("Atheer")) }}</p>{% endif %}
+      <h2>{{ safeget(settings, "title", _("A fragrance that follows your presence")) }}</h2>
+      <div class="rich-copy">{{ safeget(settings, "text", _("We craft a quiet fragrance experience, from choosing the oil to the bottle reaching you.")) | safe }}</div>
+      {% if safeget(settings, "signature", none) %}
+        <img class="brand-story-signature" src="{{ image_url(settings.signature, w=280, q=80, f='auto') }}" alt="{{ _('Signature') }}" width="140" height="56" loading="lazy">
+      {% else %}
+        <img class="brand-story-signature" src="{{ 'images/logo.svg' | asset_url }}" alt="{{ _('Signature') }}" width="140" height="56" loading="lazy">
+      {% endif %}
+      {% if safeget(settings, "button_text", _("Read the story")) %}
+        <p><a class="btn btn-primary" href="{{ safeget(settings, 'button_url', '') or url_for('list_products') }}">{{ safeget(settings, "button_text", _("Read the story")) }}</a></p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

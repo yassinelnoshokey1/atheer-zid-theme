@@ -85,12 +85,38 @@
       }
     },
     {
+      "id": "image_mobile",
+      "type": "image",
+      "label": {
+        "ar": "صورة الجوال",
+        "en": "Mobile image"
+      }
+    },
+    {
       "id": "products",
       "type": "products",
       "label": {
         "ar": "منتجات العرض",
         "en": "Offer products"
       }
+    },
+    {
+      "id": "show_rating",
+      "type": "checkbox",
+      "label": { "ar": "عرض التقييم", "en": "Show rating" },
+      "default": true
+    },
+    {
+      "id": "show_sale_badge",
+      "type": "checkbox",
+      "label": { "ar": "عرض شارة التخفيض", "en": "Show sale badge" },
+      "default": true
+    },
+    {
+      "id": "show_quick_add",
+      "type": "checkbox",
+      "label": { "ar": "عرض الإضافة السريعة للسلة", "en": "Show quick add to cart" },
+      "default": true
     },
     {
       "id": "background",

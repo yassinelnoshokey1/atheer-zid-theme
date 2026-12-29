@@ -1,0 +1,33 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+{% set handle = safeget(settings, "handle", "@atheer") %}
+{% set profile_url = safeget(settings, "profile_url", "") or url_for('list_products') %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("From Instagram")) }}</h2>
+      <a href="{{ profile_url }}" {% if safeget(settings, "profile_url", "") %}rel="noopener" target="_blank"{% endif %}>{{ handle }}</a>
+    </div>
+    <div class="instagram-gallery">
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          <a class="instagram-tile" href="{{ item.url or profile_url }}" {% if item.url %}rel="noopener"{% endif %}>
+            {% if item.image %}
+              <img src="{{ image_url(item.image, w=480, q=78, f='auto') }}" alt="{{ item.alt or handle }}" width="240" height="240" loading="lazy">
+            {% else %}
+              <img src="{{ 'images/bottle-olive.svg' | asset_url }}" alt="{{ item.alt or handle }}" width="240" height="240" loading="lazy">
+            {% endif %}
+          </a>
+        {% endfor %}
+      {% else %}
+        <a class="instagram-tile" href="{{ profile_url }}"><img src="{{ 'images/bottle-burgundy.svg' | asset_url }}" alt="{{ handle }}" width="240" height="240" loading="lazy"></a>
+        <a class="instagram-tile" href="{{ profile_url }}"><img src="{{ 'images/bottle-rose.svg' | asset_url }}" alt="{{ handle }}" width="240" height="240" loading="lazy"></a>
+        <a class="instagram-tile" href="{{ profile_url }}"><img src="{{ 'images/bottle-amber.svg' | asset_url }}" alt="{{ handle }}" width="240" height="240" loading="lazy"></a>
+        <a class="instagram-tile" href="{{ profile_url }}"><img src="{{ 'images/bottle-teal.svg' | asset_url }}" alt="{{ handle }}" width="240" height="240" loading="lazy"></a>
+        <a class="instagram-tile" href="{{ profile_url }}"><img src="{{ 'images/bottle-olive.svg' | asset_url }}" alt="{{ handle }}" width="240" height="240" loading="lazy"></a>
+        <a class="instagram-tile" href="{{ profile_url }}"><img src="{{ 'images/hero-mobile.svg' | asset_url }}" alt="{{ handle }}" width="240" height="240" loading="lazy"></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
