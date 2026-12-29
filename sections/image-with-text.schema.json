@@ -1,0 +1,30 @@
+{
+  "template": "sections/image-with-text.jinja",
+  "name": { "ar": "صورة مع نص", "en": "Image with text" },
+  "icon": "layout-left-line",
+  "settings": [
+    { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء القسم", "en": "Hide section" }, "default": false },
+    { "id": "image", "type": "image", "label": { "ar": "الصورة", "en": "Image" } },
+    { "id": "image_mobile", "type": "image", "label": { "ar": "صورة الجوال", "en": "Mobile image" } },
+    {
+      "id": "image_side",
+      "type": "select",
+      "label": { "ar": "موضع الصورة", "en": "Image side" },
+      "default": "start",
+      "options": [
+        { "value": "start", "label": { "ar": "بداية السطر", "en": "Start" } },
+        { "value": "end", "label": { "ar": "نهاية السطر", "en": "End" } }
+      ]
+    },
+    { "id": "eyebrow", "type": "text", "label": { "ar": "سطر تمهيدي", "en": "Eyebrow" }, "default": "قصة العطر" },
+    { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Heading" }, "default": "عطر يُصنع على مهل" },
+    { "id": "text", "type": "richtext", "label": { "ar": "النص", "en": "Text" }, "default": "<p>نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة.</p>" },
+    { "id": "button_text", "type": "text", "label": { "ar": "نص الزر الأول", "en": "First button text" }, "default": "اكتشف القصة" },
+    { "id": "button_url", "type": "url", "label": { "ar": "رابط الزر الأول", "en": "First button URL" } },
+    { "id": "button_text_2", "type": "text", "label": { "ar": "نص الزر الثاني", "en": "Second button text" }, "default": "تسوق الآن" },
+    { "id": "button_url_2", "type": "url", "label": { "ar": "رابط الزر الثاني", "en": "Second button URL" } },
+    { "id": "video_url", "type": "text", "label": { "ar": "رابط فيديو اختياري", "en": "Optional video URL" } },
+    { "id": "padding_top", "type": "range", "label": { "ar": "المسافة العلوية", "en": "Top spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 },
+    { "id": "padding_bottom", "type": "range", "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 }
+  ]
+}

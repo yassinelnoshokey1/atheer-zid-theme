@@ -1,0 +1,50 @@
+{% set filters = products.filters if products is defined and products.filters is defined else none %}
+<form method="get" class="filters-panel" data-product-filters>
+  {% if session.query_params.get('q') %}
+    <input type="hidden" name="q" value="{{ session.query_params.get('q') }}">
+  {% endif %}
+  {% if session.query_params.get('sort_by') %}
+    <input type="hidden" name="sort_by" value="{{ session.query_params.get('sort_by') }}">
+  {% endif %}
+  {% if session.query_params.get('order') %}
+    <input type="hidden" name="order" value="{{ session.query_params.get('order') }}">
+  {% endif %}
+  <h2>{{ _("Filters") }}</h2>
+  {% if filters and filters.attributes %}
+    {% for attribute in filters.attributes %}
+      {% if attribute.is_enabled and attribute.data | length > 0 %}
+        {% set attr_key = 'attributes[' ~ attribute.slug ~ '][]' %}
+        {% set selected_values = session.query_params.getlist(attr_key) if session.query_params else [] %}
+        <details class="filter-group" open>
+          <summary>{{ attribute.name }}</summary>
+          {% for option in attribute.data %}
+            <label class="filter-option">
+              <input type="checkbox" name="attributes[{{ attribute.slug }}][]" value="{{ option.value }}" {% if option.value in selected_values %}checked{% endif %}>
+              <span>{{ option.value }}</span>
+            </label>
+          {% endfor %}
+        </details>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  <details class="filter-group" open>
+    <summary>{{ _("Price") }}{% if session.currency %} ({{ session.currency.symbol or session.currency.code or session.currency }}){% endif %}</summary>
+    <label class="filter-option">{{ _("Minimum") }}
+      <input type="number" name="price_min" min="0" value="{{ session.query_params.get('price_min', '') }}" inputmode="numeric">
+    </label>
+    <label class="filter-option">{{ _("Maximum") }}
+      <input type="number" name="price_max" min="0" value="{{ session.query_params.get('price_max', '') }}" inputmode="numeric">
+    </label>
+  </details>
+  <details class="filter-group">
+    <summary>{{ _("Availability") }}</summary>
+    <label class="filter-option">
+      <input type="checkbox" name="availability" value="in_stock" {% if session.query_params.get('availability') == 'in_stock' %}checked{% endif %}>
+      <span>{{ _("In stock") }}</span>
+    </label>
+  </details>
+  <div class="drawer-footer" style="padding-inline:0">
+    <button class="btn btn-primary btn-block" type="submit">{{ _("Show results") }}</button>
+    <a class="btn btn-ghost btn-block" href="{{ request.path if request is defined else '' }}">{{ _("Clear all") }}</a>
+  </div>
+</form>

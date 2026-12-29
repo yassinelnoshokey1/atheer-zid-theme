@@ -1,0 +1,140 @@
+{% set menu_state = namespace(items=[], from_categories=false) %}
+{% include "components/menu-source.jinja" %}
+{% set menu_items = menu_state.items %}
+{% set menu_style = safeget(settings, "menu_style", "mega") %}
+{% set menu_columns = safeget(settings, "menu_columns", "3") %}
+{% set show_images = safeget(settings, "menu_show_images", true) %}
+{% set open_hover = safeget(settings, "menu_open_on_hover", true) %}
+{% set mega_banners = safeget(settings, "menu_banners", []) %}
+<nav class="main-nav main-nav--{{ menu_style }}{% if open_hover %} main-nav--hover{% endif %}" aria-label="{{ _('Main navigation') }}" data-main-nav data-more-label="{{ _('More') }}"{% if not menu_items %} data-menu-categories-fallback data-categories-url="{{ url_for('list_categories') }}"{% endif %}>
+  <ul>
+    {% if menu_items and menu_items | length > 0 %}
+      {% for item in menu_items %}
+        {% set children = (item.get('items') or item.get('children') or item.get('sub_categories') or []) if item is mapping else (item.items or item.children or item.sub_categories or []) %}
+        {% set item_label = item.label or item.name %}
+        {% set item_href = item.url | localized_url if item.url and item.resource_type != 'url' else (item.url or '#') %}
+        {% set item_path = (item_href or '').split('?')[0].split('#')[0] %}
+        {% if item_path == '/blog' or item_path == '/blog/' or item_path.endswith('/blog') or item_path.endswith('/blog/') %}
+          {% set item_href = (item_href | replace('/blog/', '/blogs/', 1) | replace('/blog?', '/blogs?', 1) | replace('/blog#', '/blogs#', 1)) %}
+          {% if item_href.endswith('/blog') %}{% set item_href = item_href[:-5] ~ '/blogs' %}{% endif %}
+          {% if item_href.endswith('/blog/') %}{% set item_href = item_href[:-6] ~ '/blogs' %}{% endif %}
+        {% endif %}
+        {% set mega_match = namespace(panel=none) %}
+        {% include "components/mega-builder-match.jinja" %}
+        {% set builder = mega_match.panel %}
+        {% set has_nested = children | length > 0 and menu_style != "simple" %}
+        {% set has_builder = builder and menu_style != "simple" and not has_nested %}
+        {% set has_children = has_nested or has_builder %}
+        <li class="nav-item{% if has_children %} has-children{% endif %}">
+          <a href="{{ item_href }}" {% if has_children %}aria-haspopup="true" aria-expanded="false" data-nav-toggle{% endif %}>
+            {{ item_label }}
+            {% if has_children %}<span class="nav-caret" aria-hidden="true"></span>{% endif %}
+          </a>
+          {% if has_nested %}
+            <div class="{{ 'mega-panel' if menu_style == 'mega' else 'dropdown-panel' }}" data-nav-panel>
+              {% if menu_style == "mega" %}
+                <div class="container mega-panel-inner" style="--mega-cols: {{ menu_columns }}">
+                  <div class="mega-cols">
+                    {% for child in children %}
+                      {% set child_label = child.label or child.name %}
+                      {% set child_href = child.url | localized_url if child.url and child.resource_type != 'url' else (child.url or (url_for('category_details', category_id=child.id, slug=child.slug) if child.id and child.slug else '#')) %}
+                      {% set grandchildren = (child.get('items') or child.get('children') or child.get('sub_categories') or []) if child is mapping else (child.items or child.children or child.sub_categories or []) %}
+                      <div class="mega-col">
+                        <a class="mega-col-title" href="{{ child_href }}">
+                          {% if show_images and (child.image_thumbnail or child.image or child.cover_image) %}
+                            <img src="{{ image_url(child.image_thumbnail or child.image or child.cover_image, w=80, q=80, f='auto') }}" alt="" width="40" height="40" loading="lazy">
+                          {% endif %}
+                          {{ child_label }}
+                        </a>
+                        {% if grandchildren and grandchildren | length > 0 %}
+                          <ul>
+                            {% for grand in grandchildren %}
+                              {% set grand_href = grand.url | localized_url if grand.url and grand.resource_type != 'url' else (grand.url or (url_for('category_details', category_id=grand.id, slug=grand.slug) if grand.id and grand.slug else '#')) %}
+                              <li><a href="{{ grand_href }}">{{ grand.label or grand.name }}</a></li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                  {% include "components/mega-banners.jinja" %}
+                </div>
+              {% else %}
+                <ul class="dropdown-list">
+                  {% for child in children %}
+                    {% set child_href = child.url | localized_url if child.url and child.resource_type != 'url' else (child.url or (url_for('category_details', category_id=child.id, slug=child.slug) if child.id and child.slug else '#')) %}
+                    {% set grandchildren = (child.get('items') or child.get('children') or child.get('sub_categories') or []) if child is mapping else (child.items or child.children or child.sub_categories or []) %}
+                    <li>
+                      <a href="{{ child_href }}">{{ child.label or child.name }}</a>
+                      {% if grandchildren and grandchildren | length > 0 %}
+                        <ul>
+                          {% for grand in grandchildren %}
+                            {% set grand_href = grand.url | localized_url if grand.url and grand.resource_type != 'url' else (grand.url or (url_for('category_details', category_id=grand.id, slug=grand.slug) if grand.id and grand.slug else '#')) %}
+                            <li><a href="{{ grand_href }}">{{ grand.label or grand.name }}</a></li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          {% elif has_builder %}
+            {% set builder_category = builder.category %}
+            {% set builder_category_id = builder_category.id if builder_category and builder_category.id is defined else builder_category %}
+            <div class="{{ 'mega-panel' if menu_style == 'mega' else 'dropdown-panel' }}" data-nav-panel data-mega-builder{% if builder_category_id and builder.use_subcategories != false %} data-mega-category="{{ builder_category_id }}"{% endif %}>
+              {% if menu_style == "mega" %}
+                <div class="container mega-panel-inner" style="--mega-cols: {{ menu_columns }}">
+                  <div class="mega-cols" data-mega-cols>
+                    {% if builder.column_one_title or builder.column_one_links %}
+                      <div class="mega-col">
+                        {% if builder.column_one_title %}<a class="mega-col-title" href="{{ item_href }}">{{ builder.column_one_title }}</a>{% endif %}
+                        <ul>{% set link_lines = builder.column_one_links %}{% include "components/mega-builder-links.jinja" %}</ul>
+                      </div>
+                    {% endif %}
+                    {% if builder.column_two_title or builder.column_two_links %}
+                      <div class="mega-col">
+                        {% if builder.column_two_title %}<a class="mega-col-title" href="{{ item_href }}">{{ builder.column_two_title }}</a>{% endif %}
+                        <ul>{% set link_lines = builder.column_two_links %}{% include "components/mega-builder-links.jinja" %}</ul>
+                      </div>
+                    {% endif %}
+                    {% if builder.column_three_title or builder.column_three_links %}
+                      <div class="mega-col">
+                        {% if builder.column_three_title %}<a class="mega-col-title" href="{{ item_href }}">{{ builder.column_three_title }}</a>{% endif %}
+                        <ul>{% set link_lines = builder.column_three_links %}{% include "components/mega-builder-links.jinja" %}</ul>
+                      </div>
+                    {% endif %}
+                    {% if builder.use_subcategories != false and builder_category and builder_category.sub_categories %}
+                      {% for child in builder_category.sub_categories %}
+                        <div class="mega-col">
+                          <a class="mega-col-title" href="{{ child.url or url_for('category_details', category_id=child.id, slug=child.slug) }}">{{ child.name or child.label }}</a>
+                        </div>
+                      {% endfor %}
+                    {% endif %}
+                  </div>
+                  {% include "components/mega-banners.jinja" %}
+                </div>
+              {% else %}
+                <ul class="dropdown-list" data-mega-cols>
+                  {% set link_lines = (builder.column_one_links or "") ~ "\n" ~ (builder.column_two_links or "") ~ "\n" ~ (builder.column_three_links or "") %}
+                  {% include "components/mega-builder-links.jinja" %}
+                </ul>
+              {% endif %}
+            </div>
+          {% endif %}
+        </li>
+      {% endfor %}
+    {% else %}
+      <li class="nav-item"><a href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a></li>
+    {% endif %}
+    <li class="nav-item has-children nav-more" data-nav-more hidden>
+      <a href="#" aria-haspopup="true" aria-expanded="false" data-nav-toggle>
+        {{ _("More") }}
+        <span class="nav-caret" aria-hidden="true"></span>
+      </a>
+      <div class="dropdown-panel" data-nav-panel>
+        <ul class="dropdown-list" data-nav-more-list></ul>
+      </div>
+    </li>
+  </ul>
+</nav>

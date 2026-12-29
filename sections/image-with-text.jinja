@@ -1,0 +1,50 @@
+{% if not safeget(settings, "hide", false) %}
+{% set side = safeget(settings, "image_side", "start") %}
+{% set video_url = safeget(settings, "video_url", "") %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="split-banner image-with-text{% if side == 'end' %} image-with-text--end{% endif %}">
+      <div class="image-with-text-media">
+        {% if video_url %}
+          <div class="video-frame" data-video-embed data-video-url="{{ video_url }}">
+            {% if safeget(settings, "image", none) or safeget(settings, "image_mobile", none) %}
+              <picture>
+                {% if safeget(settings, "image_mobile", none) %}
+                  <source media="(max-width: 767px)" srcset="{{ image_url(settings.image_mobile, w=800, q=80, f='auto') }}">
+                {% endif %}
+                <img src="{{ image_url(settings.image or settings.image_mobile, w=900, q=80, f='auto') }}" alt="{{ safeget(settings, 'title', '') }}" width="640" height="480" loading="lazy">
+              </picture>
+            {% endif %}
+            <button class="btn btn-primary video-play" type="button" data-video-play>{{ _("Play video") }}</button>
+          </div>
+        {% elif safeget(settings, "image", none) or safeget(settings, "image_mobile", none) %}
+          <picture>
+            {% if safeget(settings, "image_mobile", none) %}
+              <source media="(max-width: 767px)" srcset="{{ image_url(settings.image_mobile, w=800, q=80, f='auto') }}">
+            {% endif %}
+            <img src="{{ image_url(settings.image or settings.image_mobile, w=900, q=80, f='auto') }}" alt="{{ safeget(settings, 'title', '') }}" width="640" height="480" loading="lazy">
+          </picture>
+        {% else %}
+          <picture>
+            <source media="(max-width: 767px)" srcset="{{ 'images/hero-mobile.svg' | asset_url }}">
+            <img src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="" width="640" height="480" loading="lazy">
+          </picture>
+        {% endif %}
+      </div>
+      <div class="copy image-with-text-copy">
+        {% if safeget(settings, "eyebrow", _("Fragrance story")) %}<p class="lookbook-eyebrow">{{ safeget(settings, "eyebrow", _("Fragrance story")) }}</p>{% endif %}
+        <h2>{{ safeget(settings, "title", _("A fragrance made slowly")) }}</h2>
+        <div class="rich-copy">{{ safeget(settings, "text", _("We choose oils with care and blend them to stay quietly on the skin.")) | safe }}</div>
+        <div class="lookbook-actions">
+          {% if safeget(settings, "button_text", _("Discover the story")) %}
+            <a class="btn btn-primary" href="{{ safeget(settings, 'button_url', '') or url_for('list_products') }}">{{ safeget(settings, "button_text", _("Discover the story")) }}</a>
+          {% endif %}
+          {% if safeget(settings, "button_text_2", _("Shop now")) %}
+            <a class="btn btn-outline" href="{{ safeget(settings, 'button_url_2', '') or url_for('list_products') }}">{{ safeget(settings, "button_text_2", _("Shop now")) }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

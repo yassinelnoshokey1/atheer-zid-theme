@@ -1,0 +1,124 @@
+{% set store_url = store.permalink | default('') %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": {{ store.name | tojson }},
+  "url": {{ store_url | tojson }},
+  "logo": {{ (store.logo or (store.settings.branding.logo if store.settings.branding else '') or '') | tojson }}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ store.name | tojson }},
+  "url": {{ store_url | tojson }},
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ store_url }}products?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+{% if session.template == 'product_details' and product is defined %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.name | tojson }},
+  "description": {{ (product.short_description or product.description or product.name) | striptags | tojson }},
+  "sku": {{ (product.sku or product.id) | tojson }},
+  "image": {{ ((product.main_image.image.full_size if product.main_image and product.main_image.image else '') ) | tojson }},
+  "brand": { "@type": "Brand", "name": {{ ((product.brand.name if product.brand else store.name)) | tojson }} },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": {{ ((session.currency.code if session.currency and session.currency.code is defined else (session.currency if session.currency is string else (store.settings.general.currency.code if store.settings.general.currency else '')))) | tojson }},
+    "price": {{ (product.sale_price or product.price or 0) | tojson }},
+    "availability": "https://schema.org/{{ 'InStock' if product.in_stock != false else 'OutOfStock' }}",
+    "url": {{ (store_url ~ 'products/' ~ product.slug) | tojson }}
+  }
+  {% if product.rating and product.rating.total_count %}
+  ,"aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ product.rating.average | tojson }},
+    "reviewCount": {{ product.rating.total_count | tojson }}
+  }
+  {% endif %}
+  {% if product.reviews and product.reviews.results %}
+  ,"review": [
+    {% for review in product.reviews.results[:5] %}
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": {{ (review.customer_name or (review.customer.name if review.customer else _('Customer'))) | tojson }} },
+      "reviewRating": { "@type": "Rating", "ratingValue": {{ review.rating | tojson }} },
+      "reviewBody": {{ (review.comment or '') | striptags | tojson }}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+  {% endif %}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": {{ _('Home') | tojson }}, "item": {{ store_url | tojson }} },
+    { "@type": "ListItem", "position": 2, "name": {{ product.name | tojson }}, "item": {{ (store_url ~ 'products/' ~ product.slug) | tojson }} }
+  ]
+}
+</script>
+{% endif %}
+{% if session.template in ['list_products', 'category_details', 'brand_details'] and products is defined and products.results %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ (category.name if category is defined else (brand.name if brand is defined else _('All products'))) | tojson }},
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {% for item in products.results[:12] %}
+      {
+        "@type": "ListItem",
+        "position": {{ loop.index }},
+        "url": {{ (store_url ~ 'products/' ~ item.slug) | tojson }},
+        "name": {{ item.name | tojson }}
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+{% endif %}
+{% if session.template == 'faqs' and faqs is defined %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for faq in faqs %}
+    {
+      "@type": "Question",
+      "name": {{ faq.question | tojson }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ faq.answer | striptags | tojson }} }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+{% if session.template == 'blogs' and blog is defined %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ blog.title | tojson }},
+  "datePublished": {{ (blog.published_at or '') | tojson }},
+  "image": {{ ((blog.cover.image.large if blog.cover and blog.cover.image else '') ) | tojson }},
+  "author": { "@type": "Organization", "name": {{ store.name | tojson }} },
+  "publisher": { "@type": "Organization", "name": {{ store.name | tojson }} }
+}
+</script>
+{% endif %}

@@ -1,0 +1,24 @@
+{% extends "layout.jinja" %}
+{% set raw_seo_title = page.seo.title if page.seo is defined and page.seo and page.seo.title is defined else "" %}
+{% set raw_seo_description = page.seo.description if page.seo is defined and page.seo and page.seo.description is defined else "" %}
+{% set page_heading = page.title if page.title and page.title != "[]" else store.name %}
+{% set page_seo_title = raw_seo_title if raw_seo_title and raw_seo_title != "[]" else page_heading %}
+{% set page_excerpt = page.content | striptags | trim if page.content else "" %}
+{% set page_seo_description = raw_seo_description if raw_seo_description and raw_seo_description != "[]" else (page_excerpt[:160] if page_excerpt else page_heading) %}
+{% block title %}{{ page_seo_title }} – {{ store.name }}{% endblock %}
+{% block meta %}
+  <meta name="description" content="{{ page_seo_description }}">
+  <meta property="og:title" content="{{ page_seo_title }} – {{ store.name }}">
+  <meta property="og:description" content="{{ page_seo_description }}">
+{% endblock %}
+{% block content %}
+  <div class="container section page-shell">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': page_heading}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <article class="page-article">
+      <h1>{{ page_heading }}</h1>
+      <div class="prose">{{ page.content | safe }}</div>
+    </article>
+  </div>
+{% endblock %}

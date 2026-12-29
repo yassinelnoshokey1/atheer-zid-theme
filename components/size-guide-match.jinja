@@ -1,0 +1,18 @@
+{# Show the size guide only when a chart is configured for this product's category. #}
+{% set size_guide_state.show = false %}
+{% set size_guide_state.chart = none %}
+{% set charts = safeget(settings, "commerce_size_charts", []) %}
+{% if safeget(settings, "commerce_size_guide", true) and charts and product is defined and product.categories %}
+  {% for chart in charts %}
+    {% if chart.category and chart.rows %}
+      {% for category in product.categories %}
+        {% set category_name = category.name or "" %}
+        {% set category_slug = category.slug or "" %}
+        {% if chart.category == category_name or chart.category in category_name or (category_slug and chart.category in category_slug) %}
+          {% set size_guide_state.show = true %}
+          {% set size_guide_state.chart = chart %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+{% endif %}

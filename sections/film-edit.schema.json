@@ -1,0 +1,78 @@
+{
+  "template": "sections/film-edit.jinja",
+  "name": {
+    "ar": "فيلم مع منتجات",
+    "en": "Film with products"
+  },
+  "icon": "movie-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "فيلم وقوارير"
+    },
+    {
+      "id": "video_url",
+      "type": "url",
+      "label": {
+        "ar": "رابط الفيديو",
+        "en": "Video URL"
+      }
+    },
+    {
+      "id": "image",
+      "type": "image",
+      "label": {
+        "ar": "صورة بديلة",
+        "en": "Fallback image"
+      }
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "المنتجات",
+        "en": "Products"
+      }
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

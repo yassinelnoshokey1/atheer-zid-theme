@@ -1,0 +1,57 @@
+{% if not safeget(settings, "hide", false) %}
+{% set slides = safeget(settings, "slides", []) %}
+<section class="hero" data-hero section-id="{{ sectionId }}" aria-roledescription="carousel" aria-label="{{ _('Featured banners') }}">
+  {% if slides and slides | length > 0 %}
+    {% for slide in slides %}
+      <div class="hero-slide {% if loop.first %}is-active{% endif %}" data-hero-slide>
+        {% if slide.image %}
+          <picture>
+            {% if slide.image_mobile %}
+              <source media="(max-width: 767px)" srcset="{{ image_url(slide.image_mobile, w=960, q=82, f='auto') }}">
+            {% endif %}
+            <img class="hero-bg" src="{{ image_url(slide.image, w=1440, q=82, f='auto') }}" alt="{{ slide.heading or store.name }}" width="1440" height="640" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          </picture>
+        {% else %}
+          <picture>
+            <source media="(max-width: 767px)" srcset="{{ 'images/hero-mobile.svg' | asset_url }}">
+            <img class="hero-bg" src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="{{ slide.heading or store.name }}" width="1440" height="640" {% if loop.first %}fetchpriority="high"{% endif %}>
+          </picture>
+        {% endif %}
+        <div class="hero-copy">
+          {% if loop.first %}
+            <h1 class="hero-title">{{ slide.heading or _("Fragrances that tell your presence") }}</h1>
+          {% else %}
+            <p class="hero-title">{{ slide.heading or _("Fragrances that tell your presence") }}</p>
+          {% endif %}
+          {% if slide.text %}<p>{{ slide.text }}</p>{% endif %}
+          {% if slide.button_text %}
+            <a class="btn btn-primary" href="{{ slide.button_url or url_for('list_products') }}">{{ slide.button_text }}</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="hero-slide is-active" data-hero-slide>
+      <picture>
+        <source media="(max-width: 767px)" srcset="{{ 'images/hero-mobile.svg' | asset_url }}">
+        <img class="hero-bg" src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="{{ store.name }}" width="1440" height="640" fetchpriority="high">
+      </picture>
+      <div class="hero-copy">
+        <h1 class="hero-title">{{ _("Fragrances that tell your presence") }}</h1>
+        <p>{{ _("Discover authentic perfumes crafted for every mood and occasion.") }}</p>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
+      </div>
+    </div>
+  {% endif %}
+  {% if slides and slides | length > 1 %}
+    <div class="hero-progress" data-slider-progress aria-hidden="true"><span style="--progress: {{ 1 / (slides | length) }}"></span></div>
+  {% endif %}
+  {% if slides and slides | length > 1 %}
+    <div class="hero-dots">
+      {% for slide in slides %}
+        <button type="button" data-hero-dot aria-current="{{ 'true' if loop.first else 'false' }}" aria-label="{{ _('Go to slide') }} {{ loop.index }}"></button>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endif %}

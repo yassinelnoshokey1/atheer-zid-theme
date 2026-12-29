@@ -1,0 +1,23 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    {% include "components/section-divider.jinja" %}
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Staggered looks")) }}</h2></div>
+    <div class="stagger-looks">
+      {% if items %}
+        {% for item in items %}
+          <article>
+            {% if item.image %}<img src="{{ image_url(item.image, w=640, q=78, f='auto') }}" alt="{{ item.title or '' }}" width="320" height="280" loading="lazy">{% endif %}
+            <h3>{{ item.title }}</h3>
+          </article>
+        {% endfor %}
+      {% else %}
+        <article><img src="{{ 'images/bottle-olive.svg' | asset_url }}" alt="" width="320" height="280" loading="lazy"><h3>{{ _("Day cloth") }}</h3></article>
+        <article><img src="{{ 'images/bottle-teal.svg' | asset_url }}" alt="" width="320" height="280" loading="lazy"><h3>{{ _("Evening cloth") }}</h3></article>
+        <article><img src="{{ 'images/bottle-rose.svg' | asset_url }}" alt="" width="320" height="280" loading="lazy"><h3>{{ _("Gift cloth") }}</h3></article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

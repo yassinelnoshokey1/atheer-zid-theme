@@ -1,0 +1,83 @@
+{% if not safeget(settings, "hide", false) %}
+{% set product_pick = settings.products %}
+{% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+{% include "components/product-source.jinja" %}
+{% set product_list = product_pick_state.products %}
+{% set product_ids = product_pick_state.ids %}
+{% set product = product_list[0] if product_list | length > 0 else none %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        {% if safeget(settings, "eyebrow", _("House pick")) %}<p class="lookbook-eyebrow">{{ safeget(settings, "eyebrow", _("House pick")) }}</p>{% endif %}
+        <h2>{{ safeget(settings, "title", _("Featured product")) }}</h2>
+      </div>
+    </div>
+    {% if product %}
+      {% set product_url = url_for('product_details', slug=product.slug) %}
+      {% set gallery = product.images if product.images else [] %}
+      <article class="product-spotlight" data-product-spotlight>
+        <div class="product-spotlight-gallery">
+          {% if gallery | length > 0 %}
+            {% set first = gallery[0].image.large or gallery[0].image.medium or gallery[0].image.full_size %}
+            <img class="product-spotlight-main" data-spotlight-main src="{{ image_url(first, w=900, q=82, f='auto') }}" alt="{{ product.name }}" width="640" height="800">
+            {% if gallery | length > 1 %}
+              <div class="product-spotlight-thumbs" role="list">
+                {% for image in gallery %}
+                  {% set thumb = image.image.thumbnail or image.image.medium or image.image.large %}
+                  {% set full = image.image.large or image.image.medium or image.image.full_size %}
+                  <button class="product-spotlight-thumb{% if loop.first %} is-active{% endif %}" type="button" data-spotlight-thumb="{{ image_url(full, w=900, q=82, f='auto') }}" aria-label="{{ _('Show image') }} {{ loop.index }}">
+                    <img src="{{ image_url(thumb, w=160, q=75, f='auto') }}" alt="" width="72" height="72" loading="lazy">
+                  </button>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% elif product.main_image and product.main_image.image %}
+            <img class="product-spotlight-main" data-spotlight-main src="{{ image_url(product.main_image.image.large or product.main_image.image.medium, w=900, q=82, f='auto') }}" alt="{{ product.name }}" width="640" height="800">
+          {% else %}
+            <img class="product-spotlight-main" data-spotlight-main src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ product.name }}" width="640" height="800" loading="lazy">
+          {% endif %}
+        </div>
+        <div class="product-spotlight-copy">
+          {% if product.brand and product.brand.name %}<p class="product-brand">{{ product.brand.name }}</p>{% endif %}
+          <h3><a href="{{ product_url }}">{{ product.name }}</a></h3>
+          <div class="price-row">
+            {% if product.formatted_sale_price %}
+              <span class="price">{{ product.formatted_sale_price }}</span>
+              <span class="price-old">{{ product.formatted_price }}</span>
+            {% else %}
+              <span class="price">{{ product.formatted_price }}</span>
+            {% endif %}
+          </div>
+          {% if product.short_description %}<p>{{ product.short_description | striptags }}</p>{% endif %}
+          <div class="lookbook-actions">
+            {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+              <button class="btn btn-primary" type="button" data-quick-view="{{ product.id }}">{{ _("Choose options") }}</button>
+            {% elif product.in_stock != false %}
+              <button class="btn btn-primary" type="button" data-add-to-cart="{{ product.id }}">{{ _("Add to cart") }}</button>
+            {% endif %}
+            <a class="btn btn-outline" href="{{ product_url }}">{{ _("View all details") }}</a>
+          </div>
+        </div>
+      </article>
+    {% else %}
+      <article
+        class="product-spotlight"
+        data-product-spotlight
+        {% if product_ids %}data-selected-ids="{{ product_ids[0] }}"{% else %}data-home-spotlight{% endif %}
+        data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+        data-label-add="{{ _('Add to cart') }}"
+        data-label-options="{{ _('Choose options') }}"
+        data-label-details="{{ _('View all details') }}"
+        data-label-image="{{ _('Show image') }}"
+        aria-busy="true"
+      ></article>
+      <div class="empty-state" data-home-spotlight-empty hidden>
+        <h2>{{ _("No products yet") }}</h2>
+        <p>{{ _("New fragrances will appear here as soon as they are published.") }}</p>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

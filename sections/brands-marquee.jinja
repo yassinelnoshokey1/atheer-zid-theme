@@ -1,0 +1,15 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section brands-marquee" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 24) }}px {{ safeget(settings, 'padding_bottom', 24) }}px;">
+  <div class="container">
+    {% include "components/section-divider.jinja" %}
+    <div class="brands-marquee__track" aria-label="{{ safeget(settings, 'title', _('House names')) }}">
+      {% if items %}
+        {% for item in items %}<span>{{ item.name }}</span>{% endfor %}
+      {% else %}
+        <span>{{ store.name }}</span><span>{{ _("Oud") }}</span><span>{{ _("Musk") }}</span><span>{{ _("Amber") }}</span><span>{{ store.name }}</span>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

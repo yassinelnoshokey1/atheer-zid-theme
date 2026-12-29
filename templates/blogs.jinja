@@ -1,0 +1,45 @@
+{% extends "layout.jinja" %}
+{% set blog_list = blogs.results if blogs is defined and blogs.results else (posts.results if posts is defined and posts.results else []) %}
+{% set blog_categories = categories.results if categories is defined and categories.results else [] %}
+{% set active_category_slug = session.query_params.get('category', '') if session.query_params else '' %}
+{% set totalPages = blogs.pages_count if blogs is defined and blogs.pages_count else (posts.pages_count if posts is defined and posts.pages_count else 1) %}
+{% set currentPage = blogs.page if blogs is defined and blogs.page else (posts.page if posts is defined and posts.page else 1) %}
+{% block title %}{{ _("Blog") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('Blog')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("Blog") }}</h1>
+    <div class="pill-row" style="margin-bottom:20px">
+      <a class="pill {% if not active_category_slug %}is-active{% endif %}" href="/blogs" {% if not active_category_slug %}aria-current="page"{% endif %}>{{ _("All") }}</a>
+      {% for category in blog_categories %}
+        <a class="pill {% if active_category_slug == category.slug %}is-active{% endif %}" href="/blogs?category={{ category.slug }}" {% if active_category_slug == category.slug %}aria-current="page"{% endif %}>{{ category.name }}</a>
+      {% endfor %}
+    </div>
+    {% if blog_list | length > 0 %}
+      <div class="blog-grid">
+        {% for blog in blog_list %}
+          <article class="blog-card">
+            <a href="/blogs/{{ blog.slug }}">
+              {% if blog.cover and blog.cover.image %}
+                <img src="{{ image_url(blog.cover.image.medium or blog.cover.image.large, w=640, q=80, f='auto') }}" alt="{{ blog.cover.alt_text or blog.title }}" width="400" height="240" loading="lazy">
+              {% else %}
+                <img src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="{{ blog.title }}" width="400" height="240" loading="lazy">
+              {% endif %}
+              <p class="product-brand">
+                {% if blog.category %}{{ blog.category.name }}{% endif %}
+                {% if blog.published_at %} · <time datetime="{{ blog.published_at }}" data-blog-date>{{ format_datetime(blog.published_at, fmt="long") }}</time>{% endif %}
+              </p>
+              <h3>{{ blog.title }}</h3>
+              {% if blog.snippet %}<p>{{ blog.snippet | striptags | truncate(140) }}</p>{% endif %}
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+      {% include "components/pagination.jinja" %}
+    {% else %}
+      <div class="empty-state"><h2>{{ _("No posts found") }}</h2></div>
+    {% endif %}
+  </div>
+{% endblock %}

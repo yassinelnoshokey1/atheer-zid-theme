@@ -1,0 +1,60 @@
+{
+  "name": { "ar": "تذييل الصفحة", "en": "Footer" },
+  "icon": "layout-bottom-line",
+  "groups": [
+    {
+      "id": "about_us",
+      "icon": "information-line",
+      "name": { "ar": "عن المتجر", "en": "About the store" },
+      "settings": [
+        { "id": "text", "type": "richtext", "label": { "ar": "النص", "en": "Text" } }
+      ]
+    },
+    {
+      "id": "legal",
+      "icon": "shield-check-line",
+      "name": { "ar": "البيانات النظامية", "en": "Legal details" },
+      "settings": [
+        {
+          "id": "commercial_registration",
+          "type": "text",
+          "label": { "ar": "رقم السجل التجاري", "en": "Commercial registration number" }
+        },
+        {
+          "id": "business_center",
+          "type": "text",
+          "label": { "ar": "رقم المركز السعودي للأعمال", "en": "Saudi Business Center number" },
+          "info": {
+            "ar": "يظهر كشارة في تذييل المتجر.",
+            "en": "Shown as a badge in the store footer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "link_groups",
+      "icon": "links-line",
+      "name": { "ar": "مجموعات الروابط", "en": "Link groups" },
+      "settings": [
+        {
+          "id": "items",
+          "type": "list",
+          "label": { "ar": "المجموعات", "en": "Groups" },
+          "settings": [
+            { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء", "en": "Hide" } },
+            { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" } },
+            {
+              "id": "links",
+              "type": "list",
+              "label": { "ar": "الروابط", "en": "Links" },
+              "settings": [
+                { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" } },
+                { "id": "url", "type": "url", "label": { "ar": "الرابط", "en": "URL" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

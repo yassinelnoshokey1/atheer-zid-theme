@@ -1,0 +1,129 @@
+{
+  "template": "sections/scent-finder.jinja",
+  "name": {
+    "ar": "باحث المنتج",
+    "en": "Product finder"
+  },
+  "icon": "flask-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "اعثر على المنتج المناسب"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": {
+        "ar": "النص",
+        "en": "Text"
+      },
+      "default": "أجب عن أربعة أسئلة قصيرة وسنقترح منتجات من المتجر."
+    },
+    {
+      "id": "questions",
+      "type": "list",
+      "label": {
+        "ar": "الأسئلة والخيارات",
+        "en": "Questions and choices"
+      },
+      "max_items": 4,
+      "settings": [
+        {
+          "id": "prompt",
+          "type": "text",
+          "label": {
+            "ar": "السؤال",
+            "en": "Question"
+          }
+        },
+        {
+          "id": "filter",
+          "type": "select",
+          "label": {
+            "ar": "عامل التصفية",
+            "en": "Filter"
+          },
+          "default": "family",
+          "options": [
+            { "value": "category", "label": { "ar": "التصنيف أو الجنس", "en": "Category or gender" } },
+            { "value": "family", "label": { "ar": "العائلة العطرية", "en": "Scent family" } },
+            { "value": "intensity", "label": { "ar": "التركيز", "en": "Intensity" } },
+            { "value": "budget", "label": { "ar": "الميزانية", "en": "Budget" } }
+          ]
+        },
+        {
+          "id": "choice_one",
+          "type": "text",
+          "label": {
+            "ar": "الخيار الأول",
+            "en": "First choice"
+          }
+        },
+        {
+          "id": "choice_two",
+          "type": "text",
+          "label": {
+            "ar": "الخيار الثاني",
+            "en": "Second choice"
+          }
+        },
+        {
+          "id": "choice_three",
+          "type": "text",
+          "label": {
+            "ar": "الخيار الثالث",
+            "en": "Third choice"
+          }
+        },
+        {
+          "id": "choice_four",
+          "type": "text",
+          "label": {
+            "ar": "الخيار الرابع",
+            "en": "Fourth choice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

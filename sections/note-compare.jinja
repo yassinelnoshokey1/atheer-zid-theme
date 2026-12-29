@@ -1,0 +1,13 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container note-compare">
+    {% include "components/section-divider.jinja" %}
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Compare the notes")) }}</h2></div>
+    <div class="note-compare__grid">
+      <article class="stat-card"><strong>{{ safeget(settings, "top_label", _("Top notes")) }}</strong><span>{{ safeget(settings, "top", _("The first impression, bright and brief.")) }}</span></article>
+      <article class="stat-card"><strong>{{ safeget(settings, "heart_label", _("Heart notes")) }}</strong><span>{{ safeget(settings, "heart", _("The character that stays through the day.")) }}</span></article>
+      <article class="stat-card"><strong>{{ safeget(settings, "base_label", _("Base notes")) }}</strong><span>{{ safeget(settings, "base", _("The trail that remains after evening.")) }}</span></article>
+    </div>
+  </div>
+</section>
+{% endif %}

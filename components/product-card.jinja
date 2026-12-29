@@ -1,0 +1,123 @@
+{% set selected = product.selected_product if product.selected_product is defined else product %}
+{% set img = none %}
+{% set hover_img = none %}
+{% if product.main_image and product.main_image.image %}
+  {% set img = product.main_image.image.medium or product.main_image.image.large or product.main_image.image.full_size %}
+{% elif product.images and product.images | length > 0 %}
+  {% set img = product.images[0].image.medium or product.images[0].image.full_size %}
+{% endif %}
+{% if product.images and product.images | length > 1 and product.images[1].image %}
+  {% set hover_img = product.images[1].image.medium or product.images[1].image.full_size %}
+{% endif %}
+{% set product_url = url_for('product_details', slug=product.slug) %}
+{% set card_index = index if index is defined else 0 %}
+{% set show_notes = safeget(settings, "product_card_show_notes", true) %}
+{% set show_swatches = safeget(settings, "product_card_show_swatches", true) %}
+{% set show_specs = safeget(settings, "product_card_show_specs", true) %}
+{% set show_quick = safeget(settings, "commerce_show_quick_view", true) %}
+<article class="product-card product-card--atelier" data-product-card="{{ product.id }}" data-testid="product-card">
+  <div class="product-media">
+    <a href="{{ product_url }}" aria-label="{{ product.name }}">
+      {% if img %}
+        <img src="{{ image_url(img, w=480, q=80, f='auto') }}" alt="{{ product.name }}" width="320" height="400" {% if card_index > 3 %}loading="lazy"{% elif is_priority | default(false) %}fetchpriority="high"{% endif %}>
+      {% else %}
+        <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ product.name }}" width="320" height="400" loading="lazy">
+      {% endif %}
+      {% if hover_img %}
+        <img class="product-media__hover" src="{{ image_url(hover_img, w=480, q=78, f='auto') }}" alt="" width="320" height="400" loading="lazy">
+      {% endif %}
+    </a>
+    {% if product.formatted_sale_price %}
+      <span class="sale-badge">{{ _("Sale") }}</span>
+    {% endif %}
+    {% if safeget(settings, "product_card_show_badges", true) %}
+      {% include "components/product-badges.jinja" %}
+    {% endif %}
+    {% if store.settings.products.wishlist_enabled %}
+      <button class="wish-btn" type="button" data-wishlist="{{ product.id }}" aria-pressed="false" aria-label="{{ _('Add to wishlist') }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    {% endif %}
+    <div class="product-card__actions">
+      {% if show_quick %}
+        <button class="btn btn-outline" type="button" data-quick-view="{{ product.id }}" data-testid="quick-view">{{ _("Quick view") }}</button>
+      {% endif %}
+    </div>
+  </div>
+  <div class="product-body">
+    {% if product.brand and product.brand.name %}
+      <div class="product-brand">{{ product.brand.name }}</div>
+    {% endif %}
+    <h3 class="product-title"><a href="{{ product_url }}">{{ product.name }}</a></h3>
+    {% if show_notes %}
+      {% with compact=true %}
+        {% include "components/fragrance-notes.jinja" %}
+      {% endwith %}
+    {% endif %}
+    {% if show_specs %}
+      {% set spec_state = namespace(items=[]) %}
+      {% if product.attributes %}
+        {% for attribute in product.attributes %}
+          {% if attribute.value and spec_state.items | length < 4 %}
+            {% set spec_state.items = spec_state.items + [attribute] %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      {% if spec_state.items %}
+        <div class="spec-chips" data-spec-chips>
+          {% for attribute in spec_state.items %}
+            <span class="product-chip">{{ attribute.value }}</span>
+          {% endfor %}
+        </div>
+      {% elif product.options %}
+        <div class="spec-chips" data-spec-chips>
+          {% for option in product.options[:3] %}
+            {% set first_choice = (option.choices or option.values or [none])[0] %}
+            {% if first_choice %}
+              <span class="product-chip">{{ option.name }} · {{ first_choice.name or first_choice.value or first_choice }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="spec-chips" data-spec-chips data-specs-hydrate="{{ product.id }}" hidden></div>
+      {% endif %}
+    {% endif %}
+    {% if show_swatches and product.options %}
+      {% for option in product.options %}
+        {% set option_name = (option.name or "") | lower %}
+        {% if "لون" in option_name or "color" in option_name or "colour" in option_name %}
+          <div class="card-swatches" aria-label="{{ option.name }}">
+            {% for choice in (option.choices or option.values or [])[:6] %}
+              {% set swatch = choice.color or choice.hex or choice.value or "" %}
+              <span class="card-swatch" title="{{ choice.name or choice.value or choice }}" {% if swatch and swatch|string|length <= 9 %}style="--swatch: {{ swatch }}"{% endif %}></span>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if store.settings.products.reviews_enabled and product.rating %}
+      <div class="stars" aria-label="{{ product.rating.average }} / 5">★★★★★ <span class="product-brand">({{ product.rating.total_count or 0 }})</span></div>
+    {% endif %}
+    {% if safeget(settings, "product_card_show_countdown", true) and product.formatted_sale_price and safeget(settings, "commerce_sale_ends_at", "") %}
+      <p class="product-chip" data-sale-countdown data-ends="{{ settings.commerce_sale_ends_at }}" data-label="{{ _('Offer ends in') }}" data-unit-day="{{ _('Days') }}" data-unit-hour="{{ _('Hours') }}" data-unit-minute="{{ _('Minutes') }}" data-unit-second="{{ _('Seconds') }}">{{ _("Offer ends in") }}</p>
+    {% endif %}
+    {% if safeget(settings, "product_card_show_compare", true) and safeget(settings, "commerce_compare", true) %}
+      <button class="btn btn-ghost compare-toggle" type="button" data-compare-add="{{ product.id }}" data-compare-name="{{ product.name }}" data-compare-price="{{ product.formatted_sale_price or product.formatted_price }}" data-compare-url="{{ product_url }}">{{ _("Add to compare") }}</button>
+    {% endif %}
+    <div class="price-row">
+      {% if product.formatted_sale_price %}
+        <span class="price">{{ product.formatted_sale_price }}</span>
+        <span class="price-old">{{ product.formatted_price }}</span>
+      {% else %}
+        <span class="price">{{ product.formatted_price }}</span>
+      {% endif %}
+    </div>
+    {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+      <button class="btn btn-outline btn-block" type="button" data-quick-view="{{ product.id }}" data-testid="quick-view">{{ _("Quick view") }}</button>
+    {% elif product.in_stock == false %}
+      <a class="btn btn-ghost btn-block" href="{{ product_url }}">{{ _("View product") }}</a>
+    {% else %}
+      <button class="btn btn-primary btn-block" type="button" data-add-to-cart="{{ product.id }}" data-testid="add-to-cart">{{ _("Add to cart") }}</button>
+    {% endif %}
+  </div>
+</article>

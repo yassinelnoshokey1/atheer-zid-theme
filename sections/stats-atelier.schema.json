@@ -1,0 +1,81 @@
+{
+  "template": "sections/stats-atelier.jinja",
+  "name": {
+    "ar": "أرقام الدار",
+    "en": "House numbers"
+  },
+  "icon": "bar-chart-2-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "الدار في أرقام"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": {
+        "ar": "الأرقام",
+        "en": "Figures"
+      },
+      "max_items": 4,
+      "settings": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": {
+            "ar": "الرقم",
+            "en": "Value"
+          }
+        },
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "الوصف",
+            "en": "Label"
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "template": "sections/trust-strip.jinja",
+  "name": {
+    "ar": "شريط الثقة",
+    "en": "Trust strip"
+  },
+  "icon": "shield-check-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": {
+        "ar": "العناصر",
+        "en": "Items"
+      },
+      "max_items": 4,
+      "settings": [
+        {
+          "id": "icon",
+          "type": "text",
+          "label": {
+            "ar": "أيقونة",
+            "en": "Icon"
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          }
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": {
+            "ar": "النص",
+            "en": "Text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

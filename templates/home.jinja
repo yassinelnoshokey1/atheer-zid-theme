@@ -1,0 +1,13 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ store.settings.branding.seo.title if store.settings.branding.seo and store.settings.branding.seo.title else store.name }}{% endblock %}
+{% block content %}
+  {# Partner Dashboard installs do not apply templates/home.json. That file is
+     uploaded only during vitrin preview. A default preset is a separate Partner
+     upload. Until the merchant saves homepage sections, render the starter set. #}
+  {% set home_sections %}{% template_components %}{% endset %}
+  {% if home_sections | trim %}
+    {{ home_sections | safe }}
+  {% else %}
+    {% include "components/home-fallback.jinja" %}
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>أثير — معاينة الثيم</title>
+    <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <style>
+      :root {
+        --atheer-primary: #3B1323;
+        --atheer-primary-hover: #2A0E19;
+        --atheer-primary-fg: #FFFFFF;
+        --atheer-secondary: #C4A574;
+        --atheer-surface: #FAF7F5;
+        --atheer-card: #FFFFFF;
+        --atheer-text: #1C1917;
+        --atheer-muted: #6B6560;
+        --atheer-border: #E7E0DA;
+        --atheer-announce-bg: #3B1323;
+        --atheer-announce-fg: #FFFFFF;
+        --atheer-header-bg: #FAF7F5;
+        --atheer-header-fg: #1C1917;
+        --atheer-footer-bg: #3B1323;
+        --atheer-footer-fg: #FFFFFF;
+        --atheer-sale: #3B1323;
+        --atheer-button-bg: #3B1323;
+        --atheer-button-fg: #FFFFFF;
+        --atheer-button-hover: #2A0E19;
+        --atheer-radius: 16px;
+        --atheer-button-radius: 999px;
+        --atheer-font-body: "IBM Plex Sans Arabic", Inter, sans-serif;
+        --atheer-font-heading: "IBM Plex Sans Arabic", Inter, sans-serif;
+        --atheer-font-size: 16px;
+        --atheer-heading-weight: 700;
+      }
+      .preview-nav { display:flex; flex-wrap:wrap; gap:8px; padding:12px 16px; background:var(--atheer-card); border-bottom:1px solid var(--color-border); }
+      .preview-page[hidden] { display:none !important; }
+      .preview-tokens { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 16px; background:var(--atheer-card); border-bottom:1px solid var(--color-border); font-size:13px; }
+    </style>
+  </head>
+  <body data-template="home">
+    <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+    <div class="preview-nav" role="navigation" aria-label="صفحات المعاينة">
+      <button class="pill" type="button" data-page="home">الرئيسية</button>
+      <button class="pill" type="button" data-page="products">المنتجات</button>
+      <button class="pill" type="button" data-page="product">المنتج</button>
+      <button class="pill" type="button" data-page="cart">السلة</button>
+      <button class="pill" type="button" data-page="empty-cart">سلة فارغة</button>
+      <button class="pill" type="button" data-page="empty-search">بحث فارغ</button>
+      <button class="pill" type="button" data-page="account">الحساب</button>
+      <button class="pill" type="button" data-page="faq">الأسئلة</button>
+      <button class="pill" type="button" data-page="notfound">404</button>
+      <button class="pill" type="button" data-preview-dir>English / LTR</button>
+    </div>
+    <div class="preview-tokens">
+      <label>الخط
+        <select data-preview-font>
+          <option value="IBM Plex Sans Arabic">IBM Plex Sans Arabic</option>
+          <option value="Cairo">Cairo</option>
+          <option value="Tajawal">Tajawal</option>
+          <option value="Almarai">Almarai</option>
+          <option value="Alexandria">Alexandria</option>
+          <option value="Readex Pro">Readex Pro</option>
+          <option value="Noto Kufi Arabic">Noto Kufi Arabic</option>
+          <option value="El Messiri">El Messiri</option>
+          <option value="Changa">Changa</option>
+          <option value="Rubik">Rubik</option>
+        </select>
+      </label>
+      <label>اللون الأساسي <input type="color" value="#3B1323" data-preview-primary></label>
+      <label>الخلفية <input type="color" value="#FAF7F5" data-preview-surface></label>
+    </div>
+
+    <div class="announce announce--pause" data-announcement-bar data-ab-style="marquee" style="--ab-h:40px;--ab-font:14px;--ab-speed:28s;" role="region" aria-label="الإعلانات">
+      <div class="announce-mask">
+        <div class="announce-track">
+          <div class="announce-group">
+            <span class="announce-item">شحن مجاني للطلبات المؤهلة</span>
+            <span class="announce-item">تغليف هدايا فاخر عند الطلب</span>
+            <span class="announce-item">عطور أصلية مضمونة</span>
+          </div>
+          <div class="announce-group" aria-hidden="true">
+            <span class="announce-item">شحن مجاني للطلبات المؤهلة</span>
+            <span class="announce-item">تغليف هدايا فاخر عند الطلب</span>
+            <span class="announce-item">عطور أصلية مضمونة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <header class="site-header is-sticky">
+      <div class="container header-row">
+        <button class="icon-btn menu-toggle" type="button" data-open-layer="menu-drawer" aria-controls="menu-drawer" aria-expanded="false" aria-label="فتح القائمة">☰</button>
+        <a class="logo" href="#home"><span class="logo-text"><strong>أثير</strong><span>ATHEER</span></span></a>
+        <nav class="main-nav main-nav--mega main-nav--hover" aria-label="التنقل الرئيسي" data-main-nav>
+          <ul>
+            <li class="nav-item"><a href="#products">كل المنتجات</a></li>
+            <li class="nav-item has-children">
+              <a href="#products" aria-haspopup="true" aria-expanded="false" data-nav-toggle>العطور<span class="nav-caret" aria-hidden="true"></span></a>
+              <div class="mega-panel" data-nav-panel>
+                <div class="container mega-panel-inner" style="--mega-cols: 3">
+                  <div class="mega-cols">
+                    <div class="mega-col"><a class="mega-col-title" href="#products">العائلات العطرية</a><ul><li><a href="#products">خشبي</a></li><li><a href="#products">زهري</a></li></ul></div>
+                    <div class="mega-col"><a class="mega-col-title" href="#products">العروض</a></div>
+                    <div class="mega-col"><a class="mega-col-title" href="#products">الماركات</a></div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item"><a href="#products">الماركات</a></li>
+            <li class="nav-item"><a href="#products">العروض</a></li>
+          </ul>
+        </nav>
+        <div class="header-search">
+          <form class="search-form" action="#products" role="search">
+            <input type="search" placeholder="ابحث عن عطر أو ماركة" aria-label="بحث">
+            <button class="btn btn-primary" type="submit">بحث</button>
+          </form>
+        </div>
+        <div class="header-actions">
+          <button class="region-btn" type="button" data-region-switcher aria-label="تغيير اللغة والمنطقة والعملة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span class="region-btn-label"><span data-region-language>العربية</span><span aria-hidden="true">·</span><span data-region-currency>ر.س</span></span>
+          </button>
+          <button class="icon-btn header-search-mobile" type="button" data-open-layer="search-drawer" aria-controls="search-drawer" aria-expanded="false" aria-label="بحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <a class="icon-btn" href="#account" aria-label="المفضلة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="icon-btn" href="#account" aria-label="الحساب"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c1.4-3 4-4.5 7-4.5S17.6 16 19 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          <button class="icon-btn" type="button" data-open-layer="cart-drawer" aria-controls="cart-drawer" aria-expanded="false" aria-label="السلة" data-testid="cart-toggle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" stroke="currentColor" stroke-width="1.8"/><path d="M9 8V7a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.8"/></svg><span class="badge-count" data-cart-badge>2</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="preview-page" data-page-panel="home">
+        <section class="hero" data-hero aria-roledescription="carousel" aria-label="اللافتات المميزة">
+          <div class="hero-slide is-active" data-hero-slide>
+            <picture>
+              <source media="(max-width: 767px)" srcset="../assets/images/hero-mobile.svg">
+              <img class="hero-bg" src="../assets/images/hero-desktop.svg" alt="أثير" width="1440" height="640" fetchpriority="high">
+            </picture>
+            <div class="hero-copy">
+              <h1 class="hero-title">عطور تحكي حضورك</h1>
+              <p>اكتشف عطوراً أصلية لكل مزاج ومناسبة.</p>
+              <a class="btn btn-primary" href="#products">تسوق الآن</a>
+            </div>
+          </div>
+        </section>
+        <section class="section"><div class="container"><div class="trust-strip">
+          <div class="trust-item"><div>🚚</div><div><strong>شحن سريع</strong><span>توصيل لجميع مناطق المملكة</span></div></div>
+          <div class="trust-item"><div>✔</div><div><strong>منتجات أصلية</strong><span>عطور أصلية مضمونة</span></div></div>
+          <div class="trust-item"><div>↩</div><div><strong>إرجاع سهل</strong><span>سياسة إرجاع واضحة</span></div></div>
+        </div></div></section>
+        <section class="section"><div class="container">
+          <div class="section-head"><h2>تسوق حسب العائلة العطرية</h2></div>
+          <div class="family-grid">
+            <a class="family-card" href="#products"><img src="../assets/images/bottle-olive.svg" alt="خشبي" width="320" height="320"><h3>خشبي</h3></a>
+            <a class="family-card" href="#products"><img src="../assets/images/bottle-rose.svg" alt="زهري" width="320" height="320"><h3>زهري</h3></a>
+            <a class="family-card" href="#products"><img src="../assets/images/bottle-amber.svg" alt="شرقي" width="320" height="320"><h3>شرقي</h3></a>
+            <a class="family-card" href="#products"><img src="../assets/images/bottle-teal.svg" alt="منعش" width="320" height="320"><h3>منعش</h3></a>
+          </div>
+        </div></section>
+        <section class="section"><div class="container">
+          <div class="section-head"><h2>أحدث المنتجات</h2><a href="#products">عرض الكل</a></div>
+          <div class="product-grid" id="home-products"></div>
+        </div></section>
+        <section class="section countdown-offer" data-countdown data-countdown-end="2026-12-31T23:59:00">
+          <div class="container">
+            <div class="countdown-card">
+              <div class="countdown-copy">
+                <p class="lookbook-eyebrow">لفترة محدودة</p>
+                <h2>عرض لفترة محدودة</h2>
+                <p>تشكيلة عطرية مختارة متاحة حتى انتهاء العرض.</p>
+                <div class="countdown-timer" data-countdown-timer>
+                  <div><strong data-cd-days>00</strong><span>أيام</span></div>
+                  <div><strong data-cd-hours>00</strong><span>ساعات</span></div>
+                  <div><strong data-cd-minutes>00</strong><span>دقائق</span></div>
+                  <div><strong data-cd-seconds>00</strong><span>ثوانٍ</span></div>
+                </div>
+                <a class="btn" href="#products">تسوق العرض</a>
+              </div>
+              <img src="../assets/images/bottle-burgundy.svg" alt="" width="280" height="320">
+            </div>
+          </div>
+        </section>
+        <section class="section lookbook" data-lookbook>
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="lookbook-eyebrow">تشكيلة مختارة</p>
+                <h2>قطع تليق بإطلالتك</h2>
+              </div>
+              <div class="lookbook-nav">
+                <button class="icon-btn" type="button" data-lookbook-prev aria-label="القطعة السابقة"><svg class="chevron chevron-prev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <p class="lookbook-count" data-lookbook-count dir="ltr">1 / 3</p>
+                <button class="icon-btn" type="button" data-lookbook-next aria-label="القطعة التالية"><svg class="chevron chevron-next" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="lookbook-stage">
+            <article class="lookbook-card is-active" data-lookbook-card>
+              <a class="lookbook-media" href="#product"><img src="../assets/images/bottle-amber.svg" alt="ليل الحجاز" width="640" height="800"></a>
+              <div class="lookbook-copy">
+                <h3>ليل الحجاز</h3>
+                <div class="price-row"><span class="price">149 ر.س</span><span class="price-old">199 ر.س</span></div>
+                <p class="lookbook-desc">عطر شرقي دافئ بنفحات العود والعنبر.</p>
+                <p class="lookbook-badge">متوفر بخيارات</p>
+                <div class="lookbook-actions"><button class="btn btn-primary" type="button" data-quick-view="p1">اختر الخيارات</button><a class="btn btn-outline" href="#product">عرض كل التفاصيل</a></div>
+              </div>
+            </article>
+            <article class="lookbook-card" data-lookbook-card>
+              <a class="lookbook-media" href="#product"><img src="../assets/images/bottle-rose.svg" alt="ورد الطائف" width="640" height="800"></a>
+              <div class="lookbook-copy">
+                <h3>ورد الطائف</h3>
+                <div class="price-row"><span class="price">129 ر.س</span></div>
+                <p class="lookbook-desc">باقة ورد ناعمة لإطلالة يومية.</p>
+                <p class="lookbook-badge">متوفر</p>
+                <div class="lookbook-actions"><button class="btn btn-primary" type="button">أضف للسلة</button><a class="btn btn-outline" href="#product">عرض كل التفاصيل</a></div>
+              </div>
+            </article>
+            <article class="lookbook-card" data-lookbook-card>
+              <a class="lookbook-media" href="#product"><img src="../assets/images/bottle-teal.svg" alt="نسيم البحر" width="640" height="800"></a>
+              <div class="lookbook-copy">
+                <h3>نسيم البحر</h3>
+                <div class="price-row"><span class="price">95 ر.س</span></div>
+                <p class="lookbook-desc">افتتاحية منعشة وقاعدة خشبية خفيفة.</p>
+                <p class="lookbook-badge">متوفر</p>
+                <div class="lookbook-actions"><button class="btn btn-primary" type="button">أضف للسلة</button><a class="btn btn-outline" href="#product">عرض كل التفاصيل</a></div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section"><div class="container">
+          <div class="promo-dark"><div><h2>أطقم الهدايا</h2><p>علب عطرية جاهزة للإهداء لكل مناسبة.</p><a class="btn" href="#products">تسوق الهدايا</a></div><img src="../assets/images/bottle-burgundy.svg" alt="" width="280" height="320"></div>
+        </div></section>
+        <section class="section"><div class="container">
+          <div class="section-head"><h2>زوروا بوتيكاتنا</h2></div>
+          <div class="branch-grid">
+            <article class="branch-card"><div class="branch-copy"><h3>بوتيك الرياض</h3><p class="product-brand">الرياض</p><p>حي العليا</p><p>يومياً 10 ص – 10 م</p><a class="btn btn-outline" href="#home">فتح الخريطة</a></div></article>
+            <article class="branch-card"><div class="branch-copy"><h3>بوتيك جدة</h3><p class="product-brand">جدة</p><p>واجهة روشن</p><p>يومياً 10 ص – 11 م</p><a class="btn btn-outline" href="#home">فتح الخريطة</a></div></article>
+          </div>
+        </div></section>
+        <section class="section"><div class="container">
+          <div class="section-head"><h2>الأسئلة الشائعة</h2></div>
+          <div class="faq-list">
+            <div class="faq-item" data-faq-item>
+              <button type="button" data-faq-btn aria-expanded="true" aria-controls="home-faq-1"><span>كم مدة التوصيل؟</span><span>+</span></button>
+              <div class="faq-panel" id="home-faq-1">يستغرق التوصيل عادة من يوم إلى أربعة أيام عمل حسب المدينة.</div>
+            </div>
+          </div>
+        </div></section>
+      </section>
+
+      <section class="preview-page" data-page-panel="products" hidden>
+        <div class="container section">
+          <h1>كل المنتجات</h1>
+          <form class="search-form" role="search"><input type="search" placeholder="ابحث عن عطر أو ماركة" aria-label="بحث"><button class="btn btn-primary" type="submit">بحث</button></form>
+          <div class="toolbar">
+            <button class="btn btn-outline mobile-only" type="button" data-open-layer="filter-drawer" aria-controls="filter-drawer" aria-expanded="false">تصفية</button>
+            <p>8 منتجات</p>
+            <div class="view-toggle"><button class="icon-btn" type="button" data-view="grid" aria-pressed="true" aria-label="عرض شبكي">▦</button><button class="icon-btn" type="button" data-view="list" aria-pressed="false" aria-label="عرض قائمة">☰</button></div>
+          </div>
+          <div class="catalog-layout">
+            <aside class="desktop-only">
+              <form class="filters-panel">
+                <h2>تصفية</h2>
+                <details class="filter-group" open><summary>العائلة العطرية</summary>
+                  <label class="filter-option"><input type="checkbox"> خشبي</label>
+                  <label class="filter-option"><input type="checkbox"> زهري</label>
+                </details>
+                <details class="filter-group" open><summary>السعر</summary>
+                  <label class="filter-option">الحد الأدنى <input type="number" min="0"></label>
+                  <label class="filter-option">الحد الأعلى <input type="number" min="0"></label>
+                </details>
+                <button class="btn btn-primary btn-block" type="button">عرض النتائج</button>
+              </form>
+            </aside>
+            <div class="product-grid" data-product-grid data-view="grid" id="catalog-products"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-page" data-page-panel="product" hidden>
+        <div class="container section">
+          <ol class="breadcrumbs"><li><a href="#home">الرئيسية</a></li><li><span aria-current="page">ليل الحجاز</span></li></ol>
+          <div class="pdp">
+            <div>
+              <div class="gallery-main"><span class="sale-badge">تخفيض</span><img id="gallery-main-image" src="../assets/images/bottle-amber.svg" alt="ليل الحجاز" width="640" height="800"></div>
+              <div class="thumbs">
+                <button type="button" data-gallery-thumb="../assets/images/bottle-amber.svg" aria-current="true"><img src="../assets/images/bottle-amber.svg" alt="" width="72" height="72"></button>
+                <button type="button" data-gallery-thumb="../assets/images/bottle-burgundy.svg"><img src="../assets/images/bottle-burgundy.svg" alt="" width="72" height="72"></button>
+              </div>
+            </div>
+            <div>
+              <p class="product-brand">أثير</p>
+              <h1>ليل الحجاز</h1>
+              <p class="stars">★★★★★ 4.8 (24)</p>
+              <div class="price-row"><span class="price">149 ر.س</span><span class="price-old">199 ر.س</span></div>
+              <strong>الحجم</strong>
+              <div class="option-pills"><button class="pill" type="button" data-option-choice aria-pressed="true">50 مل</button><button class="pill" type="button" data-option-choice aria-pressed="false">100 مل</button></div>
+              <p><span class="stock-badge">متوفر</span></p>
+              <div class="qty"><button type="button" data-qty="minus" aria-label="إنقاص الكمية">−</button><input id="product-quantity" type="number" min="1" value="1"><button type="button" data-qty="plus" aria-label="زيادة الكمية">+</button></div>
+              <div class="pdp-actions">
+                <button class="btn btn-primary" type="button" data-add-to-cart="p1" data-testid="add-to-cart">أضف للسلة</button>
+                <button class="btn btn-outline" type="button" data-wishlist="p1" aria-pressed="false">المفضلة</button>
+              </div>
+              <ul class="trust-mini"><li>منتجات أصلية</li><li>شحن سريع</li><li>إرجاع سهل</li></ul>
+            </div>
+          </div>
+          <div class="tabs" data-tabs>
+            <div class="tab-list" role="tablist">
+              <button type="button" role="tab" data-tab aria-selected="true" aria-controls="tab-description">الوصف</button>
+              <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-notes">النوتات</button>
+            </div>
+            <div class="tab-panel prose" id="tab-description">عطر شرقي دافئ بنفحات العود والعنبر.</div>
+            <div class="tab-panel prose" id="tab-notes" hidden>افتتاحية حمضية، قلب زهري، وقاعدة خشبية.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-page" data-page-panel="cart" hidden>
+        <div class="container section">
+          <h1>السلة</h1>
+          <div class="progress"><p>أضف المزيد للحصول على الشحن المجاني 56 ر.س</p><div class="progress-bar"><span style="--progress:.7"></span></div></div>
+          <div class="cart-layout">
+            <div>
+              <article class="cart-item"><img src="../assets/images/bottle-amber.svg" alt="ليل الحجاز" width="88" height="88"><div><strong>ليل الحجاز</strong><div class="price">149 ر.س</div><div class="qty"><button type="button">−</button><span>1</span><button type="button">+</button></div></div><button class="icon-btn" type="button" aria-label="حذف المنتج">×</button></article>
+              <article class="cart-item"><img src="../assets/images/bottle-teal.svg" alt="نسيم البحر" width="88" height="88"><div><strong>نسيم البحر</strong><div class="price">95 ر.س</div><div class="qty"><button type="button">−</button><span>1</span><button type="button">+</button></div></div><button class="icon-btn" type="button" aria-label="حذف المنتج">×</button></article>
+            </div>
+            <aside class="summary-card">
+              <h2>كود الخصم</h2>
+              <form class="search-form"><input placeholder="كود الخصم" aria-label="كود الخصم"><button class="btn btn-primary" type="button">تطبيق</button></form>
+              <div class="summary-row"><span>المجموع</span><strong>244 ر.س</strong></div>
+              <div class="summary-row"><span>الشحن</span><strong>25 ر.س</strong></div>
+              <div class="summary-row"><span>الإجمالي</span><strong>269 ر.س</strong></div>
+              <a class="btn btn-primary btn-block" href="#cart">إتمام الطلب</a>
+            </aside>
+          </div>
+          <div class="sticky-checkout"><strong>269 ر.س</strong><a class="btn btn-primary" href="#cart">إتمام الطلب</a></div>
+        </div>
+      </section>
+
+      <section class="preview-page" data-page-panel="empty-cart" hidden>
+        <div class="container section empty-state">
+          <h1>سلتك فارغة</h1>
+          <p>اكتشف العطور وأضف ما يعجبك.</p>
+          <a class="btn btn-primary" href="#products">تسوق الآن</a>
+          <div class="product-grid" id="empty-cart-products" style="margin-top:24px"></div>
+        </div>
+      </section>
+
+      <section class="preview-page" data-page-panel="empty-search" hidden>
+        <div class="container section empty-state">
+          <h1>ما لقينا نتائج لـ “عود”</h1>
+          <p>جرّب بحثاً آخر أو تصفح كل المنتجات.</p>
+          <a class="btn btn-primary" href="#products">عرض كل المنتجات</a>
+          <div class="pill-row" style="justify-content:center;margin-top:16px"><a class="pill" href="#products">للجنسين</a><a class="pill" href="#products">عطور نسائية</a></div>
+          <div class="product-grid" id="empty-search-products" style="margin-top:24px"></div>
+        </div>
+      </section>
+
+      <section class="preview-page" data-page-panel="account" hidden>
+        <div class="container section">
+          <h1>الملف الشخصي</h1>
+          <nav class="account-pills"><a class="pill is-active" href="#account">الملف الشخصي</a><a class="pill" href="#account">الطلبات</a><a class="pill" href="#account">المفضلة</a><a class="pill" href="#account">الولاء والمحفظة</a></nav>
+          <form class="form-card">
+            <label>الاسم <input value="سارة أحمد"></label>
+            <label>البريد الإلكتروني <input value="name@example.com"></label>
+            <label>رقم الجوال <input value="05X XXX XXXX"></label>
+            <button class="btn btn-primary" type="button">حفظ التغييرات</button>
+          </form>
+          <section class="form-card"><h2>العناوين</h2><button class="btn btn-outline" type="button">إضافة عنوان</button></section>
+        </div>
+      </section>
+
+      <section class="preview-page" data-page-panel="faq" hidden>
+        <div class="container section">
+          <h1>الأسئلة الشائعة</h1>
+          <form class="search-form"><input type="search" data-faq-search placeholder="ابحث في الأسئلة" aria-label="ابحث في الأسئلة"></form>
+          <div class="faq-list" style="margin-top:16px">
+            <div class="faq-item" data-faq-item>
+              <button type="button" data-faq-btn aria-expanded="true" aria-controls="faq-1"><span>كم مدة التوصيل؟</span><span>+</span></button>
+              <div class="faq-panel" id="faq-1">يستغرق التوصيل عادة من يوم إلى أربعة أيام عمل.</div>
+            </div>
+            <div class="faq-item" data-faq-item>
+              <button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-2"><span>هل العطور أصلية؟</span><span>+</span></button>
+              <div class="faq-panel" id="faq-2" hidden>نعم. نبيع منتجات أصلية من مصادر موثوقة.</div>
+            </div>
+          </div>
+          <p class="empty-state" data-faq-empty hidden>لا توجد أسئلة مطابقة</p>
+        </div>
+      </section>
+
+      <section class="preview-page" data-page-panel="notfound" hidden>
+        <div class="container section empty-state">
+          <p class="price" style="font-size:64px;margin:0">404</p>
+          <h1>الصفحة غير موجودة</h1>
+          <form class="search-form"><input type="search" placeholder="ابحث عن عطر أو ماركة"><button class="btn btn-primary" type="submit">بحث</button></form>
+          <div class="pill-row" style="justify-content:center;margin-top:16px"><a class="pill" href="#home">الرئيسية</a><a class="pill" href="#products">التصنيفات</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div><h2>أثير</h2><p>دار عطور صُممت للحضور والأصالة والطقس اليومي.</p></div>
+        <div><h3>المتجر</h3><ul><li><a href="#products">كل المنتجات</a></li><li><a href="#products">التصنيفات</a></li></ul></div>
+        <div><h3>المساعدة</h3><ul><li><a href="#faq">الأسئلة الشائعة</a></li></ul></div>
+        <div><h3>تواصل معنا</h3><ul><li>hello@atheer.sa</li></ul></div>
+      </div>
+    </footer>
+
+    <nav class="bottom-nav" aria-label="تنقل الجوال">
+      <a href="#home">الرئيسية</a>
+      <a href="#account">المفضلة</a>
+      <button type="button" data-open-layer="search-drawer" aria-controls="search-drawer">بحث</button>
+      <a href="#products">التصنيفات</a>
+      <a href="#account">الحساب</a>
+    </nav>
+
+    <aside id="cart-drawer" class="drawer drawer-end" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+      <div class="drawer-header"><h2 id="cart-drawer-title">السلة</h2><button class="icon-btn" type="button" data-close-layer aria-label="إغلاق">×</button></div>
+      <div class="drawer-body">
+        <div class="progress"><p>أضف المزيد للحصول على الشحن المجاني</p><div class="progress-bar"><span style="--progress:.7"></span></div></div>
+        <article class="cart-item"><img src="../assets/images/bottle-amber.svg" alt="" width="88" height="88"><div><strong>ليل الحجاز</strong><div class="price">149 ر.س</div></div><button class="icon-btn" type="button">×</button></article>
+      </div>
+      <div class="drawer-footer"><a class="btn btn-primary btn-block" href="#cart">إتمام الطلب</a><a class="btn btn-outline btn-block" href="#cart">عرض السلة</a></div>
+    </aside>
+    <aside id="menu-drawer" class="drawer drawer-end" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="menu-drawer-title">
+      <div class="drawer-header"><h2 id="menu-drawer-title">القائمة</h2><button class="icon-btn" type="button" data-close-layer aria-label="إغلاق">×</button></div>
+      <div class="drawer-body"><p><a href="#products">كل المنتجات</a></p><p><a href="#products">التصنيفات</a></p><button class="btn btn-outline btn-block region-btn-block" type="button" data-region-switcher><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.7"/></svg><span class="region-btn-label"><span data-region-language>العربية</span><span aria-hidden="true">·</span><span data-region-currency>ر.س</span></span></button></div>
+    </aside>
+    <aside id="search-drawer" class="drawer drawer-bottom" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="search-drawer-title">
+      <div class="drawer-header"><h2 id="search-drawer-title">بحث</h2><button class="icon-btn" type="button" data-close-layer aria-label="إغلاق">×</button></div>
+      <div class="drawer-body"><form class="search-form"><input type="search" placeholder="ابحث عن عطر أو ماركة"><button class="btn btn-primary" type="submit">بحث</button></form></div>
+    </aside>
+    <aside id="filter-drawer" class="drawer drawer-end" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="filter-drawer-title">
+      <div class="drawer-header"><h2 id="filter-drawer-title">تصفية</h2><button class="icon-btn" type="button" data-close-layer aria-label="إغلاق">×</button></div>
+      <div class="drawer-body">
+        <details class="filter-group" open><summary>العائلة العطرية</summary><label class="filter-option"><input type="checkbox"> خشبي</label><label class="filter-option"><input type="checkbox"> زهري</label></details>
+        <details class="filter-group" open><summary>السعر</summary><label class="filter-option">الحد الأدنى <input type="number" min="0"></label><label class="filter-option">الحد الأعلى <input type="number" min="0"></label></details>
+        <button class="btn btn-primary btn-block" type="button">عرض النتائج</button>
+      </div>
+    </aside>
+    <div id="quick-view" class="modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="quick-view-title">
+      <div class="modal-card">
+        <div class="modal-header"><h2 id="quick-view-title">عرض سريع</h2><button class="icon-btn" type="button" data-close-layer aria-label="إغلاق">×</button></div>
+        <div class="modal-body" data-quick-view-body>
+          <img src="../assets/images/bottle-teal.svg" alt="نسيم البحر" width="240" height="240">
+          <p class="product-brand">أثير</p>
+          <h2>نسيم البحر</h2>
+          <p class="price">149 ر.س</p>
+          <div class="option-pills"><button class="pill" type="button">50 مل</button><button class="pill" type="button">100 مل</button></div>
+          <div class="pdp-actions"><button class="btn btn-primary" type="button">أضف للسلة</button><a class="btn btn-outline" href="#product">عرض التفاصيل كاملة</a></div>
+        </div>
+      </div>
+    </div>
+    <div id="promo-popup" class="modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="promo-title">
+      <div class="modal-card">
+        <div class="modal-header"><h2 id="promo-title">خصم ترحيبي</h2><button class="icon-btn" type="button" data-close-layer aria-label="إغلاق">×</button></div>
+        <div class="modal-body">
+          <img src="../assets/images/hero-mobile.svg" alt="" width="560" height="280">
+          <p>استخدم الكود واحصل على خصم على طلبك الأول.</p>
+          <button class="btn btn-primary btn-block" type="button" data-copy="ATHEER10">نسخ الكود ATHEER10</button>
+        </div>
+      </div>
+    </div>
+    <div id="atheer-overlay" class="overlay" hidden></div>
+    <div id="atheer-toast" class="toast" hidden role="status"></div>
+    <div id="atheer-live" class="live-region" aria-live="polite"></div>
+    <script>
+      window.AtheerConfig = { promoEnabled: false, i18n: { copied: "تم النسخ", addedToCart: "تمت الإضافة إلى السلة", addToCart: "أضف للسلة", quickViewError: "تعذر تحميل هذا المنتج", cartUnavailable: "السلة غير متاحة الآن" } };
+      const bottles = ["bottle-amber.svg","bottle-rose.svg","bottle-olive.svg","bottle-teal.svg","bottle-burgundy.svg"];
+      const names = ["ليل الحجاز","ورد الطائف","عود المساء","نسيم البحر","مسك أبيض","عنبر شرقي","ياسمين","صندل"];
+      function card(i) {
+        return `<article class="product-card"><div class="product-media"><a href="#product"><img src="../assets/images/${bottles[i%bottles.length]}" alt="${names[i]}" width="320" height="400"></a><button class="wish-btn" type="button" aria-label="أضف للمفضلة">♡</button></div><div class="product-body"><div class="product-brand">أثير</div><h3 class="product-title"><a href="#product">${names[i]}</a></h3><div class="price-row"><span class="price">149 ر.س</span></div><button class="btn btn-primary btn-block" type="button" data-quick-view="p${i}">عرض سريع</button></div></article>`;
+      }
+      ["home-products","catalog-products","empty-cart-products","empty-search-products"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = Array.from({length: id==="catalog-products"?8:4}, (_,i)=>card(i)).join("");
+      });
+      function show(page) {
+        document.querySelectorAll("[data-page-panel]").forEach((p) => { p.hidden = p.getAttribute("data-page-panel") !== page; });
+        document.body.setAttribute("data-template", page);
+      }
+      document.querySelectorAll("[data-page]").forEach((btn) => btn.addEventListener("click", () => show(btn.getAttribute("data-page"))));
+      const dirBtn = document.querySelector("[data-preview-dir]");
+      if (dirBtn) {
+        dirBtn.addEventListener("click", () => {
+          const html = document.documentElement;
+          const ltr = html.getAttribute("dir") !== "ltr";
+          html.setAttribute("dir", ltr ? "ltr" : "rtl");
+          html.setAttribute("lang", ltr ? "en" : "ar");
+          dirBtn.textContent = ltr ? "العربية / RTL" : "English / LTR";
+          document.querySelectorAll("[data-region-language]").forEach((el) => { el.textContent = ltr ? "English" : "العربية"; });
+        });
+      }
+      const fontSelect = document.querySelector("[data-preview-font]");
+      const loadedFonts = new Set(["IBM Plex Sans Arabic"]);
+      function applyFont(name) {
+        const stack = '"' + name + '", Inter, sans-serif';
+        document.documentElement.style.setProperty("--atheer-font-body", stack);
+        document.documentElement.style.setProperty("--atheer-font-heading", stack);
+        if (!loadedFonts.has(name)) {
+          const weights = name === "Almarai" ? "400;700;800" : "400;500;600;700";
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = "https://fonts.googleapis.com/css2?family=" + encodeURIComponent(name).replace(/%20/g, "+") + ":wght@" + weights + "&display=swap";
+          document.head.appendChild(link);
+          loadedFonts.add(name);
+        }
+      }
+      if (fontSelect) fontSelect.addEventListener("change", () => applyFont(fontSelect.value));
+      const primaryInput = document.querySelector("[data-preview-primary]");
+      if (primaryInput) primaryInput.addEventListener("input", () => {
+        document.documentElement.style.setProperty("--atheer-primary", primaryInput.value);
+        document.documentElement.style.setProperty("--atheer-button-bg", primaryInput.value);
+        document.documentElement.style.setProperty("--atheer-announce-bg", primaryInput.value);
+        document.documentElement.style.setProperty("--atheer-footer-bg", primaryInput.value);
+        document.documentElement.style.setProperty("--atheer-sale", primaryInput.value);
+      });
+      const surfaceInput = document.querySelector("[data-preview-surface]");
+      if (surfaceInput) surfaceInput.addEventListener("input", () => {
+        document.documentElement.style.setProperty("--atheer-surface", surfaceInput.value);
+        document.documentElement.style.setProperty("--atheer-header-bg", surfaceInput.value);
+      });
+      document.querySelectorAll("[data-region-switcher]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const toast = document.getElementById("atheer-toast");
+          if (!toast) return;
+          toast.hidden = false;
+          toast.classList.add("is-visible");
+          toast.textContent = document.documentElement.getAttribute("dir") === "ltr" ? "Region and language popup" : "نافذة اللغة والمنطقة";
+          clearTimeout(window.__previewToast);
+          window.__previewToast = setTimeout(() => {
+            toast.classList.remove("is-visible");
+            setTimeout(() => { toast.hidden = true; }, 220);
+          }, 2600);
+        });
+      });
+      window.addEventListener("hashchange", () => show((location.hash || "#home").slice(1)));
+      show((location.hash || "#home").slice(1) || "home");
+    </script>
+    <script defer src="../assets/js/theme.js"></script>
+  </body>
+</html>

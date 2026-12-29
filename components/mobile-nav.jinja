@@ -1,0 +1,17 @@
+<nav class="bottom-nav" aria-label="{{ _('Mobile navigation') }}">
+  <a href="{{ url_for('home') }}" {% if session.template == 'home' %}aria-current="page"{% endif %}>
+    <span aria-hidden="true">⌂</span>{{ _("Home") }}
+  </a>
+  <a href="{{ url_for('wishlist') }}" {% if session.template == 'wishlist' %}aria-current="page"{% endif %}>
+    <span aria-hidden="true">♡</span>{{ _("Wishlist") }}
+  </a>
+  <button type="button" data-open-layer="search-veil" data-open-search aria-controls="search-veil" aria-expanded="false">
+    <span aria-hidden="true">⌕</span>{{ _("Search") }}
+  </button>
+  <a href="{{ url_for('list_categories') }}" {% if session.template == 'list_categories' %}aria-current="page"{% endif %}>
+    <span aria-hidden="true">▦</span>{{ _("Categories") }}
+  </a>
+  <a href="{{ url_for('profile') }}" {% if session.template == 'profile' %}aria-current="page"{% endif %}>
+    <span aria-hidden="true">☺</span>{{ _("Account") }}
+  </a>
+</nav>

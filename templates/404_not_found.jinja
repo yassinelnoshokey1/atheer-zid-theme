@@ -1,0 +1,33 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ _("Page not found") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    <div class="empty-state">
+      <p class="price" style="font-size:64px;margin:0">404</p>
+      <h1>{{ _("Page not found") }}</h1>
+      <p>{{ _("The page you requested is unavailable. Search or continue shopping.") }}</p>
+      <form class="search-form" action="{{ url_for('list_products') }}" method="get" role="search">
+        <label class="visually-hidden" for="not-found-search">{{ _("Search products") }}</label>
+        <input id="not-found-search" type="search" name="q" placeholder="{{ _('Search products or brands') }}">
+        <button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
+      </form>
+      <div class="pill-row" style="justify-content:center;margin-top:16px">
+        <a class="pill" href="{{ url_for('home') }}">{{ _("Home") }}</a>
+        <a class="pill" href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a>
+        <a class="pill" href="/brands">{{ _("Brands") }}</a>
+      </div>
+    </div>
+    {% if products is defined and products.results %}
+      <section class="section">
+        <div class="section-head"><h2>{{ _("Featured products") }}</h2></div>
+        <div class="product-grid">
+          {% for product in products.results[:4] %}
+            {% with product=product, index=loop.index0 %}
+              {% include "components/product-card.jinja" %}
+            {% endwith %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}

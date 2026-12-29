@@ -1,0 +1,95 @@
+{% set logo_desktop = safeget(settings, "logo_desktop", none) %}
+{% set logo_mobile = safeget(settings, "logo_mobile", none) %}
+{% set logo_dark = safeget(settings, "logo_dark", none) %}
+{% set logo_dark_invert = safeget(settings, "logo_dark_invert", true) %}
+{% set logo_height = safeget(settings, "logo_height", 56) %}
+{% set logo_height_mobile = safeget(settings, "logo_height_mobile", 40) %}
+{% set hide_search = safeget(settings, "header_hide_search", false) %}
+{% set header_sticky = safeget(settings, "header_sticky", true) %}
+{% set header_bg = safeget(settings, "header_background", "") %}
+{% set header_fg = safeget(settings, "header_text_color", "") %}
+{% set logo_src = logo_desktop or logo_mobile or store.logo or safeget(store, "settings.branding.logo", none) %}
+{% set show_theme_toggle = safeget(settings, "appearance_show_toggle", true) %}
+
+{% include "components/announcement-bar.jinja" %}
+{% set shipping_placement = safeget(settings, "commerce_shipping_placement", "both") %}
+{% if safeget(settings, "commerce_header_shipping", true) and shipping_placement != "cart" %}
+  <div class="ship-bar ship-bar--slim" data-header-shipping>
+    {% set shipping_show_progress = safeget(settings, "commerce_header_shipping_progress", false) %}
+    {% include "components/free-shipping.jinja" %}
+  </div>
+{% endif %}
+
+<header class="site-header site-header--atelier{% if header_sticky %} is-sticky{% endif %}" style="--logo-h: {{ logo_height }}px; --logo-h-mobile: {{ logo_height_mobile }}px;{% if header_bg %} --header-bg: {{ header_bg }};{% endif %}{% if header_fg %} --header-fg: {{ header_fg }};{% endif %}">
+  <div class="container header-brand">
+    <button class="icon-btn menu-toggle" type="button" data-open-layer="menu-drawer" aria-controls="menu-drawer" aria-expanded="false" aria-label="{{ _('Open menu') }}" data-testid="menu-toggle">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14M5 12h10M5 16h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+
+    <a class="logo{% if logo_dark %} logo--has-dark{% elif logo_src and logo_dark_invert %} logo--invert-fallback{% endif %}" href="{{ url_for('home') }}" aria-label="{{ store.name }}">
+      {% if logo_src or logo_dark %}
+        <span class="logo-light">
+          <picture>
+            {% if logo_mobile %}
+              <source media="(max-width: 991px)" srcset="{{ image_url(logo_mobile, w=320, q=90, f='auto') }}">
+            {% endif %}
+            <img src="{{ image_url(logo_desktop or logo_src, w=440, q=90, f='auto') }}" alt="{{ store.name }}" width="180" height="{{ logo_height }}">
+          </picture>
+        </span>
+        {% if logo_dark %}
+          <span class="logo-dark">
+            <img src="{{ image_url(logo_dark, w=440, q=90, f='auto') }}" alt="{{ store.name }}" width="180" height="{{ logo_height }}">
+          </span>
+        {% elif logo_src and logo_dark_invert %}
+          <span class="logo-dark logo-dark--invert">
+            <img src="{{ image_url(logo_desktop or logo_src, w=440, q=90, f='auto') }}" alt="{{ store.name }}" width="180" height="{{ logo_height }}">
+          </span>
+        {% endif %}
+      {% else %}
+        <span class="logo-text"><strong>{{ store.name }}</strong><span>{{ _("ATHEER") }}</span></span>
+      {% endif %}
+    </a>
+
+    {% if not hide_search %}
+      <button class="header-search-trigger" type="button" data-open-layer="search-veil" data-open-search aria-controls="search-veil" aria-expanded="false">
+        <span>{{ _("Search products") }}</span>
+      </button>
+    {% endif %}
+
+    <div class="header-actions">
+      {% if not safeget(settings, "header_hide_language", false) %}
+        {% with variant='header' %}
+          {% include "components/region-switcher.jinja" %}
+        {% endwith %}
+      {% endif %}
+      {% if show_theme_toggle %}
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label-dark="{{ _('Switch to dark mode') }}" data-label-light="{{ _('Switch to light mode') }}" aria-pressed="false" aria-label="{{ _('Switch to dark mode') }}">
+          <svg class="theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 4.5A7.5 7.5 0 1 0 19.5 15 6 6 0 0 1 15 4.5z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <svg class="theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5v1.6M12 18.9v1.6M3.5 12h1.6M18.9 12h1.6M6.1 6.1l1.1 1.1M16.8 16.8l1.1 1.1M17.9 6.1l-1.1 1.1M7.2 16.8l-1.1 1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      {% endif %}
+      {% if not hide_search %}
+        <button class="icon-btn header-search-mobile" type="button" data-open-layer="search-veil" data-open-search aria-controls="search-veil" aria-expanded="false" aria-label="{{ _('Search') }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.6"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      {% endif %}
+      {% if store.settings.products.wishlist_enabled %}
+        <a class="icon-btn" href="{{ url_for('wishlist') }}" aria-label="{{ _('Wishlist') }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19.2s-6.4-4-6.4-9.1A3.7 3.7 0 0 1 12 7.6a3.7 3.7 0 0 1 6.4 2.5c0 5.1-6.4 9.1-6.4 9.1z" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+      {% endif %}
+      <button class="icon-btn header-account" type="button" onclick="window.atheerLogin && window.atheerLogin('{{ url_for('profile') }}')" aria-label="{{ _('Account') }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 18.5c1.3-2.7 3.7-4 6.5-4s5.2 1.3 6.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-open-layer="cart-drawer" aria-controls="cart-drawer" aria-expanded="false" aria-label="{{ _('Cart') }}" data-testid="cart-toggle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10l-.8 11H7.8L7 8z" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 8V7.1a2.8 2.8 0 0 1 5.6 0V8" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="badge-count" data-cart-badge hidden>0</span>
+      </button>
+    </div>
+  </div>
+  <div class="header-nav">
+    <div class="container">
+      {% include "components/main-menu.jinja" %}
+    </div>
+  </div>
+</header>

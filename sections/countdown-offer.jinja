@@ -1,0 +1,52 @@
+{% if not safeget(settings, "hide", false) %}
+<section
+  class="section countdown-offer{% if not safeget(settings, 'show_rating', true) %} hide-rating{% endif %}{% if not safeget(settings, 'show_sale_badge', true) %} hide-sale-badge{% endif %}{% if not safeget(settings, 'show_quick_add', true) %} hide-quick-add{% endif %}"
+  section-id="{{ sectionId }}"
+  data-countdown
+  data-countdown-end="{{ safeget(settings, 'ends_at', '') }}"
+  style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;"
+>
+  <div class="container">
+    <div class="countdown-card" style="--countdown-bg: {{ safeget(settings, 'background', '#3B1323') }}; --countdown-fg: {{ safeget(settings, 'text_color', '#FFFFFF') }};">
+      <div class="countdown-copy">
+        {% if safeget(settings, "eyebrow", "") %}<p class="lookbook-eyebrow">{{ settings.eyebrow }}</p>{% endif %}
+        <h2>{{ safeget(settings, "title", _("Limited-time offer")) }}</h2>
+        <p>{{ safeget(settings, "text", _("A curated fragrance edit, available while the offer lasts.")) }}</p>
+        <div class="countdown-timer" data-countdown-timer aria-live="polite">
+          <div><strong data-cd-days>00</strong><span data-cd-unit="day">{{ _("Days") }}</span></div>
+          <div><strong data-cd-hours>00</strong><span data-cd-unit="hour">{{ _("Hours") }}</span></div>
+          <div><strong data-cd-minutes>00</strong><span data-cd-unit="minute">{{ _("Minutes") }}</span></div>
+          <div><strong data-cd-seconds>00</strong><span data-cd-unit="second">{{ _("Seconds") }}</span></div>
+        </div>
+        <a class="btn" href="{{ safeget(settings, 'button_url', url_for('list_products') ~ '?on_sale=true') }}">{{ safeget(settings, "button_text", _("Shop the offer")) }}</a>
+      </div>
+      {% if safeget(settings, "image", none) or safeget(settings, "image_mobile", none) %}
+        <picture>
+          {% if safeget(settings, "image_mobile", none) %}
+            <source media="(max-width: 767px)" srcset="{{ image_url(settings.image_mobile, w=720, q=80, f='auto') }}">
+          {% endif %}
+          <img src="{{ image_url(settings.image or settings.image_mobile, w=720, q=82, f='auto') }}" alt="{{ safeget(settings, 'title', store.name) }}" width="420" height="320" loading="lazy">
+        </picture>
+      {% else %}
+        <img src="{{ 'images/bottle-burgundy.svg' | asset_url }}" alt="" width="280" height="320" loading="lazy">
+      {% endif %}
+    </div>
+    {% set product_pick = settings.products %}
+    {% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+    {% include "components/product-source.jinja" %}
+    {% set product_list = product_pick_state.products %}
+    {% set product_ids = product_pick_state.ids %}
+    {% if product_list | length > 0 %}
+      <div class="product-grid countdown-products">
+        {% for product in product_list %}
+          {% with product=product, index=loop.index0 %}
+            {% include "components/product-card.jinja" %}
+          {% endwith %}
+        {% endfor %}
+      </div>
+    {% elif product_ids %}
+      <div class="product-grid countdown-products" data-selected-products data-selected-ids="{{ product_ids | join(',') }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

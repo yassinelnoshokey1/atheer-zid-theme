@@ -1,0 +1,76 @@
+{% set listing_title = listing_title | default(_("All products")) %}
+{% set show_search = show_search | default(false) %}
+{% set page_size = session.query_params.get('page_size') or 24 %}
+{% set totalPages = products.pages_count if products is defined and products.pages_count else (((products.count / (page_size | int)) | round(0, 'ceil')) | int if products is defined and products.count else 1) %}
+{% set currentPage = products.page if products is defined and products.page else 1 %}
+{% set query = session.query_params.get('q', '') if session.query_params else '' %}
+{% set sort_by = session.query_params.get('sort_by', '') if session.query_params else '' %}
+{% set sort_order = session.query_params.get('order', '') if session.query_params else '' %}
+{% set sort_key = (sort_by ~ ':' ~ sort_order) if sort_by else '' %}
+
+<div class="container">
+  {% if show_search %}
+    <form class="search-form" action="{{ url_for('list_products') }}" method="get" role="search" style="margin-bottom:16px">
+      <label class="visually-hidden" for="catalog-search">{{ _("Search products") }}</label>
+      <input id="catalog-search" type="search" name="q" value="{{ query }}" placeholder="{{ _('Search products or brands') }}">
+      <button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
+    </form>
+  {% endif %}
+
+  {% include "vitrin:products/bundle_progress.jinja" %}
+
+  <div class="toolbar">
+    <button class="btn btn-outline mobile-only" type="button" data-open-layer="filter-drawer" aria-controls="filter-drawer" aria-expanded="false">{{ _("Filters") }}</button>
+    <p>{{ products.count if products is defined else 0 }} {{ _("products") }}</p>
+    <div class="toolbar-end">
+      <label class="sort-field">
+        <span>{{ _("Sort by") }}</span>
+        <select data-catalog-sort aria-label="{{ _('Sort by') }}">
+          <option value="" {% if not sort_key or sort_key == 'display_order:asc' %}selected{% endif %}>{{ _("Featured") }}</option>
+          <option value="created_at:desc" {% if sort_key == 'created_at:desc' %}selected{% endif %}>{{ _("Newest") }}</option>
+          <option value="popularity_order:desc" {% if sort_key == 'popularity_order:desc' %}selected{% endif %}>{{ _("Most popular") }}</option>
+          <option value="price:asc" {% if sort_key == 'price:asc' %}selected{% endif %}>{{ _("Price: low to high") }}</option>
+          <option value="price:desc" {% if sort_key == 'price:desc' %}selected{% endif %}>{{ _("Price: high to low") }}</option>
+        </select>
+      </label>
+      <div class="view-toggle" role="group" aria-label="{{ _('View mode') }}">
+        <button class="icon-btn" type="button" data-view="grid" aria-pressed="true" aria-label="{{ _('Grid view') }}">▦</button>
+        <button class="icon-btn" type="button" data-view="list" aria-pressed="false" aria-label="{{ _('List view') }}">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="catalog-layout">
+    <aside class="desktop-only" aria-label="{{ _('Filters') }}">
+      {% include "components/filters.jinja" %}
+    </aside>
+    <div>
+      {% if products is defined and products.results and products.results | length > 0 %}
+        <div class="product-grid" data-product-grid data-view="grid">
+          {% for product in products.results %}
+            {% with product=product, index=loop.index0 %}
+              {% include "components/product-card.jinja" %}
+            {% endwith %}
+          {% endfor %}
+        </div>
+        {% include "components/pagination.jinja" %}
+      {% else %}
+        <div class="empty-state">
+          {% if query %}
+            <h2>{{ _("No results for") }} “{{ query }}”</h2>
+            <p>{{ _("Try another search or browse all products.") }}</p>
+          {% else %}
+            <h2>{{ _("No products found") }}</h2>
+            <p>{{ _("Try adjusting filters or browse all products.") }}</p>
+          {% endif %}
+          <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("View all products") }}</a>
+          <div class="pill-row" style="justify-content:center;margin-top:16px">
+            <a class="pill" href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a>
+            <a class="pill" href="/brands">{{ _("Brands") }}</a>
+            <a class="pill" href="{{ url_for('list_products') }}">{{ _("All products") }}</a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

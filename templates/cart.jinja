@@ -1,0 +1,105 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ _("Cart") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('Cart')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("Cart") }}</h1>
+
+    {% if cart.products_count and cart.products_count > 0 %}
+      {% set shipping_placement = safeget(settings, "commerce_shipping_placement", "both") %}
+      {% if safeget(settings, "commerce_cart_shipping", true) and shipping_placement != "header" %}
+        {% set shipping_show_progress = safeget(settings, "commerce_cart_shipping_progress", false) %}
+        {% include "components/free-shipping.jinja" %}
+      {% endif %}
+      {% include "vitrin:cart/progressive_discount.jinja" %}
+      <div class="cart-layout">
+        <div>
+          {% for item in cart.products %}
+            <article class="cart-item" data-cart-item="{{ item.id }}" data-product-id="{{ item.product_id or item.id }}" data-parent-id="{{ item.parent_id or '' }}">
+              {% set cart_image_state = namespace(src="") %}
+              {% include "components/cart-item-image.jinja" %}
+              {% set item_img = cart_image_state.src %}
+              {% if item_img and item_img is string and item_img != "[object Object]" %}
+                <img src="{{ item_img }}" alt="{{ item.name }}" width="88" height="88">
+              {% else %}
+                <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ item.name }}" width="88" height="88">
+              {% endif %}
+              <div>
+                <strong>{{ item.name }}</strong>
+                <div class="price">{{ item.formatted_price or item.price_string }}</div>
+                <div class="qty">
+                  <button type="button" data-cart-minus="{{ item.id }}" aria-label="{{ _('Decrease quantity') }}">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button type="button" data-cart-plus="{{ item.id }}" aria-label="{{ _('Increase quantity') }}">+</button>
+                </div>
+              </div>
+              <button class="icon-btn" type="button" data-cart-remove="{{ item.id }}" aria-label="{{ _('Remove item') }}">×</button>
+            </article>
+          {% endfor %}
+
+          {% if safeget(store, "settings.checkout.gift_order_settings.is_gift_order_enabled", False) == '1' %}
+            <div class="form-card">
+              <h2>{{ _("Send as a gift") }}</h2>
+              {% if cart.gift_card_details %}
+                <p>{{ cart.gift_card_details.gift_message or _("Gift details added") }}</p>
+              {% endif %}
+              <button class="btn btn-outline" type="button" onclick="window.atheerOpenGift && window.atheerOpenGift()">{{ _("Make it a gift") }}</button>
+            </div>
+            {% include "vitrin:cart/gift-card.jinja" %}
+          {% endif %}
+        </div>
+
+        <aside class="summary-card">
+          {% include "vitrin:cart/customer_wallet_progress.jinja" %}
+          {% set coupon_form_enabled = store.settings.checkout.is_coupon_form_enabled != false %}
+          {% if coupon_form_enabled %}
+            <div data-coupon-section>
+              <h2>{{ _("Coupon code") }}</h2>
+              {% if cart.coupon and cart.coupon.code %}
+                <p data-applied-coupon>{{ cart.coupon.code }}
+                  <button class="btn btn-ghost" type="button" data-remove-coupon>{{ _("Remove coupon") }}</button>
+                </p>
+              {% else %}
+                <form data-coupon-form class="search-form">
+                  <label class="visually-hidden" for="coupon-code-input">{{ _("Coupon code") }}</label>
+                  <input id="coupon-code-input" type="text" data-coupon-input placeholder="{{ _('Coupon code') }}" required>
+                  <button class="btn btn-primary" type="submit">{{ _("Apply") }}</button>
+                </form>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% for total in cart.totals or [] %}
+            <div class="summary-row"><span>{{ total.title }}</span><strong>{{ total.value_string }}</strong></div>
+          {% endfor %}
+          {% include "vitrin:shared/bank_discounts.jinja" %}
+          <div data-payment-widgets>{% include "vitrin:cart/payment_widgets.jinja" %}</div>
+          {% if store.settings.general.availability.closed_now %}
+            <button class="btn btn-primary btn-block" type="button" disabled>{{ _("Store is closed") }}</button>
+          {% else %}
+            <a class="btn btn-primary btn-block" href="/checkout">{{ _("Checkout") }}</a>
+          {% endif %}
+          {% include "vitrin:checkout/apple-pay-quick-checkout.jinja" %}
+          <p class="product-brand">{{ _("Review the store return policy before completing your order.") }}</p>
+        </aside>
+      </div>
+      <div class="sticky-checkout mobile-only">
+        <strong>{{ (cart.totals[-1].value_string if cart.totals else '') }}</strong>
+        <a class="btn btn-primary" href="/checkout">{{ _("Checkout") }}</a>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>{{ _("Your cart is empty") }}</h2>
+        <p>{{ _("Discover fragrances and add your favorites.") }}</p>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
+      </div>
+      {% if safeget(settings, "commerce_empty_cart_recs", true) %}
+        <section class="section cart-recs" data-cart-recs>
+          <div class="section-head"><h2>{{ _("You may also like") }}</h2></div>
+          <div class="product-grid" data-cart-recs-list></div>
+        </section>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% set size_guide_state = namespace(show=false, chart=none) %}
+{% include "components/size-guide-match.jinja" %}
+{% if size_guide_state.chart and size_guide_state.chart.rows %}
+  <table class="size-guide-table">
+    <tbody>
+      {% for line in size_guide_state.chart.rows.split('\n') %}
+        {% if line.strip() %}
+          <tr>
+            {% for cell in line.split('|') %}
+              <td>{{ cell.strip() }}</td>
+            {% endfor %}
+          </tr>
+        {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}

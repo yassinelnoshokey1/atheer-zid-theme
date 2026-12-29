@@ -1,0 +1,23 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Shop by need")) }}</h2>
+    </div>
+    <div class="pill-row">
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          <a class="pill" href="{{ item.url or url_for('list_products') }}">{{ item.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a class="pill" href="{{ url_for('list_products') }}">{{ _("Everyday") }}</a>
+        <a class="pill" href="{{ url_for('list_products') }}">{{ _("Evening") }}</a>
+        <a class="pill" href="{{ url_for('list_products') }}">{{ _("Gifting") }}</a>
+        <a class="pill" href="{{ url_for('list_products') }}">{{ _("Office") }}</a>
+        <a class="pill" href="{{ url_for('list_products') }}">{{ _("Travel size") }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

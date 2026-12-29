@@ -1,0 +1,93 @@
+{# Normalize a Theme Editor products value into product objects and selected IDs.
+   Input: product_pick
+   Output: product_pick_state.products, product_pick_state.ids
+   Selected IDs win over an unrelated results page.
+   IDs are always plain strings so a product object cannot leak into a URL. #}
+{% set product_pick_state.products = [] %}
+{% set product_pick_state.ids = [] %}
+{% set product_pick_state.raw_products = [] %}
+{% set raw = product_pick if product_pick is defined else none %}
+{% if raw %}
+  {% if raw is mapping %}
+    {% if raw.results %}
+      {% set product_pick_state.raw_products = raw.results %}
+    {% elif raw.products is iterable and raw.products is not string and raw.products is not mapping %}
+      {% set product_pick_state.raw_products = raw.products %}
+    {% elif raw.items is iterable and raw.items is not string and raw.items is not mapping %}
+      {% set product_pick_state.raw_products = raw.items %}
+    {% endif %}
+    {% set id_lists = [] %}
+    {% if raw.ids is iterable and raw.ids is not string %}
+      {% set id_lists = id_lists + [raw.ids] %}
+    {% endif %}
+    {% if raw.product_ids is iterable and raw.product_ids is not string %}
+      {% set id_lists = id_lists + [raw.product_ids] %}
+    {% endif %}
+    {% if raw.selected_ids is iterable and raw.selected_ids is not string %}
+      {% set id_lists = id_lists + [raw.selected_ids] %}
+    {% endif %}
+    {% for id_list in id_lists %}
+      {% for item in id_list %}
+        {% set item_id = none %}
+        {% if item is string or item is number %}
+          {% set item_id = item %}
+        {% elif item.id is defined and item.id %}
+          {% set item_id = item.id %}
+        {% elif item.product_id is defined and item.product_id %}
+          {% set item_id = item.product_id %}
+        {% endif %}
+        {% set item_id_text = (item_id | string | trim) if item_id else "" %}
+        {% if item_id_text and "{" not in item_id_text and "}" not in item_id_text and '"' not in item_id_text and "'" not in item_id_text and "," not in item_id_text and " " not in item_id_text %}
+          {% if item_id_text not in product_pick_state.ids %}
+            {% set product_pick_state.ids = product_pick_state.ids + [item_id_text] %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  {% elif raw is iterable and raw is not string %}
+    {% set product_pick_state.raw_products = raw %}
+  {% elif raw is string or raw is number %}
+    {% set raw_text = raw | string | trim %}
+    {% if raw_text and "{" not in raw_text and '"' not in raw_text %}
+      {% set product_pick_state.ids = [raw_text] %}
+    {% endif %}
+  {% endif %}
+
+  {% for item in product_pick_state.raw_products %}
+    {% set item_id = none %}
+    {% if item is string or item is number %}
+      {% set item_id = item %}
+    {% elif item.id is defined and item.id %}
+      {% set item_id = item.id %}
+    {% elif item.product_id is defined and item.product_id %}
+      {% set item_id = item.product_id %}
+    {% endif %}
+    {% set item_id_text = (item_id | string | trim) if item_id else "" %}
+    {% set looks_like_product = item.name or item.slug or item.formatted_price or item.html_url %}
+    {% if looks_like_product %}
+      {% set product_pick_state.products = product_pick_state.products + [item] %}
+    {% endif %}
+    {% if item_id_text and "{" not in item_id_text and "}" not in item_id_text and '"' not in item_id_text and "'" not in item_id_text and "," not in item_id_text and " " not in item_id_text %}
+      {% if item_id_text not in product_pick_state.ids and (not looks_like_product or (raw is mapping and (raw.type in ["selected", "selected_products", "products"] or raw.ids or raw.product_ids or raw.selected_ids)) or raw is not mapping) %}
+        {% set product_pick_state.ids = product_pick_state.ids + [item_id_text] %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  {% if product_pick_state.ids %}
+    {% set ordered = namespace(items=[]) %}
+    {% for selected_id in product_pick_state.ids %}
+      {% for product in product_pick_state.products %}
+        {% if product.id == selected_id or (product.id | string) == (selected_id | string) %}
+          {% set ordered.items = ordered.items + [product] %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    {% if ordered.items %}
+      {% set product_pick_state.products = ordered.items %}
+    {% elif product_pick_state.products %}
+      {# Results do not match the selected IDs, so the storefront must fetch those IDs. #}
+      {% set product_pick_state.products = [] %}
+    {% endif %}
+  {% endif %}
+{% endif %}

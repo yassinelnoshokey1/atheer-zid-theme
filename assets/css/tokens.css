@@ -1,0 +1,83 @@
+/* Atheer design tokens. Light is the default; dark remaps the same names. */
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-fast: 180ms;
+  --motion-base: 280ms;
+  --motion-slow: 520ms;
+  --motion-reveal: 640ms;
+  --motion-distance: 16px;
+  --atheer-secondary-ink: #7a5a2e;
+  --atheer-overlay: rgba(28, 16, 20, 0.62);
+  --atheer-shadow: 0 18px 40px color-mix(in srgb, var(--atheer-primary) 10%, transparent);
+  --atheer-line: color-mix(in srgb, var(--atheer-secondary) 70%, transparent);
+  --header-shrink: 64px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --section-pad: 40px;
+  --section-gap: 16px;
+  --container: 1200px;
+  --tap: 44px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --heading-section: clamp(22px, 2.4vw, 30px);
+  --radius-card: var(--atheer-radius, 16px);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --atheer-primary: #e4c89a;
+  --atheer-primary-hover: #f0d7b0;
+  --atheer-primary-fg: #1a1014;
+  --atheer-secondary: #c4a574;
+  --atheer-secondary-ink: #e4c89a;
+  --atheer-surface: #161014;
+  --atheer-card: #24181e;
+  --atheer-text: #f7f1ec;
+  --atheer-muted: #d2c4bc;
+  --atheer-border: #3e2c34;
+  --atheer-announce-bg: #2a1820;
+  --atheer-announce-fg: #f7f1ec;
+  --atheer-header-bg: #1c1418;
+  --atheer-header-fg: #f7f1ec;
+  --atheer-footer-bg: #120c10;
+  --atheer-footer-fg: #f7f1ec;
+  --atheer-sale: #e4c89a;
+  --atheer-button-bg: #c4a574;
+  --atheer-button-fg: #1a1014;
+  --atheer-button-hover: #e4c89a;
+  --atheer-overlay: rgba(8, 4, 6, 0.72);
+  --atheer-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --media-bg: #2a1c22;
+  --color-primary: var(--atheer-primary);
+  --color-primary-fg: var(--atheer-primary-fg);
+  --color-surface: var(--atheer-surface);
+  --color-text: var(--atheer-text);
+  --color-card: var(--atheer-card);
+  --color-muted: var(--atheer-muted);
+  --color-border: var(--atheer-border);
+  --color-gold: var(--atheer-secondary);
+  --shadow: var(--atheer-shadow);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .logo--has-dark .logo-light,
+html[data-theme="dark"] .logo--invert-fallback .logo-light,
+html:not([data-theme="dark"]) .logo-dark {
+  display: none;
+}
+html[data-theme="dark"] .logo-dark {
+  display: flex;
+}
+html[data-theme="dark"] .logo-dark--invert img {
+  filter: brightness(0) invert(1);
+}

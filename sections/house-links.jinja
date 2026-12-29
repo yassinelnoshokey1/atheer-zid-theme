@@ -1,0 +1,20 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 28) }}px {{ safeget(settings, 'padding_bottom', 28) }}px;">
+  <div class="container">
+    {% include "components/section-divider.jinja" %}
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("House links")) }}</h2></div>
+    <div class="house-links">
+      {% if items %}
+        {% for item in items %}
+          <a class="link-tile" href="{{ item.url or url_for('list_products') }}"><strong>{{ item.title }}</strong><span>{{ item.text }}</span></a>
+        {% endfor %}
+      {% else %}
+        <a class="link-tile" href="{{ url_for('list_products') }}"><strong>{{ _("New arrivals") }}</strong><span>{{ _("The latest bottles") }}</span></a>
+        <a class="link-tile" href="{{ url_for('list_categories') }}"><strong>{{ _("Thobes") }}</strong><span>{{ _("Cut for presence") }}</span></a>
+        <a class="link-tile" href="/blogs"><strong>{{ _("Journal") }}</strong><span>{{ _("Notes from the house") }}</span></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

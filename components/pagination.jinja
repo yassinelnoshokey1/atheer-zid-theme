@@ -1,0 +1,29 @@
+{% set current = currentPage | default(1) %}
+{% set total = totalPages | default(1) %}
+{% set q = session.query_params.get('q', '') if session.query_params else '' %}
+{% set extra = '' %}
+{% if q %}{% set extra = extra ~ '&q=' ~ q %}{% endif %}
+{% if session.query_params and session.query_params.get('category') %}{% set extra = extra ~ '&category=' ~ session.query_params.get('category') %}{% endif %}
+{% if session.query_params and session.query_params.get('price_min') %}{% set extra = extra ~ '&price_min=' ~ session.query_params.get('price_min') %}{% endif %}
+{% if session.query_params and session.query_params.get('price_max') %}{% set extra = extra ~ '&price_max=' ~ session.query_params.get('price_max') %}{% endif %}
+{% if session.query_params and session.query_params.get('sort_by') %}{% set extra = extra ~ '&sort_by=' ~ session.query_params.get('sort_by') %}{% endif %}
+{% if session.query_params and session.query_params.get('order') %}{% set extra = extra ~ '&order=' ~ session.query_params.get('order') %}{% endif %}
+{% if total > 1 %}
+  <nav class="pagination" aria-label="{{ _('Pagination') }}">
+    <ul class="pagination">
+      {% if current > 1 %}
+        <li><a href="?page={{ current - 1 }}{{ extra }}" aria-label="{{ _('Previous page') }}">‹</a></li>
+      {% endif %}
+      {% for p in range(1, total + 1) %}
+        {% if p == current %}
+          <li><span aria-current="page">{{ p }}</span></li>
+        {% elif p == 1 or p == total or (p >= current - 1 and p <= current + 1) %}
+          <li><a href="?page={{ p }}{{ extra }}">{{ p }}</a></li>
+        {% endif %}
+      {% endfor %}
+      {% if current < total %}
+        <li><a href="?page={{ current + 1 }}{{ extra }}" aria-label="{{ _('Next page') }}">›</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

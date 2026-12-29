@@ -1,0 +1,24 @@
+{% set panel_has_promo = builder and builder.promo_image %}
+{% set show_global_banners = (not panel_has_promo) or (builder and builder.show_global_banners) %}
+{% if panel_has_promo or (show_global_banners and mega_banners) %}
+  <div class="mega-banners">
+    {% if panel_has_promo %}
+      <a class="mega-banner" href="{{ builder.promo_url or item_href }}">
+        <img src="{{ image_url(builder.promo_image, w=520, q=82, f='auto') }}" alt="{{ builder.promo_title or item_label }}" width="220" height="280" loading="lazy">
+        {% if builder.promo_title %}<span>{{ builder.promo_title }}</span>{% endif %}
+      </a>
+    {% endif %}
+    {% if show_global_banners %}
+      {% for banner in mega_banners %}
+        {% if not banner.menu_label or banner.menu_label == item_label %}
+          <a class="mega-banner" href="{{ banner.url or item_href }}">
+            {% if banner.image %}
+              <img src="{{ image_url(banner.image, w=520, q=82, f='auto') }}" alt="{{ banner.title or item_label }}" width="220" height="280" loading="lazy">
+            {% endif %}
+            {% if banner.title %}<span>{{ banner.title }}</span>{% endif %}
+          </a>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+{% endif %}

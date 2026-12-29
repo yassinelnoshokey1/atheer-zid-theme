@@ -1,0 +1,23 @@
+{% extends "layout.jinja" %}
+{% set order_list = orders.results if orders is defined and orders.results else (orders if orders is defined else []) %}
+{% block title %}{{ _("Orders") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    <h1>{{ _("Orders") }}</h1>
+    {% include "components/account-nav.jinja" %}
+    {% if order_list and order_list | length > 0 %}
+      {% for order in order_list %}
+        <article class="review-card">
+          <strong>{{ _("Order") }} #{{ order.id or order.code }}</strong>
+          <p>{{ order.created_at or order.date }} · {{ order.order_status or order.status }}</p>
+          <p class="price">{{ order.order_total_string }}</p>
+        </article>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state">
+        <h2>{{ _("No orders yet") }}</h2>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

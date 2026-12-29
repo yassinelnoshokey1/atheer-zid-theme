@@ -1,0 +1,108 @@
+{
+  "template": "sections/note-compare.jinja",
+  "name": {
+    "ar": "مقارنة المزايا",
+    "en": "Compare features"
+  },
+  "icon": "contrast-drop-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "قارن المزايا"
+    },
+    {
+      "id": "top_label",
+      "type": "text",
+      "label": {
+        "ar": "عنوان الميزة الأولى",
+        "en": "First feature title"
+      },
+      "default": "المقدمة"
+    },
+    {
+      "id": "top",
+      "type": "text",
+      "label": {
+        "ar": "الميزة الأولى",
+        "en": "First feature"
+      },
+      "default": "الانطباع الأول."
+    },
+    {
+      "id": "heart_label",
+      "type": "text",
+      "label": {
+        "ar": "عنوان الميزة الثانية",
+        "en": "Second feature title"
+      },
+      "default": "القلب"
+    },
+    {
+      "id": "heart",
+      "type": "text",
+      "label": {
+        "ar": "الميزة الثانية",
+        "en": "Second feature"
+      },
+      "default": "ما يميز المنتج أثناء الاستخدام."
+    },
+    {
+      "id": "base_label",
+      "type": "text",
+      "label": {
+        "ar": "عنوان الميزة الثالثة",
+        "en": "Third feature title"
+      },
+      "default": "القاعدة"
+    },
+    {
+      "id": "base",
+      "type": "text",
+      "label": {
+        "ar": "الميزة الثالثة",
+        "en": "Third feature"
+      },
+      "default": "ما يبقى بعد التجربة."
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

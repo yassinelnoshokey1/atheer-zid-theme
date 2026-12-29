@@ -1,0 +1,23 @@
+{% set note_state = namespace(top="", heart="", base="") %}
+{% if product.metafields %}
+  {% for field in product.metafields %}
+    {% set key = ((field.key or field.name or field.slug or "") ~ "") | lower %}
+    {% set value = field.value or field.text or "" %}
+    {% if value %}
+      {% if "top" in key or "مقدمة" in key or "افتتاح" in key %}
+        {% set note_state.top = value %}
+      {% elif "heart" in key or "middle" in key or "قلب" in key %}
+        {% set note_state.heart = value %}
+      {% elif "base" in key or "قاعدة" in key or "أساس" in key %}
+        {% set note_state.base = value %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% if note_state.top or note_state.heart or note_state.base %}
+  <div class="note-pyramid{% if compact | default(false) %} note-pyramid--compact{% endif %}" aria-label="{{ _('Product notes') }}">
+    {% if note_state.top %}<p><span>{{ _("Top notes") }}</span><strong>{{ note_state.top }}</strong></p>{% endif %}
+    {% if note_state.heart %}<p><span>{{ _("Heart notes") }}</span><strong>{{ note_state.heart }}</strong></p>{% endif %}
+    {% if note_state.base %}<p><span>{{ _("Base notes") }}</span><strong>{{ note_state.base }}</strong></p>{% endif %}
+  </div>
+{% endif %}

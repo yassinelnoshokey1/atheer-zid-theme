@@ -1,0 +1,122 @@
+{
+  "template": "sections/watch-live.jinja",
+  "name": {
+    "ar": "شاهده مباشرة",
+    "en": "Watch it live"
+  },
+  "icon": "video-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "شاهده مباشرة"
+    },
+    {
+      "id": "overlay_opacity",
+      "type": "range",
+      "label": {
+        "ar": "شفافية طبقة التعليق",
+        "en": "Caption overlay opacity"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 72,
+      "info": {
+        "ar": "طبقة داكنة خلف عنوان المقطع حتى يبقى واضحاً على الصور الفاتحة.",
+        "en": "Dark layer behind the reel caption so it stays readable on light covers."
+      }
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": {
+        "ar": "المقاطع",
+        "en": "Reels"
+      },
+      "max_items": 8,
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          }
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "صورة الغلاف",
+            "en": "Cover image"
+          }
+        },
+        {
+          "id": "image_mobile",
+          "type": "image",
+          "label": {
+            "ar": "صورة الغلاف للجوال",
+            "en": "Mobile cover image"
+          }
+        },
+        {
+          "id": "video",
+          "type": "video",
+          "label": {
+            "ar": "الفيديو",
+            "en": "Video"
+          }
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "URL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

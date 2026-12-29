@@ -1,0 +1,31 @@
+{# Resolve a cart line image from live Zid cart shapes. Input: item. Output: cart_image_state.src #}
+{% set cart_image_state.src = "" %}
+{% set candidates = [] %}
+{% if item.images and item.images | length > 0 %}
+  {% set candidates = candidates + [item.images[0]] %}
+{% endif %}
+{% if item.image %}{% set candidates = candidates + [item.image] %}{% endif %}
+{% if item.main_image %}{% set candidates = candidates + [item.main_image] %}{% endif %}
+{% if item.thumbnail %}{% set candidates = candidates + [item.thumbnail] %}{% endif %}
+{% for candidate in candidates %}
+  {% if not cart_image_state.src %}
+    {% if candidate is string %}
+      {% if candidate and candidate != "[object Object]" %}{% set cart_image_state.src = candidate %}{% endif %}
+    {% else %}
+      {% if candidate.thumbs is string and candidate.thumbs %}
+        {% set cart_image_state.src = candidate.thumbs %}
+      {% elif candidate.thumbs %}
+        {% set cart_image_state.src = candidate.thumbs.thumbnail or candidate.thumbs.small or candidate.thumbs.medium or candidate.thumbs.large or candidate.thumbs.full_size or candidate.thumbs.fullSize or "" %}
+      {% endif %}
+      {% if not cart_image_state.src and candidate.image is string and candidate.image %}
+        {% set cart_image_state.src = candidate.image %}
+      {% elif not cart_image_state.src and candidate.image %}
+        {% set cart_image_state.src = candidate.image.thumbnail or candidate.image.small or candidate.image.medium or candidate.image.large or candidate.image.full_size or candidate.image.fullSize or "" %}
+      {% endif %}
+      {% if not cart_image_state.src %}
+        {% set cart_image_state.src = candidate.thumbnail or candidate.small or candidate.medium or candidate.large or candidate.full_size or candidate.fullSize or candidate.origin or candidate.url or "" %}
+      {% endif %}
+      {% if cart_image_state.src is not string %}{% set cart_image_state.src = "" %}{% endif %}
+    {% endif %}
+  {% endif %}
+{% endfor %}

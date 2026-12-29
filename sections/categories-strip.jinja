@@ -1,0 +1,57 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "categories", []) %}
+{% set menu_items = safeget(store, "settings.menus.main_menu.items", []) %}
+{% set category_nav = namespace(links=[]) %}
+{% if not items %}
+  {% for item in menu_items %}
+    {% if item.url and "/categories/" in item.url %}
+      {% set category_nav.links = category_nav.links + [{"name": item.label, "url": item.url, "image": item.image_thumbnail if item.image_thumbnail is defined else none}] %}
+    {% endif %}
+    {% set children = (item.get('items') or item.get('children') or item.get('sub_categories') or []) if item is mapping else (item.items or item.children or item.sub_categories or []) %}
+    {% if children %}
+      {% for child in children %}
+        {% if child.url and "/categories/" in child.url %}
+          {% set category_nav.links = category_nav.links + [{"name": child.label, "url": child.url, "image": child.image_thumbnail if child.image_thumbnail is defined else none}] %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% set category_links = category_nav.links %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Categories")) }}</h2>
+      <a href="{{ url_for('list_categories') }}">{{ _("View all") }}</a>
+    </div>
+    <div class="circle-strip"{% if not items %} data-home-categories data-categories-url="{{ url_for('list_categories') }}"{% endif %}>
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          {% set cat = item.category if item.category is defined else item %}
+          {% if cat and cat.id %}
+            <a class="circle-item" href="{{ url_for('category_details', category_id=cat.id, slug=cat.slug) }}">
+              {% if cat.image or cat.cover_image %}
+                <img src="{{ image_url(cat.cover_image or cat.image, w=168, q=80, f='auto') }}" alt="{{ cat.name }}" width="84" height="84" loading="lazy">
+              {% else %}
+                <div class="circle-fallback" aria-hidden="true">{{ (cat.name or "A")[:1] }}</div>
+              {% endif %}
+              <span>{{ cat.name }}</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% elif category_links | length > 0 %}
+        {% for cat in category_links %}
+          <a class="circle-item" href="{{ cat.url | localized_url }}">
+            {% if cat.image %}
+              <img src="{{ image_url(cat.image, w=168, q=80, f='auto') }}" alt="{{ cat.name }}" width="84" height="84" loading="lazy">
+            {% else %}
+              <div class="circle-fallback" aria-hidden="true">{{ (cat.name or "A")[:1] }}</div>
+            {% endif %}
+            <span>{{ cat.name }}</span>
+          </a>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

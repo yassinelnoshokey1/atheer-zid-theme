@@ -1,0 +1,24 @@
+{
+  "template": "sections/instagram-gallery.jinja",
+  "name": { "ar": "معرض إنستغرام", "en": "Instagram gallery" },
+  "icon": "instagram-line",
+  "settings": [
+    { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء القسم", "en": "Hide section" }, "default": false },
+    { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" }, "default": "من إنستغرام" },
+    { "id": "handle", "type": "text", "label": { "ar": "اسم الحساب", "en": "Handle" }, "default": "@atheer" },
+    { "id": "profile_url", "type": "url", "label": { "ar": "رابط الحساب", "en": "Profile URL" } },
+    {
+      "id": "items",
+      "type": "list",
+      "label": { "ar": "الصور", "en": "Images" },
+      "max_items": 12,
+      "settings": [
+        { "id": "image", "type": "image", "label": { "ar": "الصورة", "en": "Image" } },
+        { "id": "url", "type": "url", "label": { "ar": "الرابط", "en": "Link" } },
+        { "id": "alt", "type": "text", "label": { "ar": "النص البديل", "en": "Alt text" } }
+      ]
+    },
+    { "id": "padding_top", "type": "range", "label": { "ar": "المسافة العلوية", "en": "Top spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 },
+    { "id": "padding_bottom", "type": "range", "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 }
+  ]
+}

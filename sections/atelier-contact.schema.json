@@ -1,0 +1,75 @@
+{
+  "template": "sections/atelier-contact.jinja",
+  "name": {
+    "ar": "تواصل مع الدار",
+    "en": "House contact"
+  },
+  "icon": "customer-service-2-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "اكتب إلى الدار"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": {
+        "ar": "النص",
+        "en": "Text"
+      },
+      "default": "لنصيحة العطر وزيارات البوتيك وطلبات الهدايا."
+    },
+    {
+      "id": "map_embed_url",
+      "type": "text",
+      "label": {
+        "ar": "رابط تضمين الخريطة",
+        "en": "Map embed URL"
+      },
+      "info": {
+        "ar": "الصق رابط https لتضمين الخريطة.",
+        "en": "Paste an https map embed URL."
+      }
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

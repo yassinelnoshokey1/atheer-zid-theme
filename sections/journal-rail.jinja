@@ -1,0 +1,38 @@
+{% if not safeget(settings, "hide", false) %}
+{% set journal_limit = safeget(settings, "limit", 3) | int %}
+{% set journal_posts = [] %}
+{% if blogs is defined and blogs and blogs.results %}
+  {% set journal_posts = blogs.results %}
+{% elif posts is defined and posts and posts.results %}
+  {% set journal_posts = posts.results %}
+{% endif %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    {% include "components/section-divider.jinja" %}
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("From the journal")) }}</h2>
+      <a href="/blogs">{{ _("Read the journal") }}</a>
+    </div>
+    <div class="journal-rail" data-journal-rail data-limit="{{ journal_limit }}" data-blogs-url="/api/v1/blogs-posts">
+      {% if journal_posts %}
+        {% for blog in journal_posts[:journal_limit] %}
+          <article class="journal-card">
+            <a href="/blogs/{{ blog.slug }}">
+              {% if blog.cover and blog.cover.image %}
+                <img src="{{ image_url(blog.cover.image.medium or blog.cover.image.large or blog.cover.image.thumbnail, w=640, q=80, f='auto') }}" alt="{{ blog.cover.alt_text or blog.title }}" width="400" height="240" loading="lazy">
+              {% endif %}
+              {% if blog.published_at %}<time datetime="{{ blog.published_at }}" data-blog-date>{{ blog.published_at }}</time>{% endif %}
+              <h3>{{ blog.title }}</h3>
+              {% if blog.snippet %}<p>{{ blog.snippet | striptags | truncate(140) }}</p>{% endif %}
+            </a>
+          </article>
+        {% endfor %}
+      {% else %}
+        <article class="journal-card" data-journal-fallback><h3>{{ _("How to choose a signature scent") }}</h3><p>{{ _("Start with the hour you wear it most.") }}</p></article>
+        <article class="journal-card" data-journal-fallback><h3>{{ _("Caring for a thobe and a bottle") }}</h3><p>{{ _("Keep both away from direct heat.") }}</p></article>
+        <article class="journal-card" data-journal-fallback><h3>{{ _("Gifting without guessing") }}</h3><p>{{ _("A discovery set keeps the choice open.") }}</p></article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

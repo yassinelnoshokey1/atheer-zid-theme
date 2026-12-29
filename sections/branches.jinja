@@ -1,0 +1,54 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Visit our boutiques")) }}</h2>
+    </div>
+    {% set map_embed = safeget(settings, "map_embed_url", "") %}
+    {% if map_embed and map_embed.startswith("https://") %}
+      <div class="map-embed">
+        <iframe src="{{ map_embed }}" title="{{ safeget(settings, 'title', _('Visit our boutiques')) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    {% endif %}
+    <div class="branch-grid">
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          <article class="branch-card">
+            {% if item.image or item.image_mobile %}
+              <picture>
+                {% if item.image_mobile %}
+                  <source media="(max-width: 767px)" srcset="{{ image_url(item.image_mobile, w=720, q=80, f='auto') }}">
+                {% endif %}
+                <img src="{{ image_url(item.image or item.image_mobile, w=720, q=80, f='auto') }}" alt="{{ item.name }}" width="420" height="240" loading="lazy">
+              </picture>
+            {% endif %}
+            <div class="branch-copy">
+              <h3>{{ item.name }}</h3>
+              {% if item.city %}<p class="product-brand">{{ item.city }}</p>{% endif %}
+              {% if item.address %}<p>{{ item.address }}</p>{% endif %}
+              {% if item.hours %}<p>{{ item.hours }}</p>{% endif %}
+              {% if item.phone %}<p><a href="tel:{{ item.phone }}">{{ item.phone }}</a></p>{% endif %}
+              {% if item.map_url %}<a class="btn btn-outline" href="{{ item.map_url }}" rel="noopener" target="_blank">{{ _("Open map") }}</a>{% endif %}
+              {% if item.map_embed and item.map_embed.startswith("https://") %}
+                <div class="map-embed map-embed--card">
+                  <iframe src="{{ item.map_embed }}" title="{{ item.name }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <article class="branch-card">
+          <div class="branch-copy">
+            <h3>{{ store.name }}</h3>
+            {% if store.settings.contact.phone %}<p><a href="tel:{{ store.settings.contact.phone }}" dir="ltr"><bdi>{{ store.settings.contact.phone }}</bdi></a></p>{% endif %}
+            {% if store.settings.contact.email %}<p><a href="mailto:{{ store.settings.contact.email }}" dir="ltr"><bdi>{{ store.settings.contact.email }}</bdi></a></p>{% endif %}
+            <p>{{ _("Contact the store for boutique details.") }}</p>
+          </div>
+        </article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

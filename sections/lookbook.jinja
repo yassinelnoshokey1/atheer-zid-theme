@@ -1,0 +1,221 @@
+{% if not safeget(settings, "hide", false) %}
+{% set looks = safeget(settings, "looks", []) %}
+{% set product_pick = settings.products %}
+{% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+{% include "components/product-source.jinja" %}
+{% set selected_list = product_pick_state.products %}
+{% set selected_ids = product_pick_state.ids %}
+{% set category_list = settings.category.results if settings.category and settings.category.results else [] %}
+{% set product_list = selected_list if selected_list else category_list %}
+{% set use_looks = looks and looks | length > 0 %}
+{% set use_default_looks = not use_looks and product_list | length == 0 and not selected_ids %}
+{% set total = looks | length if use_looks else (2 if use_default_looks else product_list | length) %}
+<section
+  class="section lookbook"
+  section-id="{{ sectionId }}"
+  data-lookbook
+  style="padding-block: {{ safeget(settings, 'padding_top', 48) }}px {{ safeget(settings, 'padding_bottom', 48) }}px; --lookbook-bg: {{ safeget(settings, 'background', '#F3EBE4') }};"
+>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        {% if safeget(settings, "eyebrow", "") %}<p class="lookbook-eyebrow">{{ settings.eyebrow }}</p>{% endif %}
+        <h2>{{ safeget(settings, "title", _("Pieces that suit your look")) }}</h2>
+      </div>
+      {% if total != 1 %}
+        <div class="lookbook-nav" {% if total == 0 %}hidden data-lookbook-nav{% endif %}>
+          <button class="icon-btn" type="button" data-lookbook-prev aria-label="{{ _('Previous piece') }}"><svg class="chevron chevron-prev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="lookbook-count" data-lookbook-count dir="ltr">1 / {{ total if total else 1 }}</p>
+          <button class="icon-btn" type="button" data-lookbook-next aria-label="{{ _('Next piece') }}"><svg class="chevron chevron-next" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  {% if use_looks or use_default_looks %}
+    <div class="lookbook-stage" data-lookbook-stage>
+      {% if use_looks %}
+        {% for look in looks %}
+          {% set product_pick = look.products %}
+          {% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+          {% include "components/product-source.jinja" %}
+          {% set look_products = product_pick_state.products %}
+          {% set look_ids = product_pick_state.ids %}
+          <article class="lookbook-card lookbook-look{% if loop.first %} is-active{% endif %}" data-lookbook-card data-index="{{ loop.index0 }}">
+            <div class="lookbook-media lookbook-look-media">
+              {% if look.image or look.image_mobile %}
+                <picture>
+                  {% if look.image_mobile %}
+                    <source media="(max-width: 767px)" srcset="{{ image_url(look.image_mobile, w=800, q=80, f='auto') }}">
+                  {% endif %}
+                  <img src="{{ image_url(look.image or look.image_mobile, w=900, q=82, f='auto') }}" alt="{{ look.title or _('Look') }}" width="640" height="800" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+                </picture>
+              {% else %}
+                <picture>
+                  <source media="(max-width: 767px)" srcset="{{ 'images/hero-mobile.svg' | asset_url }}">
+                  <img src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="{{ look.title or _('Look') }}" width="640" height="800" loading="lazy">
+                </picture>
+              {% endif %}
+              {% if look.hotspot_x and look.hotspot_y %}
+                <button class="look-hotspot" type="button" style="inset-inline-start: {{ look.hotspot_x }}%; top: {{ look.hotspot_y }}%;" data-look-hotspot="0" aria-label="{{ _('Shop this piece') }}"></button>
+              {% endif %}
+              {% if look.hotspot_x_2 and look.hotspot_y_2 %}
+                <button class="look-hotspot" type="button" style="inset-inline-start: {{ look.hotspot_x_2 }}%; top: {{ look.hotspot_y_2 }}%;" data-look-hotspot="1" aria-label="{{ _('Shop this piece') }}"></button>
+              {% endif %}
+            </div>
+            <div class="lookbook-copy">
+              <h3>{{ look.title or _("The look") }}</h3>
+              {% if look.text %}<p class="lookbook-desc">{{ look.text }}</p>{% endif %}
+              <div
+                class="look-products"
+                {% if look_products | length == 0 and look_ids %}
+                  data-selected-look-products
+                  data-selected-ids="{{ look_ids | join(',') }}"
+                  data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+                  data-label-add="{{ _('Add to cart') }}"
+                  data-label-options="{{ _('Choose options') }}"
+                  data-label-details="{{ _('View product') }}"
+                  aria-busy="true"
+                {% elif look_products | length == 0 %}
+                  data-look-products
+                  data-limit="3"
+                  data-offset="{{ loop.index0 * 3 }}"
+                  data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+                  data-label-add="{{ _('Add to cart') }}"
+                  data-label-options="{{ _('Choose options') }}"
+                  data-label-details="{{ _('View product') }}"
+                  aria-busy="true"
+                {% endif %}
+              >
+                {% for product in look_products %}
+                  {% set product_url = url_for('product_details', slug=product.slug) %}
+                  {% set img = none %}
+                  {% if product.main_image and product.main_image.image %}
+                    {% set img = product.main_image.image.thumbnail or product.main_image.image.medium %}
+                  {% elif product.images and product.images | length > 0 %}
+                    {% set img = product.images[0].image.thumbnail or product.images[0].image.medium %}
+                  {% endif %}
+                  <article class="look-product" data-look-product="{{ loop.index0 }}">
+                    <a href="{{ product_url }}">
+                      {% if img %}
+                        <img src="{{ image_url(img, w=160, q=75, f='auto') }}" alt="{{ product.name }}" width="72" height="72" loading="lazy">
+                      {% else %}
+                        <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ product.name }}" width="72" height="72" loading="lazy">
+                      {% endif %}
+                    </a>
+                    <div>
+                      <a href="{{ product_url }}"><strong>{{ product.name }}</strong></a>
+                      <div class="price-row">
+                        {% if product.formatted_sale_price %}
+                          <span class="price">{{ product.formatted_sale_price }}</span>
+                          <span class="price-old">{{ product.formatted_price }}</span>
+                        {% else %}
+                          <span class="price">{{ product.formatted_price }}</span>
+                        {% endif %}
+                      </div>
+                    </div>
+                    {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+                      <button class="btn btn-outline" type="button" data-quick-view="{{ product.id }}">{{ _("Choose options") }}</button>
+                    {% elif product.in_stock != false %}
+                      <button class="btn btn-primary" type="button" data-add-to-cart="{{ product.id }}">{{ _("Add to cart") }}</button>
+                    {% else %}
+                      <a class="btn btn-ghost" href="{{ product_url }}">{{ _("View product") }}</a>
+                    {% endif %}
+                  </article>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        {% for look_index in [0, 1] %}
+          <article class="lookbook-card lookbook-look{% if loop.first %} is-active{% endif %}" data-lookbook-card data-index="{{ look_index }}">
+            <div class="lookbook-media lookbook-look-media">
+              <picture>
+                {% if look_index == 0 %}<source media="(max-width: 767px)" srcset="{{ 'images/hero-mobile.svg' | asset_url }}">{% endif %}
+                <img src="{{ ('images/hero-desktop.svg' if look_index == 0 else 'images/bottle-rose.svg') | asset_url }}" alt="{{ _('Look') }}" width="640" height="800" {% if look_index == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+              </picture>
+              <button class="look-hotspot" type="button" style="inset-inline-start: 42%; top: 58%;" data-look-hotspot="0" aria-label="{{ _('Shop this piece') }}"></button>
+            </div>
+            <div class="lookbook-copy">
+              <h3>{{ _("Evening look") if look_index == 0 else _("Day look") }}</h3>
+              <p class="lookbook-desc">{{ _("A styled edit with the pieces that complete the fragrance.") }}</p>
+              <div
+                class="look-products"
+                data-look-products
+                data-limit="3"
+                data-offset="{{ look_index * 3 }}"
+                data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+                data-label-add="{{ _('Add to cart') }}"
+                data-label-options="{{ _('Choose options') }}"
+                data-label-details="{{ _('View product') }}"
+                aria-busy="true"
+              ></div>
+            </div>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div class="container">
+      <div class="empty-state" data-home-lookbook-empty hidden>
+        <h2>{{ _("No products yet") }}</h2>
+        <p>{{ _("New fragrances will appear here as soon as they are published.") }}</p>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
+      </div>
+    </div>
+  {% elif selected_ids and product_list | length == 0 %}
+    <div class="lookbook-stage" data-lookbook-stage data-selected-lookbook data-selected-ids="{{ selected_ids | join(',') }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" aria-busy="true"></div>
+  {% elif product_list | length > 0 %}
+    <div class="lookbook-stage" data-lookbook-stage>
+      {% for product in product_list %}
+        {% set img = none %}
+        {% if product.main_image and product.main_image.image %}
+          {% set img = product.main_image.image.large or product.main_image.image.medium or product.main_image.image.full_size %}
+        {% elif product.images and product.images | length > 0 %}
+          {% set img = product.images[0].image.large or product.images[0].image.medium %}
+        {% endif %}
+        {% set product_url = url_for('product_details', slug=product.slug) %}
+        <article class="lookbook-card{% if loop.first %} is-active{% endif %}" data-lookbook-card data-index="{{ loop.index0 }}">
+          <a class="lookbook-media" href="{{ product_url }}">
+            {% if img %}
+              <img src="{{ image_url(img, w=900, q=82, f='auto') }}" alt="{{ product.name }}" width="640" height="800" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            {% else %}
+              <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ product.name }}" width="640" height="800" loading="lazy">
+            {% endif %}
+          </a>
+          <div class="lookbook-copy">
+            <h3>{{ product.name }}</h3>
+            <div class="price-row">
+              {% if product.formatted_sale_price %}
+                <span class="price">{{ product.formatted_sale_price }}</span>
+                <span class="price-old">{{ product.formatted_price }}</span>
+              {% else %}
+                <span class="price">{{ product.formatted_price }}</span>
+              {% endif %}
+            </div>
+            {% if product.short_description %}
+              <p class="lookbook-desc">{{ product.short_description | striptags }}</p>
+            {% endif %}
+            <p class="lookbook-badge">
+              {% if product.has_options or product.has_fields %}
+                {{ _("Available in options") }}
+              {% elif product.in_stock == false %}
+                {{ _("Out of stock") }}
+              {% else %}
+                {{ _("In stock") }}
+              {% endif %}
+            </p>
+            <div class="lookbook-actions">
+              {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+                <button class="btn btn-primary" type="button" data-quick-view="{{ product.id }}">{{ _("Choose options") }}</button>
+              {% elif product.in_stock != false %}
+                <button class="btn btn-primary" type="button" data-add-to-cart="{{ product.id }}">{{ _("Add to cart") }}</button>
+              {% endif %}
+              <a class="btn btn-outline" href="{{ product_url }}">{{ _("View all details") }}</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endif %}

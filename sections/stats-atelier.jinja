@@ -1,0 +1,21 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    {% include "components/section-divider.jinja" %}
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("The house in numbers")) }}</h2></div>
+    <div class="stats-atelier">
+      {% if items %}
+        {% for item in items %}
+          <article class="stat-card"><strong>{{ item.value }}</strong><span>{{ item.label }}</span></article>
+        {% endfor %}
+      {% else %}
+        <article class="stat-card"><strong>12</strong><span>{{ _("Fragrance families") }}</span></article>
+        <article class="stat-card"><strong>48</strong><span>{{ _("Hours of careful packing") }}</span></article>
+        <article class="stat-card"><strong>3</strong><span>{{ _("Boutique cities") }}</span></article>
+        <article class="stat-card"><strong>100%</strong><span>{{ _("Original stock") }}</span></article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

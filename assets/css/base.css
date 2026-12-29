@@ -1,0 +1,169 @@
+/* Atheer (أثير) — Zid Vitrin theme
+   Vanilla CSS, logical properties, RTL-first. Colors come from layout settings. */
+
+:root {
+  --atheer-primary: #3b1323;
+  --atheer-primary-hover: #2a0e19;
+  --atheer-primary-fg: #ffffff;
+  --atheer-secondary: #c4a574;
+  --atheer-surface: #faf7f5;
+  --atheer-card: #ffffff;
+  --atheer-text: #1c1917;
+  --atheer-muted: #6b6560;
+  --atheer-border: #e7e0da;
+  --atheer-announce-bg: #3b1323;
+  --atheer-announce-fg: #ffffff;
+  --atheer-header-bg: #faf7f5;
+  --atheer-header-fg: #1c1917;
+  --atheer-footer-bg: #3b1323;
+  --atheer-footer-fg: #ffffff;
+  --atheer-sale: #3b1323;
+  --atheer-button-bg: #3b1323;
+  --atheer-button-fg: #ffffff;
+  --atheer-button-hover: #2a0e19;
+  --atheer-success: #2f6b4f;
+  --atheer-danger: #9f2d3a;
+  --atheer-radius: 16px;
+  --atheer-button-radius: 999px;
+  --atheer-font-body: "IBM Plex Sans Arabic", Inter, sans-serif;
+  --atheer-font-heading: "IBM Plex Sans Arabic", Inter, sans-serif;
+  --atheer-font-size: 16px;
+  --atheer-heading-weight: 700;
+  --color-primary: var(--atheer-primary);
+  --color-primary-fg: var(--atheer-primary-fg);
+  --color-surface: var(--atheer-surface);
+  --color-text: var(--atheer-text);
+  --color-card: var(--atheer-card);
+  --color-muted: var(--atheer-muted);
+  --color-border: var(--atheer-border);
+  --color-gold: var(--atheer-secondary);
+  --color-success: var(--atheer-success);
+  --color-danger: var(--atheer-danger);
+  --color-star: var(--atheer-secondary);
+  --font-family: var(--atheer-font-body);
+  --radius: var(--atheer-radius);
+  --radius-sm: 10px;
+  --radius-pill: var(--atheer-button-radius);
+  --shadow: 0 10px 30px color-mix(in srgb, var(--atheer-primary) 8%, transparent);
+  --media-bg: color-mix(in srgb, var(--atheer-surface) 78%, var(--atheer-primary) 8%);
+  --container: 1200px;
+  --header-h: 80px;
+  --announce-h: 40px;
+  --bottom-nav-h: 68px;
+  --focus: 0 0 0 3px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  --cols-desktop: 4;
+  --cols-mobile: 2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+body {
+  font-family: var(--atheer-font-body);
+  font-size: var(--atheer-font-size);
+  background: var(--atheer-surface);
+  color: var(--atheer-text);
+  line-height: 1.6;
+  min-height: 100dvh;
+  padding-bottom: var(--bottom-nav-h);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.hero-title,
+.section-head h2,
+.logo-text strong {
+  font-family: var(--atheer-font-heading);
+  font-weight: var(--atheer-heading-weight);
+}
+
+@media (min-width: 992px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1 {
+  color: var(--atheer-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: -48px;
+  z-index: 1000;
+  max-width: calc(100% - 24px);
+  background: var(--color-primary);
+  color: var(--color-primary-fg);
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: min(100% - 32px, var(--container));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

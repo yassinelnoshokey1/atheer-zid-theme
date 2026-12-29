@@ -1,0 +1,32 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ _("All categories") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('All categories')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("All categories") }}</h1>
+    {% if categories and categories | length > 0 %}
+      <div class="categories-grid">
+        {% for category in categories %}
+          <a class="category-card" href="{{ url_for('category_details', category_id=category.id, slug=category.slug) }}">
+            {% if category.cover_image or category.image %}
+              <img src="{{ image_url(category.cover_image or category.image, w=480, q=80, f='auto') }}" alt="{{ category.name }}" width="280" height="280" {% if loop.index0 > 4 %}loading="lazy"{% endif %}>
+            {% else %}
+              <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ category.name }}" width="280" height="280" loading="lazy">
+            {% endif %}
+            <h3>{{ category.name }}</h3>
+            {% if category.products_count %}
+              <p class="product-brand" data-plural-count="{{ category.products_count }}" data-plural-unit="product">{{ category.products_count }} {{ _("products") }}</p>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>{{ _("No categories found") }}</h2>
+        <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("View all products") }}</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

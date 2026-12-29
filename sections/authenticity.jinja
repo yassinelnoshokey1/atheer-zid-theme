@@ -1,0 +1,23 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="split-banner">
+      <div class="copy">
+        <h2>{{ safeget(settings, "title", _("Authenticity guaranteed")) }}</h2>
+        <p>{{ safeget(settings, "text", _("Every bottle is sourced and stored with care so you receive the original fragrance.")) }}</p>
+        <a class="btn btn-primary" href="{{ safeget(settings, 'button_url', url_for('faqs')) }}">{{ safeget(settings, "button_text", _("Learn more")) }}</a>
+      </div>
+      {% if safeget(settings, "image", none) or safeget(settings, "image_mobile", none) %}
+        <picture>
+          {% if safeget(settings, "image_mobile", none) %}
+            <source media="(max-width: 767px)" srcset="{{ image_url(settings.image_mobile, w=800, q=80, f='auto') }}">
+          {% endif %}
+          <img src="{{ image_url(settings.image or settings.image_mobile, w=800, q=80, f='auto') }}" alt="{{ settings.title }}" width="640" height="420" loading="lazy">
+        </picture>
+      {% else %}
+        <img src="{{ 'images/bottle-amber.svg' | asset_url }}" alt="" width="640" height="420" loading="lazy">
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

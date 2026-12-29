@@ -1,0 +1,42 @@
+{% extends "layout.jinja" %}
+{% set review_list = reviews.results if reviews is defined and reviews.results else (product.reviews.results if product.reviews and product.reviews.results else []) %}
+{% set totalPages = reviews.pages_count if reviews is defined and reviews.pages_count else (product.reviews.pages_count if product.reviews and product.reviews.pages_count else 1) %}
+{% set currentPage = reviews.page if reviews is defined and reviews.page else (product.reviews.page if product.reviews and product.reviews.page else 1) %}
+{% block title %}{{ _("Reviews") }} – {{ product.name }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'href': url_for('product_details', slug=product.slug), 'label': product.name}, {'label': _('Reviews')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
+    <h1>{{ _("Product reviews") }}</h1>
+    <a class="review-card" href="{{ url_for('product_details', slug=product.slug) }}" style="display:flex;gap:12px;align-items:center">
+      {% if product.main_image and product.main_image.image %}
+        <img src="{{ image_url(product.main_image.image.medium, w=128, q=80, f='auto') }}" alt="{{ product.name }}" width="64" height="64">
+      {% endif %}
+      <div>
+        <strong>{{ product.name }}</strong>
+        {% if product.rating %}<div class="stars">{{ product.rating.average }} / 5 ({{ product.rating.total_count }})</div>{% endif %}
+      </div>
+    </a>
+    <p><a class="btn btn-primary" href="{{ url_for('add_product_review', slug=product.id) }}">{{ _("Write a review") }}</a></p>
+    {% if review_list | length > 0 %}
+      {% for review in review_list %}
+        <article class="review-card">
+          <strong>{{ review.customer_name or (review.customer.name if review.customer else _('Customer')) }}</strong>
+          <div class="stars" aria-label="{{ review.rating }} / 5">{{ review.rating }} / 5</div>
+          <p>{{ review.comment }}</p>
+          {% if review.images %}
+            <div class="pill-row">
+              {% for image in review.images %}
+                <img src="{{ image_url(image.path or image.image.medium or image, w=160, q=75, f='auto') }}" alt="{{ _('Review photo') }}" width="72" height="72" loading="lazy">
+              {% endfor %}
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+      {% include "components/pagination.jinja" %}
+    {% else %}
+      <div class="empty-state"><h2>{{ _("No reviews yet") }}</h2></div>
+    {% endif %}
+  </div>
+{% endblock %}

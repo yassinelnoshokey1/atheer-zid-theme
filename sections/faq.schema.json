@@ -1,0 +1,81 @@
+{
+  "template": "sections/faq.jinja",
+  "name": {
+    "ar": "الأسئلة الشائعة",
+    "en": "FAQ"
+  },
+  "icon": "question-answer-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "الأسئلة الشائعة"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": {
+        "ar": "الأسئلة",
+        "en": "Questions"
+      },
+      "max_items": 10,
+      "settings": [
+        {
+          "id": "question",
+          "type": "text",
+          "label": {
+            "ar": "السؤال",
+            "en": "Question"
+          }
+        },
+        {
+          "id": "answer",
+          "type": "textarea",
+          "label": {
+            "ar": "الإجابة",
+            "en": "Answer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

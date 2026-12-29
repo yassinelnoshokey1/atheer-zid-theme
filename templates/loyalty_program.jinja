@@ -1,0 +1,12 @@
+{% extends "layout.jinja" %}
+{% block title %}{{ _("Loyalty and wallet") }} – {{ store.name }}{% endblock %}
+{% block content %}
+  <div class="container section">
+    <h1>{{ _("Loyalty and wallet") }}</h1>
+    {% include "components/account-nav.jinja" %}
+    {% include "vitrin:cart/customer_wallet_progress.jinja" %}
+    <div class="form-card">
+      <p>{{ _("Your loyalty points and wallet balance appear here when the program is enabled.") }}</p>
+    </div>
+  </div>
+{% endblock %}

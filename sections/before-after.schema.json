@@ -1,0 +1,70 @@
+{
+  "template": "sections/before-after.jinja",
+  "name": {
+    "ar": "قبل وبعد",
+    "en": "Before and after"
+  },
+  "icon": "contrast-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": { "ar": "العنوان", "en": "Title" },
+      "default": "قبل وبعد"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": { "ar": "النص", "en": "Text" },
+      "default": "اسحب للمقارنة بين الصورتين."
+    },
+    {
+      "id": "before_image",
+      "type": "image",
+      "label": { "ar": "صورة قبل", "en": "Before image" }
+    },
+    {
+      "id": "after_image",
+      "type": "image",
+      "label": { "ar": "صورة بعد", "en": "After image" }
+    },
+    {
+      "id": "before_label",
+      "type": "text",
+      "label": { "ar": "تسمية قبل", "en": "Before label" },
+      "default": "قبل"
+    },
+    {
+      "id": "after_label",
+      "type": "text",
+      "label": { "ar": "تسمية بعد", "en": "After label" },
+      "default": "بعد"
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": { "ar": "المسافة العلوية", "en": "Top spacing" },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

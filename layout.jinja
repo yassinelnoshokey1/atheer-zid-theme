@@ -1,0 +1,272 @@
+{% set theme_primary = safeget(settings, "theme_primary", "#3B1323") %}
+{% set theme_primary_hover = safeget(settings, "theme_primary_hover", "#2A0E19") %}
+{% set theme_primary_fg = safeget(settings, "theme_primary_foreground", "#FFFFFF") %}
+{% set theme_secondary = safeget(settings, "theme_secondary", safeget(settings, "theme_gold", "#C4A574")) %}
+{% set theme_surface = safeget(settings, "theme_surface", "#FAF7F5") %}
+{% set theme_card = safeget(settings, "theme_card", "#FFFFFF") %}
+{% set theme_text = safeget(settings, "theme_text", "#1C1917") %}
+{% set theme_muted = safeget(settings, "theme_muted", "#6B6560") %}
+{% set theme_border = safeget(settings, "theme_border", "#E7E0DA") %}
+{% set theme_announce_bg = safeget(settings, "theme_announce_bg", theme_primary) %}
+{% set theme_announce_fg = safeget(settings, "theme_announce_fg", theme_primary_fg) %}
+{% set theme_header_bg = safeget(settings, "theme_header_bg", theme_surface) %}
+{% set theme_header_fg = safeget(settings, "theme_header_fg", theme_text) %}
+{% set theme_footer_bg = safeget(settings, "theme_footer_bg", theme_primary) %}
+{% set theme_footer_fg = safeget(settings, "theme_footer_fg", theme_primary_fg) %}
+{% set theme_sale = safeget(settings, "theme_sale", theme_primary) %}
+{% set theme_button_bg = safeget(settings, "theme_button_bg", theme_primary) %}
+{% set theme_button_fg = safeget(settings, "theme_button_fg", theme_primary_fg) %}
+{% set theme_button_hover = safeget(settings, "theme_button_hover", theme_primary_hover) %}
+{% set theme_success = safeget(settings, "theme_success", "#2F6B4F") %}
+{% set theme_danger = safeget(settings, "theme_danger", "#9F2D3A") %}
+{% set theme_radius = safeget(settings, "theme_radius", 16) %}
+{% set theme_button_radius = safeget(settings, "theme_button_radius", 999) %}
+{% set font_body = safeget(settings, "font_body", safeget(settings, "font_family", "IBM+Plex+Sans+Arabic")) %}
+{% set font_heading = safeget(settings, "font_heading", font_body) %}
+{% set font_latin = safeget(settings, "font_latin", "Inter") %}
+{% set font_size = safeget(settings, "font_size", 16) %}
+{% set heading_weight = safeget(settings, "font_heading_weight", "700") %}
+{% set cols_desktop = safeget(settings, "product_card_columns_desktop", "4") %}
+{% set cols_mobile = safeget(settings, "product_card_columns_mobile", "2") %}
+{% set color_mode = safeget(settings, "appearance_color_mode", "light") %}
+{% set motion_on = safeget(settings, "motion_enabled", true) %}
+{% set motion_intensity = safeget(settings, "motion_intensity", "full") %}
+{% set style_preset = safeget(settings, "style_preset", "luxury") %}
+{% set style_custom = safeget(settings, "style_custom_colors", false) %}
+{% set favicon = safeget(settings, "appearance_favicon", none) or safeget(store, "settings.branding.icon", none) or safeget(store, "icon", none) %}
+{% set body_weights = "400;700;800" if font_body == "Almarai" else "400;500;600;700" %}
+{% set heading_weights = "400;700;800" if font_heading == "Almarai" else "400;500;600;700" %}
+{% set latin_weights = "400;500;600;700" %}
+{% set font_href = "https://fonts.googleapis.com/css2?family=" ~ font_body ~ ":wght@" ~ body_weights %}
+{% if font_heading != font_body %}
+  {% set font_href = font_href ~ "&family=" ~ font_heading ~ ":wght@" ~ heading_weights %}
+{% endif %}
+{% if font_latin and font_latin != "system" and font_latin != font_body and font_latin != font_heading %}
+  {% set font_href = font_href ~ "&family=" ~ font_latin ~ ":wght@" ~ latin_weights %}
+{% endif %}
+{% set font_href = font_href ~ "&display=swap" %}
+{% set latin_stack = "sans-serif" if font_latin == "system" else ('"' ~ (font_latin | replace('+', ' ')) ~ '", sans-serif') %}
+<!DOCTYPE html>
+<html lang="{{ session.lang | default('ar') }}" dir="{{ session.locale.language.direction | default('rtl') }}" data-currency="{{ session.currency.code if session.currency and session.currency.code is defined else (session.currency if session.currency is string else '') }}" data-theme="{{ 'dark' if color_mode == 'dark' else 'light' }}" data-motion="{{ 'off' if not motion_on else motion_intensity }}" data-style="{{ style_preset }}" data-custom-colors="{{ 'true' if style_custom else 'false' }}" data-header-shipping-progress="{{ 'on' if safeget(settings, 'commerce_header_shipping_progress', false) else 'off' }}" data-cart-shipping-progress="{{ 'on' if safeget(settings, 'commerce_cart_shipping_progress', false) else 'off' }}" data-scroll-progress="{{ 'on' if safeget(settings, 'experience_scroll_progress', false) else 'off' }}" data-slider-progress="{{ 'on' if safeget(settings, 'experience_slider_progress', false) else 'off' }}" data-loading-bar="{{ 'on' if safeget(settings, 'experience_loading_bar', false) else 'off' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ theme_primary }}">
+    <script>
+      (function () {
+        var mode = "{{ color_mode }}";
+        try {
+          var saved = localStorage.getItem("atheer_theme");
+          if (saved === "dark" || saved === "light") mode = saved;
+          else if (mode === "auto") mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        } catch (err) {}
+        if (mode !== "dark") mode = "light";
+        document.documentElement.setAttribute("data-theme", mode);
+        document.documentElement.style.colorScheme = mode;
+      })();
+    </script>
+    {% if favicon %}
+      <link rel="icon" href="{{ image_url(favicon, w=64, q=90, f='auto') }}">
+      <link rel="apple-touch-icon" href="{{ image_url(favicon, w=180, q=90, f='auto') }}">
+    {% else %}
+      <link rel="icon" href="{{ 'images/favicon.svg' | asset_url }}" type="image/svg+xml">
+    {% endif %}
+    {% vitrin_head %}
+    <title>{% block title %}{{ store.name }}{% endblock %}</title>
+    {% block meta %}{% endblock %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ font_href }}">
+    <style>
+      :root {
+        --atheer-primary: {{ theme_primary }};
+        --atheer-primary-hover: {{ theme_primary_hover }};
+        --atheer-primary-fg: {{ theme_primary_fg }};
+        --atheer-secondary: {{ theme_secondary }};
+        --atheer-surface: {{ theme_surface }};
+        --atheer-card: {{ theme_card }};
+        --atheer-text: {{ theme_text }};
+        --atheer-muted: {{ theme_muted }};
+        --atheer-border: {{ theme_border }};
+        --atheer-announce-bg: {{ theme_announce_bg }};
+        --atheer-announce-fg: {{ theme_announce_fg }};
+        --atheer-header-bg: {{ theme_header_bg }};
+        --atheer-header-fg: {{ theme_header_fg }};
+        --atheer-footer-bg: {{ theme_footer_bg }};
+        --atheer-footer-fg: {{ theme_footer_fg }};
+        --atheer-sale: {{ theme_sale }};
+        --atheer-button-bg: {{ theme_button_bg }};
+        --atheer-button-fg: {{ theme_button_fg }};
+        --atheer-button-hover: {{ theme_button_hover }};
+        --atheer-success: {{ theme_success }};
+        --atheer-danger: {{ theme_danger }};
+        --atheer-radius: {{ theme_radius }}px;
+        --atheer-button-radius: {{ theme_button_radius }}px;
+        --atheer-font-body: "{{ font_body | replace('+', ' ') }}", {{ latin_stack | safe }};
+        --atheer-font-heading: "{{ font_heading | replace('+', ' ') }}", {{ latin_stack | safe }};
+        --atheer-font-size: {{ font_size }}px;
+        --atheer-heading-weight: {{ heading_weight }};
+        --color-primary: var(--atheer-primary);
+        --color-primary-fg: var(--atheer-primary-fg);
+        --color-surface: var(--atheer-surface);
+        --color-text: var(--atheer-text);
+        --color-card: var(--atheer-card);
+        --color-muted: var(--atheer-muted);
+        --color-border: var(--atheer-border);
+        --color-gold: var(--atheer-secondary);
+        --color-success: var(--atheer-success);
+        --color-danger: var(--atheer-danger);
+        --color-star: var(--atheer-secondary);
+        --font-family: var(--atheer-font-body);
+        --radius: var(--atheer-radius);
+        --radius-pill: var(--atheer-button-radius);
+        --cols-desktop: {{ cols_desktop }};
+        --cols-mobile: {{ cols_mobile }};
+      }
+    </style>
+    <link rel="stylesheet" href="{{ 'css/tokens.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/base.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/components.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/sections.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/identity.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/motion.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/styles.css' | asset_url }}">
+    {% if user_custom_css %}
+      <link rel="stylesheet" href="{{ user_custom_css }}">
+    {% endif %}
+    {% set custom_css = safeget(settings, "custom_code_css", "") %}
+    {% if custom_css %}
+      <style id="atheer-custom-css">{{ custom_css | replace('</style', '') | replace('</STYLE', '') | safe }}</style>
+    {% endif %}
+    {% include "components/json-ld.jinja" %}
+    {% block head %}{% endblock %}
+    <script>
+      (function () {
+        function bad(value) {
+          var text = (value || "").replace(/\s+/g, " ").trim();
+          return !text || text === "[]" || text === "null" || text === "undefined";
+        }
+        var titles = Array.prototype.slice.call(document.querySelectorAll("title"));
+        var goodTitle = "";
+        titles.forEach(function (node) {
+          if (!goodTitle && !bad(node.textContent)) goodTitle = node.textContent.replace(/\s+/g, " ").trim();
+        });
+        if (goodTitle) {
+          document.title = goodTitle;
+          titles.forEach(function (node) {
+            if (bad(node.textContent)) node.textContent = goodTitle;
+          });
+        }
+        var desc = "";
+        Array.prototype.slice.call(document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')).forEach(function (node) {
+          if (!desc && !bad(node.getAttribute("content"))) desc = node.getAttribute("content");
+        });
+        if (desc) {
+          Array.prototype.slice.call(document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')).forEach(function (node) {
+            if (bad(node.getAttribute("content"))) node.setAttribute("content", desc);
+          });
+        }
+        var socialTitle = goodTitle;
+        Array.prototype.slice.call(document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')).forEach(function (node) {
+          if (!socialTitle && !bad(node.getAttribute("content"))) socialTitle = node.getAttribute("content");
+        });
+        if (socialTitle) {
+          Array.prototype.slice.call(document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')).forEach(function (node) {
+            if (bad(node.getAttribute("content"))) node.setAttribute("content", socialTitle);
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body data-template="{{ session.template | default('') }}" class="{% if not safeget(settings, 'product_card_show_rating', true) %}hide-card-rating {% endif %}{% if not safeget(settings, 'product_card_show_sale_badge', true) %}hide-card-sale {% endif %}{% if not safeget(settings, 'product_card_show_quick_add', true) %}hide-card-quick-add{% endif %}">
+    {% if safeget(settings, "experience_loading_bar", false) %}
+      <div class="loading-bar" data-loading-bar aria-hidden="true"><span></span></div>
+    {% endif %}
+    {% if safeget(settings, "experience_scroll_progress", false) %}
+      <div class="scroll-progress" data-scroll-progress aria-hidden="true"><span></span></div>
+    {% endif %}
+    {% if safeget(settings, "experience_preloader", false) %}
+      <div class="preloader" data-preloader aria-hidden="true"><span class="preloader__mark"></span></div>
+    {% endif %}
+    <a class="skip-link" href="#main">{{ _("Skip to content") }}</a>
+    {% include "components/store-gates.jinja" %}
+    {% include "header.jinja" %}
+    <main id="main">
+      {% block content %}
+        {% block main_content %}{% endblock %}
+      {% endblock %}
+    </main>
+    {% include "footer.jinja" %}
+    {% if safeget(settings, "experience_mobile_nav", true) %}
+      {% include "components/mobile-nav.jinja" %}
+    {% endif %}
+    {% include "components/overlays.jinja" %}
+    {% include "vitrin:shared/region_settings_dialog.jinja" %}
+    <div id="atheer-overlay" class="overlay" hidden></div>
+    <div id="atheer-toast" class="toast" hidden role="status"></div>
+    <div id="atheer-live" class="live-region" aria-live="polite"></div>
+    {% if safeget(settings, "experience_back_to_top", true) %}
+      <button class="back-top" type="button" data-back-top hidden aria-label="{{ _('Back to top') }}">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2"></circle>
+          <circle class="progress" data-back-top-progress cx="24" cy="24" r="18" stroke-dasharray="113" stroke-dashoffset="113"></circle>
+          <path d="M24 30V18M18.5 23.5L24 18l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    {% endif %}
+    <script>
+      window.AtheerConfig = {
+        profileUrl: "{{ url_for('profile') }}",
+        cartUrl: "{{ url_for('cart_page') }}",
+        checkoutUrl: "/checkout",
+        productsUrl: "{{ url_for('list_products') }}",
+        promoEnabled: {{ 'true' if safeget(settings, "promo_popup_enabled", true) else 'false' }},
+        promoDelay: {{ safeget(settings, "promo_popup_delay", 2) }},
+        lang: "{{ session.lang | default('ar') }}",
+        dir: "{{ session.locale.language.direction | default('rtl') }}",
+        currency: {
+          code: "{{ session.currency.code if session.currency and session.currency.code is defined else (session.currency if session.currency is string else '') }}",
+          symbol: "{{ session.currency.symbol if session.currency and session.currency.symbol is defined else (session.currency.code if session.currency and session.currency.code is defined else '') }}"
+        },
+        i18n: {
+          copied: "{{ _('Copied') }}",
+          addedToCart: "{{ _('Added to cart') }}",
+          emptyCart: "{{ _('Your cart is empty') }}",
+          addToCart: "{{ _('Add to cart') }}",
+          fullDetails: "{{ _('View full details') }}",
+          quickViewError: "{{ _('Could not load this product') }}",
+          cartUnavailable: "{{ _('Cart is unavailable right now') }}",
+          freeShippingUnlocked: "{{ _('You unlocked free shipping') }}",
+          freeShippingRemaining: "{{ _('Add more to unlock free shipping') }}",
+          decrease: "{{ _('Decrease quantity') }}",
+          increase: "{{ _('Increase quantity') }}",
+          remove: "{{ _('Remove item') }}",
+          saved: "{{ _('Changes saved') }}",
+          questionSent: "{{ _('Your question has been sent') }}"
+        }
+      };
+      window.zidOpenRegionSettingDialog = function () {
+        if (window.atheerCloseLayers) window.atheerCloseLayers();
+        if (window.region_settings_dialog && window.region_settings_dialog.open) {
+          window.region_settings_dialog.open();
+        }
+      };
+      window.zidCustomStyles = {
+        auth_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        gift_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        region_settings_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        checkout_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        address_dialog: { fontFamily: "var(--atheer-font-body)", primaryColor: "var(--atheer-primary)", borderRadius: "var(--atheer-radius)" },
+        progressive_discount: { fontFamily: "var(--atheer-font-body)" },
+        customer_wallet_progress: { fontFamily: "var(--atheer-font-body)" },
+        bundle_progress: { fontFamily: "var(--atheer-font-body)" },
+        bundle_selection: { fontFamily: "var(--atheer-font-body)" }
+      };
+    </script>
+    <script defer src="{{ 'js/plural.js' | asset_url }}"></script>
+    <script defer src="{{ 'js/theme.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'js/app.js' | asset_url }}"></script>
+    {% vitrin_body %}
+    {% block footer_scripts %}{% endblock %}
+  </body>
+</html>

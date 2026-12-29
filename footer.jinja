@@ -1,0 +1,144 @@
+{% set footer_about = safeget(settings, "about_us_text", "") %}
+{% set link_groups = safeget(settings, "link_groups_items", []) %}
+{% set commercial_registration = safeget(settings, "legal_commercial_registration", "") %}
+{% set business_center = safeget(settings, "legal_business_center", "") %}
+{% set footer_page_state = namespace(items=[]) %}
+{% if pages is defined and pages %}
+  {% set footer_page_state.items = pages %}
+{% elif safeget(store, "pages", []) %}
+  {% set footer_page_state.items = safeget(store, "pages", []) %}
+{% elif safeget(store, "settings.pages", []) %}
+  {% set footer_page_state.items = safeget(store, "settings.pages", []) %}
+{% elif safeget(store, "settings.footer_pages", []) %}
+  {% set footer_page_state.items = safeget(store, "settings.footer_pages", []) %}
+{% endif %}
+{% set footer_policies = namespace(items=[]) %}
+{% if safeget(store, "settings.policies.refund_exchange_policy.enabled", false) %}
+  {% set footer_policies.items = footer_policies.items + [{"title": _("Refund and exchange"), "url": url_for("pages", slug="refund-exchange-policy")}] %}
+{% endif %}
+{% if safeget(store, "settings.policies.complaints_and_suggestions.enabled", false) %}
+  {% set footer_policies.items = footer_policies.items + [{"title": _("Complaints and suggestions"), "url": url_for("pages", slug="complaints-and-suggestions")}] %}
+{% endif %}
+{% if safeget(store, "settings.policies.licensing.enabled", false) %}
+  {% set footer_policies.items = footer_policies.items + [{"title": _("Licenses"), "url": url_for("pages", slug="license")}] %}
+{% endif %}
+<footer class="site-footer" id="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h2>{{ store.name }}</h2>
+      {% if footer_about %}
+        <div>{{ footer_about | safe }}</div>
+      {% elif store.settings.branding.description %}
+        <p>{{ store.settings.branding.description }}</p>
+      {% else %}
+        <p>{{ _("A fragrance house crafted for presence, authenticity, and everyday ritual.") }}</p>
+      {% endif %}
+      <div class="pay-row" style="margin-top:12px">
+        {% if store.settings.contact.instagram %}<a href="{{ store.settings.contact.instagram }}" rel="noopener" target="_blank">{{ _("Instagram") }}</a>{% endif %}
+        {% if store.settings.contact.twitter %}<a href="{{ store.settings.contact.twitter }}" rel="noopener" target="_blank">{{ _("X") }}</a>{% endif %}
+        {% if store.settings.contact.tiktok %}<a href="{{ store.settings.contact.tiktok }}" rel="noopener" target="_blank">{{ _("TikTok") }}</a>{% endif %}
+        {% if store.settings.contact.snapchat %}<a href="{{ store.settings.contact.snapchat }}" rel="noopener" target="_blank">{{ _("Snapchat") }}</a>{% endif %}
+      </div>
+    </div>
+    <details class="footer-acc" data-footer-acc>
+      <summary><h3>{{ _("Shop") }}</h3></summary>
+      <ul>
+        <li><a href="{{ url_for('list_products') }}">{{ _("All products") }}</a></li>
+        <li><a href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a></li>
+        <li><a href="/brands">{{ _("Brands") }}</a></li>
+        <li><a href="/blogs">{{ _("Blog") }}</a></li>
+      </ul>
+    </details>
+    <details class="footer-acc" data-footer-acc>
+      <summary><h3>{{ _("Help") }}</h3></summary>
+      <ul>
+        <li><a href="{{ url_for('faqs') }}">{{ _("FAQs") }}</a></li>
+        <li><a href="{{ url_for('shipping_payment') }}">{{ _("Shipping and payment") }}</a></li>
+        <li><a href="{{ url_for('cart_page') }}">{{ _("Cart") }}</a></li>
+        <li><a href="{{ url_for('profile') }}">{{ _("Account") }}</a></li>
+      </ul>
+    </details>
+    <details class="footer-acc footer-pages" data-footer-acc>
+      <summary><h3>{{ _("Pages") }}</h3></summary>
+      <ul data-footer-pages data-pages-sitemap="/sitemap_pages.xml">
+        {% for page_link in footer_page_state.items %}
+          {% set show_page = true %}
+          {% if page_link.show_in_footer is defined %}
+            {% set show_page = page_link.show_in_footer %}
+          {% elif page_link.show_title_in_footer is defined %}
+            {% set show_page = page_link.show_title_in_footer %}
+          {% elif page_link.display_in_footer is defined %}
+            {% set show_page = page_link.display_in_footer %}
+          {% endif %}
+          {% if show_page and (page_link.title or page_link.name) %}
+            {% set page_slug = page_link.slug or page_link.id %}
+            <li><a href="{{ page_link.url or url_for('pages', slug=page_slug) }}">{{ page_link.title or page_link.name }}</a></li>
+          {% endif %}
+        {% endfor %}
+        {% for policy_link in footer_policies.items %}
+          <li><a href="{{ policy_link.url }}">{{ policy_link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+    <details class="footer-acc footer-contact" data-footer-acc>
+      <summary><h3>{{ _("Contact") }}</h3></summary>
+      <ul>
+        {% if store.settings.contact.phone %}<li><a href="tel:{{ store.settings.contact.phone }}" dir="ltr"><bdi>{{ store.settings.contact.phone }}</bdi></a></li>{% endif %}
+        {% if store.settings.contact.email %}<li><a href="mailto:{{ store.settings.contact.email }}" dir="ltr"><bdi>{{ store.settings.contact.email }}</bdi></a></li>{% endif %}
+        <li>
+          {% with variant='menu' %}
+            {% include "components/region-switcher.jinja" %}
+          {% endwith %}
+        </li>
+      </ul>
+    </details>
+    {% if link_groups %}
+      {% for group in link_groups %}
+        {% if not group.hide and group.links %}
+          <details class="footer-acc footer-group" data-footer-acc>
+            <summary><h3>{{ group.title }}</h3></summary>
+            <ul>
+              {% for link in group.links or [] %}
+                {% set link_href = link.url or '#' %}
+                {% set link_path = link_href.split('?')[0].split('#')[0] %}
+                {% if link_path == '/blog' or link_path == '/blog/' or link_path.endswith('/blog') or link_path.endswith('/blog/') %}
+                  {% set link_href = link_href | replace('/blog/', '/blogs/', 1) | replace('/blog?', '/blogs?', 1) | replace('/blog#', '/blogs#', 1) %}
+                  {% if link_href.endswith('/blog') %}{% set link_href = link_href[:-5] ~ '/blogs' %}{% endif %}
+                  {% if link_href.endswith('/blog/') %}{% set link_href = link_href[:-6] ~ '/blogs' %}{% endif %}
+                {% endif %}
+                <li><a href="{{ link_href }}">{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+  {% if commercial_registration or business_center or store.settings.general.tax_settings.tax_number %}
+    <div class="container legal-badges" aria-label="{{ _('Store legal details') }}">
+      {% if commercial_registration %}
+        <span class="legal-badge">{{ _("Commercial registration") }} {{ commercial_registration }}</span>
+      {% endif %}
+      {% if business_center %}
+        <span class="legal-badge">{{ _("Saudi Business Center") }} {{ business_center }}</span>
+      {% endif %}
+      {% if store.settings.general.tax_settings.tax_number %}
+        <span class="legal-badge">{{ _("VAT number:") }} {{ store.settings.general.tax_settings.tax_number }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+  <div class="container footer-bottom">
+    <div>
+      {% if store.settings.branding.copyrights %}
+        {{ store.settings.branding.copyrights | safe }}
+      {% else %}
+        {{ store.name }} © {{ _("All rights reserved") }}
+      {% endif %}
+    </div>
+    <div class="pay-row" aria-label="{{ _('Payment methods') }}">
+      {% if store.settings.checkout.payment_methods %}
+        {% include "components/payment-icons.jinja" %}
+      {% endif %}
+    </div>
+  </div>
+</footer>

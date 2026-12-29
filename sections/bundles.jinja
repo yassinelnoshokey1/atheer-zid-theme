@@ -1,0 +1,33 @@
+{% if not safeget(settings, "hide", false) %}
+{% set product_pick = settings.products %}
+{% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+{% include "components/product-source.jinja" %}
+{% set product_list = product_pick_state.products %}
+{% set product_ids = product_pick_state.ids %}
+<section class="section{% if not safeget(settings, 'show_rating', true) %} hide-rating{% endif %}{% if not safeget(settings, 'show_sale_badge', true) %} hide-sale-badge{% endif %}{% if not safeget(settings, 'show_quick_add', true) %} hide-quick-add{% endif %}" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Bundles and sets")) }}</h2>
+    </div>
+    {% if product_list | length > 0 %}
+      <div class="product-grid">
+        {% for product in product_list %}
+          {% with product=product, index=loop.index0 %}
+            {% include "components/product-card.jinja" %}
+          {% endwith %}
+        {% endfor %}
+      </div>
+    {% elif product_ids %}
+      <div class="product-grid" data-selected-products data-selected-ids="{{ product_ids | join(',') }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
+    {% else %}
+      <div class="promo-dark">
+        <div>
+          <h2>{{ safeget(settings, "title", _("Bundles and sets")) }}</h2>
+          <p>{{ safeget(settings, "text", _("Curated fragrance sets ready to gift.")) }}</p>
+        </div>
+        <a class="btn" href="{{ url_for('list_products') }}">{{ _("Shop bundles") }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

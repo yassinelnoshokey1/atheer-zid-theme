@@ -1,0 +1,33 @@
+{% if not safeget(settings, "hide", false) %}
+{% set video_src = safeget(settings, "video", "") or safeget(settings, "video_url", "") %}
+<section class="section video-banner-section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="video-banner" data-video-banner data-video-url="{{ video_src }}">
+      <picture>
+        {% if safeget(settings, "poster_mobile", none) %}
+          <source media="(max-width: 767px)" srcset="{{ image_url(settings.poster_mobile, w=900, q=78, f='auto') }}">
+        {% elif not safeget(settings, "poster", none) %}
+          <source media="(max-width: 767px)" srcset="{{ 'images/hero-mobile.svg' | asset_url }}">
+        {% endif %}
+        {% if safeget(settings, "poster", none) or safeget(settings, "poster_mobile", none) %}
+          <img class="video-banner-poster" src="{{ image_url(settings.poster or settings.poster_mobile, w=1600, q=78, f='auto') }}" alt="" width="1200" height="640" loading="lazy">
+        {% else %}
+          <img class="video-banner-poster" src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="" width="1200" height="640" loading="lazy">
+        {% endif %}
+      </picture>
+      <div class="video-banner-media" data-video-banner-media hidden></div>
+      <div class="video-banner-overlay">
+        <h2>{{ safeget(settings, "title", _("See the fragrance in motion")) }}</h2>
+        <p>{{ safeget(settings, "text", _("A short look at the world of Atheer before you choose your scent.")) }}</p>
+        <div class="lookbook-actions">
+          {% if video_src %}
+            <button class="btn btn-primary" type="button" data-video-banner-play>{{ _("Play video") }}</button>
+            <button class="btn btn-outline video-banner-pause" type="button" data-video-banner-pause hidden>{{ _("Pause video") }}</button>
+          {% endif %}
+          <a class="btn{% if video_src %} btn-outline{% else %} btn-primary{% endif %}" href="{{ safeget(settings, 'button_url', '') or url_for('list_products') }}">{{ safeget(settings, "button_text", _("Shop now")) }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

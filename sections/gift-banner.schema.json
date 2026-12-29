@@ -1,0 +1,206 @@
+{
+  "template": "sections/gift-banner.jinja",
+  "name": {
+    "ar": "بانر الهدايا",
+    "en": "Gift banner"
+  },
+  "icon": "gift-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "أطقم الهدايا"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": {
+        "ar": "النص",
+        "en": "Text"
+      }
+    },
+    {
+      "id": "button_text",
+      "type": "text",
+      "label": {
+        "ar": "نص الزر",
+        "en": "Button text"
+      },
+      "default": "تسوق الهدايا"
+    },
+    {
+      "id": "button_url",
+      "type": "url",
+      "label": {
+        "ar": "رابط الزر",
+        "en": "Button URL"
+      }
+    },
+    {
+      "id": "image",
+      "type": "image",
+      "label": {
+        "ar": "الصورة",
+        "en": "Image"
+      }
+    },
+    {
+      "id": "image_mobile",
+      "type": "image",
+      "label": {
+        "ar": "صورة الجوال",
+        "en": "Mobile image"
+      }
+    },
+    {
+      "id": "text_x",
+      "type": "select",
+      "label": {
+        "ar": "موضع النص أفقياً",
+        "en": "Text position"
+      },
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": {
+            "ar": "البداية",
+            "en": "Start"
+          }
+        },
+        {
+          "value": "center",
+          "label": {
+            "ar": "الوسط",
+            "en": "Center"
+          }
+        },
+        {
+          "value": "end",
+          "label": {
+            "ar": "النهاية",
+            "en": "End"
+          }
+        }
+      ]
+    },
+    {
+      "id": "text_y",
+      "type": "select",
+      "label": {
+        "ar": "موضع النص رأسياً",
+        "en": "Text vertical position"
+      },
+      "default": "middle",
+      "options": [
+        {
+          "value": "top",
+          "label": {
+            "ar": "أعلى",
+            "en": "Top"
+          }
+        },
+        {
+          "value": "middle",
+          "label": {
+            "ar": "الوسط",
+            "en": "Middle"
+          }
+        },
+        {
+          "value": "bottom",
+          "label": {
+            "ar": "أسفل",
+            "en": "Bottom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "text_panel",
+      "type": "checkbox",
+      "label": {
+        "ar": "لوحة خلف النص",
+        "en": "Text background panel"
+      },
+      "default": true
+    },
+    {
+      "id": "text_panel_style",
+      "type": "select",
+      "label": {
+        "ar": "نمط لوحة النص",
+        "en": "Text panel style"
+      },
+      "default": "glass",
+      "options": [
+        {
+          "value": "glass",
+          "label": {
+            "ar": "زجاجي",
+            "en": "Glass"
+          }
+        },
+        {
+          "value": "solid",
+          "label": {
+            "ar": "مصمت",
+            "en": "Solid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overlay_strength",
+      "type": "range",
+      "label": {
+        "ar": "قوة التعتيم",
+        "en": "Overlay strength"
+      },
+      "min": 0,
+      "max": 90,
+      "step": 2,
+      "unit": "%",
+      "default": 46
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}

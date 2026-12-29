@@ -1,0 +1,29 @@
+{% if not safeget(settings, "hide", false) %}
+{% set text_x = safeget(settings, "text_x", "start") %}
+{% set text_y = safeget(settings, "text_y", "middle") %}
+{% set text_panel = safeget(settings, "text_panel", true) %}
+{% set panel_style = safeget(settings, "text_panel_style", "glass") %}
+{% set overlay = safeget(settings, "overlay_strength", 46) %}
+{% set has_image = safeget(settings, "image", none) or safeget(settings, "image_mobile", none) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="promo-dark{% if has_image %} banner-media gift-banner-media{% endif %}"{% if has_image %} style="--banner-overlay: calc({{ overlay }} / 100)"{% endif %}>
+      {% if has_image %}
+        <picture>
+          {% if safeget(settings, "image_mobile", none) %}
+            <source media="(max-width: 767px)" srcset="{{ image_url(settings.image_mobile, w=720, q=80, f='auto') }}">
+          {% endif %}
+          <img src="{{ image_url(settings.image or settings.image_mobile, w=1400, q=80, f='auto') }}" alt="{{ settings.title }}" width="1400" height="420" loading="lazy">
+        </picture>
+      {% else %}
+        <img src="{{ 'images/bottle-burgundy.svg' | asset_url }}" alt="" width="280" height="320" loading="lazy">
+      {% endif %}
+      <div class="banner-copy banner-copy--{{ text_x }} banner-copy--{{ text_y }}{% if text_panel %} banner-copy--panel banner-copy--{{ panel_style }}{% endif %}">
+        <h2>{{ safeget(settings, "title", _("Gift sets")) }}</h2>
+        <p>{{ safeget(settings, "text", _("Ready-to-gift fragrance boxes for every occasion.")) }}</p>
+        <p><a class="btn" href="{{ safeget(settings, 'button_url', url_for('list_products')) }}">{{ safeget(settings, "button_text", _("Shop gifts")) }}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

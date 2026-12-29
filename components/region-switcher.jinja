@@ -1,0 +1,42 @@
+{% set switcher_variant = variant if variant is defined else "header" %}
+{% set hide_language = safeget(settings, "header_hide_language", false) %}
+{% set languages = store.languages if store.languages is defined and store.languages else [] %}
+{% set countries = store.countries if store.countries is defined and store.countries else [] %}
+{% set currencies = store.currencies if store.currencies is defined and store.currencies else [] %}
+{% set location_on = safeget(store, "settings.zones.selection_enabled", false) or safeget(store, "settings.products.filter_by_nearest_inventory", false) %}
+{% set catalogs_unknown = (not languages) and (not countries) and (not currencies) %}
+{% set show_region = location_on or ((languages | length > 1) and not hide_language) or (countries | length > 1) or (currencies | length > 1) or (catalogs_unknown and not hide_language) %}
+{% set language_label = session.locale.language.name if session.locale and session.locale.language and session.locale.language.name else (session.lang | upper) %}
+{% set currency_label = "" %}
+{% if session.currency %}
+  {% if session.currency.symbol is defined and session.currency.symbol %}
+    {% set currency_label = session.currency.symbol %}
+  {% elif session.currency.code is defined and session.currency.code %}
+    {% set currency_label = session.currency.code %}
+  {% else %}
+    {% set currency_label = session.currency %}
+  {% endif %}
+{% elif store.settings.general.currency %}
+  {% set currency_label = store.settings.general.currency.symbol or store.settings.general.currency.code %}
+{% endif %}
+{% if show_region %}
+  <button
+    class="{{ 'region-btn' if switcher_variant == 'header' else 'btn btn-outline btn-block region-btn-block' }}"
+    type="button"
+    onclick="window.zidOpenRegionSettingDialog && window.zidOpenRegionSettingDialog()"
+    aria-label="{{ _('Change language, region, and currency') }}"
+    data-region-switcher
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.7"/>
+    </svg>
+    <span class="region-btn-label">
+      <span data-region-language>{{ language_label }}</span>
+      {% if currency_label %}
+        <span aria-hidden="true">·</span>
+        <span data-region-currency>{{ currency_label }}</span>
+      {% endif %}
+    </span>
+  </button>
+{% endif %}

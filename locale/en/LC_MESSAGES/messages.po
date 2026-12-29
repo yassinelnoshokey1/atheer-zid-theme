@@ -1,0 +1,1303 @@
+# English translations for Atheer Zid Vitrin theme
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0.14\n"
+"PO-Revision-Date: 2026-12-29 00:00+0000\n"
+"Last-Translator: Atheer\n"
+"Language: en\n"
+"Language-Team: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "A banner beside the bottles it belongs with."
+msgstr "A banner beside the bottles it belongs with."
+
+msgid "A clear return path if the scent is not the right one."
+msgstr "A clear return path if the scent is not the right one."
+
+msgid "A curated fragrance edit, available while the offer lasts."
+msgstr "A curated fragrance edit, available while the offer lasts."
+
+msgid "A discovery set keeps the choice open."
+msgstr "A discovery set keeps the choice open."
+
+msgid "A fragrance house crafted for presence, authenticity, and everyday ritual."
+msgstr "A fragrance house crafted for presence, authenticity, and everyday ritual."
+
+msgid "A fragrance made slowly"
+msgstr "A fragrance made slowly"
+
+msgid "A fragrance that follows your presence"
+msgstr "A fragrance that follows your presence"
+
+msgid "A short look at the world of Atheer before you choose your scent."
+msgstr "A short look at the world of Atheer before you choose your scent."
+
+msgid "A slow trail for formal nights."
+msgstr "A slow trail for formal nights."
+
+msgid "A styled edit with the pieces that complete the fragrance."
+msgstr "A styled edit with the pieces that complete the fragrance."
+
+msgid "ATHEER"
+msgstr "ATHEER"
+
+msgid "Accept"
+msgstr "Accept"
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Account holder"
+msgstr "Account holder"
+
+msgid "Account navigation"
+msgstr "Account navigation"
+
+msgid "Account number"
+msgstr "Account number"
+
+msgid "Add address"
+msgstr "Add address"
+
+msgid "Add gift wrapping"
+msgstr "Add gift wrapping"
+
+msgid "Add more to unlock free shipping"
+msgstr "Add more to unlock free shipping"
+
+msgid "Add or edit your delivery addresses."
+msgstr "Add or edit your delivery addresses."
+
+msgid "Add selected products"
+msgstr "Add selected products"
+
+msgid "Add to cart"
+msgstr "Add to cart"
+
+msgid "Add to compare"
+msgstr "Add to compare"
+
+msgid "Add to wishlist"
+msgstr "Add to wishlist"
+
+msgid "Added to cart"
+msgstr "Added to cart"
+
+msgid "Addresses"
+msgstr "Addresses"
+
+msgid "Age confirmation"
+msgstr "Age confirmation"
+
+msgid "All"
+msgstr "All"
+
+msgid "All categories"
+msgstr "All categories"
+
+msgid "All products"
+msgstr "All products"
+
+msgid "All rights reserved"
+msgstr "All rights reserved"
+
+msgid "Amber"
+msgstr "Amber"
+
+msgid "Amber morning"
+msgstr "Amber morning"
+
+msgid "Announcements"
+msgstr "Announcements"
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Are the perfumes original?"
+msgstr "Are the perfumes original?"
+
+msgid "Ask about this product"
+msgstr "Ask about this product"
+
+msgid "Ask for a gift finish on any fragrance order."
+msgstr "Ask for a gift finish on any fragrance order."
+
+msgid "Ask question"
+msgstr "Ask question"
+
+msgid "Atheer"
+msgstr "Atheer"
+
+msgid "Authentic bottles"
+msgstr "Authentic bottles"
+
+msgid "Authentic products"
+msgstr "Authentic products"
+
+msgid "Authenticity guaranteed"
+msgstr "Authenticity guaranteed"
+
+msgid "Availability"
+msgstr "Availability"
+
+msgid "Available"
+msgstr "Available"
+
+msgid "Available in options"
+msgstr "Available in options"
+
+msgid "Awaiting an answer"
+msgstr "Awaiting an answer"
+
+msgid "Back to top"
+msgstr "Back to top"
+
+msgid "Bank accounts"
+msgstr "Bank accounts"
+
+msgid "Base notes"
+msgstr "Base notes"
+
+msgid "Be first to hear about new releases and private offers."
+msgstr "Be first to hear about new releases and private offers."
+
+msgid "Beautiful gift set. I will order again."
+msgstr "Beautiful gift set. I will order again."
+
+msgid "Before you leave"
+msgstr "Before you leave"
+
+msgid "Best sellers"
+msgstr "Best sellers"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Bottles on a quiet ground"
+msgstr "Bottles on a quiet ground"
+
+msgid "Boutique cities"
+msgstr "Boutique cities"
+
+msgid "Brands"
+msgstr "Brands"
+
+msgid "Breadcrumb"
+msgstr "Breadcrumb"
+
+msgid "Bundles and sets"
+msgstr "Bundles and sets"
+
+msgid "Card and wallet"
+msgstr "Card and wallet"
+
+msgid "Caring for a thobe and a bottle"
+msgstr "Caring for a thobe and a bottle"
+
+msgid "Cart"
+msgstr "Cart"
+
+msgid "Cart is unavailable right now"
+msgstr "Cart is unavailable right now"
+
+msgid "Cash on delivery"
+msgstr "Cash on delivery"
+
+msgid "Categories"
+msgstr "Categories"
+
+msgid "Category"
+msgstr "Category"
+
+msgid "Change language, region, and currency"
+msgstr "Change language, region, and currency"
+
+msgid "Changes saved"
+msgstr "Changes saved"
+
+msgid "Chat on Telegram"
+msgstr "Chat on Telegram"
+
+msgid "Chat on WhatsApp"
+msgstr "Chat on WhatsApp"
+
+msgid "Checkout"
+msgstr "Checkout"
+
+msgid "Choose options"
+msgstr "Choose options"
+
+msgid "Cities"
+msgstr "Cities"
+
+msgid "Clear"
+msgstr "Clear"
+
+msgid "Clear all"
+msgstr "Clear all"
+
+msgid "Close"
+msgstr "Close"
+
+msgid "Collection"
+msgstr "Collection"
+
+msgid "Coming soon"
+msgstr "Coming soon"
+
+msgid "Compare products"
+msgstr "Compare products"
+
+msgid "Compare the notes"
+msgstr "Compare the notes"
+
+msgid "Complaints and suggestions"
+msgstr "Complaints and suggestions"
+
+msgid "Complete your collection"
+msgstr "Complete your collection"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Contact the store for boutique details."
+msgstr "Contact the store for boutique details."
+
+msgid "Copied"
+msgstr "Copied"
+
+msgid "Copy"
+msgstr "Copy"
+
+msgid "Copy IBAN"
+msgstr "Copy IBAN"
+
+msgid "Copy code"
+msgstr "Copy code"
+
+msgid "Could not complete the subscription."
+msgstr "Could not complete the subscription."
+
+msgid "Could not load this product"
+msgstr "Could not load this product"
+
+msgid "Coupon code"
+msgstr "Coupon code"
+
+msgid "Curated fragrance sets ready to gift."
+msgstr "Curated fragrance sets ready to gift."
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Cut for presence"
+msgstr "Cut for presence"
+
+msgid "Daily rituals"
+msgstr "Daily rituals"
+
+msgid "Day cloth"
+msgstr "Day cloth"
+
+msgid "Day look"
+msgstr "Day look"
+
+msgid "Days"
+msgstr "Days"
+
+msgid "Decrease quantity"
+msgstr "Decrease quantity"
+
+msgid "Deep notes for after dark."
+msgstr "Deep notes for after dark."
+
+msgid "Delivery across the Kingdom"
+msgstr "Delivery across the Kingdom"
+
+msgid "Delivery usually takes 1 to 4 business days depending on the city."
+msgstr "Delivery usually takes 1 to 4 business days depending on the city."
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Discover authentic perfumes crafted for every mood and occasion."
+msgstr "Discover authentic perfumes crafted for every mood and occasion."
+
+msgid "Discover fragrances and add your favorites."
+msgstr "Discover fragrances and add your favorites."
+
+msgid "Discover the story"
+msgstr "Discover the story"
+
+msgid "Do not show my name"
+msgstr "Do not show my name"
+
+msgid "Easy exchange"
+msgstr "Easy exchange"
+
+msgid "Easy returns"
+msgstr "Easy returns"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Estimated delivery"
+msgstr "Estimated delivery"
+
+msgid "Evening"
+msgstr "Evening"
+
+msgid "Evening cloth"
+msgstr "Evening cloth"
+
+msgid "Evening look"
+msgstr "Evening look"
+
+msgid "Evening oils"
+msgstr "Evening oils"
+
+msgid "Evening oud"
+msgstr "Evening oud"
+
+msgid "Every bottle is original and stored with care."
+msgstr "Every bottle is original and stored with care."
+
+msgid "Every bottle is sourced and stored with care so you receive the original fragrance."
+msgstr "Every bottle is sourced and stored with care so you receive the original fragrance."
+
+msgid "Everyday"
+msgstr "Everyday"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "FAQs"
+msgstr "FAQs"
+
+msgid "Fast delivery"
+msgstr "Fast delivery"
+
+msgid "Fast delivery and the fragrance matched the description."
+msgstr "Fast delivery and the fragrance matched the description."
+
+msgid "Fast shipping"
+msgstr "Fast shipping"
+
+msgid "Featured banners"
+msgstr "Featured banners"
+
+msgid "Featured product"
+msgstr "Featured product"
+
+msgid "Featured products"
+msgstr "Featured products"
+
+msgid "Film and bottles"
+msgstr "Film and bottles"
+
+msgid "Filters"
+msgstr "Filters"
+
+msgid "Filters appear on product listing pages."
+msgstr "Filters appear on product listing pages."
+
+msgid "Find a product"
+msgstr "Find a product"
+
+msgid "Find your scent"
+msgstr "Find your scent"
+
+msgid "Floral"
+msgstr "Floral"
+
+msgid "For scent advice, boutique visits, and gift orders."
+msgstr "For scent advice, boutique visits, and gift orders."
+
+msgid "Fragrance families"
+msgstr "Fragrance families"
+
+msgid "Fragrance story"
+msgstr "Fragrance story"
+
+msgid "Fragrances that tell your presence"
+msgstr "Fragrances that tell your presence"
+
+msgid "Free shipping on orders over"
+msgstr "Free shipping on orders over"
+
+msgid "Free shipping on qualifying orders"
+msgstr "Free shipping on qualifying orders"
+
+msgid "Frequently asked questions"
+msgstr "Frequently asked questions"
+
+msgid "Frequently bought together"
+msgstr "Frequently bought together"
+
+msgid "Fresh"
+msgstr "Fresh"
+
+msgid "From Instagram"
+msgstr "From Instagram"
+
+msgid "From the journal"
+msgstr "From the journal"
+
+msgid "Gift cloth"
+msgstr "Gift cloth"
+
+msgid "Gift details added"
+msgstr "Gift details added"
+
+msgid "Gift edit"
+msgstr "Gift edit"
+
+msgid "Gift ideas"
+msgstr "Gift ideas"
+
+msgid "Gift message"
+msgstr "Gift message"
+
+msgid "Gift sets"
+msgstr "Gift sets"
+
+msgid "Gift wrapping"
+msgstr "Gift wrapping"
+
+msgid "Gifting"
+msgstr "Gifting"
+
+msgid "Gifting without guessing"
+msgstr "Gifting without guessing"
+
+msgid "Go to slide"
+msgstr "Go to slide"
+
+msgid "Grid view"
+msgstr "Grid view"
+
+msgid "Guaranteed authentic"
+msgstr "Guaranteed authentic"
+
+msgid "Heart notes"
+msgstr "Heart notes"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Hours"
+msgstr "Hours"
+
+msgid "Hours of careful packing"
+msgstr "Hours of careful packing"
+
+msgid "House film"
+msgstr "House film"
+
+msgid "House links"
+msgstr "House links"
+
+msgid "House names"
+msgstr "House names"
+
+msgid "House pick"
+msgstr "House pick"
+
+msgid "How long does delivery take?"
+msgstr "How long does delivery take?"
+
+msgid "How to choose a signature scent"
+msgstr "How to choose a signature scent"
+
+msgid "I agree to receive marketing messages and can unsubscribe at any time."
+msgstr "I agree to receive marketing messages and can unsubscribe at any time."
+
+msgid "I am 18 or older"
+msgstr "I am 18 or older"
+
+msgid "I am under 18"
+msgstr "I am under 18"
+
+msgid "IBAN"
+msgstr "IBAN"
+
+msgid "In stock"
+msgstr "In stock"
+
+msgid "Increase quantity"
+msgstr "Increase quantity"
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "Join the Atheer letter"
+msgstr "Join the Atheer letter"
+
+msgid "Journal"
+msgstr "Journal"
+
+msgid "Keep both away from direct heat."
+msgstr "Keep both away from direct heat."
+
+msgid "Lama"
+msgstr "Lama"
+
+msgid "Latest products"
+msgstr "Latest products"
+
+msgid "Learn more"
+msgstr "Learn more"
+
+msgid "Licenses"
+msgstr "Licenses"
+
+msgid "Light scents for every morning."
+msgstr "Light scents for every morning."
+
+msgid "Limited-time offer"
+msgstr "Limited-time offer"
+
+msgid "List view"
+msgstr "List view"
+
+msgid "Loading products"
+msgstr "Loading products"
+
+msgid "Look"
+msgstr "Look"
+
+msgid "Looking through the catalog"
+msgstr "Looking through the catalog"
+
+msgid "Looks by hour"
+msgstr "Looks by hour"
+
+msgid "Loyalty and wallet"
+msgstr "Loyalty and wallet"
+
+msgid "Main navigation"
+msgstr "Main navigation"
+
+msgid "Majlis"
+msgstr "Majlis"
+
+msgid "Make it a gift"
+msgstr "Make it a gift"
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "Medium"
+msgstr "Medium"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Minimum"
+msgstr "Minimum"
+
+msgid "Minutes"
+msgstr "Minutes"
+
+msgid "Mobile navigation"
+msgstr "Mobile navigation"
+
+msgid "More"
+msgstr "More"
+
+msgid "Morning"
+msgstr "Morning"
+
+msgid "Musk"
+msgstr "Musk"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "New arrivals"
+msgstr "New arrivals"
+
+msgid "New fragrances will appear here as soon as they are published."
+msgstr "New fragrances will appear here as soon as they are published."
+
+msgid "Next page"
+msgstr "Next page"
+
+msgid "Next piece"
+msgstr "Next piece"
+
+msgid "Next products"
+msgstr "Next products"
+
+msgid "Night"
+msgstr "Night"
+
+msgid "No FAQs available"
+msgstr "No FAQs available"
+
+msgid "No brands found"
+msgstr "No brands found"
+
+msgid "No categories found"
+msgstr "No categories found"
+
+msgid "No matching products"
+msgstr "No matching products"
+
+msgid "No matching questions"
+msgstr "No matching questions"
+
+msgid "No orders yet"
+msgstr "No orders yet"
+
+msgid "No posts found"
+msgstr "No posts found"
+
+msgid "No products found"
+msgstr "No products found"
+
+msgid "No products yet"
+msgstr "No products yet"
+
+msgid "No questions yet"
+msgstr "No questions yet"
+
+msgid "No results for"
+msgstr "No results for"
+
+msgid "No reviews yet"
+msgstr "No reviews yet"
+
+msgid "No shipping methods available"
+msgstr "No shipping methods available"
+
+msgid "Notes from the house"
+msgstr "Notes from the house"
+
+msgid "Notify me when it is back"
+msgstr "Notify me when it is back"
+
+msgid "Noura"
+msgstr "Noura"
+
+msgid "Offer ends in"
+msgstr "Offer ends in"
+
+msgid "Offers"
+msgstr "Offers"
+
+msgid "Office"
+msgstr "Office"
+
+msgid "Only a few left"
+msgstr "Only a few left"
+
+msgid "Open map"
+msgstr "Open map"
+
+msgid "Open menu"
+msgstr "Open menu"
+
+msgid "Order"
+msgstr "Order"
+
+msgid "Order via WhatsApp"
+msgstr "Order via WhatsApp"
+
+msgid "Orders"
+msgstr "Orders"
+
+msgid "Orders leave the boutique quickly and arrive carefully packed."
+msgstr "Orders leave the boutique quickly and arrive carefully packed."
+
+msgid "Oriental"
+msgstr "Oriental"
+
+msgid "Original fragrances guaranteed"
+msgstr "Original fragrances guaranteed"
+
+msgid "Original stock"
+msgstr "Original stock"
+
+msgid "Oud"
+msgstr "Oud"
+
+msgid "Out of stock"
+msgstr "Out of stock"
+
+msgid "Page not found"
+msgstr "Page not found"
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "Pagination"
+msgstr "Pagination"
+
+msgid "Pause video"
+msgstr "Pause video"
+
+msgid "Payment method"
+msgstr "Payment method"
+
+msgid "Payment methods"
+msgstr "Payment methods"
+
+msgid "Phone"
+msgstr "Phone"
+
+msgid "Pieces that suit your look"
+msgstr "Pieces that suit your look"
+
+msgid "Platforms"
+msgstr "Platforms"
+
+msgid "Play video"
+msgstr "Play video"
+
+msgid "Popular searches"
+msgstr "Popular searches"
+
+msgid "Preorder"
+msgstr "Preorder"
+
+msgid "Preorder now"
+msgstr "Preorder now"
+
+msgid "Previous page"
+msgstr "Previous page"
+
+msgid "Previous piece"
+msgstr "Previous piece"
+
+msgid "Previous products"
+msgstr "Previous products"
+
+msgid "Price"
+msgstr "Price"
+
+msgid "Product collections"
+msgstr "Product collections"
+
+msgid "Product information"
+msgstr "Product information"
+
+msgid "Product notes"
+msgstr "Product notes"
+
+msgid "Product questions"
+msgstr "Product questions"
+
+msgid "Product reviews"
+msgstr "Product reviews"
+
+msgid "Products from this article"
+msgstr "Products from this article"
+
+msgid "Profile"
+msgstr "Profile"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Questions"
+msgstr "Questions"
+
+msgid "Quick view"
+msgstr "Quick view"
+
+msgid "Read the answers"
+msgstr "Read the answers"
+
+msgid "Read the journal"
+msgstr "Read the journal"
+
+msgid "Read the story"
+msgstr "Read the story"
+
+msgid "Ready-to-gift fragrance boxes for every occasion."
+msgstr "Ready-to-gift fragrance boxes for every occasion."
+
+msgid "Ready-to-gift fragrance boxes."
+msgstr "Ready-to-gift fragrance boxes."
+
+msgid "Recently viewed"
+msgstr "Recently viewed"
+
+msgid "Refund and exchange"
+msgstr "Refund and exchange"
+
+msgid "Related products"
+msgstr "Related products"
+
+msgid "Remove coupon"
+msgstr "Remove coupon"
+
+msgid "Remove item"
+msgstr "Remove item"
+
+msgid "Review photo"
+msgstr "Review photo"
+
+msgid "Review the store return policy before completing your order."
+msgstr "Review the store return policy before completing your order."
+
+msgid "Reviews"
+msgstr "Reviews"
+
+msgid "Rose majlis"
+msgstr "Rose majlis"
+
+msgid "Sale"
+msgstr "Sale"
+
+msgid "Sara"
+msgstr "Sara"
+
+msgid "Save changes"
+msgstr "Save changes"
+
+msgid "Scent stories"
+msgstr "Scent stories"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Search FAQs"
+msgstr "Search FAQs"
+
+msgid "Search products"
+msgstr "Search products"
+
+msgid "Search products or brands"
+msgstr "Search products or brands"
+
+msgid "Seconds"
+msgstr "Seconds"
+
+msgid "Secure checkout"
+msgstr "Secure checkout"
+
+msgid "See all reviews"
+msgstr "See all reviews"
+
+msgid "See store FAQs"
+msgstr "See store FAQs"
+
+msgid "See the fragrance in motion"
+msgstr "See the fragrance in motion"
+
+msgid "Selected offers"
+msgstr "Selected offers"
+
+msgid "Send as a gift"
+msgstr "Send as a gift"
+
+msgid "Share"
+msgstr "Share"
+
+msgid "Share wishlist"
+msgstr "Share wishlist"
+
+msgid "Shipping"
+msgstr "Shipping"
+
+msgid "Shipping and payment"
+msgstr "Shipping and payment"
+
+msgid "Shipping cost"
+msgstr "Shipping cost"
+
+msgid "Shipping options"
+msgstr "Shipping options"
+
+msgid "Shipping options appear at checkout."
+msgstr "Shipping options appear at checkout."
+
+msgid "Shop"
+msgstr "Shop"
+
+msgid "Shop bundles"
+msgstr "Shop bundles"
+
+msgid "Shop by collection"
+msgstr "Shop by collection"
+
+msgid "Shop by fragrance family"
+msgstr "Shop by fragrance family"
+
+msgid "Shop by need"
+msgstr "Shop by need"
+
+msgid "Shop gifts"
+msgstr "Shop gifts"
+
+msgid "Shop now"
+msgstr "Shop now"
+
+msgid "Shop the offer"
+msgstr "Shop the offer"
+
+msgid "Shop this piece"
+msgstr "Shop this piece"
+
+msgid "Show image"
+msgstr "Show image"
+
+msgid "Show results"
+msgstr "Show results"
+
+msgid "Sign in to save this subscription to your account, or use the contact option below."
+msgstr "Sign in to save this subscription to your account, or use the contact option below."
+
+msgid "Signature"
+msgstr "Signature"
+
+msgid "Simple return policy"
+msgstr "Simple return policy"
+
+msgid "Size guide"
+msgstr "Size guide"
+
+msgid "Skip to content"
+msgstr "Skip to content"
+
+msgid "Snapchat"
+msgstr "Snapchat"
+
+msgid "Soft florals for gathering."
+msgstr "Soft florals for gathering."
+
+msgid "Staggered looks"
+msgstr "Staggered looks"
+
+msgid "Start with the hour you wear it most."
+msgstr "Start with the hour you wear it most."
+
+msgid "Store is closed"
+msgstr "Store is closed"
+
+msgid "Store search"
+msgstr "Store search"
+
+msgid "Subscribe"
+msgstr "Subscribe"
+
+msgid "Subscribe to newsletter"
+msgstr "Subscribe to newsletter"
+
+msgid "Suggest products"
+msgstr "Suggest products"
+
+msgid "Switch to dark mode"
+msgstr "Switch to dark mode"
+
+msgid "Switch to light mode"
+msgstr "Switch to light mode"
+
+msgid "The character that stays through the day."
+msgstr "The character that stays through the day."
+
+msgid "The daily ritual"
+msgstr "The daily ritual"
+
+msgid "The evening edit"
+msgstr "The evening edit"
+
+msgid "The first impression, bright and brief."
+msgstr "The first impression, bright and brief."
+
+msgid "The house in numbers"
+msgstr "The house in numbers"
+
+msgid "The latest bottles"
+msgstr "The latest bottles"
+
+msgid "The look"
+msgstr "The look"
+
+msgid "The page you requested is unavailable. Search or continue shopping."
+msgstr "The page you requested is unavailable. Search or continue shopping."
+
+msgid "The scent lasted all day and the packaging felt luxurious."
+msgstr "The scent lasted all day and the packaging felt luxurious."
+
+msgid "The store is closed for new orders right now."
+msgstr "The store is closed for new orders right now."
+
+msgid "The store is getting a short update. Please visit again later."
+msgstr "The store is getting a short update. Please visit again later."
+
+msgid "The trail that remains after evening."
+msgstr "The trail that remains after evening."
+
+msgid "This store is for visitors aged 18 and over."
+msgstr "This store is for visitors aged 18 and over."
+
+msgid "This store is not available for visitors under 18."
+msgstr "This store is not available for visitors under 18."
+
+msgid "Thobes"
+msgstr "Thobes"
+
+msgid "TikTok"
+msgstr "TikTok"
+
+msgid "Top notes"
+msgstr "Top notes"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Travel size"
+msgstr "Travel size"
+
+msgid "Trust and payment"
+msgstr "Trust and payment"
+
+msgid "Try adjusting filters or browse all products."
+msgstr "Try adjusting filters or browse all products."
+
+msgid "Try another search or browse all products."
+msgstr "Try another search or browse all products."
+
+msgid "Unavailable"
+msgstr "Unavailable"
+
+msgid "Use this code before you finish your order."
+msgstr "Use this code before you finish your order."
+
+msgid "Use this code for a discount on your first order."
+msgstr "Use this code for a discount on your first order."
+
+msgid "VAT number:"
+msgstr "VAT number:"
+
+msgid "View all"
+msgstr "View all"
+
+msgid "View all details"
+msgstr "View all details"
+
+msgid "View all products"
+msgstr "View all products"
+
+msgid "View cart"
+msgstr "View cart"
+
+msgid "View full details"
+msgstr "View full details"
+
+msgid "View image"
+msgstr "View image"
+
+msgid "View mode"
+msgstr "View mode"
+
+msgid "View product"
+msgstr "View product"
+
+msgid "Visit our boutiques"
+msgstr "Visit our boutiques"
+
+msgid "Warm light for the first hour."
+msgstr "Warm light for the first hour."
+
+msgid "Watch it live"
+msgstr "Watch it live"
+
+msgid "We choose oils with care and blend them to stay quietly on the skin."
+msgstr "We choose oils with care and blend them to stay quietly on the skin."
+
+msgid "We craft a quiet fragrance experience, from choosing the oil to the bottle reaching you."
+msgstr "We craft a quiet fragrance experience, from choosing the oil to the bottle reaching you."
+
+msgid "We use cookies to keep the store working and to remember your preferences."
+msgstr "We use cookies to keep the store working and to remember your preferences."
+
+msgid "We will be back soon"
+msgstr "We will be back soon"
+
+msgid "Welcome offer"
+msgstr "Welcome offer"
+
+msgid "What customers say"
+msgstr "What customers say"
+
+msgid "Which family?"
+msgstr "Which family?"
+
+msgid "Why Atheer"
+msgstr "Why Atheer"
+
+msgid "Wishlist"
+msgstr "Wishlist"
+
+msgid "Woody"
+msgstr "Woody"
+
+msgid "Write a review"
+msgstr "Write a review"
+
+msgid "Write a short note for the recipient"
+msgstr "Write a short note for the recipient"
+
+msgid "Write to the house"
+msgstr "Write to the house"
+
+msgid "X"
+msgstr "X"
+
+msgid "Yes. We sell authentic products from trusted sources."
+msgstr "Yes. We sell authentic products from trusted sources."
+
+msgid "You are subscribed."
+msgstr "You are subscribed."
+
+msgid "You may also like"
+msgstr "You may also like"
+
+msgid "You unlocked free shipping"
+msgstr "You unlocked free shipping"
+
+msgid "Your cart is empty"
+msgstr "Your cart is empty"
+
+msgid "Your email"
+msgstr "Your email"
+
+msgid "Your loyalty points and wallet balance appear here when the program is enabled."
+msgstr "Your loyalty points and wallet balance appear here when the program is enabled."
+
+msgid "Your question"
+msgstr "Your question"
+
+msgid "Your question has been sent"
+msgstr "Your question has been sent"
+
+msgid "Your wishlist is empty"
+msgstr "Your wishlist is empty"
+
+msgid "days"
+msgstr "days"
+
+msgid "products"
+msgstr "products"
+
+msgid "After"
+msgstr "After"
+
+msgid "Before"
+msgstr "Before"
+
+msgid "Before and after"
+msgstr "Before and after"
+
+msgid "Buy now"
+msgstr "Buy now"
+
+msgid "Commercial registration"
+msgstr "Commercial registration"
+
+msgid "Drag to compare"
+msgstr "Drag to compare"
+
+msgid "Featured"
+msgstr "Featured"
+
+msgid "Most popular"
+msgstr "Most popular"
+
+msgid "Newest"
+msgstr "Newest"
+
+msgid "Price: high to low"
+msgstr "Price: high to low"
+
+msgid "Price: low to high"
+msgstr "Price: low to high"
+
+msgid "Saudi Business Center"
+msgstr "Saudi Business Center"
+
+msgid "Sort by"
+msgstr "Sort by"
+
+msgid "Store legal details"
+msgstr "Store legal details"
+
+
+msgid "200 to 400"
+msgstr "200 to 400"
+
+msgid "Above 400"
+msgstr "Above 400"
+
+msgid "American Express"
+msgstr "American Express"
+
+msgid "Answer four short questions and we will suggest products from the store."
+msgstr "Answer four short questions and we will suggest products from the store."
+
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+msgid "Bank transfer"
+msgstr "Bank transfer"
+
+msgid "How strong should it be?"
+msgstr "How strong should it be?"
+
+msgid "Light"
+msgstr "Light"
+
+msgid "Mastercard"
+msgstr "Mastercard"
+
+msgid "Men"
+msgstr "Men"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Strong"
+msgstr "Strong"
+
+msgid "Tabby"
+msgstr "Tabby"
+
+msgid "Tamara"
+msgstr "Tamara"
+
+msgid "Under 200"
+msgstr "Under 200"
+
+msgid "Unisex"
+msgstr "Unisex"
+
+msgid "Visa"
+msgstr "Visa"
+
+msgid "What is your budget?"
+msgstr "What is your budget?"
+
+msgid "Who is it for?"
+msgstr "Who is it for?"
+
+msgid "Women"
+msgstr "Women"
+
+msgid "mada"
+msgstr "mada"
+
+msgid "stc pay"
+msgstr "stc pay"

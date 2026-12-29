@@ -1,0 +1,13 @@
+{
+  "template": "sections/product-spotlight.jinja",
+  "name": { "ar": "منتج مميز", "en": "Product spotlight" },
+  "icon": "shopping-bag-line",
+  "settings": [
+    { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء القسم", "en": "Hide section" }, "default": false },
+    { "id": "eyebrow", "type": "text", "label": { "ar": "سطر تمهيدي", "en": "Eyebrow" }, "default": "اختيار الدار" },
+    { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" }, "default": "منتج مميز" },
+    { "id": "products", "type": "products", "label": { "ar": "المنتج المميز", "en": "Featured product" }, "info": { "ar": "يُعرض أول منتج من القائمة المختارة.", "en": "The first product in the selected list is featured." } },
+    { "id": "padding_top", "type": "range", "label": { "ar": "المسافة العلوية", "en": "Top spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 },
+    { "id": "padding_bottom", "type": "range", "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 }
+  ]
+}
