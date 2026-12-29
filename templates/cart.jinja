@@ -15,11 +15,11 @@
       <div class="cart-layout">
         <div>
           {% for item in cart.products %}
-            <article class="cart-item" data-cart-item="{{ item.id }}">
+            <article class="cart-item" data-cart-item="{{ item.id }}" data-product-id="{{ item.product_id or item.id }}" data-parent-id="{{ item.parent_id or '' }}">
               {% set cart_image_state = namespace(src="") %}
               {% include "components/cart-item-image.jinja" %}
               {% set item_img = cart_image_state.src %}
-              {% if item_img %}
+              {% if item_img and item_img is string and item_img != "[object Object]" %}
                 <img src="{{ item_img }}" alt="{{ item.name }}" width="88" height="88">
               {% else %}
                 <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ item.name }}" width="88" height="88">

@@ -406,6 +406,19 @@
                 "ar": "عنوان الصورة الترويجية",
                 "en": "Promo title"
               }
+            },
+            {
+              "id": "show_global_banners",
+              "type": "checkbox",
+              "label": {
+                "ar": "إظهار بانرات القائمة العامة",
+                "en": "Show global banners"
+              },
+              "default": false,
+              "info": {
+                "ar": "عند وجود صورة ترويجية في اللوحة تبقى البانرات العامة مخفية ما لم يُفعّل هذا الخيار.",
+                "en": "When this panel has its own promo image, global menu banners stay hidden unless this is turned on."
+              }
             }
           ]
         }

@@ -1,7 +1,13 @@
-import { initThemeMode } from "./modules/theme-mode.js";
-import { initChrome } from "./modules/chrome.js";
-import { initSearchOverlay } from "./modules/search.js";
-import { initCommerce } from "./modules/commerce.js";
+function versionedModule(path) {
+  const script = document.querySelector('script[type="module"][src*="app.js"]');
+  let version = "";
+  try {
+    version = script ? new URL(script.src, window.location.href).searchParams.get("v") || "" : "";
+  } catch (err) {
+    version = "";
+  }
+  return version ? path + "?v=" + encodeURIComponent(version) : path;
+}
 
 function scentImage(product) {
   if (product.main_image && product.main_image.image) {
@@ -211,7 +217,18 @@ function initGiftOptions() {
   message?.addEventListener("input", save);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+async function boot() {
+  const [
+    { initThemeMode },
+    { initChrome },
+    { initSearchOverlay },
+    { initCommerce },
+  ] = await Promise.all([
+    import(versionedModule("./modules/theme-mode.js")),
+    import(versionedModule("./modules/chrome.js")),
+    import(versionedModule("./modules/search.js")),
+    import(versionedModule("./modules/commerce.js")),
+  ]);
   initThemeMode();
   initChrome();
   initSearchOverlay();
@@ -221,4 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initImageTabs();
   initGiftOptions();
   initCommerce();
-});
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();

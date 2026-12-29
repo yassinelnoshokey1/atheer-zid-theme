@@ -10,15 +10,22 @@
 {% for candidate in candidates %}
   {% if not cart_image_state.src %}
     {% if candidate is string %}
-      {% set cart_image_state.src = candidate %}
-    {% elif candidate.image is defined and candidate.image %}
-      {% if candidate.image is string %}
-        {% set cart_image_state.src = candidate.image %}
-      {% else %}
-        {% set cart_image_state.src = candidate.image.thumbnail or candidate.image.small or candidate.image.medium or candidate.image.large or candidate.image.full_size or "" %}
-      {% endif %}
+      {% if candidate and candidate != "[object Object]" %}{% set cart_image_state.src = candidate %}{% endif %}
     {% else %}
-      {% set cart_image_state.src = candidate.thumbnail or candidate.thumbs or candidate.small or candidate.medium or candidate.origin or candidate.full_size or candidate.large or "" %}
+      {% if candidate.thumbs is string and candidate.thumbs %}
+        {% set cart_image_state.src = candidate.thumbs %}
+      {% elif candidate.thumbs %}
+        {% set cart_image_state.src = candidate.thumbs.thumbnail or candidate.thumbs.small or candidate.thumbs.medium or candidate.thumbs.large or candidate.thumbs.full_size or candidate.thumbs.fullSize or "" %}
+      {% endif %}
+      {% if not cart_image_state.src and candidate.image is string and candidate.image %}
+        {% set cart_image_state.src = candidate.image %}
+      {% elif not cart_image_state.src and candidate.image %}
+        {% set cart_image_state.src = candidate.image.thumbnail or candidate.image.small or candidate.image.medium or candidate.image.large or candidate.image.full_size or candidate.image.fullSize or "" %}
+      {% endif %}
+      {% if not cart_image_state.src %}
+        {% set cart_image_state.src = candidate.thumbnail or candidate.small or candidate.medium or candidate.large or candidate.full_size or candidate.fullSize or candidate.origin or candidate.url or "" %}
+      {% endif %}
+      {% if cart_image_state.src is not string %}{% set cart_image_state.src = "" %}{% endif %}
     {% endif %}
   {% endif %}
 {% endfor %}

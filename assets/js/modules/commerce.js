@@ -206,12 +206,13 @@ export function initCommerce() {
       const mins = Math.floor((left % 36e5) / 6e4);
       const seconds = Math.floor((left % 6e4) / 1000);
       const label = node.getAttribute("data-label") || "";
-      const dayUnit = node.getAttribute("data-unit-day") || "";
-      const hourUnit = node.getAttribute("data-unit-hour") || "";
-      const minuteUnit = node.getAttribute("data-unit-minute") || "";
-      const secondUnit = node.getAttribute("data-unit-second") || "";
+      const arabic = (document.documentElement.lang || "ar").toLowerCase().indexOf("en") !== 0;
+      const dayUnit = node.getAttribute("data-unit-day") || (arabic ? "أيام" : "Days");
+      const hourUnit = node.getAttribute("data-unit-hour") || (arabic ? "ساعات" : "Hours");
+      const minuteUnit = node.getAttribute("data-unit-minute") || (arabic ? "دقائق" : "Minutes");
+      const secondUnit = node.getAttribute("data-unit-second") || (arabic ? "ثوانٍ" : "Seconds");
       const parts = [];
-      if (days) parts.push(`${days} ${dayUnit}`.trim());
+      if (days > 0) parts.push(`${days} ${dayUnit}`.trim());
       parts.push(`${hours} ${hourUnit}`.trim());
       parts.push(`${mins} ${minuteUnit}`.trim());
       if (!days) parts.push(`${seconds} ${secondUnit}`.trim());

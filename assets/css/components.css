@@ -719,6 +719,8 @@ html[dir="rtl"] .progress-bar > span { transform-origin: right center; }
 .footer-pages:not(:has(li)) { display: none; }
 .site-footer a { color: var(--atheer-footer-fg); opacity: .9; }
 .site-footer h2, .site-footer h3 { margin: 0 0 10px; font-size: 16px; }
+.footer-brand h2 { margin-bottom: 20px; }
+.footer-brand p, .footer-brand > div { margin-top: 0; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .footer-bottom {
   margin-top: 24px;

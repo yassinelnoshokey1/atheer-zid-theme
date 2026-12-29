@@ -45,6 +45,7 @@ export function initChrome() {
     const observer = new IntersectionObserver((entries) => {
       sticky.classList.toggle("is-visible", !entries[0].isIntersecting);
       syncFloatOffsets();
+      window.requestAnimationFrame(syncFloatOffsets);
     }, { threshold: 0 });
     observer.observe(anchor);
   }
@@ -64,8 +65,13 @@ export function initChrome() {
     const stickyBar = document.querySelector("[data-sticky-atc].is-visible");
     if (cookie) lift += cookie.getBoundingClientRect().height + 12;
     if (compare) lift += compare.getBoundingClientRect().height + 12;
-    if (stickyBar) lift += stickyBar.getBoundingClientRect().height + 8;
+    if (stickyBar) {
+      const rect = stickyBar.getBoundingClientRect();
+      const occupied = Math.max(stickyBar.offsetHeight || 0, rect.height || 0, window.innerHeight - rect.top);
+      lift += Math.max(0, occupied) + 12;
+    }
     document.documentElement.style.setProperty("--float-lift", lift + "px");
+    document.documentElement.toggleAttribute("data-sticky-atc-visible", !!stickyBar);
   }
 
   syncFloatOffsets();
@@ -80,5 +86,12 @@ export function initChrome() {
   const compareBar = document.querySelector("[data-compare-bar]");
   if (compareBar && "MutationObserver" in window) {
     new MutationObserver(syncFloatOffsets).observe(compareBar, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  const stickyBar = document.querySelector("[data-sticky-atc]");
+  if (stickyBar && "MutationObserver" in window) {
+    new MutationObserver(syncFloatOffsets).observe(stickyBar, { attributes: true, attributeFilter: ["class"] });
+  }
+  if (stickyBar && "ResizeObserver" in window) {
+    new ResizeObserver(syncFloatOffsets).observe(stickyBar);
   }
 }

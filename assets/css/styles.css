@@ -292,6 +292,9 @@ html[data-custom-colors="false"][data-style="minimal"] { --motion-distance: 8px;
 @media (min-width: 768px) {
   .footer-acc > summary { cursor: default; pointer-events: none; }
 }
+@media (max-width: 991px) {
+  .sticky-atc { bottom: var(--bottom-nav-h); z-index: 46; }
+}
 @media (max-width: 767px) {
   .footer-acc { border-bottom: 1px solid color-mix(in srgb, var(--atheer-footer-fg) 16%, transparent); padding-block: 8px; }
   .footer-acc > summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
@@ -302,4 +305,7 @@ html[data-custom-colors="false"][data-style="minimal"] { --motion-distance: 8px;
 @media (min-width: 992px) {
   .cookie-bar, .compare-bar { bottom: 20px; }
   .chat-stack { bottom: calc(20px + var(--float-lift, 0px)); }
+  html[data-sticky-atc-visible] .chat-stack,
+  html[data-sticky-atc-visible] .back-top,
+  html[data-sticky-atc-visible] .whatsapp-float { z-index: 70; }
 }
