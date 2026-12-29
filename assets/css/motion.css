@@ -132,7 +132,11 @@ html {
   }
 }
 
-html.js-reveal [data-reveal] {
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+html.js-reveal [data-reveal]:not(.is-visible) {
   opacity: 0;
   transform: translateY(var(--motion-distance));
   transition:
@@ -272,6 +276,9 @@ html[data-motion="off"] [data-reveal] {
   background: var(--atheer-card);
   color: var(--atheer-primary);
   box-shadow: var(--atheer-shadow);
+}
+.back-top[hidden] {
+  display: none;
 }
 .back-top svg {
   width: 48px;

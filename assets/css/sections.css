@@ -98,6 +98,36 @@ html[dir="ltr"] .hero-slide::before {
   color: var(--color-muted);
 }
 
+html[data-theme="dark"] .hero-slide::before {
+  display: block;
+  background: linear-gradient(
+    to left,
+    rgba(12, 8, 10, 0.96) 0%,
+    rgba(12, 8, 10, 0.82) 42%,
+    transparent 78%
+  );
+}
+html[data-theme="dark"][dir="ltr"] .hero-slide::before {
+  background: linear-gradient(
+    to right,
+    rgba(12, 8, 10, 0.96) 0%,
+    rgba(12, 8, 10, 0.82) 42%,
+    transparent 78%
+  );
+}
+html[data-theme="dark"] .hero-copy {
+  background: rgba(12, 8, 10, 0.88);
+  border-radius: 16px;
+  color: #f7f1ec;
+}
+html[data-theme="dark"] .hero-copy h1,
+html[data-theme="dark"] .hero-copy .hero-title {
+  color: #f7f1ec;
+}
+html[data-theme="dark"] .hero-copy p {
+  color: #f0e6dc;
+}
+
 @media (min-width: 768px) {
   .hero-slide.is-active {
     display: grid;
@@ -147,6 +177,10 @@ html[dir="ltr"] .hero-slide::before {
   .hero-copy {
     max-width: none;
     padding: 20px 16px 56px;
+  }
+  html[data-theme="dark"] .hero-copy {
+    background: #161014;
+    border-radius: 0;
   }
 }
 
@@ -221,6 +255,20 @@ html[data-slider-progress="on"] .hero-progress {
   }
   .hero-copy {
     padding: 80px 48px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 768px) {
+  .hero-slide,
+  .hero-slide.is-active {
+    min-height: min(420px, calc(100dvh - 168px));
+  }
+  .hero-copy {
+    padding: 24px 28px;
+  }
+  .hero-copy h1,
+  .hero-copy .hero-title {
+    font-size: clamp(24px, 3vw, 34px);
   }
 }
 

@@ -16,13 +16,13 @@
         <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
       </div>
     </div>
-    {% if safeget(settings, "commerce_empty_cart_recs", true) %}
-      <section class="cart-recs" data-cart-recs hidden>
-        <div class="section-head"><h2>{{ _("You may also like") }}</h2></div>
-        <div class="cart-recs__list" data-cart-recs-list></div>
-      </section>
-    {% endif %}
   </div>
+  {% if safeget(settings, "commerce_empty_cart_recs", true) %}
+    <section class="cart-recs" data-cart-recs>
+      <div class="section-head"><h2>{{ _("You may also like") }}</h2></div>
+      <div class="cart-recs__list" data-cart-recs-list></div>
+    </section>
+  {% endif %}
   <div class="drawer-footer">
     <div class="summary-row"><span>{{ _("Total") }}</span><strong data-cart-drawer-total></strong></div>
     <a class="btn btn-primary btn-block" href="/checkout">{{ _("Checkout") }}</a>

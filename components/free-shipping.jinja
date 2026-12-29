@@ -10,7 +10,7 @@
 {% if show_progress and cart is defined and cart.free_shipping_rule and cart.free_shipping_rule.subtotal_condition %}
   {% set pct = 100 if cart.free_shipping_rule.subtotal_condition.status == 'applied' else (cart.free_shipping_rule.subtotal_condition.products_subtotal_percentage_from_min or 0) %}
 {% endif %}
-<div class="progress" data-free-shipping data-cart-count="{{ cart_count }}" data-show-progress="{{ '1' if show_progress else '0' }}">
+<div class="progress" data-free-shipping data-cart-count="{{ cart_count }}" data-show-progress="{{ '1' if show_progress else '0' }}" data-threshold="{{ safeget(settings, 'commerce_free_shipping_threshold', 300) }}">
   <p data-free-shipping-message>
     {% if cart is defined and cart.free_shipping_rule and cart.free_shipping_rule.subtotal_condition %}
       {% set cond = cart.free_shipping_rule.subtotal_condition %}

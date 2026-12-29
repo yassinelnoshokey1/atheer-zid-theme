@@ -97,24 +97,25 @@ async function fillProductRail(list, limit) {
   }
 }
 
+function fillDrawerRecs() {
+  document.querySelectorAll("#cart-drawer [data-cart-recs]").forEach((section) => {
+    section.hidden = false;
+    fillProductRail(section.querySelector("[data-cart-recs-list]"), 6);
+  });
+}
+
 function initCartRecs() {
+  window.atheerFillCartRecs = fillDrawerRecs;
   document.querySelectorAll("[data-cart-recs]").forEach((section) => {
     const list = section.querySelector("[data-cart-recs-list]");
     const inDrawer = !!section.closest("#cart-drawer");
     if (!inDrawer) fillProductRail(list, 4);
     else {
-      const observer = new MutationObserver(() => {
-        if (!section.hidden) fillProductRail(list, 4);
-      });
-      observer.observe(section, { attributes: true, attributeFilter: ["hidden"] });
+      fillProductRail(list, 6);
       document.querySelectorAll("[data-open-layer='cart-drawer']").forEach((button) => {
         button.addEventListener("click", () => {
-          window.setTimeout(() => {
-            const items = document.querySelector("[data-cart-drawer-items]");
-            const empty = !items || !!items.querySelector(".empty-state");
-            section.hidden = !empty;
-            if (empty) fillProductRail(list, 4);
-          }, 250);
+          section.hidden = false;
+          fillProductRail(list, 6);
         });
       });
     }

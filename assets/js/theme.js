@@ -159,6 +159,7 @@
     }
     function play() {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (document.hidden) return;
       stop();
       timer = setInterval(function () {
         show(index + 1);
@@ -173,8 +174,14 @@
         play();
       });
     });
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", play);
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", play);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else play();
+    });
     show(0);
     play();
   }
@@ -324,6 +331,106 @@
     return text;
   }
 
+  function parseMoney(value) {
+    if (value == null || value === "") return null;
+    if (typeof value === "number") return isFinite(value) ? value : null;
+    if (typeof value === "object") {
+      return parseMoney(
+        value.value != null
+          ? value.value
+          : value.amount != null
+            ? value.amount
+            : value.total != null
+              ? value.total
+              : value.products_subtotal != null
+                ? value.products_subtotal
+                : value.value_string || value.formatted || value.price_string,
+      );
+    }
+    var text = String(value)
+      .replace(/[٠-٩]/g, function (digit) {
+        return String("٠١٢٣٤٥٦٧٨٩".indexOf(digit));
+      })
+      .replace(/٫/g, ".")
+      .replace(/٬/g, "")
+      .replace(/[^\d.,-]/g, "");
+    if (text.indexOf(",") !== -1 && text.indexOf(".") !== -1) {
+      if (text.lastIndexOf(",") > text.lastIndexOf(".")) text = text.replace(/\./g, "").replace(",", ".");
+      else text = text.replace(/,/g, "");
+    } else if (text.indexOf(",") !== -1) {
+      var parts = text.split(",");
+      text = parts.length === 2 && parts[1].length <= 2 ? parts[0] + "." + parts[1] : text.replace(/,/g, "");
+    }
+    if (!text || text === "-" || text === ".") return null;
+    var amount = Number(text);
+    return isFinite(amount) ? amount : null;
+  }
+
+  function productLineTotal(product) {
+    if (!product) return 0;
+    var qty = parseMoney(product.quantity) || 1;
+    var unit =
+      parseMoney(product.sale_price) ||
+      parseMoney(product.price) ||
+      parseMoney(product.net_price) ||
+      parseMoney(product.price_string) ||
+      parseMoney(product.formatted_sale_price) ||
+      parseMoney(product.formatted_price) ||
+      0;
+    var line = parseMoney(product.total) || parseMoney(product.total_string) || unit * qty;
+    return line || 0;
+  }
+
+  function cartSubtotal(cart) {
+    if (!cart) return 0;
+    var products = cart.products || [];
+    var productSum = products.reduce(function (sum, product) {
+      return sum + productLineTotal(product);
+    }, 0);
+    var cond = cart.free_shipping_rule && cart.free_shipping_rule.subtotal_condition;
+    var totals = cart.totals || [];
+    var lastTotal = totals.length ? totals[totals.length - 1] : null;
+    var candidates = [
+      cart.products_subtotal,
+      cond && cond.products_subtotal,
+      cond && cond.cart_total,
+      cart.cart_total,
+      cart.total_value,
+      cart.total,
+      lastTotal,
+    ];
+    var amount = null;
+    for (var i = 0; i < candidates.length; i += 1) {
+      var parsed = parseMoney(candidates[i]);
+      if (parsed != null && parsed > 0) {
+        amount = parsed;
+        break;
+      }
+    }
+    if (amount == null) amount = productSum;
+    if (productSum > 0 && amount > productSum * 20) amount = amount / 100;
+    if ((!amount || amount <= 0) && productSum > 0) amount = productSum;
+    return amount || 0;
+  }
+
+  function shippingThreshold(box, cart) {
+    var cond = cart && cart.free_shipping_rule && cart.free_shipping_rule.subtotal_condition;
+    var fromRule = parseMoney(cond && (cond.min != null ? cond.min : cond.min_string));
+    if (fromRule && fromRule > 0) {
+      if (fromRule >= 10000 && fromRule % 1 === 0) fromRule = fromRule / 100;
+      return fromRule;
+    }
+    var fromBox = parseMoney(box && box.getAttribute("data-threshold"));
+    if (fromBox && fromBox > 0) return fromBox;
+    return 300;
+  }
+
+  function formatAmount(amount) {
+    var label = currencyLabel();
+    var text = (Math.round(amount * 100) / 100).toFixed(amount % 1 ? 2 : 0);
+    return label ? text + " " + label : text;
+  }
+
   function mediaUrl(value) {
     if (!value) return "";
     if (typeof value === "string") {
@@ -464,9 +571,7 @@
     var boxes = $all("[data-free-shipping]");
     if (!boxes.length || !cart) return;
     var count = cart.products_count || (cart.products && cart.products.length) || 0;
-    var rule = cart.free_shipping_rule;
-    var cond = rule && rule.subtotal_condition;
-    var pct = cond ? (cond.status === "applied" ? 100 : cond.products_subtotal_percentage_from_min || 0) : 0;
+    var subtotal = cartSubtotal(cart);
     boxes.forEach(function (box) {
       box.hidden = false;
       box.setAttribute("data-cart-count", String(count));
@@ -474,14 +579,24 @@
       var track = box.querySelector("[data-free-shipping-track]") || box.querySelector(".progress-bar");
       var bar = box.querySelector("[data-free-shipping-bar]");
       var showProgress = box.getAttribute("data-show-progress") === "1";
-      if (msg && cond) {
-        msg.textContent =
-          cond.status === "applied"
-            ? i18n.freeShippingUnlocked || "Free shipping unlocked"
-            : (i18n.freeShippingRemaining || "Add more for free shipping") + " " + remainingAmount(cond);
+      var threshold = shippingThreshold(box, cart);
+      var unlocked = count > 0 && subtotal + 0.001 >= threshold;
+      var remaining = Math.max(0, threshold - subtotal);
+      var pct = threshold > 0 ? Math.max(0, Math.min(100, (subtotal / threshold) * 100)) : 0;
+      if (msg) {
+        if (unlocked) {
+          msg.textContent = i18n.freeShippingUnlocked || msg.textContent;
+        } else if (count < 1) {
+          if (i18n.freeShippingOver) {
+            msg.textContent = i18n.freeShippingOver + " " + formatAmount(threshold);
+          }
+        } else {
+          msg.textContent =
+            (i18n.freeShippingRemaining || "Add more for free shipping") + " " + formatAmount(remaining);
+        }
       }
       if (track) track.hidden = !showProgress || count < 1;
-      if (bar && showProgress) bar.style.setProperty("--progress", String((pct || 0) / 100));
+      if (bar && showProgress) bar.style.setProperty("--progress", String(pct / 100));
     });
   }
 
@@ -512,9 +627,10 @@
         window.zidTracking.sendGaCartDetailViewedEvent({ cart: cart });
       }
       await renderCartItems(cart, $("[data-cart-drawer-items]"));
-      var recs = $("[data-cart-recs]");
-      if (recs && recs.closest("#cart-drawer")) {
-        recs.hidden = !!((cart && cart.products) || []).length;
+      var recs = $("#cart-drawer [data-cart-recs]");
+      if (recs) {
+        recs.hidden = false;
+        if (window.atheerFillCartRecs) window.atheerFillCartRecs();
       }
       renderShipping(cart);
       updateCartBadge(cart.products_count || 0);
@@ -599,11 +715,13 @@
         qty = plus ? qty + 1 : Math.max(1, qty - 1);
         await window.zid.cart.updateProduct({ product_id: id, quantity: qty });
         await refreshCartDrawer();
+        await refreshCartCount();
         if (document.body.getAttribute("data-template") === "cart_page") window.location.reload();
       }
       if (remove) {
         await window.zid.cart.removeProduct({ product_id: remove.getAttribute("data-cart-remove") });
         await refreshCartDrawer();
+        await refreshCartCount();
         if (document.body.getAttribute("data-template") === "cart_page") window.location.reload();
       }
     } catch (err) {
@@ -663,13 +781,17 @@
         })
         .join("");
       body.innerHTML =
+        "<div class='qv-layout'>" +
+        "<div class='qv-media'>" +
         (img
           ? '<img src="' +
             img +
             '" alt="' +
             (product.name || "") +
-            '" width="320" height="320" style="margin:auto;max-height:240px;object-fit:contain">'
+            '" width="480" height="480">'
           : "") +
+        "</div>" +
+        "<div class='qv-details'>" +
         "<p class='product-brand'>" +
         ((product.brand && product.brand.name) || "") +
         "</p>" +
@@ -689,7 +811,7 @@
         (product.html_url || "/products/" + product.slug) +
         '">' +
         (i18n.fullDetails || "Full details") +
-        "</a></div>";
+        "</a></div></div></div>";
     } catch (err) {
       body.innerHTML = "<p>" + (i18n.quickViewError || "Could not load product") + "</p>";
     }
@@ -953,34 +1075,71 @@
     });
   }
 
+  function inThemeEditor() {
+    try {
+      if (window.self !== window.top) return true;
+    } catch (err) {
+      return true;
+    }
+    var haystack = String(location.href || "") + " " + String(document.referrer || "");
+    return /theme[-_]?editor|vitrin[-_]?preview|partners\.zid|editor\.zid/i.test(haystack);
+  }
+
+  function revealNodes(nodes) {
+    (nodes || $all("[data-reveal]")).forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
   function initReveal() {
+    var selector =
+      ".section, .product-card, .trust-item, .family-card, .category-card, .brand-card, .blog-card, .testimonial, .editorial-card, .reel-card, .feature-icon-card, .promo-banner-card, .instagram-tile, .product-spotlight, .brand-story, .newsletter-card, .video-banner";
+    var nodes = $all(selector);
+    nodes.forEach(function (el) {
+      el.setAttribute("data-reveal", "");
+      el.classList.add("is-visible");
+    });
     if (
       reduceMotion() ||
       document.documentElement.getAttribute("data-motion") === "off" ||
-      !("IntersectionObserver" in window)
-    )
+      !("IntersectionObserver" in window) ||
+      inThemeEditor()
+    ) {
+      document.documentElement.classList.remove("js-reveal");
       return;
+    }
     document.documentElement.classList.add("js-reveal");
-    var nodes = $all(
-      ".section, .product-card, .trust-item, .family-card, .category-card, .brand-card, .blog-card, .testimonial, .editorial-card, .reel-card, .feature-icon-card, .promo-banner-card, .instagram-tile, .product-spotlight, .brand-story, .newsletter-card, .video-banner",
-    );
     nodes.forEach(function (el) {
-      el.setAttribute("data-reveal", "");
+      el.classList.remove("is-visible");
     });
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.intersectionRatio > 0) {
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0, rootMargin: "80px 0px 80px 0px" },
     );
     nodes.forEach(function (el) {
       observer.observe(el);
     });
+    window.setTimeout(function () {
+      revealNodes(nodes);
+    }, 700);
+    window.addEventListener(
+      "scroll",
+      function () {
+        nodes.forEach(function (el) {
+          if (el.classList.contains("is-visible")) return;
+          var rect = el.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < window.innerHeight) el.classList.add("is-visible");
+        });
+      },
+      { passive: true },
+    );
   }
 
   async function syncRegionSwitcher() {
@@ -2393,6 +2552,18 @@
     trackRecent();
     renderRecent();
     refreshCartCount();
+    ["cartUpdated", "cart:updated", "zid:cart:updated", "zid-cart-updated", "vitrin:cart:updated"].forEach(
+      function (name) {
+        window.addEventListener(name, function () {
+          refreshCartCount();
+          if (openLayer === "cart-drawer") refreshCartDrawer();
+        });
+        document.addEventListener(name, function () {
+          refreshCartCount();
+          if (openLayer === "cart-drawer") refreshCartDrawer();
+        });
+      },
+    );
     hydrateCartPageImages();
     if (window.productObj && window.productObj.selected_product) {
       window.productObj.selected_product.selected_quantity = 1;

@@ -14,7 +14,7 @@ export function initChrome() {
     const scrollBar = document.querySelector("[data-scroll-progress] span");
     if (scrollBar) scrollBar.style.setProperty("--progress", String(progress));
     const back = document.querySelector("[data-back-top]");
-    if (back) back.hidden = window.scrollY < 480;
+    if (back) back.hidden = window.scrollY < window.innerHeight * 2;
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -113,7 +113,7 @@ export function initChrome() {
       const hide =
         hideHero ||
         !!(ctaRect && rect.width > 1 && rect.height > 1 && rectsOverlap(rect, ctaRect)) ||
-        overlapsProductCtas(node);
+        (!mobile && overlapsProductCtas(node));
       node.classList.toggle("is-hero-clear", hide);
       node.style.pointerEvents = hide ? "none" : "";
       node.style.opacity = hide ? "0" : "";

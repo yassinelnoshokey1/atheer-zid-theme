@@ -94,6 +94,11 @@ h3,
   font-weight: var(--atheer-heading-weight);
 }
 
+@media (max-width: 991px) {
+  body {
+    padding-bottom: calc(var(--bottom-nav-h) + 108px);
+  }
+}
 @media (min-width: 992px) {
   body {
     padding-bottom: 0;

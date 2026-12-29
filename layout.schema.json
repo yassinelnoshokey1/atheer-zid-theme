@@ -783,8 +783,8 @@
           "id": "empty_cart_recs",
           "type": "checkbox",
           "label": {
-            "ar": "اقتراحات المنتجات عندما تكون السلة فارغة",
-            "en": "Product suggestions when the cart is empty"
+            "ar": "اقتراحات المنتجات في درج السلة",
+            "en": "Product suggestions in the cart drawer"
           },
           "default": true
         },

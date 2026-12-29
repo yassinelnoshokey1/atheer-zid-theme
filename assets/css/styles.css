@@ -65,18 +65,40 @@ html[data-theme="dark"] .hero-bg {
   filter: none;
 }
 html[data-theme="dark"] .hero-slide::before {
+  display: block;
   background: linear-gradient(
     to left,
-    transparent 36%,
-    color-mix(in srgb, #000 28%, transparent) 78%
+    rgba(12, 8, 10, 0.96) 0%,
+    rgba(12, 8, 10, 0.82) 42%,
+    transparent 78%
   );
 }
 html[data-theme="dark"][dir="ltr"] .hero-slide::before {
   background: linear-gradient(
     to right,
-    color-mix(in srgb, #000 28%, transparent) 22%,
-    transparent 64%
+    rgba(12, 8, 10, 0.96) 0%,
+    rgba(12, 8, 10, 0.82) 42%,
+    transparent 78%
   );
+}
+html[data-theme="dark"] .hero-copy {
+  background: rgba(12, 8, 10, 0.88);
+  border-radius: 16px;
+  color: #f7f1ec;
+}
+html[data-theme="dark"] .hero-copy h1,
+html[data-theme="dark"] .hero-copy .hero-title,
+html[data-theme="dark"] .hero-copy p {
+  color: #f7f1ec;
+}
+html[data-theme="dark"] .hero-copy p {
+  color: #f0e6dc;
+}
+@media (max-width: 767px) {
+  html[data-theme="dark"] .hero-copy {
+    background: #161014;
+    color: #f7f1ec;
+  }
 }
 html[data-style="gaming"][data-custom-colors="false"] .hero-bg {
   filter: brightness(0.42) saturate(1.15);
@@ -358,6 +380,37 @@ html[dir="ltr"] .loading-bar span {
   display: grid;
   gap: 8px;
 }
+@media (max-width: 991px) {
+  .chat-stack,
+  .whatsapp-float,
+  .back-top {
+    inset-inline-end: 12px;
+    inset-inline-start: auto;
+  }
+  .chat-stack a,
+  .chat-stack__btn,
+  .back-top {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+  .chat-stack a svg,
+  .chat-stack__btn svg,
+  .back-top svg {
+    width: 20px;
+    height: 20px;
+  }
+  .back-top svg {
+    width: 40px;
+    height: 40px;
+  }
+  .chat-stack {
+    bottom: calc(var(--bottom-nav-h) + 12px + var(--float-lift, 0px));
+  }
+  .back-top {
+    bottom: calc(var(--bottom-nav-h) + 60px + var(--float-lift, 0px));
+  }
+}
 .chat-stack.is-hero-clear,
 .whatsapp-float.is-hero-clear {
   opacity: 0;
@@ -384,6 +437,15 @@ html[dir="ltr"] .loading-bar span {
 .chat-stack__btn svg {
   width: 22px;
   height: 22px;
+}
+@media (max-width: 991px) {
+  .chat-stack a,
+  .chat-stack__btn,
+  .back-top {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
 }
 .compare-toggle {
   margin-top: 8px;
@@ -658,10 +720,6 @@ a[href^="mailto:"] {
     width: 40px;
     height: 40px;
     min-height: 40px;
-  }
-  .chat-stack {
-    inset-inline-start: 10px;
-    bottom: calc(var(--bottom-nav-h) + 12px + var(--float-lift, 0px));
   }
 }
 @media (max-width: 767px) {
