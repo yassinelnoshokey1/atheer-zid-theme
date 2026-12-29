@@ -12,6 +12,12 @@
 {% set show_theme_toggle = safeget(settings, "appearance_show_toggle", true) %}
 
 {% include "components/announcement-bar.jinja" %}
+{% set shipping_placement = safeget(settings, "commerce_shipping_placement", "both") %}
+{% if safeget(settings, "commerce_header_shipping", true) and shipping_placement != "cart" %}
+  <div class="ship-bar ship-bar--slim" data-header-shipping>
+    {% include "components/free-shipping.jinja" %}
+  </div>
+{% endif %}
 
 <header class="site-header site-header--atelier{% if header_sticky %} is-sticky{% endif %}" style="--logo-h: {{ logo_height }}px; --logo-h-mobile: {{ logo_height_mobile }}px;{% if header_bg %} --header-bg: {{ header_bg }};{% endif %}{% if header_fg %} --header-fg: {{ header_fg }};{% endif %}">
   <div class="container header-brand">

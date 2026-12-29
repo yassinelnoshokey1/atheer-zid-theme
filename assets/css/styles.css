@@ -122,6 +122,50 @@ html[data-custom-colors="false"][data-style="minimal"] { --motion-distance: 8px;
   font-size: 13px;
 }
 .ship-bar .progress-bar { margin-top: 6px; }
+.ship-bar--slim {
+  position: relative;
+  max-height: 36px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--atheer-surface);
+  color: var(--atheer-text);
+  border-bottom: 1px solid var(--atheer-border);
+}
+.ship-bar--slim .progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  max-height: 36px;
+  margin: 0;
+  padding: 0 16px 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.ship-bar--slim .progress p {
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+.ship-bar--slim .progress-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  margin: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--atheer-secondary) 24%, transparent);
+}
+.ship-bar--slim .progress-bar > span { background: var(--atheer-secondary); }
+.ship-bar--slim .progress-bar[hidden] { display: none; }
+.progress-bar[hidden] { display: none; }
+.progress-bar > span { background: var(--atheer-secondary); }
 .store-closed {
   background: var(--atheer-primary);
   color: var(--atheer-primary-fg);

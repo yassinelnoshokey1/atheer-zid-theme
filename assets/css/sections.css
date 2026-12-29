@@ -370,6 +370,92 @@ html[dir="ltr"] .hero-slide::before {
 .editorial-card picture, .editorial-card img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 .editorial-card picture { display: block; }
 .editorial-card .copy { position: relative; padding: 24px; z-index: 1; }
+.editorial-card--caption {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  background: var(--atheer-card);
+  border: 1px solid var(--atheer-border);
+  color: var(--atheer-text);
+}
+.editorial-card--caption picture,
+.editorial-card--caption img {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+}
+.editorial-card--caption picture {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--media-bg);
+}
+.editorial-card--caption img {
+  height: 100%;
+  object-fit: cover;
+}
+.editorial-card--caption .copy,
+.editorial-card__caption {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: start;
+  padding: 18px 18px 20px;
+  background: var(--atheer-card);
+  color: var(--atheer-text);
+}
+.editorial-card__caption h2 {
+  margin: 0;
+  color: var(--atheer-primary);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+.editorial-card__caption p {
+  margin: 0;
+  color: var(--atheer-muted);
+  line-height: 1.6;
+}
+.editorial-card__caption--center { text-align: center; justify-items: center; }
+.editorial-card__caption--end { text-align: end; justify-items: end; }
+.editorial-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin-top: 6px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: var(--atheer-button-radius);
+  background: var(--atheer-button-bg, var(--atheer-primary));
+  color: var(--atheer-button-fg, #fff);
+  font-size: 14px;
+  font-weight: 600;
+}
+.editorial-card--overlay {
+  min-height: 280px;
+  height: auto;
+  align-content: stretch;
+}
+.editorial-card--overlay .copy {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+.editorial-card--overlay .banner-copy--panel {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 16px 18px 18px;
+  box-sizing: border-box;
+}
+.editorial-card--overlay .copy h2,
+.editorial-card--overlay .copy p {
+  overflow: visible;
+}
+.editorial-card--overlay .copy h2 { margin: 0 0 8px; }
+.editorial-card--overlay .copy p { margin: 0; }
 .banner-media { position: relative; overflow: hidden; }
 .banner-media::after {
   content: "";

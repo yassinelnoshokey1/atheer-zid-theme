@@ -3,12 +3,6 @@
   <div class="store-closed" role="status">{{ safeget(store, "settings.general.availability.message", none) or safeget(settings, "storefront_closed_text", _("The store is closed for new orders right now.")) }}</div>
 {% endif %}
 
-{% if safeget(settings, "commerce_header_shipping", true) %}
-  <div class="ship-bar" data-header-shipping>
-    {% include "components/free-shipping.jinja" %}
-  </div>
-{% endif %}
-
 {% if safeget(settings, "storefront_maintenance", false) %}
   <div class="maintenance-screen" data-maintenance role="dialog" aria-modal="true" aria-labelledby="maintenance-title">
     <div class="maintenance-screen__card">

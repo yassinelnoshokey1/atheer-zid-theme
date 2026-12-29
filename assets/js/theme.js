@@ -256,6 +256,7 @@
     try {
       var cart = await window.zid.cart.get();
       updateCartBadge(cart.products_count || (cart.products && cart.products.length) || 0);
+      renderShipping(cart);
       return cart;
     } catch (err) {
       return null;
@@ -378,24 +379,26 @@
   }
 
   function renderShipping(cart) {
-    var box = $("[data-free-shipping]");
-    if (!box || !cart) return;
+    var boxes = $all("[data-free-shipping]");
+    if (!boxes.length || !cart) return;
+    var count = cart.products_count || (cart.products && cart.products.length) || 0;
     var rule = cart.free_shipping_rule;
-    if (!rule || !rule.subtotal_condition) {
-      box.hidden = true;
-      return;
-    }
-    box.hidden = false;
-    var cond = rule.subtotal_condition;
-    var pct = cond.status === "applied" ? 100 : (cond.products_subtotal_percentage_from_min || 0);
-    var msg = box.querySelector("[data-free-shipping-message]");
-    var bar = box.querySelector("[data-free-shipping-bar]");
-    if (msg) {
-      msg.textContent = cond.status === "applied"
-        ? (i18n.freeShippingUnlocked || "Free shipping unlocked")
-        : ((i18n.freeShippingRemaining || "Add more for free shipping") + " " + remainingAmount(cond));
-    }
-    if (bar) bar.style.setProperty("--progress", String((pct || 0) / 100));
+    var cond = rule && rule.subtotal_condition;
+    var pct = cond ? (cond.status === "applied" ? 100 : (cond.products_subtotal_percentage_from_min || 0)) : 0;
+    boxes.forEach(function (box) {
+      box.hidden = false;
+      box.setAttribute("data-cart-count", String(count));
+      var msg = box.querySelector("[data-free-shipping-message]");
+      var track = box.querySelector("[data-free-shipping-track]") || box.querySelector(".progress-bar");
+      var bar = box.querySelector("[data-free-shipping-bar]");
+      if (msg && cond) {
+        msg.textContent = cond.status === "applied"
+          ? (i18n.freeShippingUnlocked || "Free shipping unlocked")
+          : ((i18n.freeShippingRemaining || "Add more for free shipping") + " " + remainingAmount(cond));
+      }
+      if (track) track.hidden = count < 1;
+      if (bar) bar.style.setProperty("--progress", String((pct || 0) / 100));
+    });
   }
 
   async function hydrateCartPageImages() {

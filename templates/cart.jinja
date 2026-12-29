@@ -8,7 +8,8 @@
     <h1>{{ _("Cart") }}</h1>
 
     {% if cart.products_count and cart.products_count > 0 %}
-      {% if safeget(settings, "commerce_cart_shipping", true) %}
+      {% set shipping_placement = safeget(settings, "commerce_shipping_placement", "both") %}
+      {% if safeget(settings, "commerce_cart_shipping", true) and shipping_placement != "header" %}
         {% include "components/free-shipping.jinja" %}
       {% endif %}
       {% include "vitrin:cart/progressive_discount.jinja" %}

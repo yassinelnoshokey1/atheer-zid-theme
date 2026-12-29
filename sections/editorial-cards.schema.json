@@ -63,6 +63,153 @@
             "ar": "الرابط",
             "en": "URL"
           }
+        },
+        {
+          "id": "button_text",
+          "type": "text",
+          "label": {
+            "ar": "نص الزر",
+            "en": "Button text"
+          }
+        },
+        {
+          "id": "card_layout",
+          "type": "select",
+          "label": {
+            "ar": "تخطيط البطاقة",
+            "en": "Card layout"
+          },
+          "default": "inherit",
+          "options": [
+            {
+              "value": "inherit",
+              "label": {
+                "ar": "مثل القسم",
+                "en": "Same as section"
+              }
+            },
+            {
+              "value": "caption_below",
+              "label": {
+                "ar": "التعليق أسفل الصورة",
+                "en": "Caption below image"
+              }
+            },
+            {
+              "value": "overlay",
+              "label": {
+                "ar": "نص فوق الصورة",
+                "en": "Overlay"
+              }
+            }
+          ]
+        },
+        {
+          "id": "text_x",
+          "type": "select",
+          "label": {
+            "ar": "موضع النص أفقياً",
+            "en": "Text position"
+          },
+          "default": "inherit",
+          "options": [
+            {
+              "value": "inherit",
+              "label": {
+                "ar": "مثل القسم",
+                "en": "Same as section"
+              }
+            },
+            {
+              "value": "start",
+              "label": {
+                "ar": "البداية",
+                "en": "Start"
+              }
+            },
+            {
+              "value": "center",
+              "label": {
+                "ar": "الوسط",
+                "en": "Center"
+              }
+            },
+            {
+              "value": "end",
+              "label": {
+                "ar": "النهاية",
+                "en": "End"
+              }
+            }
+          ]
+        },
+        {
+          "id": "text_y",
+          "type": "select",
+          "label": {
+            "ar": "موضع النص رأسياً",
+            "en": "Text vertical position"
+          },
+          "default": "inherit",
+          "options": [
+            {
+              "value": "inherit",
+              "label": {
+                "ar": "مثل القسم",
+                "en": "Same as section"
+              }
+            },
+            {
+              "value": "top",
+              "label": {
+                "ar": "أعلى",
+                "en": "Top"
+              }
+            },
+            {
+              "value": "middle",
+              "label": {
+                "ar": "الوسط",
+                "en": "Middle"
+              }
+            },
+            {
+              "value": "bottom",
+              "label": {
+                "ar": "أسفل",
+                "en": "Bottom"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": {
+        "ar": "تخطيط البطاقات",
+        "en": "Card layout"
+      },
+      "info": {
+        "ar": "التعليق أسفل الصورة يفصل النص عن المنتج. النص فوق الصورة يبقي التخطيط السابق.",
+        "en": "Caption below image keeps the text off the product. Overlay keeps the previous layout."
+      },
+      "default": "caption_below",
+      "options": [
+        {
+          "value": "caption_below",
+          "label": {
+            "ar": "التعليق أسفل الصورة",
+            "en": "Caption below image"
+          }
+        },
+        {
+          "value": "overlay",
+          "label": {
+            "ar": "نص فوق الصورة",
+            "en": "Overlay"
+          }
         }
       ]
     },

@@ -1,5 +1,9 @@
 {% if not safeget(settings, "hide", false) %}
 {% set items = safeget(settings, "items", []) %}
+{% set section_layout = safeget(settings, "layout", "caption_below") %}
+{% if section_layout not in ["caption_below", "overlay"] %}
+  {% set section_layout = "caption_below" %}
+{% endif %}
 {% set text_x = safeget(settings, "text_x", "start") %}
 {% set text_y = safeget(settings, "text_y", "bottom") %}
 {% set text_panel = safeget(settings, "text_panel", true) %}
@@ -7,28 +11,50 @@
 {% set overlay = safeget(settings, "overlay_strength", 46) %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
-    <div class="editorial-grid">
+    <div class="editorial-grid editorial-grid--{{ section_layout }}">
       {% if items and items | length > 0 %}
         {% for item in items %}
           {% set has_image = item.image or item.image_mobile %}
-          <a class="editorial-card{% if has_image %} banner-media{% endif %}" href="{{ item.url or url_for('list_products') }}"{% if has_image %} style="--banner-overlay: calc({{ overlay }} / 100)"{% endif %}>
+          {% set card_layout = item.card_layout if item.card_layout and item.card_layout != "inherit" else section_layout %}
+          {% if card_layout not in ["caption_below", "overlay"] %}
+            {% set card_layout = section_layout %}
+          {% endif %}
+          {% set card_x = item.text_x if item.text_x and item.text_x != "inherit" else text_x %}
+          {% set card_y = item.text_y if item.text_y and item.text_y != "inherit" else text_y %}
+          {% set caption = card_layout == "caption_below" %}
+          <a class="editorial-card editorial-card--{{ 'caption' if caption else 'overlay' }}{% if has_image and not caption %} banner-media{% endif %}" href="{{ item.url or url_for('list_products') }}"{% if has_image and not caption %} style="--banner-overlay: calc({{ overlay }} / 100)"{% endif %}>
             {% if has_image %}
               <picture>
                 {% if item.image_mobile %}
                   <source media="(max-width: 767px)" srcset="{{ image_url(item.image_mobile, w=800, q=80, f='auto') }}">
                 {% endif %}
-                <img src="{{ image_url(item.image or item.image_mobile, w=800, q=80, f='auto') }}" alt="{{ item.title }}" width="640" height="360" loading="lazy">
+                <img src="{{ image_url(item.image or item.image_mobile, w=800, q=80, f='auto') }}" alt="{{ item.title }}" width="640" height="480" loading="lazy">
               </picture>
             {% endif %}
-            <div class="copy{% if has_image %} banner-copy banner-copy--{{ text_x }} banner-copy--{{ text_y }}{% if text_panel %} banner-copy--panel banner-copy--{{ panel_style }}{% endif %}{% endif %}">
+            <div class="copy{% if caption %} editorial-card__caption editorial-card__caption--{{ card_x }}{% elif has_image %} banner-copy banner-copy--{{ card_x }} banner-copy--{{ card_y }}{% if text_panel %} banner-copy--panel banner-copy--{{ panel_style }}{% endif %}{% endif %}">
               <h2>{{ item.title }}</h2>
               {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+              {% if caption %}
+                <span class="editorial-card__cta">{{ item.button_text or _("Shop now") }}</span>
+              {% endif %}
             </div>
           </a>
         {% endfor %}
       {% else %}
-        <a class="editorial-card" href="{{ url_for('list_products') }}"><div class="copy"><h2>{{ _("The evening edit") }}</h2><p>{{ _("Deep notes for after dark.") }}</p></div></a>
-        <a class="editorial-card" href="{{ url_for('list_products') }}"><div class="copy"><h2>{{ _("The daily ritual") }}</h2><p>{{ _("Light scents for every morning.") }}</p></div></a>
+        <a class="editorial-card editorial-card--caption" href="{{ url_for('list_products') }}">
+          <div class="copy editorial-card__caption">
+            <h2>{{ _("The evening edit") }}</h2>
+            <p>{{ _("Deep notes for after dark.") }}</p>
+            <span class="editorial-card__cta">{{ _("Shop now") }}</span>
+          </div>
+        </a>
+        <a class="editorial-card editorial-card--caption" href="{{ url_for('list_products') }}">
+          <div class="copy editorial-card__caption">
+            <h2>{{ _("The daily ritual") }}</h2>
+            <p>{{ _("Light scents for every morning.") }}</p>
+            <span class="editorial-card__cta">{{ _("Shop now") }}</span>
+          </div>
+        </a>
       {% endif %}
     </div>
   </div>

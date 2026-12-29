@@ -816,6 +816,42 @@
           "default": true
         },
         {
+          "id": "shipping_placement",
+          "type": "select",
+          "label": {
+            "ar": "موضع شريط الشحن المجاني",
+            "en": "Free-shipping bar placement"
+          },
+          "info": {
+            "ar": "الافتراضي يعرض رسالة رفيعة تحت شريط الإعلان مع الشريط في درج السلة.",
+            "en": "The default shows a slim message under the announcement bar and the bar in the cart drawer."
+          },
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": {
+                "ar": "الرأس ودرج السلة",
+                "en": "Header and cart drawer"
+              }
+            },
+            {
+              "value": "header",
+              "label": {
+                "ar": "الرأس فقط",
+                "en": "Header only"
+              }
+            },
+            {
+              "value": "cart",
+              "label": {
+                "ar": "درج السلة فقط",
+                "en": "Cart drawer only"
+              }
+            }
+          ]
+        },
+        {
           "id": "low_stock",
           "type": "checkbox",
           "label": {
