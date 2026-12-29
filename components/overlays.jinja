@@ -27,31 +27,37 @@
     <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
   </div>
   <div class="drawer-body">
-    <nav aria-label="{{ _('Main navigation') }}">
-      {% set menu_items = safeget(store, "settings.menus.main_menu.items", []) %}
+    <nav aria-label="{{ _('Main navigation') }}" data-menu-drawer>
+      {% set menu_state = namespace(items=[], from_categories=false) %}
+      {% include "components/menu-source.jinja" %}
+      {% set menu_items = menu_state.items %}
       {% if menu_items %}
         {% for item in menu_items %}
-          {% if item.items and item.items | length > 0 %}
+          {% set children = (item.get('items') or item.get('children') or item.get('sub_categories') or []) if item is mapping else (item.items or item.children or item.sub_categories or []) %}
+          {% set item_href = item.url | localized_url if item.url and item.resource_type != 'url' else (item.url or '#') %}
+          {% if children and children | length > 0 %}
             <details class="menu-drawer-group">
-              <summary>{{ item.label }}</summary>
-              {% for child in item.items %}
-                <p><a href="{{ child.url | localized_url if child.resource_type != 'url' else child.url }}">{{ child.label }}</a></p>
-                {% if child.items and child.items | length > 0 %}
-                  {% for grand in child.items %}
-                    <p><a href="{{ grand.url | localized_url if grand.resource_type != 'url' else grand.url }}">{{ grand.label }}</a></p>
+              <summary>{{ item.label or item.name }}</summary>
+              {% for child in children %}
+                {% set child_href = child.url | localized_url if child.url and child.resource_type != 'url' else (child.url or (url_for('category_details', category_id=child.id, slug=child.slug) if child.id and child.slug else '#')) %}
+                {% set grandchildren = (child.get('items') or child.get('children') or child.get('sub_categories') or []) if child is mapping else (child.items or child.children or child.sub_categories or []) %}
+                <p><a href="{{ child_href }}">{{ child.label or child.name }}</a></p>
+                {% if grandchildren and grandchildren | length > 0 %}
+                  {% for grand in grandchildren %}
+                    {% set grand_href = grand.url | localized_url if grand.url and grand.resource_type != 'url' else (grand.url or (url_for('category_details', category_id=grand.id, slug=grand.slug) if grand.id and grand.slug else '#')) %}
+                    <p><a href="{{ grand_href }}">{{ grand.label or grand.name }}</a></p>
                   {% endfor %}
                 {% endif %}
               {% endfor %}
             </details>
           {% else %}
-            <p><a href="{{ item.url | localized_url if item.resource_type != 'url' else item.url }}">{{ item.label }}</a></p>
+            <p><a href="{{ item_href }}">{{ item.label or item.name }}</a></p>
           {% endif %}
         {% endfor %}
       {% else %}
-        <p><a href="{{ url_for('list_products') }}">{{ _("All products") }}</a></p>
-        <p><a href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a></p>
-        <p><a href="/brands">{{ _("Brands") }}</a></p>
-        <p><a href="/blogs">{{ _("Blog") }}</a></p>
+        <div data-menu-categories-fallback data-categories-url="{{ url_for('list_categories') }}">
+          <p><a href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a></p>
+        </div>
       {% endif %}
     </nav>
     {% with variant='menu' %}

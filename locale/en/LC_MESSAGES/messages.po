@@ -1,7 +1,7 @@
 # English translations for Atheer Zid Vitrin theme
 msgid ""
 msgstr ""
-"Project-Id-Version: 1.0.1\n"
+"Project-Id-Version: 1.0.2\n"
 "PO-Revision-Date: 2026-12-28 00:00+0000\n"
 "Last-Translator: Atheer\n"
 "Language: en\n"
@@ -235,12 +235,6 @@ msgstr "Open menu"
 
 msgid "ATHEER"
 msgstr "ATHEER"
-
-msgid "Perfumes"
-msgstr "Perfumes"
-
-msgid "Offers"
-msgstr "Offers"
 
 msgid "Skip to content"
 msgstr "Skip to content"
@@ -685,9 +679,6 @@ msgstr "Choose options"
 msgid "Days"
 msgstr "Days"
 
-msgid "Fragrance families"
-msgstr "Fragrance families"
-
 msgid "Hours"
 msgstr "Hours"
 
@@ -735,3 +726,15 @@ msgstr "Loading products"
 
 msgid "Contact the store for boutique details."
 msgstr "Contact the store for boutique details."
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "Refund and exchange"
+msgstr "Refund and exchange"
+
+msgid "Complaints and suggestions"
+msgstr "Complaints and suggestions"
+
+msgid "Licenses"
+msgstr "Licenses"

@@ -13,6 +13,8 @@
       { "text": "تغليف هدايا فاخر عند الطلب" },
       { "text": "عطور أصلية مضمونة" }
     ],
+    "logo_height": 56,
+    "logo_height_mobile": 40,
     "header_hide_search": false,
     "header_hide_language": false,
     "header_sticky": true,
@@ -35,6 +37,8 @@
       { "text": "Luxury gift wrapping on request" },
       { "text": "Authentic fragrances guaranteed" }
     ],
+    "logo_height": 56,
+    "logo_height_mobile": 40,
     "header_hide_search": false,
     "header_hide_language": false,
     "header_sticky": true,

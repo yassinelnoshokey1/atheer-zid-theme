@@ -1,0 +1,30 @@
+{# Fill menu_state from the merchant menu. Categories are used only when no menu exists. #}
+{% set resolved_menu = safeget(store, "settings.menus.main_menu.items", []) %}
+{% if not resolved_menu %}
+  {% set menu_bucket = namespace(items=[]) %}
+  {% for child in safeget(store, "settings.menus.main_menu.children", []) %}
+    {% if child.items %}
+      {% set menu_bucket.items = menu_bucket.items + child.items %}
+    {% elif child.children %}
+      {% set menu_bucket.items = menu_bucket.items + child.children %}
+    {% elif child.url %}
+      {% set menu_bucket.items = menu_bucket.items + [child] %}
+    {% endif %}
+  {% endfor %}
+  {% set resolved_menu = menu_bucket.items %}
+{% endif %}
+{% if not resolved_menu and categories is defined and categories %}
+  {% set category_bucket = namespace(items=[]) %}
+  {% for category in categories %}
+    {% set category_bucket.items = category_bucket.items + [{
+      "label": category.name,
+      "url": category.url or url_for("category_details", category_id=category.id, slug=category.slug),
+      "resource_type": "category",
+      "children": category.sub_categories or [],
+      "image_thumbnail": category.image or category.cover_image
+    }] %}
+  {% endfor %}
+  {% set resolved_menu = category_bucket.items %}
+  {% set menu_state.from_categories = true %}
+{% endif %}
+{% set menu_state.items = resolved_menu %}

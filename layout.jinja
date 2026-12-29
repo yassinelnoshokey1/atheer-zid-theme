@@ -105,6 +105,43 @@
     {% endif %}
     {% include "components/json-ld.jinja" %}
     {% block head %}{% endblock %}
+    <script>
+      (function () {
+        function bad(value) {
+          var text = (value || "").replace(/\s+/g, " ").trim();
+          return !text || text === "[]" || text === "null" || text === "undefined";
+        }
+        var titles = Array.prototype.slice.call(document.querySelectorAll("title"));
+        var goodTitle = "";
+        titles.forEach(function (node) {
+          if (!goodTitle && !bad(node.textContent)) goodTitle = node.textContent.replace(/\s+/g, " ").trim();
+        });
+        if (goodTitle) {
+          document.title = goodTitle;
+          titles.forEach(function (node) {
+            if (bad(node.textContent)) node.textContent = goodTitle;
+          });
+        }
+        var desc = "";
+        Array.prototype.slice.call(document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')).forEach(function (node) {
+          if (!desc && !bad(node.getAttribute("content"))) desc = node.getAttribute("content");
+        });
+        if (desc) {
+          Array.prototype.slice.call(document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')).forEach(function (node) {
+            if (bad(node.getAttribute("content"))) node.setAttribute("content", desc);
+          });
+        }
+        var socialTitle = goodTitle;
+        Array.prototype.slice.call(document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')).forEach(function (node) {
+          if (!socialTitle && !bad(node.getAttribute("content"))) socialTitle = node.getAttribute("content");
+        });
+        if (socialTitle) {
+          Array.prototype.slice.call(document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')).forEach(function (node) {
+            if (bad(node.getAttribute("content"))) node.setAttribute("content", socialTitle);
+          });
+        }
+      })();
+    </script>
   </head>
   <body data-template="{{ session.template | default('') }}">
     <a class="skip-link" href="#main">{{ _("Skip to content") }}</a>

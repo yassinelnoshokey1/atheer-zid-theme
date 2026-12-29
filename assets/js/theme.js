@@ -979,12 +979,116 @@
     });
   }
 
+  function formatBlogDates() {
+    var locale = (document.documentElement.lang || cfg.lang || "ar").toLowerCase().indexOf("en") === 0 ? "en" : "ar";
+    $all("time[data-blog-date]").forEach(function (node) {
+      var raw = node.getAttribute("datetime") || node.textContent || "";
+      if (!/^\d{4}-\d{2}-\d{2}T/.test(raw.trim()) && !/^\d{4}-\d{2}-\d{2}T/.test((node.textContent || "").trim())) return;
+      var date = new Date(raw);
+      if (isNaN(date.getTime())) return;
+      node.textContent = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(date);
+    });
+  }
+
+  function categoryHref(cat, base) {
+    if (cat.url) return cat.url;
+    var root = (base || "/categories").replace(/\/$/, "");
+    return root + "/" + cat.id + "/" + encodeURIComponent(cat.slug || "");
+  }
+
+  function initMenuCategoryFallback() {
+    var mounts = $all("[data-menu-categories-fallback]");
+    if (!mounts.length) return;
+    var sdk = window.zid && window.zid.categories && window.zid.categories.list;
+    var request = sdk
+      ? Promise.resolve(window.zid.categories.list()).catch(function () { return fetchJson("/api/v1/categories"); })
+      : fetchJson("/api/v1/categories");
+    request.then(listFromPayload).then(function (categories) {
+      mounts.forEach(function (mount) {
+        var base = mount.getAttribute("data-categories-url") || "/categories";
+        if (mount.matches("nav")) {
+          var list = mount.querySelector("ul");
+          if (!list) return;
+          list.innerHTML = categories.map(function (cat) {
+            var kids = cat.sub_categories || [];
+            var href = escapeHtml(categoryHref(cat, base));
+            var name = escapeHtml(cat.name || "");
+            if (!kids.length) return '<li class="nav-item"><a href="' + href + '">' + name + "</a></li>";
+            return '<li class="nav-item has-children"><a href="' + href + '" aria-haspopup="true" aria-expanded="false" data-nav-toggle>' + name + '<span class="nav-caret" aria-hidden="true"></span></a><div class="dropdown-panel" data-nav-panel><ul class="dropdown-list">' + kids.map(function (child) {
+              return '<li><a href="' + escapeHtml(categoryHref(child, base)) + '">' + escapeHtml(child.name || "") + "</a></li>";
+            }).join("") + "</ul></div></li>";
+          }).join("");
+          initMainNav();
+          return;
+        }
+        mount.innerHTML = categories.map(function (cat) {
+          var kids = cat.sub_categories || [];
+          var html = '<p><a href="' + escapeHtml(categoryHref(cat, base)) + '">' + escapeHtml(cat.name || "") + "</a></p>";
+          kids.forEach(function (child) {
+            html += '<p><a href="' + escapeHtml(categoryHref(child, base)) + '">' + escapeHtml(child.name || "") + "</a></p>";
+          });
+          return html;
+        }).join("");
+      });
+    }).catch(function () {});
+  }
+
+  function initFooterPages() {
+    var mount = $("[data-footer-pages]");
+    if (!mount) return;
+    var policySlugs = ["refund-exchange-policy", "complaints-and-suggestions", "license", "privacy-policy", "terms-and-conditions"];
+    var sitemapUrl = mount.getAttribute("data-pages-sitemap") || "/sitemap_pages.xml";
+    fetch(sitemapUrl, { credentials: "same-origin" }).then(function (res) {
+      if (!res.ok) throw new Error("sitemap");
+      return res.text();
+    }).then(function (xml) {
+      var urls = [];
+      xml.replace(/<loc>\s*([^<]+)\s*<\/loc>/g, function (_, loc) {
+        if (/\/pages\//.test(loc)) urls.push(loc.trim());
+        return _;
+      });
+      return Promise.all(urls.map(function (url) {
+        var slug = decodeURIComponent((url.split("/pages/")[1] || "").replace(/\/$/, ""));
+        if (!slug) return Promise.resolve(null);
+        return fetchJson("/api/v1/pages/" + encodeURIComponent(slug)).then(function (page) {
+          return { title: page.title, url: url_for_page(slug, url) };
+        }).catch(function () { return null; });
+      }));
+    }).then(function (pages) {
+      (pages || []).forEach(function (page) {
+        if (!page || !page.title || page.title === "[]") return;
+        var slug = decodeURIComponent((page.url.split("/pages/")[1] || "").replace(/\/$/, ""));
+        if (policySlugs.indexOf(slug) !== -1) return;
+        var exists = $all("a", mount).some(function (link) { return (link.getAttribute("href") || "").indexOf(slug) !== -1; });
+        if (exists) return;
+        var item = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = page.url;
+        link.textContent = page.title;
+        item.appendChild(link);
+        mount.appendChild(item);
+      });
+    }).catch(function () {});
+  }
+
+  function url_for_page(slug, fallback) {
+    try {
+      var parsed = new URL(fallback, window.location.origin);
+      return parsed.pathname;
+    } catch (err) {
+      return "/pages/" + encodeURIComponent(slug);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initHero();
     initPromo();
     initReveal();
     initAnnouncement();
     initMainNav();
+    initMenuCategoryFallback();
+    initFooterPages();
+    formatBlogDates();
     initHomeCatalogFallbacks();
     initLookbook();
     initCountdown();

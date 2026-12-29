@@ -1,5 +1,25 @@
 {% set footer_about = safeget(settings, "about_us_text", "") %}
 {% set link_groups = safeget(settings, "link_groups_items", []) %}
+{% set footer_page_state = namespace(items=[]) %}
+{% if pages is defined and pages %}
+  {% set footer_page_state.items = pages %}
+{% elif safeget(store, "pages", []) %}
+  {% set footer_page_state.items = safeget(store, "pages", []) %}
+{% elif safeget(store, "settings.pages", []) %}
+  {% set footer_page_state.items = safeget(store, "settings.pages", []) %}
+{% elif safeget(store, "settings.footer_pages", []) %}
+  {% set footer_page_state.items = safeget(store, "settings.footer_pages", []) %}
+{% endif %}
+{% set footer_policies = namespace(items=[]) %}
+{% if safeget(store, "settings.policies.refund_exchange_policy.enabled", false) %}
+  {% set footer_policies.items = footer_policies.items + [{"title": _("Refund and exchange"), "url": url_for("pages", slug="refund-exchange-policy")}] %}
+{% endif %}
+{% if safeget(store, "settings.policies.complaints_and_suggestions.enabled", false) %}
+  {% set footer_policies.items = footer_policies.items + [{"title": _("Complaints and suggestions"), "url": url_for("pages", slug="complaints-and-suggestions")}] %}
+{% endif %}
+{% if safeget(store, "settings.policies.licensing.enabled", false) %}
+  {% set footer_policies.items = footer_policies.items + [{"title": _("Licenses"), "url": url_for("pages", slug="license")}] %}
+{% endif %}
 <footer class="site-footer" id="footer">
   <div class="container footer-grid">
     <div>
@@ -37,6 +57,28 @@
       </ul>
     </div>
     <div>
+      <h3>{{ _("Pages") }}</h3>
+      <ul data-footer-pages data-pages-sitemap="/sitemap_pages.xml">
+        {% for page_link in footer_page_state.items %}
+          {% set show_page = true %}
+          {% if page_link.show_in_footer is defined %}
+            {% set show_page = page_link.show_in_footer %}
+          {% elif page_link.show_title_in_footer is defined %}
+            {% set show_page = page_link.show_title_in_footer %}
+          {% elif page_link.display_in_footer is defined %}
+            {% set show_page = page_link.display_in_footer %}
+          {% endif %}
+          {% if show_page and (page_link.title or page_link.name) %}
+            {% set page_slug = page_link.slug or page_link.id %}
+            <li><a href="{{ page_link.url or url_for('pages', slug=page_slug) }}">{{ page_link.title or page_link.name }}</a></li>
+          {% endif %}
+        {% endfor %}
+        {% for policy_link in footer_policies.items %}
+          <li><a href="{{ policy_link.url }}">{{ policy_link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
       <h3>{{ _("Contact") }}</h3>
       <ul>
         {% if store.settings.contact.phone %}<li><a href="tel:{{ store.settings.contact.phone }}">{{ store.settings.contact.phone }}</a></li>{% endif %}
@@ -47,19 +89,21 @@
           {% endwith %}
         </li>
       </ul>
-      {% if link_groups %}
-        {% for group in link_groups %}
-          {% if not group.hide %}
-            <h3 style="margin-top:16px">{{ group.title }}</h3>
+    </div>
+    {% if link_groups %}
+      {% for group in link_groups %}
+        {% if not group.hide %}
+          <div>
+            <h3>{{ group.title }}</h3>
             <ul>
               {% for link in group.links or [] %}
                 <li><a href="{{ link.url }}">{{ link.title }}</a></li>
               {% endfor %}
             </ul>
-          {% endif %}
-        {% endfor %}
-      {% endif %}
-    </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
   </div>
   <div class="container footer-bottom">
     <div>

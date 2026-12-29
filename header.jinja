@@ -1,21 +1,29 @@
 {% set logo_desktop = safeget(settings, "logo_desktop", none) %}
 {% set logo_mobile = safeget(settings, "logo_mobile", none) %}
+{% set logo_height = safeget(settings, "logo_height", 56) %}
+{% set logo_height_mobile = safeget(settings, "logo_height_mobile", 40) %}
 {% set hide_search = safeget(settings, "header_hide_search", false) %}
 {% set header_sticky = safeget(settings, "header_sticky", true) %}
 {% set header_bg = safeget(settings, "header_background", "") %}
 {% set header_fg = safeget(settings, "header_text_color", "") %}
+{% set logo_src = logo_desktop or logo_mobile or store.logo or safeget(store, "settings.branding.logo", none) %}
 
 {% include "components/announcement-bar.jinja" %}
 
-<header class="site-header{% if header_sticky %} is-sticky{% endif %}"{% if header_bg or header_fg %} style="{% if header_bg %}--header-bg: {{ header_bg }};{% endif %}{% if header_fg %} --header-fg: {{ header_fg }};{% endif %}"{% endif %}>
+<header class="site-header{% if header_sticky %} is-sticky{% endif %}" style="--logo-h: {{ logo_height }}px; --logo-h-mobile: {{ logo_height_mobile }}px;{% if header_bg %} --header-bg: {{ header_bg }};{% endif %}{% if header_fg %} --header-fg: {{ header_fg }};{% endif %}">
   <div class="container header-row">
     <button class="icon-btn menu-toggle" type="button" data-open-layer="menu-drawer" aria-controls="menu-drawer" aria-expanded="false" aria-label="{{ _('Open menu') }}" data-testid="menu-toggle">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
 
     <a class="logo" href="{{ url_for('home') }}" aria-label="{{ store.name }}">
-      {% if logo_desktop or logo_mobile or store.logo %}
-        <img src="{{ image_url(logo_desktop or logo_mobile or store.logo, w=220, q=90, f='auto') }}" alt="{{ store.name }}" width="120" height="40">
+      {% if logo_src %}
+        <picture>
+          {% if logo_mobile %}
+            <source media="(max-width: 991px)" srcset="{{ image_url(logo_mobile, w=320, q=90, f='auto') }}">
+          {% endif %}
+          <img src="{{ image_url(logo_desktop or logo_src, w=440, q=90, f='auto') }}" alt="{{ store.name }}" width="180" height="{{ logo_height }}">
+        </picture>
       {% else %}
         <span class="logo-text"><strong>{{ store.name }}</strong><span>{{ _("ATHEER") }}</span></span>
       {% endif %}

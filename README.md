@@ -36,7 +36,7 @@ Layout settings (Theme Settings) control the full Atheer design system:
 
 `layout.jinja` loads only the selected font families with `preconnect` and `display=swap`, then injects every token as a CSS custom property (`--atheer-primary`, `--atheer-font-body`, and the rest) through `safeget(...)`. Changing a Theme Settings value updates the storefront without hardcoded color or font overrides.
 
-Header settings control logos, search visibility, sticky behavior, mega/dropdown/simple menu, and announcement bar behavior, messages, height, and speed. Header and announcement colors follow Theme Settings unless a header override is set. Footer settings control the about text and extra link groups. Each homepage section has bilingual labels, a Remixicon parent icon, hide/spacing controls, and its own schema. Homepage modules include the lookbook showcase, countdown offer, and boutique branches.
+Header settings control logos and logo height, search visibility, sticky behavior, mega/dropdown/simple menu, and announcement bar behavior, messages, height, and speed. The header and mega menu render `store.settings.menus.main_menu.items`, and fall back to categories only when that menu is empty. Header and announcement colors follow Theme Settings unless a header override is set. Footer settings control the about text and extra link groups. Each homepage section has bilingual labels, a Remixicon parent icon, hide/spacing controls, and its own schema. Homepage modules include the lookbook showcase, countdown offer, and boutique branches.
 
 Settings are flattened as `settings.{group_id}_{setting_id}` (for example `settings.theme_primary`). Lists are read with `safeget(settings, "id", [])`.
 

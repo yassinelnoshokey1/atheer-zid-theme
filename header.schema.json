@@ -18,6 +18,26 @@
           "type": "image",
           "label": { "ar": "شعار الجوال", "en": "Mobile logo" },
           "info": { "ar": "يفضّل صورة بعرض 160 بكسل.", "en": "Prefer a 160px-wide image." }
+        },
+        {
+          "id": "height",
+          "type": "range",
+          "label": { "ar": "ارتفاع الشعار على سطح المكتب", "en": "Desktop logo height" },
+          "min": 32,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 56
+        },
+        {
+          "id": "height_mobile",
+          "type": "range",
+          "label": { "ar": "ارتفاع الشعار على الجوال", "en": "Mobile logo height" },
+          "min": 28,
+          "max": 56,
+          "step": 2,
+          "unit": "px",
+          "default": 40
         }
       ]
     },

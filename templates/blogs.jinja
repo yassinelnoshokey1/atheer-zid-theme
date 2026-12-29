@@ -29,7 +29,7 @@
               {% endif %}
               <p class="product-brand">
                 {% if blog.category %}{{ blog.category.name }}{% endif %}
-                {% if blog.published_at %} · {{ blog.published_at }}{% endif %}
+                {% if blog.published_at %} · <time datetime="{{ blog.published_at }}" data-blog-date>{{ format_datetime(blog.published_at, fmt="long") }}</time>{% endif %}
               </p>
               <h3>{{ blog.title }}</h3>
               {% if blog.snippet %}<p>{{ blog.snippet | striptags | truncate(140) }}</p>{% endif %}
