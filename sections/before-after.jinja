@@ -1,0 +1,38 @@
+{% if not safeget(settings, "hide", false) %}
+{% set before_img = safeget(settings, "before_image", none) %}
+{% set after_img = safeget(settings, "after_image", none) %}
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    {% include "components/section-divider.jinja" %}
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Before and after")) }}</h2>
+    </div>
+    {% if safeget(settings, "text", "") %}
+      <p class="before-after__text">{{ settings.text }}</p>
+    {% endif %}
+    <div class="before-after" data-before-after style="--split: 50%;">
+      <div class="before-after__frame">
+        {% if after_img %}
+          <img class="before-after__after" src="{{ image_url(after_img, w=1200, q=80, f='auto') }}" alt="{{ safeget(settings, 'after_label', _('After')) }}" width="960" height="640" loading="lazy">
+        {% else %}
+          <img class="before-after__after" src="{{ 'images/hero-desktop.svg' | asset_url }}" alt="{{ safeget(settings, 'after_label', _('After')) }}" width="960" height="640">
+        {% endif %}
+        <div class="before-after__before">
+          {% if before_img %}
+            <img src="{{ image_url(before_img, w=1200, q=80, f='auto') }}" alt="{{ safeget(settings, 'before_label', _('Before')) }}" width="960" height="640" loading="lazy">
+          {% else %}
+            <img src="{{ 'images/hero-mobile.svg' | asset_url }}" alt="{{ safeget(settings, 'before_label', _('Before')) }}" width="960" height="640">
+          {% endif %}
+        </div>
+        <span class="before-after__handle" aria-hidden="true"></span>
+        <span class="before-after__label before-after__label--before">{{ safeget(settings, "before_label", _("Before")) }}</span>
+        <span class="before-after__label before-after__label--after">{{ safeget(settings, "after_label", _("After")) }}</span>
+      </div>
+      <label class="before-after__control">
+        <span class="visually-hidden">{{ _("Drag to compare") }}</span>
+        <input type="range" min="0" max="100" value="50" data-before-after-range>
+      </label>
+    </div>
+  </div>
+</section>
+{% endif %}

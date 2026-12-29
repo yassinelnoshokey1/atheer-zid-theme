@@ -1,5 +1,7 @@
 {% set footer_about = safeget(settings, "about_us_text", "") %}
 {% set link_groups = safeget(settings, "link_groups_items", []) %}
+{% set commercial_registration = safeget(settings, "legal_commercial_registration", "") %}
+{% set business_center = safeget(settings, "legal_business_center", "") %}
 {% set footer_page_state = namespace(items=[]) %}
 {% if pages is defined and pages %}
   {% set footer_page_state.items = pages %}
@@ -22,7 +24,7 @@
 {% endif %}
 <footer class="site-footer" id="footer">
   <div class="container footer-grid">
-    <div>
+    <div class="footer-brand">
       <h2>{{ store.name }}</h2>
       {% if footer_about %}
         <div>{{ footer_about | safe }}</div>
@@ -38,26 +40,26 @@
         {% if store.settings.contact.snapchat %}<a href="{{ store.settings.contact.snapchat }}" rel="noopener" target="_blank">{{ _("Snapchat") }}</a>{% endif %}
       </div>
     </div>
-    <div>
-      <h3>{{ _("Shop") }}</h3>
+    <details class="footer-acc" data-footer-acc>
+      <summary><h3>{{ _("Shop") }}</h3></summary>
       <ul>
         <li><a href="{{ url_for('list_products') }}">{{ _("All products") }}</a></li>
         <li><a href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a></li>
         <li><a href="/brands">{{ _("Brands") }}</a></li>
         <li><a href="/blogs">{{ _("Blog") }}</a></li>
       </ul>
-    </div>
-    <div>
-      <h3>{{ _("Help") }}</h3>
+    </details>
+    <details class="footer-acc" data-footer-acc>
+      <summary><h3>{{ _("Help") }}</h3></summary>
       <ul>
         <li><a href="{{ url_for('faqs') }}">{{ _("FAQs") }}</a></li>
         <li><a href="{{ url_for('shipping_payment') }}">{{ _("Shipping and payment") }}</a></li>
         <li><a href="{{ url_for('cart_page') }}">{{ _("Cart") }}</a></li>
         <li><a href="{{ url_for('profile') }}">{{ _("Account") }}</a></li>
       </ul>
-    </div>
-    <div class="footer-pages">
-      <h3>{{ _("Pages") }}</h3>
+    </details>
+    <details class="footer-acc footer-pages" data-footer-acc>
+      <summary><h3>{{ _("Pages") }}</h3></summary>
       <ul data-footer-pages data-pages-sitemap="/sitemap_pages.xml">
         {% for page_link in footer_page_state.items %}
           {% set show_page = true %}
@@ -77,9 +79,9 @@
           <li><a href="{{ policy_link.url }}">{{ policy_link.title }}</a></li>
         {% endfor %}
       </ul>
-    </div>
-    <div class="footer-contact">
-      <h3>{{ _("Contact") }}</h3>
+    </details>
+    <details class="footer-acc footer-contact" data-footer-acc>
+      <summary><h3>{{ _("Contact") }}</h3></summary>
       <ul>
         {% if store.settings.contact.phone %}<li><a href="tel:{{ store.settings.contact.phone }}">{{ store.settings.contact.phone }}</a></li>{% endif %}
         {% if store.settings.contact.email %}<li><a href="mailto:{{ store.settings.contact.email }}">{{ store.settings.contact.email }}</a></li>{% endif %}
@@ -89,12 +91,12 @@
           {% endwith %}
         </li>
       </ul>
-    </div>
+    </details>
     {% if link_groups %}
       {% for group in link_groups %}
         {% if not group.hide and group.links %}
-          <div class="footer-group">
-            <h3>{{ group.title }}</h3>
+          <details class="footer-acc footer-group" data-footer-acc>
+            <summary><h3>{{ group.title }}</h3></summary>
             <ul>
               {% for link in group.links or [] %}
                 {% set link_href = link.url or '#' %}
@@ -107,11 +109,24 @@
                 <li><a href="{{ link_href }}">{{ link.title }}</a></li>
               {% endfor %}
             </ul>
-          </div>
+          </details>
         {% endif %}
       {% endfor %}
     {% endif %}
   </div>
+  {% if commercial_registration or business_center or store.settings.general.tax_settings.tax_number %}
+    <div class="container legal-badges" aria-label="{{ _('Store legal details') }}">
+      {% if commercial_registration %}
+        <span class="legal-badge">{{ _("Commercial registration") }} {{ commercial_registration }}</span>
+      {% endif %}
+      {% if business_center %}
+        <span class="legal-badge">{{ _("Saudi Business Center") }} {{ business_center }}</span>
+      {% endif %}
+      {% if store.settings.general.tax_settings.tax_number %}
+        <span class="legal-badge">{{ _("VAT number:") }} {{ store.settings.general.tax_settings.tax_number }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
   <div class="container footer-bottom">
     <div>
       {% if store.settings.branding.copyrights %}
@@ -126,9 +141,6 @@
           <img src="{{ payment_method.icons[0] }}" alt="{{ payment_method.name | default(_('Payment method')) }}" width="40" height="24" loading="lazy">
         {% endif %}
       {% endfor %}
-      {% if store.settings.general.tax_settings.tax_number %}
-        <span>{{ _("VAT number:") }} {{ store.settings.general.tax_settings.tax_number }}</span>
-      {% endif %}
     </div>
   </div>
 </footer>

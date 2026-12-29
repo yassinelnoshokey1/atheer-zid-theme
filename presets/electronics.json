@@ -282,6 +282,13 @@
       }
     },
     {
+      "path": "sections/before-after.jinja",
+      "settings": {
+        "title": "قبل وبعد",
+        "text": "اسحب للمقارنة بين الصورتين."
+      }
+    },
+    {
       "path": "sections/atelier-contact.jinja",
       "settings": {
         "title": "اكتب إلى الدار"

@@ -4,6 +4,9 @@
 {% set totalPages = products.pages_count if products is defined and products.pages_count else (((products.count / (page_size | int)) | round(0, 'ceil')) | int if products is defined and products.count else 1) %}
 {% set currentPage = products.page if products is defined and products.page else 1 %}
 {% set query = session.query_params.get('q', '') if session.query_params else '' %}
+{% set sort_by = session.query_params.get('sort_by', '') if session.query_params else '' %}
+{% set sort_order = session.query_params.get('order', '') if session.query_params else '' %}
+{% set sort_key = (sort_by ~ ':' ~ sort_order) if sort_by else '' %}
 
 <div class="container">
   {% if show_search %}
@@ -19,9 +22,21 @@
   <div class="toolbar">
     <button class="btn btn-outline mobile-only" type="button" data-open-layer="filter-drawer" aria-controls="filter-drawer" aria-expanded="false">{{ _("Filters") }}</button>
     <p>{{ products.count if products is defined else 0 }} {{ _("products") }}</p>
-    <div class="view-toggle" role="group" aria-label="{{ _('View mode') }}">
-      <button class="icon-btn" type="button" data-view="grid" aria-pressed="true" aria-label="{{ _('Grid view') }}">▦</button>
-      <button class="icon-btn" type="button" data-view="list" aria-pressed="false" aria-label="{{ _('List view') }}">☰</button>
+    <div class="toolbar-end">
+      <label class="sort-field">
+        <span>{{ _("Sort by") }}</span>
+        <select data-catalog-sort aria-label="{{ _('Sort by') }}">
+          <option value="" {% if not sort_key or sort_key == 'display_order:asc' %}selected{% endif %}>{{ _("Featured") }}</option>
+          <option value="created_at:desc" {% if sort_key == 'created_at:desc' %}selected{% endif %}>{{ _("Newest") }}</option>
+          <option value="popularity_order:desc" {% if sort_key == 'popularity_order:desc' %}selected{% endif %}>{{ _("Most popular") }}</option>
+          <option value="price:asc" {% if sort_key == 'price:asc' %}selected{% endif %}>{{ _("Price: low to high") }}</option>
+          <option value="price:desc" {% if sort_key == 'price:desc' %}selected{% endif %}>{{ _("Price: high to low") }}</option>
+        </select>
+      </label>
+      <div class="view-toggle" role="group" aria-label="{{ _('View mode') }}">
+        <button class="icon-btn" type="button" data-view="grid" aria-pressed="true" aria-label="{{ _('Grid view') }}">▦</button>
+        <button class="icon-btn" type="button" data-view="list" aria-pressed="false" aria-label="{{ _('List view') }}">☰</button>
+      </div>
     </div>
   </div>
 

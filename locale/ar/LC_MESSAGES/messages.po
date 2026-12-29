@@ -1,7 +1,7 @@
 # Arabic translations for Atheer Zid Vitrin theme
 msgid ""
 msgstr ""
-"Project-Id-Version: 1.0.6\n"
+"Project-Id-Version: 1.0.7\n"
 "PO-Revision-Date: 2026-12-29 00:00+0000\n"
 "Last-Translator: Atheer\n"
 "Language: ar\n"
@@ -1282,3 +1282,45 @@ msgstr "منتجات"
 
 msgid "warm"
 msgstr "دافئ"
+
+msgid "After"
+msgstr "بعد"
+
+msgid "Before"
+msgstr "قبل"
+
+msgid "Before and after"
+msgstr "قبل وبعد"
+
+msgid "Buy now"
+msgstr "اشتر الآن"
+
+msgid "Commercial registration"
+msgstr "السجل التجاري"
+
+msgid "Drag to compare"
+msgstr "اسحب للمقارنة"
+
+msgid "Featured"
+msgstr "المميزة"
+
+msgid "Most popular"
+msgstr "الأكثر شيوعاً"
+
+msgid "Newest"
+msgstr "الأحدث"
+
+msgid "Price: high to low"
+msgstr "السعر: من الأعلى إلى الأقل"
+
+msgid "Price: low to high"
+msgstr "السعر: من الأقل إلى الأعلى"
+
+msgid "Saudi Business Center"
+msgstr "المركز السعودي للأعمال"
+
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+msgid "Store legal details"
+msgstr "البيانات النظامية للمتجر"

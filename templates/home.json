@@ -278,6 +278,13 @@
         }
       },
       {
+        "template": "sections/before-after.jinja",
+        "settings": {
+          "title": "قبل وبعد",
+          "text": "اسحب للمقارنة بين الصورتين."
+        }
+      },
+      {
         "template": "sections/atelier-contact.jinja",
         "settings": {
           "title": "اكتب إلى الدار"
@@ -559,6 +566,13 @@
         "template": "sections/image-tabs.jinja",
         "settings": {
           "title": "Looks by hour"
+        }
+      },
+      {
+        "template": "sections/before-after.jinja",
+        "settings": {
+          "title": "Before and after",
+          "text": "Drag to compare the two images."
         }
       },
       {

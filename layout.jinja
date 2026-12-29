@@ -212,6 +212,7 @@
       window.AtheerConfig = {
         profileUrl: "{{ url_for('profile') }}",
         cartUrl: "{{ url_for('cart_page') }}",
+        checkoutUrl: "/checkout",
         productsUrl: "{{ url_for('list_products') }}",
         promoEnabled: {{ 'true' if safeget(settings, "promo_popup_enabled", true) else 'false' }},
         promoDelay: {{ safeget(settings, "promo_popup_delay", 2) }},

@@ -3,6 +3,12 @@
   {% if session.query_params.get('q') %}
     <input type="hidden" name="q" value="{{ session.query_params.get('q') }}">
   {% endif %}
+  {% if session.query_params.get('sort_by') %}
+    <input type="hidden" name="sort_by" value="{{ session.query_params.get('sort_by') }}">
+  {% endif %}
+  {% if session.query_params.get('order') %}
+    <input type="hidden" name="order" value="{{ session.query_params.get('order') }}">
+  {% endif %}
   <h2>{{ _("Filters") }}</h2>
   {% if filters and filters.attributes %}
     {% for attribute in filters.attributes %}

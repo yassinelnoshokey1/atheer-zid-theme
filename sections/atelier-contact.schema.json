@@ -34,6 +34,18 @@
       "default": "لنصيحة العطر وزيارات البوتيك وطلبات الهدايا."
     },
     {
+      "id": "map_embed_url",
+      "type": "text",
+      "label": {
+        "ar": "رابط تضمين الخريطة",
+        "en": "Map embed URL"
+      },
+      "info": {
+        "ar": "الصق رابط https لتضمين الخريطة.",
+        "en": "Paste an https map embed URL."
+      }
+    },
+    {
       "id": "padding_top",
       "type": "range",
       "label": {

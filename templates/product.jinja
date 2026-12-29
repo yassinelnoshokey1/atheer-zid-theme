@@ -127,6 +127,9 @@
           <div class="pdp-actions">
             {% if can_buy %}
               <button class="btn btn-primary" type="button" data-add-to-cart="{{ selected.id or product.id }}" data-product-form="product-form" data-testid="add-to-cart">{{ buy_label }}</button>
+              {% if safeget(settings, "commerce_buy_now", true) %}
+                <button class="btn btn-outline" type="button" data-buy-now="{{ selected.id or product.id }}" data-product-form="product-form" data-testid="buy-now">{{ _("Buy now") }}</button>
+              {% endif %}
             {% else %}
               <button class="btn btn-ghost" type="button" disabled>{{ _("Out of stock") }}</button>
             {% endif %}
@@ -321,6 +324,9 @@
         </div>
         {% if can_buy %}
           <button class="btn btn-primary" type="button" data-add-to-cart="{{ selected.id or product.id }}" data-product-form="product-form">{{ buy_label }}</button>
+          {% if safeget(settings, "commerce_buy_now", true) %}
+            <button class="btn btn-outline" type="button" data-buy-now="{{ selected.id or product.id }}" data-product-form="product-form">{{ _("Buy now") }}</button>
+          {% endif %}
         {% endif %}
       </div>
     {% endif %}

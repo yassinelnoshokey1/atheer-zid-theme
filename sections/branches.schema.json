@@ -25,6 +25,18 @@
       "default": "زوروا بوتيكاتنا"
     },
     {
+      "id": "map_embed_url",
+      "type": "text",
+      "label": {
+        "ar": "رابط تضمين الخريطة",
+        "en": "Map embed URL"
+      },
+      "info": {
+        "ar": "الصق رابط https لتضمين الخريطة، مثل رابط تضمين خرائط Google.",
+        "en": "Paste an https embed URL, such as a Google Maps embed link."
+      }
+    },
+    {
       "id": "items",
       "type": "list",
       "label": {
@@ -79,6 +91,14 @@
           "label": {
             "ar": "رابط الخريطة",
             "en": "Map URL"
+          }
+        },
+        {
+          "id": "map_embed",
+          "type": "text",
+          "label": {
+            "ar": "رابط تضمين خريطة الفرع",
+            "en": "Branch map embed URL"
           }
         },
         {

@@ -714,6 +714,15 @@
             "en": "Platform tags such as PS, Xbox, and PC"
           },
           "default": false
+        },
+        {
+          "id": "show_specs",
+          "type": "checkbox",
+          "label": {
+            "ar": "شرائح المواصفات من خصائص المنتج",
+            "en": "Spec chips from product attributes"
+          },
+          "default": true
         }
       ]
     },
@@ -758,6 +767,24 @@
           "label": {
             "ar": "شريط إضافة ثابت في صفحة المنتج",
             "en": "Sticky add-to-cart bar on the product page"
+          },
+          "default": true
+        },
+        {
+          "id": "buy_now",
+          "type": "checkbox",
+          "label": {
+            "ar": "زر اشتر الآن منفصل",
+            "en": "Separate Buy now button"
+          },
+          "default": true
+        },
+        {
+          "id": "empty_cart_recs",
+          "type": "checkbox",
+          "label": {
+            "ar": "اقتراحات المنتجات عندما تكون السلة فارغة",
+            "en": "Product suggestions when the cart is empty"
           },
           "default": true
         },
@@ -1452,6 +1479,24 @@
               }
             }
           ]
+        },
+        {
+          "id": "show_bestsellers",
+          "type": "checkbox",
+          "label": {
+            "ar": "شريط الأكثر مبيعاً داخل البحث",
+            "en": "Best-seller rail inside search"
+          },
+          "default": true
+        },
+        {
+          "id": "show_brands",
+          "type": "checkbox",
+          "label": {
+            "ar": "شريط العلامات داخل البحث",
+            "en": "Brand strip inside search"
+          },
+          "default": true
         }
       ]
     },

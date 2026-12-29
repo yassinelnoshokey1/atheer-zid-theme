@@ -32,8 +32,8 @@ Layout settings (Theme Settings) control the full Atheer design system:
 - Radii: card/surface radius and button radius
 - Typography: Arabic body font, heading font, Latin fallback, base size, and heading weight. Curated Google Fonts include IBM Plex Sans Arabic, Cairo, Tajawal, Almarai, Alexandria, Readex Pro, Noto Kufi Arabic, El Messiri, Changa, and Rubik
 - Store style preset: Luxury/Perfume, Fashion/Thobes, Electronics, Gaming, Beauty, or Minimal. The preset switches colors, radius, shadow, type scale, and motion. Turn on the color override to keep merchant tokens.
-- Product-card columns, ratings, sale badge, quick add, product notes, color swatches, badges, compare, countdown, and platform tags
-- Free-shipping threshold, quick view, recently viewed, sticky add-to-cart, and gift wrapping with a gift message
+- Product-card columns, ratings, sale badge, quick add, product notes, color swatches, spec chips, badges, compare, countdown, and platform tags
+- Free-shipping threshold, quick view, recently viewed, sticky add-to-cart, a separate Buy now button, empty-cart recommendations, and gift wrapping with a gift message
 - Light, dark, or device color mode, header toggle, and browser icon
 - Reveal motion on/off and subtle or full intensity
 - Optional preloader, back-to-top progress ring, section dividers, WhatsApp button, and popular searches
@@ -41,12 +41,14 @@ Layout settings (Theme Settings) control the full Atheer design system:
 
 `layout.jinja` loads only the selected font families with `preconnect` and `display=swap`, then injects every token as a CSS custom property (`--atheer-primary`, `--atheer-font-body`, and the rest) through `safeget(...)`. Changing a Theme Settings value updates the storefront without hardcoded color or font overrides.
 
-Header settings control desktop, mobile, and dark-mode logos, logo height, search visibility, sticky behavior, mega/dropdown/simple menu, and announcement bar behavior, messages, height, and speed. The header uses two Atheer rows: a brand row with the house search, and a centered menu row. The mega menu and mobile drawer render `store.settings.menus.main_menu.items`, including child images when the menu provides them, and fall back to categories only when that menu is empty. Search opens an Atheer veil with recent searches, optional popular phrases, a category filter, and live product suggestions with thumbnails and prices from `/api/v1/products/search`. Header and announcement colors follow Theme Settings unless a header override is set. Footer settings control the about text and extra link groups. Each homepage section has bilingual labels, a Remixicon parent icon, hide/spacing controls, and its own schema.
+Header settings control desktop, mobile, and dark-mode logos, logo height, search visibility, sticky behavior, mega/dropdown/simple menu, and announcement bar behavior, messages, height, and speed. The header uses two Atheer rows: a brand row with the house search, and a centered menu row. The mega menu and mobile drawer render `store.settings.menus.main_menu.items`, including child images when the menu provides them, and fall back to categories only when that menu is empty. Search opens an Atheer veil with recent searches, optional popular phrases, a category filter, live product suggestions with thumbnails and prices from `/api/v1/products/search`, and toggleable best-seller and brand rails. Header and announcement colors follow Theme Settings unless a header override is set. Footer settings control the about text, extra link groups, commercial registration, and the Saudi Business Center number. On phones the footer columns collapse into accordions. Each homepage section has bilingual labels, a Remixicon parent icon, hide/spacing controls, and its own schema.
 
 Homepage modules:
 
 - Existing house sections: hero slider, trust strip, why-us icons, categories, tabbed products, product grid, promo banners, image with text, product spotlight, collections and feature cards, countdown offer, lookbook, video banner, shop by need, gift banner, bundles, brands, authenticity, watch live, editorial cards, brand story, Instagram gallery, testimonials, branches, newsletter, and FAQ
-- Added house sections: product finder, compare features, trust and payment, house numbers, collection stories, journal rail, house links, house names, products on a quiet ground, banner with products, film with products, staggered looks, looks by hour, and house contact
+- Added house sections: product finder, compare features, before and after, trust and payment, house numbers, collection stories, journal rail, house links, house names, products on a quiet ground, banner with products, film with products, staggered looks, looks by hour, and house contact
+- Branches and house contact can embed a map from an https embed URL
+- Product listings sort with Zid `sort_by` and `order`: featured, newest (`created_at`), most popular (`popularity_order`), and price ascending or descending
 
 Starter preset files live in `presets/`: `default.json` and `luxury.json` keep the perfume and thobe demo. `fashion.json`, `electronics.json`, `gaming.json`, `beauty.json`, and `minimal.json` start from the same sections with niche titles and the matching style preset. Upload a preset from the Partner Dashboard after export, as Zid documents.
 
@@ -72,6 +74,15 @@ These tools replace common paid conversion, urgency, chat, popup, and catalog ap
 | Free-shipping progress in the header | Free-shipping bar apps | Theme Settings → Commerce and conversion |
 | Free-shipping progress in the cart and cart drawer | Cart drawer shipping apps | Theme Settings → Commerce and conversion |
 | Sticky add-to-cart | Sticky cart / buy bar apps | Theme Settings → Commerce and conversion |
+| Separate Buy now button | Buy now apps | Theme Settings → Commerce and conversion |
+| Empty-cart recommendations | Empty cart upsell apps | Theme Settings → Commerce and conversion |
+| Spec chips on product cards | Specification chip apps | Theme Settings → Product card. Uses product attributes, then options when attributes are empty. |
+| Listing sort | Sort apps | Product listing toolbar. Uses Zid `sort_by` and `order`. |
+| Search best-seller rail and brand strip | Search merchandising apps | Theme Settings → Search |
+| Before and after slider | Before/after apps | Homepage section |
+| Map embed | Store map apps | Branches and house contact sections |
+| Mobile footer accordions | Mobile footer apps | Footer |
+| Commercial registration and Saudi Business Center badges | Legal badge apps | Footer → Legal details |
 | Low-stock note from the real quantity | Scarcity / low-stock apps | Theme Settings → Commerce and conversion |
 | Sale countdown on the product and cards | Countdown timer apps | Theme Settings → Commerce and conversion, sale end date |
 | Merchant-written social proof text | “X people viewing” / recently sold apps | Theme Settings → Commerce and conversion. Off by default. |
@@ -125,6 +136,15 @@ Skipped on purpose:
 | شريط الشحن المجاني في الرأس | تطبيقات شريط الشحن المجاني | إعدادات الثيم ← التجارة والتحويل |
 | شريط الشحن المجاني في السلة ودرج السلة | تطبيقات درج السلة | إعدادات الثيم ← التجارة والتحويل |
 | شريط إضافة ثابت | تطبيقات زر الشراء الثابت | إعدادات الثيم ← التجارة والتحويل |
+| زر اشتر الآن منفصل | تطبيقات اشتر الآن | إعدادات الثيم ← التجارة والتحويل |
+| اقتراحات السلة الفارغة | تطبيقات ترقية السلة الفارغة | إعدادات الثيم ← التجارة والتحويل |
+| شرائح المواصفات على البطاقة | تطبيقات مواصفات المنتج | إعدادات الثيم ← بطاقة المنتج. من خصائص المنتج، ثم الخيارات إن لم توجد خصائص. |
+| ترتيب قائمة المنتجات | تطبيقات الترتيب | شريط القائمة. يستخدم `sort_by` و`order` في زد. |
+| الأكثر مبيعاً وشريط العلامات في البحث | تطبيقات ترويج البحث | إعدادات الثيم ← البحث |
+| شريط قبل وبعد | تطبيقات قبل وبعد | قسم في الصفحة الرئيسية |
+| تضمين الخريطة | تطبيقات خريطة المتجر | أقسام الفروع والتواصل |
+| قوائم التذييل على الجوال | تطبيقات تذييل الجوال | التذييل |
+| شارة السجل التجاري والمركز السعودي للأعمال | تطبيقات الشارات النظامية | التذييل ← البيانات النظامية |
 | تنبيه المخزون المنخفض من الكمية الحقيقية | تطبيقات الندرة والمخزون | إعدادات الثيم ← التجارة والتحويل |
 | عداد انتهاء العرض في المنتج والبطاقة | تطبيقات العد التنازلي | إعدادات الثيم ← التجارة والتحويل |
 | نص إثبات اجتماعي يكتبه التاجر | تطبيقات «يشاهد الآن» و«بيع مؤخراً» | إعدادات الثيم ← التجارة والتحويل. متوقف افتراضياً. |

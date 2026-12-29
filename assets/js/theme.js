@@ -339,6 +339,10 @@
         window.zidTracking.sendGaCartDetailViewedEvent({ cart: cart });
       }
       renderCartItems(cart, $("[data-cart-drawer-items]"));
+      var recs = $("[data-cart-recs]");
+      if (recs && recs.closest("#cart-drawer")) {
+        recs.hidden = !!((cart && cart.products) || []).length;
+      }
       renderShipping(cart);
       updateCartBadge(cart.products_count || 0);
       var total = $("[data-cart-drawer-total]");
@@ -353,9 +357,12 @@
   async function addToCart(productId, quantity, extra) {
     if (!sdkReady()) {
       toast(i18n.cartUnavailable || "Cart is unavailable right now");
-      return;
+      return false;
     }
-    var payload = Object.assign({ product_id: productId, quantity: quantity || 1 }, extra || {});
+    var skipDrawer = !!(extra && extra.skipDrawer);
+    var payloadExtra = Object.assign({}, extra || {});
+    delete payloadExtra.skipDrawer;
+    var payload = Object.assign({ product_id: productId, quantity: quantity || 1 }, payloadExtra);
     if (document.getElementById("product-form")) payload.form_id = "product-form";
     if (window.bundleCartPayload) payload = Object.assign({}, window.bundleCartPayload, payload);
     try {
@@ -369,8 +376,15 @@
           setTimeout(function () { btn.classList.remove("is-added"); }, 700);
         }
       });
-      openLayerById("cart-drawer");
+      if (!skipDrawer) openLayerById("cart-drawer");
+      return true;
     } catch (err) { /* SDK notification */ }
+    return false;
+  }
+
+  async function buyNow(productId, quantity) {
+    var added = await addToCart(productId, quantity, { skipDrawer: true });
+    if (added) window.location.href = cfg.checkoutUrl || "/checkout";
   }
 
   document.addEventListener("click", function (e) {
@@ -379,6 +393,12 @@
       e.preventDefault();
       var qtyInput = $("#product-quantity");
       addToCart(add.getAttribute("data-add-to-cart"), qtyInput ? parseInt(qtyInput.value || "1", 10) : 1);
+    }
+    var buy = e.target.closest("[data-buy-now]");
+    if (buy) {
+      e.preventDefault();
+      var buyQty = $("#product-quantity");
+      buyNow(buy.getAttribute("data-buy-now"), buyQty ? parseInt(buyQty.value || "1", 10) : 1);
     }
     var qv = e.target.closest("[data-quick-view]");
     if (qv) {

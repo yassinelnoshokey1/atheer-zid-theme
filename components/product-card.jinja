@@ -13,6 +13,7 @@
 {% set card_index = index if index is defined else 0 %}
 {% set show_notes = safeget(settings, "product_card_show_notes", true) %}
 {% set show_swatches = safeget(settings, "product_card_show_swatches", true) %}
+{% set show_specs = safeget(settings, "product_card_show_specs", true) %}
 {% set show_quick = safeget(settings, "commerce_show_quick_view", true) %}
 <article class="product-card product-card--atelier" data-product-card="{{ product.id }}" data-testid="product-card">
   <div class="product-media">
@@ -52,6 +53,34 @@
       {% with compact=true %}
         {% include "components/fragrance-notes.jinja" %}
       {% endwith %}
+    {% endif %}
+    {% if show_specs %}
+      {% set spec_state = namespace(items=[]) %}
+      {% if product.attributes %}
+        {% for attribute in product.attributes %}
+          {% if attribute.value and spec_state.items | length < 4 %}
+            {% set spec_state.items = spec_state.items + [attribute] %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      {% if spec_state.items %}
+        <div class="spec-chips" data-spec-chips>
+          {% for attribute in spec_state.items %}
+            <span class="product-chip">{{ attribute.value }}</span>
+          {% endfor %}
+        </div>
+      {% elif product.options %}
+        <div class="spec-chips" data-spec-chips>
+          {% for option in product.options[:3] %}
+            {% set first_choice = (option.choices or option.values or [none])[0] %}
+            {% if first_choice %}
+              <span class="product-chip">{{ option.name }} · {{ first_choice.name or first_choice.value or first_choice }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="spec-chips" data-spec-chips data-specs-hydrate="{{ product.id }}" hidden></div>
+      {% endif %}
     {% endif %}
     {% if show_swatches and product.options %}
       {% for option in product.options %}

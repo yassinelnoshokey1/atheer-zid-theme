@@ -95,6 +95,12 @@
         <p>{{ _("Discover fragrances and add your favorites.") }}</p>
         <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
       </div>
+      {% if safeget(settings, "commerce_empty_cart_recs", true) %}
+        <section class="section cart-recs" data-cart-recs>
+          <div class="section-head"><h2>{{ _("You may also like") }}</h2></div>
+          <div class="product-grid" data-cart-recs-list></div>
+        </section>
+      {% endif %}
     {% endif %}
   </div>
 {% endblock %}

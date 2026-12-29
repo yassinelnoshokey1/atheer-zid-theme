@@ -199,6 +199,8 @@ def validate_required() -> None:
         "sections/countdown-offer.schema.json",
         "sections/branches.jinja",
         "sections/branches.schema.json",
+        "sections/before-after.jinja",
+        "sections/before-after.schema.json",
         "sections/products-tabs.jinja",
         "sections/products-tabs.schema.json",
         "sections/newsletter.jinja",

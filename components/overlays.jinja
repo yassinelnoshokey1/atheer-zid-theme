@@ -14,6 +14,12 @@
         <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
       </div>
     </div>
+    {% if safeget(settings, "commerce_empty_cart_recs", true) %}
+      <section class="cart-recs" data-cart-recs hidden>
+        <div class="section-head"><h2>{{ _("You may also like") }}</h2></div>
+        <div class="cart-recs__list" data-cart-recs-list></div>
+      </section>
+    {% endif %}
   </div>
   <div class="drawer-footer">
     <div class="summary-row"><span>{{ _("Total") }}</span><strong data-cart-drawer-total></strong></div>
@@ -112,6 +118,18 @@
       </div>
     {% endif %}
     <div class="search-veil__results" data-search-results aria-live="polite"></div>
+    {% if safeget(settings, "search_show_brands", true) %}
+      <div class="search-veil__brands" data-search-brands hidden>
+        <p>{{ _("Brands") }}</p>
+        <div class="search-brand-strip" data-search-brands-list></div>
+      </div>
+    {% endif %}
+    {% if safeget(settings, "search_show_bestsellers", true) %}
+      <div class="search-veil__bestsellers" data-search-bestsellers hidden>
+        <p>{{ _("Best sellers") }}</p>
+        <div class="search-best-rail" data-search-bestsellers-list></div>
+      </div>
+    {% endif %}
   </div>
 </div>
 

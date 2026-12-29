@@ -9,6 +9,12 @@
       <p>{{ safeget(settings, "text", _("For scent advice, boutique visits, and gift orders.")) }}</p>
       <a class="btn btn-primary" href="{{ url_for('faqs') }}">{{ _("Read the answers") }}</a>
     </div>
+    {% set map_embed = safeget(settings, "map_embed_url", "") %}
+    {% if map_embed and map_embed.startswith("https://") %}
+      <div class="map-embed">
+        <iframe src="{{ map_embed }}" title="{{ safeget(settings, 'title', _('Write to the house')) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    {% endif %}
   </div>
 </section>
 {% endif %}
