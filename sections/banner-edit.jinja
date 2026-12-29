@@ -7,8 +7,12 @@
 {% set text_panel = safeget(settings, "text_panel", true) %}
 {% set panel_style = safeget(settings, "text_panel_style", "glass") %}
 {% set overlay = safeget(settings, "overlay_strength", 46) %}
+{% set product_limit = safeget(settings, "products_count", 4) | int %}
+{% if product_limit < 3 %}{% set product_limit = 3 %}{% endif %}
+{% if product_limit > 4 %}{% set product_limit = 4 %}{% endif %}
+{% set banner_side = safeget(settings, "banner_side", "start") %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
-  <div class="container banner-edit">
+  <div class="container banner-edit banner-edit--{{ banner_side }}">
     <a class="promo-banner-card banner-media" href="{{ safeget(settings, 'url', url_for('list_products')) }}" style="--banner-overlay: calc({{ overlay }} / 100)">
       {% if safeget(settings, "image", none) %}
         <img src="{{ image_url(settings.image, w=900, q=80, f='auto') }}" alt="{{ safeget(settings, 'title', '') }}" width="640" height="420" loading="lazy">
@@ -20,14 +24,14 @@
     <div>
       {% if product_pick_state.products %}
         <div class="product-grid">
-          {% for product in product_pick_state.products[:2] %}
+          {% for product in product_pick_state.products[:product_limit] %}
             {% with product=product, index=loop.index0 %}{% include "components/product-card.jinja" %}{% endwith %}
           {% endfor %}
         </div>
       {% elif product_pick_state.ids %}
-        <div class="product-grid" data-selected-products data-selected-ids="{{ product_pick_state.ids | join(',') }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
+        <div class="product-grid" data-selected-products data-selected-ids="{{ product_pick_state.ids | join(',') }}" data-limit="{{ product_limit }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
       {% else %}
-        <div class="product-grid" data-home-products data-limit="2" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
+        <div class="product-grid" data-home-products data-limit="{{ product_limit }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
       {% endif %}
     </div>
   </div>

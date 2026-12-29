@@ -31,7 +31,7 @@
           {% if cat and cat.id %}
             <a class="circle-item" href="{{ url_for('category_details', category_id=cat.id, slug=cat.slug) }}">
               {% if cat.image or cat.cover_image %}
-                <img src="{{ image_url(cat.cover_image or cat.image, w=168, q=80, f='auto') }}" alt="{{ cat.name }}" width="84" height="84" loading="lazy">
+                <img src="{{ image_url(cat.cover_image or cat.image, w=240, q=80, f='auto') }}" alt="{{ cat.name }}" width="116" height="116" loading="lazy">
               {% else %}
                 <div class="circle-fallback" aria-hidden="true">{{ (cat.name or "A")[:1] }}</div>
               {% endif %}
@@ -43,7 +43,7 @@
         {% for cat in category_links %}
           <a class="circle-item" href="{{ cat.url | localized_url }}">
             {% if cat.image %}
-              <img src="{{ image_url(cat.image, w=168, q=80, f='auto') }}" alt="{{ cat.name }}" width="84" height="84" loading="lazy">
+              <img src="{{ image_url(cat.image, w=240, q=80, f='auto') }}" alt="{{ cat.name }}" width="116" height="116" loading="lazy">
             {% else %}
               <div class="circle-fallback" aria-hidden="true">{{ (cat.name or "A")[:1] }}</div>
             {% endif %}

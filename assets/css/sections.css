@@ -127,6 +127,12 @@ html[data-theme="dark"] .hero-copy .hero-title {
 html[data-theme="dark"] .hero-copy p {
   color: #f0e6dc;
 }
+html[data-theme="dark"] .hero-copy .btn-primary,
+html[data-theme="dark"] .hero-copy .btn {
+  background: #e4c89a;
+  color: #1a1014;
+  border-color: #e4c89a;
+}
 
 @media (min-width: 768px) {
   .hero-slide.is-active {

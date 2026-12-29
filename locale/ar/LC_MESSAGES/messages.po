@@ -1301,3 +1301,15 @@ msgstr "مدى"
 
 msgid "stc pay"
 msgstr "STC Pay"
+
+msgid "Mute video"
+msgstr "كتم الصوت"
+
+msgid "Unmute video"
+msgstr "تشغيل الصوت"
+
+msgid "Minimize compare"
+msgstr "تصغير المقارنة"
+
+msgid "Expand compare"
+msgstr "توسيع المقارنة"

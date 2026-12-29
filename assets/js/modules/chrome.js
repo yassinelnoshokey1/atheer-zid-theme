@@ -15,8 +15,45 @@ export function initChrome() {
     if (scrollBar) scrollBar.style.setProperty("--progress", String(progress));
     const back = document.querySelector("[data-back-top]");
     if (back) back.hidden = window.scrollY < window.innerHeight * 2;
+    syncMobileFloats();
   };
+  let lastScrollY = window.scrollY;
+  let floatIdleTimer = 0;
+  function mobileFloats() {
+    return [...document.querySelectorAll(".chat-stack, .whatsapp-float, .back-top")];
+  }
+  function setFloatsHidden(hidden) {
+    mobileFloats().forEach((node) => {
+      node.classList.toggle("is-scroll-hidden", hidden);
+    });
+  }
+  function floatsOverlapContent() {
+    const nodes = mobileFloats().filter((node) => !node.hidden && getComputedStyle(node).display !== "none" && !node.classList.contains("is-scroll-hidden"));
+    const targets = [...document.querySelectorAll(".product-card, .product-card .btn, .product-card .price, .product-card .product-title, .product-card .compare-toggle, .section h2, .section p, .hero-copy, .feature-icon-card, .trust-item")];
+    return nodes.some((node) => {
+      const rect = node.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return false;
+      return targets.some((target) => {
+        const box = target.getBoundingClientRect();
+        if (box.width < 2 || box.height < 2) return false;
+        return !(rect.right < box.left || rect.left > box.right || rect.bottom < box.top || rect.top > box.bottom);
+      });
+    });
+  }
+  function syncMobileFloats() {
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const y = window.scrollY;
+    const moved = Math.abs(y - lastScrollY) > 2;
+    lastScrollY = y;
+    if (mobile && moved) setFloatsHidden(true);
+    window.clearTimeout(floatIdleTimer);
+    floatIdleTimer = window.setTimeout(() => {
+      setFloatsHidden(false);
+      if (floatsOverlapContent()) setFloatsHidden(true);
+    }, mobile ? 420 : 80);
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", syncMobileFloats, { passive: true });
   onScroll();
 
   document.querySelector("[data-back-top]")?.addEventListener("click", () => {
@@ -76,7 +113,7 @@ export function initChrome() {
     });
   }
 
-  const MAX_FLOAT_LIFT = 140;
+  const MAX_FLOAT_LIFT = 180;
 
   function cappedLift(value) {
     return Math.min(MAX_FLOAT_LIFT, Math.max(0, value));
@@ -124,9 +161,11 @@ export function initChrome() {
     anchorFloats();
     let lift = 0;
     const cookie = visibleBox("[data-cookie-bar]");
+    const compareBar = visibleBox("[data-compare-bar]");
     const stickyBar = document.querySelector("[data-sticky-atc].is-visible");
     const stickyCheckout = visibleBox(".sticky-checkout");
     if (cookie) lift += cappedLift(cookie.getBoundingClientRect().height + 12);
+    if (compareBar) lift += cappedLift(compareBar.getBoundingClientRect().height + 12);
     if (stickyBar) {
       const rect = stickyBar.getBoundingClientRect();
       const occupied = Math.max(stickyBar.offsetHeight || 0, rect.height || 0, window.innerHeight - rect.top);

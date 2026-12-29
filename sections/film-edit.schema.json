@@ -49,6 +49,32 @@
       }
     },
     {
+      "id": "video_aspect",
+      "type": "select",
+      "label": {
+        "ar": "نسبة الفيديو",
+        "en": "Video aspect"
+      },
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": { "ar": "تلقائي", "en": "Auto" } },
+        { "value": "portrait", "label": { "ar": "عمودي", "en": "Portrait" } },
+        { "value": "landscape", "label": { "ar": "أفقي", "en": "Landscape" } }
+      ]
+    },
+    {
+      "id": "products_count",
+      "type": "range",
+      "label": {
+        "ar": "عدد المنتجات",
+        "en": "Products count"
+      },
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
       "id": "padding_top",
       "type": "range",
       "label": {

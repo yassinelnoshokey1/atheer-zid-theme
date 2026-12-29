@@ -41,6 +41,16 @@
       "default": "قبل"
     },
     {
+      "id": "before_treatment",
+      "type": "select",
+      "label": { "ar": "معالجة صورة قبل", "en": "Before image treatment" },
+      "default": "filter",
+      "options": [
+        { "value": "filter", "label": { "ar": "نسخة معالجة من صورة بعد", "en": "Filtered copy of the after image" } },
+        { "value": "image", "label": { "ar": "استخدم صورة قبل", "en": "Use the before image" } }
+      ]
+    },
+    {
       "id": "after_label",
       "type": "text",
       "label": { "ar": "تسمية بعد", "en": "After label" },

@@ -2,27 +2,47 @@
 {% set product_pick = settings.products %}
 {% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
 {% include "components/product-source.jinja" %}
+{% set video_url = safeget(settings, "video_url", "") %}
+{% set aspect = safeget(settings, "video_aspect", "auto") %}
+{% set product_limit = safeget(settings, "products_count", 4) | int %}
+{% if product_limit < 2 %}{% set product_limit = 2 %}{% endif %}
+{% if product_limit > 4 %}{% set product_limit = 4 %}{% endif %}
+{% set is_file = video_url and (".mp4" in video_url or ".webm" in video_url or ".mov" in video_url or "media.zid.store" in video_url) %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
-  <div class="container film-edit">
-    <div class="video-frame">
-      {% if safeget(settings, "video_url", "") %}
-        <iframe src="{{ settings.video_url }}" title="{{ safeget(settings, 'title', _('House film')) }}" loading="lazy" allowfullscreen></iframe>
+  <div class="container film-edit" data-film-edit data-aspect="{{ aspect }}">
+    <div class="video-frame film-edit__video" data-film-video data-label-play="{{ _('Play video') }}" data-label-pause="{{ _('Pause video') }}" data-label-mute="{{ _('Mute video') }}" data-label-unmute="{{ _('Unmute video') }}">
+      {% if video_url and is_file %}
+        <video src="{{ video_url }}" playsinline preload="metadata" muted loop data-film-media {% if safeget(settings, "image", none) %}poster="{{ image_url(settings.image, w=900, q=80, f='auto') }}"{% endif %}></video>
+      {% elif video_url %}
+        <iframe src="{{ video_url }}" title="{{ safeget(settings, 'title', _('House film')) }}" loading="lazy" allowfullscreen></iframe>
       {% elif safeget(settings, "image", none) %}
-        <img src="{{ image_url(settings.image, w=900, q=80, f='auto') }}" alt="" width="640" height="360" loading="lazy">
+        <img src="{{ image_url(settings.image, w=900, q=80, f='auto') }}" alt="" width="640" height="800" loading="lazy">
       {% else %}
-        <img src="{{ 'images/hero-mobile.svg' | asset_url }}" alt="" width="640" height="360" loading="lazy">
+        <img src="{{ 'images/hero-mobile.svg' | asset_url }}" alt="" width="640" height="800" loading="lazy">
+      {% endif %}
+      {% if video_url and is_file %}
+        <div class="film-controls">
+          <button class="film-controls__btn" type="button" data-film-play aria-label="{{ _('Play video') }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.5v11l9-5.5-9-5.5z"/></svg>
+          </button>
+          <button class="film-controls__btn" type="button" data-film-mute aria-pressed="true" aria-label="{{ _('Unmute video') }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9.5l4 5M20 9.5l-4 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
       {% endif %}
     </div>
-    <div>
+    <div class="film-edit__products">
       <div class="section-head"><h2>{{ safeget(settings, "title", _("Film and bottles")) }}</h2></div>
       {% if product_pick_state.products %}
-        <div class="product-grid">
-          {% for product in product_pick_state.products[:2] %}
+        <div class="product-grid film-edit__grid">
+          {% for product in product_pick_state.products[:product_limit] %}
             {% with product=product, index=loop.index0 %}{% include "components/product-card.jinja" %}{% endwith %}
           {% endfor %}
         </div>
+      {% elif product_pick_state.ids %}
+        <div class="product-grid film-edit__grid" data-selected-products data-selected-ids="{{ product_pick_state.ids | join(',') }}" data-limit="{{ product_limit }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
       {% else %}
-        <div class="product-grid" data-home-products data-limit="2" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
+        <div class="product-grid film-edit__grid" data-home-products data-limit="{{ product_limit }}" data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}" data-label-add="{{ _('Add to cart') }}" data-label-quick="{{ _('Quick view') }}" data-label-sale="{{ _('Sale') }}" data-label-view="{{ _('View product') }}" aria-busy="true"></div>
       {% endif %}
     </div>
   </div>

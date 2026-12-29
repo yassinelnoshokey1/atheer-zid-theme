@@ -222,6 +222,7 @@
         productsUrl: "{{ url_for('list_products') }}",
         promoEnabled: {{ 'true' if safeget(settings, "promo_popup_enabled", true) else 'false' }},
         promoDelay: {{ safeget(settings, "promo_popup_delay", 2) }},
+        compareEnabled: {{ 'true' if safeget(settings, "commerce_compare", true) and safeget(settings, "product_card_show_compare", true) else 'false' }},
         lang: "{{ session.lang | default('ar') }}",
         dir: "{{ session.locale.language.direction | default('rtl') }}",
         currency: {
@@ -243,7 +244,8 @@
           increase: "{{ _('Increase quantity') }}",
           remove: "{{ _('Remove item') }}",
           saved: "{{ _('Changes saved') }}",
-          questionSent: "{{ _('Your question has been sent') }}"
+          questionSent: "{{ _('Your question has been sent') }}",
+          addToCompare: "{{ _('Add to compare') }}"
         }
       };
       window.zidOpenRegionSettingDialog = function () {

@@ -58,6 +58,25 @@
       }
     },
     {
+      "id": "products_count",
+      "type": "range",
+      "label": { "ar": "عدد المنتجات", "en": "Products count" },
+      "min": 3,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "id": "banner_side",
+      "type": "select",
+      "label": { "ar": "جهة البانر", "en": "Banner side" },
+      "default": "start",
+      "options": [
+        { "value": "start", "label": { "ar": "البداية", "en": "Start" } },
+        { "value": "end", "label": { "ar": "النهاية", "en": "End" } }
+      ]
+    },
+    {
       "id": "text_x",
       "type": "select",
       "label": {

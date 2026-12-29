@@ -1301,3 +1301,15 @@ msgstr "mada"
 
 msgid "stc pay"
 msgstr "stc pay"
+
+msgid "Mute video"
+msgstr "Mute video"
+
+msgid "Unmute video"
+msgstr "Unmute video"
+
+msgid "Minimize compare"
+msgstr "Minimize compare"
+
+msgid "Expand compare"
+msgstr "Expand compare"

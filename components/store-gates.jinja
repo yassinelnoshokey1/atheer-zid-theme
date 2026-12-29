@@ -33,9 +33,11 @@
 
 {% if safeget(settings, "commerce_compare", true) %}
   <div class="compare-bar" data-compare-bar hidden>
-    <span data-compare-count></span>
+    <div class="compare-bar__thumbs" data-compare-thumbs></div>
+    <span class="compare-bar__count" data-compare-count>0</span>
     <button class="btn btn-primary" type="button" data-compare-open>{{ _("Compare products") }}</button>
     <button class="btn btn-ghost" type="button" data-compare-clear>{{ _("Clear") }}</button>
+    <button class="icon-btn" type="button" data-compare-minimize data-label-expand="{{ _('Expand compare') }}" aria-label="{{ _('Minimize compare') }}">–</button>
   </div>
 {% endif %}
 

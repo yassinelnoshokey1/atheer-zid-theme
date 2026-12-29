@@ -45,14 +45,85 @@ function initBeforeAfter() {
   document.querySelectorAll("[data-before-after]").forEach((root) => {
     const range = root.querySelector("[data-before-after-range]");
     const frame = root.querySelector(".before-after__frame");
-    const sync = () => {
-      const value = range ? range.value : "50";
-      root.style.setProperty("--split", value + "%");
-      if (frame) root.style.setProperty("--frame-w", frame.clientWidth + "px");
+    if (!frame) return;
+    const after = frame.querySelector(".before-after__after");
+    const beforeWrap = frame.querySelector(".before-after__before");
+    const beforeImg = beforeWrap && beforeWrap.querySelector("img");
+    const treatment = root.getAttribute("data-before-treatment") || "";
+    if (after && beforeImg && treatment !== "image") {
+      const afterSrc = after.currentSrc || after.getAttribute("src") || "";
+      const beforeSrc = beforeImg.currentSrc || beforeImg.getAttribute("src") || "";
+      if (afterSrc && beforeSrc && afterSrc !== beforeSrc) {
+        beforeImg.src = afterSrc;
+        beforeWrap.classList.add("is-filtered");
+      } else if (treatment === "filter" || !treatment) {
+        beforeWrap.classList.add("is-filtered");
+      }
+    }
+    if (!frame.querySelector(".before-after__handle")) {
+      const handle = document.createElement("span");
+      handle.className = "before-after__handle";
+      handle.setAttribute("aria-hidden", "true");
+      handle.innerHTML = "<span></span>";
+      frame.appendChild(handle);
+    }
+    frame.setAttribute("tabindex", "0");
+    frame.setAttribute("role", "slider");
+    frame.setAttribute("aria-valuemin", "0");
+    frame.setAttribute("aria-valuemax", "100");
+    const control = root.querySelector(".before-after__control");
+    if (control) control.classList.add("visually-hidden");
+    const setSplit = (value) => {
+      const next = Math.max(0, Math.min(100, Number(value) || 0));
+      if (range) range.value = String(next);
+      root.style.setProperty("--split", next + "%");
+      frame.style.setProperty("--split", next + "%");
+      frame.setAttribute("aria-valuenow", String(Math.round(next)));
+      frame.style.setProperty("--frame-w", frame.clientWidth + "px");
+      root.style.setProperty("--frame-w", frame.clientWidth + "px");
     };
-    range?.addEventListener("input", sync);
-    window.addEventListener("resize", sync);
-    sync();
+    const fromPointer = (event) => {
+      const rect = frame.getBoundingClientRect();
+      const rtl = document.documentElement.dir === "rtl";
+      const x = rtl ? rect.right - event.clientX : event.clientX - rect.left;
+      setSplit((x / Math.max(1, rect.width)) * 100);
+    };
+    let dragging = false;
+    frame.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      frame.setPointerCapture(event.pointerId);
+      fromPointer(event);
+    });
+    frame.addEventListener("pointermove", (event) => {
+      if (dragging) fromPointer(event);
+    });
+    const stopDrag = () => {
+      dragging = false;
+    };
+    frame.addEventListener("pointerup", stopDrag);
+    frame.addEventListener("pointercancel", stopDrag);
+    frame.addEventListener("keydown", (event) => {
+      const current = Number(range ? range.value : frame.getAttribute("aria-valuenow") || 50);
+      if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+        event.preventDefault();
+        setSplit(current - 4);
+      }
+      if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+        event.preventDefault();
+        setSplit(current + 4);
+      }
+      if (event.key === "Home") {
+        event.preventDefault();
+        setSplit(0);
+      }
+      if (event.key === "End") {
+        event.preventDefault();
+        setSplit(100);
+      }
+    });
+    range?.addEventListener("input", () => setSplit(range.value));
+    window.addEventListener("resize", () => setSplit(range ? range.value : 50));
+    setSplit(range ? range.value : 50);
   });
 }
 
@@ -163,13 +234,46 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+function ensureCompareChrome(bar) {
+  if (!bar.querySelector("[data-compare-thumbs]")) {
+    const thumbs = document.createElement("div");
+    thumbs.className = "compare-bar__thumbs";
+    thumbs.setAttribute("data-compare-thumbs", "");
+    bar.insertBefore(thumbs, bar.firstChild);
+  }
+  const count = bar.querySelector("[data-compare-count]");
+  if (count) count.classList.add("compare-bar__count");
+  if (!bar.querySelector("[data-compare-minimize]")) {
+    const minimize = document.createElement("button");
+    minimize.type = "button";
+    minimize.className = "icon-btn";
+    minimize.setAttribute("data-compare-minimize", "");
+    minimize.setAttribute("aria-label", document.documentElement.lang === "en" ? "Minimize compare" : "تصغير المقارنة");
+    minimize.textContent = "–";
+    bar.appendChild(minimize);
+  }
+}
+
 function renderCompareBar() {
   const bar = document.querySelector("[data-compare-bar]");
   if (!bar) return;
+  ensureCompareChrome(bar);
   const list = readCompare();
+  const minimized = sessionStorage.getItem("atheer_compare_min") === "1";
   bar.hidden = list.length === 0;
+  bar.classList.toggle("is-minimized", minimized && list.length > 0);
   const count = bar.querySelector("[data-compare-count]");
   if (count) count.textContent = String(list.length);
+  const thumbs = bar.querySelector("[data-compare-thumbs]");
+  if (thumbs) {
+    thumbs.innerHTML = list
+      .map((item) =>
+        item.image
+          ? `<img src="${escapeHtml(item.image)}" alt="" width="28" height="28">`
+          : `<span class="compare-bar__dot" aria-hidden="true"></span>`,
+      )
+      .join("");
+  }
 }
 
 function openCompare() {
@@ -263,12 +367,24 @@ export function initCommerce() {
         name: add.getAttribute("data-compare-name"),
         price: add.getAttribute("data-compare-price"),
         url: add.getAttribute("data-compare-url"),
+        image:
+          add.getAttribute("data-compare-image") ||
+          (add.closest(".product-card") && add.closest(".product-card").querySelector("img")
+            ? add.closest(".product-card").querySelector("img").currentSrc || add.closest(".product-card").querySelector("img").src
+            : ""),
       });
       writeCompare(list);
+      sessionStorage.removeItem("atheer_compare_min");
       renderCompareBar();
     }
     if (event.target.closest("[data-compare-clear]")) {
       writeCompare([]);
+      sessionStorage.removeItem("atheer_compare_min");
+      renderCompareBar();
+    }
+    if (event.target.closest("[data-compare-minimize]")) {
+      const next = sessionStorage.getItem("atheer_compare_min") === "1" ? "0" : "1";
+      sessionStorage.setItem("atheer_compare_min", next);
       renderCompareBar();
     }
     if (event.target.closest("[data-compare-open]")) openCompare();
