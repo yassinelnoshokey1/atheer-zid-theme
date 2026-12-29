@@ -1067,15 +1067,22 @@ html[dir="ltr"] .hero-slide::before {
 .tab-panel[hidden] { display: none; }
 
 .page-shell { width: min(100% - 32px, var(--container)); }
-.page-article { width: 100%; }
+.page-article {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+}
 .page-article h1,
+.page-article .prose {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
 .prose {
   width: 100%;
   max-width: 72ch;
   margin-inline: auto;
 }
 .prose img, .prose video, .prose iframe { max-width: 100%; height: auto; }
-.prose { max-width: 72ch; }
 .prose h2, .prose h3 { color: var(--color-primary); }
 .prose table { width: 100%; border-collapse: collapse; }
 .prose th, .prose td { border: 1px solid var(--color-border); padding: 8px; text-align: start; }
