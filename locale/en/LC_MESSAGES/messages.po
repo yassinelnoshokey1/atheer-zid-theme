@@ -1,7 +1,7 @@
 # English translations for Atheer Zid Vitrin theme
 msgid ""
 msgstr ""
-"Project-Id-Version: 1.0.2\n"
+"Project-Id-Version: 1.0.3\n"
 "PO-Revision-Date: 2026-12-28 00:00+0000\n"
 "Last-Translator: Atheer\n"
 "Language: en\n"
@@ -145,6 +145,9 @@ msgstr "Menu"
 
 msgid "Main navigation"
 msgstr "Main navigation"
+
+msgid "More"
+msgstr "More"
 
 msgid "Blog"
 msgstr "Blog"

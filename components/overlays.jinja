@@ -35,6 +35,12 @@
         {% for item in menu_items %}
           {% set children = (item.get('items') or item.get('children') or item.get('sub_categories') or []) if item is mapping else (item.items or item.children or item.sub_categories or []) %}
           {% set item_href = item.url | localized_url if item.url and item.resource_type != 'url' else (item.url or '#') %}
+          {% set item_path = (item_href or '').split('?')[0].split('#')[0] %}
+          {% if item_path == '/blog' or item_path == '/blog/' or item_path.endswith('/blog') or item_path.endswith('/blog/') %}
+            {% set item_href = item_href | replace('/blog/', '/blogs/', 1) | replace('/blog?', '/blogs?', 1) | replace('/blog#', '/blogs#', 1) %}
+            {% if item_href.endswith('/blog') %}{% set item_href = item_href[:-5] ~ '/blogs' %}{% endif %}
+            {% if item_href.endswith('/blog/') %}{% set item_href = item_href[:-6] ~ '/blogs' %}{% endif %}
+          {% endif %}
           {% if children and children | length > 0 %}
             <details class="menu-drawer-group">
               <summary>{{ item.label or item.name }}</summary>

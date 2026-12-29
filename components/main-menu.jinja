@@ -6,7 +6,7 @@
 {% set show_images = safeget(settings, "menu_show_images", true) %}
 {% set open_hover = safeget(settings, "menu_open_on_hover", true) %}
 {% set mega_banners = safeget(settings, "menu_banners", []) %}
-<nav class="main-nav main-nav--{{ menu_style }}{% if open_hover %} main-nav--hover{% endif %}" aria-label="{{ _('Main navigation') }}" data-main-nav{% if not menu_items %} data-menu-categories-fallback data-categories-url="{{ url_for('list_categories') }}"{% endif %}>
+<nav class="main-nav main-nav--{{ menu_style }}{% if open_hover %} main-nav--hover{% endif %}" aria-label="{{ _('Main navigation') }}" data-main-nav data-more-label="{{ _('More') }}"{% if not menu_items %} data-menu-categories-fallback data-categories-url="{{ url_for('list_categories') }}"{% endif %}>
   <ul>
     {% if menu_items and menu_items | length > 0 %}
       {% for item in menu_items %}
@@ -14,6 +14,12 @@
         {% set has_children = children | length > 0 and menu_style != "simple" %}
         {% set item_label = item.label or item.name %}
         {% set item_href = item.url | localized_url if item.url and item.resource_type != 'url' else (item.url or '#') %}
+        {% set item_path = (item_href or '').split('?')[0].split('#')[0] %}
+        {% if item_path == '/blog' or item_path == '/blog/' or item_path.endswith('/blog') or item_path.endswith('/blog/') %}
+          {% set item_href = (item_href | replace('/blog/', '/blogs/', 1) | replace('/blog?', '/blogs?', 1) | replace('/blog#', '/blogs#', 1)) %}
+          {% if item_href.endswith('/blog') %}{% set item_href = item_href[:-5] ~ '/blogs' %}{% endif %}
+          {% if item_href.endswith('/blog/') %}{% set item_href = item_href[:-6] ~ '/blogs' %}{% endif %}
+        {% endif %}
         <li class="nav-item{% if has_children %} has-children{% endif %}">
           <a href="{{ item_href }}" {% if has_children %}aria-haspopup="true" aria-expanded="false" data-nav-toggle{% endif %}>
             {{ item_label }}
@@ -87,5 +93,14 @@
     {% else %}
       <li class="nav-item"><a href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a></li>
     {% endif %}
+    <li class="nav-item has-children nav-more" data-nav-more hidden>
+      <a href="#" aria-haspopup="true" aria-expanded="false" data-nav-toggle>
+        {{ _("More") }}
+        <span class="nav-caret" aria-hidden="true"></span>
+      </a>
+      <div class="dropdown-panel" data-nav-panel>
+        <ul class="dropdown-list" data-nav-more-list></ul>
+      </div>
+    </li>
   </ul>
 </nav>

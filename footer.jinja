@@ -56,7 +56,7 @@
         <li><a href="{{ url_for('profile') }}">{{ _("Account") }}</a></li>
       </ul>
     </div>
-    <div>
+    <div class="footer-pages">
       <h3>{{ _("Pages") }}</h3>
       <ul data-footer-pages data-pages-sitemap="/sitemap_pages.xml">
         {% for page_link in footer_page_state.items %}
@@ -78,7 +78,7 @@
         {% endfor %}
       </ul>
     </div>
-    <div>
+    <div class="footer-contact">
       <h3>{{ _("Contact") }}</h3>
       <ul>
         {% if store.settings.contact.phone %}<li><a href="tel:{{ store.settings.contact.phone }}">{{ store.settings.contact.phone }}</a></li>{% endif %}
@@ -92,12 +92,19 @@
     </div>
     {% if link_groups %}
       {% for group in link_groups %}
-        {% if not group.hide %}
-          <div>
+        {% if not group.hide and group.links %}
+          <div class="footer-group">
             <h3>{{ group.title }}</h3>
             <ul>
               {% for link in group.links or [] %}
-                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% set link_href = link.url or '#' %}
+                {% set link_path = link_href.split('?')[0].split('#')[0] %}
+                {% if link_path == '/blog' or link_path == '/blog/' or link_path.endswith('/blog') or link_path.endswith('/blog/') %}
+                  {% set link_href = link_href | replace('/blog/', '/blogs/', 1) | replace('/blog?', '/blogs?', 1) | replace('/blog#', '/blogs#', 1) %}
+                  {% if link_href.endswith('/blog') %}{% set link_href = link_href[:-5] ~ '/blogs' %}{% endif %}
+                  {% if link_href.endswith('/blog/') %}{% set link_href = link_href[:-6] ~ '/blogs' %}{% endif %}
+                {% endif %}
+                <li><a href="{{ link_href }}">{{ link.title }}</a></li>
               {% endfor %}
             </ul>
           </div>
