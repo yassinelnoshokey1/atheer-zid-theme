@@ -268,6 +268,8 @@ function initGiftOptions() {
 }
 
 async function boot() {
+  if (boot.started) return;
+  boot.started = true;
   const [{ initThemeMode }, { initChrome }, { initSearchOverlay }, { initCommerce }] = await Promise.all([
     import(versionedModule("./modules/theme-mode.js")),
     import(versionedModule("./modules/chrome.js")),

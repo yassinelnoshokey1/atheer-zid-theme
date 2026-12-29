@@ -295,33 +295,169 @@ function renderCompareBar() {
   }
 }
 
-function openCompare() {
+function compareCopy() {
+  const cfg = (window.AtheerConfig && window.AtheerConfig.i18n) || {};
+  const en = document.documentElement.lang === "en";
+  return {
+    compare: cfg.compareProducts || (en ? "Compare products" : "قارن المنتجات"),
+    remove: cfg.removeFromCompare || (en ? "Remove from compare" : "إزالة من المقارنة"),
+    add: cfg.addToCart || (en ? "Add to cart" : "أضف للسلة"),
+    rating: cfg.rating || (en ? "Rating" : "التقييم"),
+    brand: cfg.brand || (en ? "Brand" : "الماركة"),
+    availability: cfg.availability || (en ? "Availability" : "التوفر"),
+    options: cfg.options || (en ? "Options" : "الخيارات"),
+    inStock: cfg.inStock || (en ? "In stock" : "متوفر"),
+    outOfStock: cfg.outOfStock || (en ? "Out of stock" : "غير متوفر"),
+    close: en ? "Close" : "إغلاق",
+  };
+}
+
+function ensureCompareModal() {
+  let modal = document.getElementById("compare-modal");
+  if (modal) return modal;
+  const copy = compareCopy();
+  modal = document.createElement("div");
+  modal.id = "compare-modal";
+  modal.className = "modal compare-modal";
+  modal.setAttribute("data-layer", "");
+  modal.hidden = true;
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "compare-modal-title");
+  modal.innerHTML =
+    '<div class="modal-card compare-modal__card"><div class="modal-header"><h2 id="compare-modal-title">' +
+    escapeHtml(copy.compare) +
+    '</h2><button class="icon-btn" type="button" data-close-layer aria-label="' +
+    escapeHtml(copy.close) +
+    '">×</button></div><div class="modal-body" data-compare-body></div></div>';
+  document.body.appendChild(modal);
+  return modal;
+}
+
+function productImageFromApi(product) {
+  if (!product) return "";
+  if (product.main_image && product.main_image.image) {
+    return product.main_image.image.medium || product.main_image.image.thumbnail || product.main_image.image.full_size || "";
+  }
+  const first = product.images && product.images[0];
+  if (first && first.image) return first.image.medium || first.image.thumbnail || "";
+  if (typeof first === "string") return first;
+  return "";
+}
+
+function optionLabels(product) {
+  const labels = [];
+  (product.options || []).forEach((option) => {
+    const choices = (option.choices || option.values || [])
+      .map((choice) => choice.name || choice.value || choice)
+      .filter(Boolean)
+      .slice(0, 4);
+    if (option.name && choices.length) labels.push(option.name + ": " + choices.join("، "));
+  });
+  (product.attributes || []).forEach((attribute) => {
+    if (attribute && attribute.value && labels.length < 6) {
+      labels.push((attribute.name ? attribute.name + ": " : "") + attribute.value);
+    }
+  });
+  return labels;
+}
+
+async function hydrateCompareItem(item) {
+  try {
+    const response = await fetch("/api/v1/products/" + encodeURIComponent(item.id), {
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return item;
+    const payload = await response.json();
+    const product = payload.product || payload;
+    const ratingValue =
+      product.rating && typeof product.rating === "object"
+        ? product.rating.average || product.rating.value || product.rating.rate
+        : product.rating;
+    return Object.assign({}, item, {
+      name: product.name || item.name,
+      price: product.formatted_sale_price || product.formatted_price || item.price,
+      url: product.html_url || item.url,
+      image: productImageFromApi(product) || item.image,
+      brand: (product.brand && product.brand.name) || item.brand || "",
+      rating: ratingValue != null && ratingValue !== "" ? String(ratingValue) : item.rating || "",
+      available: product.in_stock !== false && product.selected_product?.in_stock !== false,
+      options: optionLabels(product),
+    });
+  } catch (err) {
+    return item;
+  }
+}
+
+function renderCompareColumns(list) {
+  const copy = compareCopy();
+  return (
+    '<div class="compare-modal__grid" data-compare-grid>' +
+    list
+      .map((item) => {
+        const options = (item.options || []).map((label) => `<li>${escapeHtml(label)}</li>`).join("");
+        return (
+          `<article class="compare-modal__col" data-compare-col="${escapeHtml(item.id)}">` +
+          (item.image
+            ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name || "")}" width="240" height="300">`
+            : "") +
+          `<h3><a href="${escapeHtml(item.url || "#")}">${escapeHtml(item.name || "")}</a></h3>` +
+          `<p class="price">${escapeHtml(item.price || "")}</p>` +
+          `<p><span>${escapeHtml(copy.rating)}</span> <strong>${escapeHtml(item.rating || "—")}</strong></p>` +
+          `<p><span>${escapeHtml(copy.brand)}</span> <strong>${escapeHtml(item.brand || "—")}</strong></p>` +
+          `<p><span>${escapeHtml(copy.availability)}</span> <strong>${escapeHtml(item.available === false ? copy.outOfStock : copy.inStock)}</strong></p>` +
+          (options ? `<div><span>${escapeHtml(copy.options)}</span><ul>${options}</ul></div>` : "") +
+          `<div class="compare-modal__actions">` +
+          `<button class="btn btn-primary" type="button" data-add-to-cart="${escapeHtml(item.id)}">${escapeHtml(copy.add)}</button>` +
+          `<button class="btn btn-outline" type="button" data-compare-remove="${escapeHtml(item.id)}">${escapeHtml(copy.remove)}</button>` +
+          `</div></article>`
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+
+async function openCompare() {
   const list = readCompare();
-  const body = list
-    .map(
-      (item) =>
-        `<article class="stat-card"><strong>${escapeHtml(item.name)}</strong><span>${escapeHtml(item.price)}</span><a href="${escapeHtml(item.url || "#")}">${escapeHtml(item.name)}</a></article>`,
-    )
-    .join("");
-  const modal = document.getElementById("quick-view");
-  const mount = document.querySelector("[data-quick-view-body]");
-  if (!modal || !mount) return;
-  mount.innerHTML = `<div class="note-compare__grid">${body}</div>`;
-  if (window.atheerCloseLayers) window.atheerCloseLayers();
-  modal.hidden = false;
-  modal.classList.add("is-open");
+  if (!list.length) return;
+  const modal = ensureCompareModal();
+  const mount = modal.querySelector("[data-compare-body]");
+  if (!mount) return;
+  mount.innerHTML = renderCompareColumns(list);
+  if (window.atheerOpenLayer) window.atheerOpenLayer("compare-modal");
+  else {
+    modal.hidden = false;
+    modal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+  const hydrated = await Promise.all(list.map(hydrateCompareItem));
+  if (!modal.classList.contains("is-open") && modal.hidden) return;
+  mount.innerHTML = renderCompareColumns(hydrated);
+}
+
+function compareModalOpen() {
+  const modal = document.getElementById("compare-modal");
+  return !!(modal && !modal.hidden && modal.classList.contains("is-open"));
 }
 
 async function addBundle() {
   const boxes = Array.from(document.querySelectorAll("[data-fbt-item]:checked"));
   if (!boxes.length || !window.zid || !window.zid.cart) return;
-  for (const box of boxes) {
-    await window.zid.cart.addProduct({ product_id: box.value, quantity: 1 }, { showErrorNotification: true });
+  try {
+    for (const box of boxes) {
+      await window.zid.cart.addProduct({ product_id: box.value, quantity: 1 }, { showErrorNotification: true });
+    }
+    await window.zid.cart.get();
+  } catch (err) {
+    if (window.atheerToastWriteError) window.atheerToastWriteError(err);
   }
-  await window.zid.cart.get();
 }
 
 export function initCommerce() {
+  if (initCommerce.started) return;
+  initCommerce.started = true;
   const age = document.querySelector("[data-age-gate]");
   if (age && localStorage.getItem("atheer_age_ok") !== "1") age.hidden = false;
   age?.querySelector("[data-age-yes]")?.addEventListener("click", () => {
@@ -400,13 +536,29 @@ export function initCommerce() {
       writeCompare([]);
       sessionStorage.removeItem("atheer_compare_min");
       renderCompareBar();
+      if (compareModalOpen() && window.atheerCloseLayers) window.atheerCloseLayers();
+    }
+    const removeCompare = event.target.closest("[data-compare-remove]");
+    if (removeCompare) {
+      event.preventDefault();
+      const id = removeCompare.getAttribute("data-compare-remove");
+      writeCompare(readCompare().filter((item) => item.id !== id));
+      renderCompareBar();
+      if (!readCompare().length) {
+        if (window.atheerCloseLayers) window.atheerCloseLayers();
+      } else if (compareModalOpen()) {
+        openCompare();
+      }
     }
     if (event.target.closest("[data-compare-minimize]")) {
       const next = sessionStorage.getItem("atheer_compare_min") === "1" ? "0" : "1";
       sessionStorage.setItem("atheer_compare_min", next);
       renderCompareBar();
     }
-    if (event.target.closest("[data-compare-open]")) openCompare();
+    if (event.target.closest("[data-compare-open]")) {
+      event.preventDefault();
+      openCompare();
+    }
     if (event.target.closest("[data-fbt-add]")) {
       event.preventDefault();
       addBundle();

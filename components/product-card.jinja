@@ -4,12 +4,16 @@
 {% if product.main_image and product.main_image.image %}
   {% set img = product.main_image.image.medium or product.main_image.image.large or product.main_image.image.full_size %}
 {% elif product.images and product.images | length > 0 %}
-  {% set img = product.images[0].image.medium or product.images[0].image.full_size %}
+  {% if product.images[0].image %}
+    {% set img = product.images[0].image.medium or product.images[0].image.full_size %}
+  {% elif product.images[0] is string %}
+    {% set img = product.images[0] %}
+  {% endif %}
 {% endif %}
 {% if product.images and product.images | length > 1 and product.images[1].image %}
   {% set hover_img = product.images[1].image.medium or product.images[1].image.full_size %}
 {% endif %}
-{% set product_url = url_for('product_details', slug=product.slug) %}
+{% set product_url = url_for('product_details', slug=product.slug) if product.slug else '#' %}
 {% set card_index = index if index is defined else 0 %}
 {% set show_notes = safeget(settings, "product_card_show_notes", true) %}
 {% set show_swatches = safeget(settings, "product_card_show_swatches", true) %}

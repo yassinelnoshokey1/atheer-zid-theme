@@ -19,6 +19,20 @@
 {% elif store.settings.general.currency %}
   {% set currency_label = store.settings.general.currency.symbol or store.settings.general.currency.code %}
 {% endif %}
+{% if (languages | length > 1) and not hide_language %}
+  <nav class="lang-switch" aria-label="{{ _('Switch language') }}">
+    {% for lang in languages %}
+      {% set lang_code = lang.code if lang.code is defined else lang %}
+      <a
+        class="lang-switch__link{% if (session.lang | default('ar')) == lang_code %} is-active{% endif %}"
+        href="{{ url_for('change_locale', locale=lang_code) }}"
+        hreflang="{{ lang_code }}"
+        lang="{{ lang_code }}"
+        {% if (session.lang | default('ar')) == lang_code %}aria-current="true"{% endif %}
+      >{{ lang.name if lang.name is defined else lang_code }}</a>
+    {% endfor %}
+  </nav>
+{% endif %}
 {% if show_region %}
   <button
     class="{{ 'region-btn' if switcher_variant == 'header' else 'btn btn-outline btn-block region-btn-block' }}"
@@ -26,6 +40,7 @@
     onclick="window.zidOpenRegionSettingDialog && window.zidOpenRegionSettingDialog()"
     aria-label="{{ _('Change language, region, and currency') }}"
     data-region-switcher
+    data-market-api="zid.store.region"
   >
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>

@@ -5,8 +5,20 @@
     <h1>{{ _("Loyalty and wallet") }}</h1>
     {% include "components/account-nav.jinja" %}
     {% include "vitrin:cart/customer_wallet_progress.jinja" %}
-    <div class="form-card">
-      <p>{{ _("Your loyalty points and wallet balance appear here when the program is enabled.") }}</p>
-    </div>
+    {% set loyalty_points = none %}
+    {% if customer is defined and customer and customer.points is defined %}
+      {% set loyalty_points = customer.points %}
+    {% elif session.customer is defined and session.customer and session.customer.points is defined %}
+      {% set loyalty_points = session.customer.points %}
+    {% endif %}
+    {% if loyalty_points is not none %}
+      <div class="form-card" data-loyalty-points>
+        <p>{{ _("Loyalty points") }}: <strong>{{ loyalty_points }}</strong></p>
+      </div>
+    {% else %}
+      <div class="form-card">
+        <p>{{ _("Your loyalty points and wallet balance appear here when the program is enabled.") }}</p>
+      </div>
+    {% endif %}
   </div>
 {% endblock %}

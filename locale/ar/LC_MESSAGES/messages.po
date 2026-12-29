@@ -1316,3 +1316,42 @@ msgstr "تصغير المقارنة"
 
 msgid "Expand compare"
 msgstr "توسيع المقارنة"
+
+msgid "Remove from compare"
+msgstr "إزالة من المقارنة"
+
+msgid "Rating"
+msgstr "التقييم"
+
+msgid "Brand"
+msgstr "الماركة"
+
+msgid "Options"
+msgstr "الخيارات"
+
+msgid "This action was refused because it did not come from this store."
+msgstr "رُفض هذا الإجراء لأنه لم يصدر من هذا المتجر."
+
+msgid "Switch language"
+msgstr "تغيير اللغة"
+
+msgid "Hello"
+msgstr "مرحباً"
+
+msgid "Loyalty points"
+msgstr "نقاط الولاء"
+
+msgid "Bundle price"
+msgstr "سعر الباقة"
+
+msgid "You save"
+msgstr "توفّر"
+
+msgid "Downloads"
+msgstr "التنزيلات"
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Expires"
+msgstr "ينتهي في"

@@ -22,24 +22,6 @@ html {
 
 .btn {
   position: relative;
-  overflow: hidden;
-}
-.btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, #fff 28%, transparent), transparent);
-  transform: translateX(-120%);
-  transition: transform var(--motion-slow) var(--motion-ease);
-  pointer-events: none;
-}
-.btn:focus-visible::after {
-  transform: translateX(120%);
-}
-@media (hover: hover) and (pointer: fine) {
-  .btn:hover::after {
-    transform: translateX(120%);
-  }
 }
 
 .site-header.is-shrunk {

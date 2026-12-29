@@ -1316,3 +1316,42 @@ msgstr "Minimize compare"
 
 msgid "Expand compare"
 msgstr "Expand compare"
+
+msgid "Remove from compare"
+msgstr "Remove from compare"
+
+msgid "Rating"
+msgstr "Rating"
+
+msgid "Brand"
+msgstr "Brand"
+
+msgid "Options"
+msgstr "Options"
+
+msgid "This action was refused because it did not come from this store."
+msgstr "This action was refused because it did not come from this store."
+
+msgid "Switch language"
+msgstr "Switch language"
+
+msgid "Hello"
+msgstr "Hello"
+
+msgid "Loyalty points"
+msgstr "Loyalty points"
+
+msgid "Bundle price"
+msgstr "Bundle price"
+
+msgid "You save"
+msgstr "You save"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Expires"
+msgstr "Expires"

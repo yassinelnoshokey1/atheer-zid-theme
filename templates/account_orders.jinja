@@ -7,10 +7,40 @@
     {% include "components/account-nav.jinja" %}
     {% if order_list and order_list | length > 0 %}
       {% for order in order_list %}
+        {% set order_paid = (order.payment_status or order.payment_state or '') in ['paid', 'Paid', 'success'] or order.is_paid or order.paid %}
+        {% set order_lines = order.products or order.order_products or order.items or [] %}
         <article class="review-card">
           <strong>{{ _("Order") }} #{{ order.id or order.code }}</strong>
           <p>{{ order.created_at or order.date }} · {{ order.order_status or order.status }}</p>
           <p class="price">{{ order.order_total_string }}</p>
+          {% if order_lines %}
+            {% for line in order_lines %}
+              {% set downloads = line.downloadables or line.downloads or [] %}
+              {% set codes = line.codes or line.digital_codes or [] %}
+              {% if downloads or codes %}
+                <div class="order-downloads">
+                  <h2>{{ _("Downloads") }}</h2>
+                  {% if order_paid or order.order_status in ['delivered', 'completed'] %}
+                    {% for code in codes %}
+                      <p class="order-code">{{ code.code or code }}</p>
+                    {% endfor %}
+                  {% endif %}
+                  {% for file in downloads %}
+                    <p>
+                      {% if file.url or file.download_url %}
+                        <a href="{{ file.url or file.download_url }}">{{ file.name or file.filename or _("Download") }}</a>
+                      {% else %}
+                        {{ file.name or file.filename or _("Download") }}
+                      {% endif %}
+                      {% if file.expires_at %}
+                        · {{ _("Expires") }} <time datetime="{{ file.expires_at }}">{{ format_datetime(file.expires_at, fmt="long") }}</time>
+                      {% endif %}
+                    </p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
         </article>
       {% endfor %}
     {% else %}

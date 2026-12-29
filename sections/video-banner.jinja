@@ -22,9 +22,9 @@
         <div class="lookbook-actions">
           {% if video_src %}
             <button class="btn btn-primary" type="button" data-video-banner-play>{{ _("Play video") }}</button>
-            <button class="btn btn-outline video-banner-pause" type="button" data-video-banner-pause hidden>{{ _("Pause video") }}</button>
+            <button class="btn btn-outline video-banner-pause" type="button" data-video-banner-pause hidden aria-label="{{ _('Pause video') }}">{{ _("Pause video") }}</button>
           {% endif %}
-          <a class="btn{% if video_src %} btn-outline{% else %} btn-primary{% endif %} video-banner-shop" href="{{ safeget(settings, 'button_url', '') or url_for('list_products') }}">{{ safeget(settings, "button_text", _("Shop now")) }}</a>
+          <a class="btn btn-primary video-banner-shop" href="{{ safeget(settings, 'button_url', '') or url_for('list_products') }}">{{ safeget(settings, "button_text", _("Shop now")) }}</a>
         </div>
       </div>
     </div>

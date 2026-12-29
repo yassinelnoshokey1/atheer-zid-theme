@@ -15,6 +15,8 @@ export function applyTheme(mode) {
 }
 
 export function initThemeMode() {
+  if (initThemeMode.started) return;
+  initThemeMode.started = true;
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-theme-toggle]");
     if (!button) return;

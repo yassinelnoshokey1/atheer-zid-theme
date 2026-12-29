@@ -1,5 +1,5 @@
 {% extends "layout.jinja" %}
-{% set profile = customer if customer is defined else (account if account is defined else none) %}
+{% set profile = customer if customer is defined else (session.customer if session.customer is defined else none) %}
 {% block title %}{{ _("Profile") }} – {{ store.name }}{% endblock %}
 {% block content %}
   <div class="container section">

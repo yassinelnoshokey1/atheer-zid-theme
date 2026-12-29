@@ -3,6 +3,8 @@ function reduceMotion() {
 }
 
 export function initChrome() {
+  if (initChrome.started) return;
+  initChrome.started = true;
   const header = document.querySelector(".site-header");
   const onScroll = () => {
     if (!header) return;
@@ -16,7 +18,9 @@ export function initChrome() {
     const back = document.querySelector("[data-back-top]");
     if (back) {
       back.hidden = window.scrollY < window.innerHeight * 2;
-      back.classList.toggle("back-top--dock", window.matchMedia("(max-width: 767px)").matches);
+      const dock = window.matchMedia("(max-width: 991px)").matches;
+      back.classList.toggle("back-top--dock", dock);
+      document.documentElement.classList.toggle("has-back-dock", dock && !back.hidden);
     }
     syncMobileFloats();
   };
@@ -31,7 +35,7 @@ export function initChrome() {
     });
   }
   function floatsOverlapContent() {
-    const nodes = mobileFloats().filter((node) => !node.hidden && getComputedStyle(node).display !== "none" && !node.classList.contains("is-scroll-hidden"));
+    const nodes = mobileFloats().filter((node) => !node.hidden && getComputedStyle(node).display !== "none" && !node.classList.contains("is-scroll-hidden") && !node.classList.contains("back-top--dock"));
     const targets = [...document.querySelectorAll(".product-card, .product-card .btn, .product-card .price, .product-card .product-title, .product-card .compare-toggle, .section h2, .section p, .hero-copy, .feature-icon-card, .trust-item")];
     return nodes.some((node) => {
       const rect = node.getBoundingClientRect();
@@ -44,7 +48,7 @@ export function initChrome() {
     });
   }
   function syncMobileFloats() {
-    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const mobile = window.matchMedia("(max-width: 991px)").matches;
     const hideFloatChat = mobile && document.documentElement.getAttribute("data-wa-mobile") !== "float";
     if (hideFloatChat) {
       document.querySelectorAll(".chat-stack, .whatsapp-float").forEach((node) => {
@@ -62,7 +66,12 @@ export function initChrome() {
     window.clearTimeout(floatIdleTimer);
     floatIdleTimer = window.setTimeout(() => {
       setFloatsHidden(false);
-      if (floatsOverlapContent()) setFloatsHidden(true);
+      if (floatsOverlapContent()) {
+        document.querySelectorAll(".chat-stack, .whatsapp-float, .back-top").forEach((node) => {
+          if (node.classList.contains("back-top--dock")) return;
+          node.classList.add("is-scroll-hidden");
+        });
+      }
     }, mobile ? 420 : 80);
   }
   window.addEventListener("scroll", onScroll, { passive: true });

@@ -31,9 +31,7 @@
         <div class="section-head"><h2>{{ _("Products from this article") }}</h2></div>
         <div class="product-grid">
           {% for product in blog.related_products %}
-            {% with product=product, index=loop.index0 %}
-              {% include "components/product-card.jinja" %}
-            {% endwith %}
+            {% include "components/related-product.jinja" %}
           {% endfor %}
         </div>
       </section>

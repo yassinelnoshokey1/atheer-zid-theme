@@ -39,6 +39,7 @@
   min-height: 420px;
   position: absolute;
   inset: 0;
+  overflow: hidden;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s ease;
@@ -1348,9 +1349,13 @@ html[dir="rtl"] .chevron-next {
   border-color: #fff;
 }
 @media (min-width: 768px) {
-  .video-banner,
+  .video-banner {
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+  }
   .video-banner-overlay {
-    min-height: 460px;
+    min-height: 100%;
   }
   .video-banner-overlay {
     padding: 40px;
@@ -1527,7 +1532,7 @@ html[dir="rtl"] .chevron-next {
 @media (max-width: 767px) {
   .newsletter-card {
     background:
-      linear-gradient(rgba(59, 19, 35, 0.78), rgba(59, 19, 35, 0.88)),
+      linear-gradient(rgba(42, 14, 25, 0.9), rgba(42, 14, 25, 0.96)),
       var(--newsletter-image-mobile, var(--newsletter-image, none)) center / cover no-repeat,
       var(--atheer-primary);
   }
@@ -1570,17 +1575,26 @@ html[dir="rtl"] .chevron-next {
 }
 .newsletter-consent {
   display: flex;
-  gap: 8px;
-  align-items: center;
+  gap: 10px;
+  align-items: flex-start;
   min-height: 44px;
   margin-top: 10px;
   font-size: 13px;
+  line-height: 1.5;
 }
 .newsletter-consent input {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  margin: 0;
+  appearance: auto;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  flex: 0 0 18px;
+  margin: 3px 0 0;
+  accent-color: #fff;
+}
+.newsletter-consent span {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .newsletter-status {
   margin: 8px 0 0;

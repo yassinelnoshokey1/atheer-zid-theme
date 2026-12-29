@@ -37,6 +37,8 @@ function recentList() {
 }
 
 export function initSearchOverlay() {
+  if (initSearchOverlay.started) return;
+  initSearchOverlay.started = true;
   const root = document.querySelector("[data-search-veil]");
   if (!root) return;
   const input = root.querySelector("[data-search-input]");

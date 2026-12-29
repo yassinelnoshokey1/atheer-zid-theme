@@ -78,7 +78,8 @@
           {% if store.settings.general.availability.closed_now %}
             <button class="btn btn-primary btn-block" type="button" disabled>{{ _("Store is closed") }}</button>
           {% else %}
-            <a class="btn btn-primary btn-block" href="/checkout">{{ _("Checkout") }}</a>
+            {% include "components/checkout-href.jinja" %}
+            <a class="btn btn-primary btn-block" href="{{ checkout_href }}">{{ _("Checkout") }}</a>
           {% endif %}
           {% include "vitrin:checkout/apple-pay-quick-checkout.jinja" %}
           <p class="product-brand">{{ _("Review the store return policy before completing your order.") }}</p>
@@ -86,7 +87,8 @@
       </div>
       <div class="sticky-checkout mobile-only">
         <strong>{{ (cart.totals[-1].value_string if cart.totals else '') }}</strong>
-        <a class="btn btn-primary" href="/checkout">{{ _("Checkout") }}</a>
+        {% include "components/checkout-href.jinja" %}
+        <a class="btn btn-primary" href="{{ checkout_href }}">{{ _("Checkout") }}</a>
       </div>
     {% else %}
       <div class="empty-state">

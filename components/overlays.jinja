@@ -25,7 +25,8 @@
   </div>
   <div class="drawer-footer">
     <div class="summary-row"><span>{{ _("Total") }}</span><strong data-cart-drawer-total></strong></div>
-    <a class="btn btn-primary btn-block" href="/checkout">{{ _("Checkout") }}</a>
+    {% include "components/checkout-href.jinja" %}
+    <a class="btn btn-primary btn-block" href="{{ checkout_href }}">{{ _("Checkout") }}</a>
     <a class="btn btn-outline btn-block" href="{{ url_for('cart_page') }}">{{ _("View cart") }}</a>
   </div>
 </aside>
@@ -188,6 +189,17 @@
       <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
     </div>
     <div class="modal-body" data-quick-view-body></div>
+  </div>
+</div>
+
+{# Compare products #}
+<div id="compare-modal" class="modal compare-modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+  <div class="modal-card compare-modal__card">
+    <div class="modal-header">
+      <h2 id="compare-modal-title">{{ _("Compare products") }}</h2>
+      <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
+    </div>
+    <div class="modal-body" data-compare-body></div>
   </div>
 </div>
 

@@ -1,0 +1,16 @@
+{% set related = product %}
+{% set related_ready = related and related.slug and (related.formatted_price or related.formatted_sale_price or related.price or related.selected_product or related.main_image or related.images) %}
+{% if related_ready %}
+  {% with product=related, index=index if index is defined else 0 %}
+    {% include "components/product-card.jinja" %}
+  {% endwith %}
+{% elif related and related.id %}
+  <article class="product-card product-card--atelier" data-product-card="{{ related.id }}" data-related-hydrate="{{ related.id }}">
+    <div class="product-media">
+      <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ related.name or '' }}" width="320" height="400" loading="lazy">
+    </div>
+    <div class="product-body">
+      <h3 class="product-title">{{ related.name or related.title or '' }}</h3>
+    </div>
+  </article>
+{% endif %}

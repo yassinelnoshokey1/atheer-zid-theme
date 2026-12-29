@@ -156,7 +156,15 @@
         {% endif %}
 
         {% include "vitrin:checkout/checkout_dialog.jinja" %}
-        {% include "vitrin:products/loyalty_points_widget.jinja" %}
+        {% set loyalty_points = none %}
+        {% if customer is defined and customer and customer.points is defined %}
+          {% set loyalty_points = customer.points %}
+        {% elif session.customer is defined and session.customer and session.customer.points is defined %}
+          {% set loyalty_points = session.customer.points %}
+        {% endif %}
+        {% if loyalty_points is not none %}
+          {% include "vitrin:products/loyalty_points_widget.jinja" %}
+        {% endif %}
         {% if safeget(store, "settings.checkout.gift_order_settings.is_gift_order_enabled", False) == '1' %}
           <p><a class="btn btn-outline" href="{{ url_for('cart_page') }}">{{ _("Send as a gift") }}</a></p>
         {% endif %}
@@ -350,8 +358,17 @@
     {% endif %}
 
     {% if safeget(settings, "commerce_bundles", true) and product.bundle_offer and product.bundle_offer.products and product.bundle_offer.products.results %}
-      <section class="section">
+      {% set bundle_mode = product.bundle_offer.bundle_mode or product.bundle_offer.bundlemode or 'standard' %}
+      <section class="section" data-bundle-mode="{{ bundle_mode }}">
         <div class="section-head"><h2>{{ _("Complete your collection") }}</h2></div>
+        {% if bundle_mode == 'set_price' or bundle_mode == 'setprice' %}
+          {% set set_price = product.bundle_offer.formatted_set_price or product.bundle_offer.set_price or (product.bundle_offer.actions[0].value if product.bundle_offer.actions else none) %}
+          {% set set_save = product.bundle_offer.formatted_savings or product.bundle_offer.savings or product.bundle_offer.discount_total_string %}
+          <div class="bundle-setprice">
+            {% if set_price %}<p class="price">{{ _("Bundle price") }}: <strong>{{ set_price }}</strong></p>{% endif %}
+            {% if set_save %}<p>{{ _("You save") }} {{ set_save }}</p>{% endif %}
+          </div>
+        {% endif %}
         <div class="product-grid">
           {% for bundled in product.bundle_offer.products.results %}
             {% with product=bundled, index=loop.index0 %}
