@@ -54,7 +54,8 @@ html {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   opacity: 0;
   transition: opacity var(--motion-slow) var(--motion-ease);
 }
@@ -75,6 +76,23 @@ html {
   transition:
     transform var(--motion-base) var(--motion-ease),
     opacity var(--motion-base) var(--motion-ease);
+}
+.product-card__actions .btn {
+  background: var(--atheer-card);
+  color: var(--atheer-text);
+  border-color: var(--atheer-border);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--atheer-text) 16%, transparent);
+}
+.product-card__actions .btn:hover,
+.product-card__actions .btn:focus-visible {
+  background: var(--atheer-card);
+  color: var(--atheer-primary);
+  border-color: var(--atheer-primary);
+}
+.product-card__actions .btn:focus-visible {
+  outline: 2px solid var(--atheer-primary);
+  outline-offset: 2px;
+  box-shadow: var(--focus);
 }
 .product-card:hover .product-card__actions,
 .product-card:focus-within .product-card__actions {

@@ -38,15 +38,14 @@ export function initChrome() {
     window.setTimeout(hideBar, 1200);
   }
 
-  const badge = document.querySelector("[data-cart-badge]");
-  if (badge) {
+  document.querySelectorAll("[data-cart-badge]").forEach((badge) => {
     const observer = new MutationObserver(() => {
       badge.classList.remove("is-bump");
       void badge.offsetWidth;
       badge.classList.add("is-bump");
     });
     observer.observe(badge, { childList: true, characterData: true, subtree: true });
-  }
+  });
 
   const sticky = document.querySelector("[data-sticky-atc]");
   const anchor = document.querySelector("[data-add-to-cart]");
@@ -87,13 +86,34 @@ export function initChrome() {
     return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
   }
 
+  function heroInView() {
+    const hero = document.querySelector(".hero");
+    if (!hero) return false;
+    const rect = hero.getBoundingClientRect();
+    return rect.bottom > 72 && rect.top < window.innerHeight - 48;
+  }
+
+  function overlapsProductCtas(node) {
+    const rect = node.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return false;
+    return [...document.querySelectorAll(".product-card, .product-card .btn, .product-card__actions .btn, .sticky-atc .btn, .sticky-checkout .btn")].some((cta) => {
+      const box = cta.getBoundingClientRect();
+      return box.width > 1 && box.height > 1 && rectsOverlap(rect, box);
+    });
+  }
+
   function syncHeroClearance() {
     const floats = [...document.querySelectorAll(".chat-stack, .whatsapp-float")];
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const hideHero = mobile && heroInView();
     const cta = document.querySelector(".hero-slide.is-active .hero-copy .btn, .hero .hero-copy .btn");
     const ctaRect = cta && cta.getBoundingClientRect().width > 1 ? cta.getBoundingClientRect() : null;
     floats.forEach((node) => {
       const rect = node.getBoundingClientRect();
-      const hide = !!(ctaRect && rect.width > 1 && rect.height > 1 && rectsOverlap(rect, ctaRect));
+      const hide =
+        hideHero ||
+        !!(ctaRect && rect.width > 1 && rect.height > 1 && rectsOverlap(rect, ctaRect)) ||
+        overlapsProductCtas(node);
       node.classList.toggle("is-hero-clear", hide);
       node.style.pointerEvents = hide ? "none" : "";
       node.style.opacity = hide ? "0" : "";
@@ -105,11 +125,16 @@ export function initChrome() {
     let lift = 0;
     const cookie = visibleBox("[data-cookie-bar]");
     const stickyBar = document.querySelector("[data-sticky-atc].is-visible");
+    const stickyCheckout = visibleBox(".sticky-checkout");
     if (cookie) lift += cappedLift(cookie.getBoundingClientRect().height + 12);
     if (stickyBar) {
       const rect = stickyBar.getBoundingClientRect();
       const occupied = Math.max(stickyBar.offsetHeight || 0, rect.height || 0, window.innerHeight - rect.top);
       lift += cappedLift(Math.max(0, occupied) + 12);
+    }
+    if (stickyCheckout) {
+      const rect = stickyCheckout.getBoundingClientRect();
+      lift += cappedLift(Math.max(0, window.innerHeight - rect.top) + 8);
     }
     const chat = document.querySelector(".chat-stack");
     const footer = document.querySelector(".site-footer");

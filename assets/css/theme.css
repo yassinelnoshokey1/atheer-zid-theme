@@ -832,10 +832,18 @@ html[dir="ltr"] .hero-slide::before {
   overflow: hidden;
 }
 
+.product-media a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .product-media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
   transition: transform 0.35s ease;
 }
 .product-card:hover .product-media img,
@@ -1859,6 +1867,7 @@ html[dir="rtl"] .progress-bar > span {
 }
 .bottom-nav a,
 .bottom-nav button {
+  position: relative;
   border: 0;
   background: transparent;
   display: flex;
@@ -1868,6 +1877,15 @@ html[dir="rtl"] .progress-bar > span {
   gap: 2px;
   font-size: 11px;
   color: var(--color-muted);
+}
+.bottom-nav svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.bottom-nav .badge-count {
+  top: 6px;
+  inset-inline-end: calc(50% - 18px);
 }
 .bottom-nav [aria-current="page"] {
   color: var(--color-primary);
@@ -1903,7 +1921,9 @@ html[dir="rtl"] .progress-bar > span {
   background: var(--color-card);
   display: flex;
   flex-direction: column;
+  height: 100dvh;
   max-height: 100dvh;
+  overflow: hidden;
 }
 .drawer-end {
   inset-block: 0;
@@ -1938,17 +1958,24 @@ html[dir="rtl"] .drawer-end.is-open {
   justify-content: space-between;
   padding: 14px 16px;
   border-bottom: 1px solid var(--color-border);
+  flex: none;
 }
 .drawer-body,
 .modal-body {
   padding: 16px;
   overflow: auto;
 }
+.drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
 .drawer-footer {
   padding: 12px 16px;
   border-top: 1px solid var(--color-border);
   display: grid;
   gap: 8px;
+  flex: none;
+  background: var(--color-card);
 }
 
 .modal {
@@ -1977,8 +2004,10 @@ html[dir="rtl"] .drawer-end.is-open {
 .modal-card {
   background: var(--color-card);
   width: min(100%, 560px);
-  max-height: 90dvh;
-  overflow: auto;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border-start-start-radius: 20px;
   border-start-end-radius: 20px;
   transform: translateY(16px);
@@ -1986,6 +2015,25 @@ html[dir="rtl"] .drawer-end.is-open {
   transition:
     transform 0.28s ease,
     opacity 0.28s ease;
+}
+.modal-body {
+  min-height: 0;
+  overflow: auto;
+}
+#promo-popup .modal-card,
+#exit-popup .modal-card {
+  max-height: 90vh;
+}
+.promo-popup__image {
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+@media (max-height: 720px) {
+  .promo-popup__image {
+    display: none;
+  }
 }
 .modal.is-open .modal-card {
   transform: none;
@@ -2555,6 +2603,12 @@ html[dir="rtl"] .chevron-next {
   overflow-x: auto;
   padding-bottom: 4px;
   margin-bottom: 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+.collection-tabs::-webkit-scrollbar {
+  display: none;
 }
 .collection-panel {
   padding: 0;

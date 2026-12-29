@@ -1061,6 +1061,12 @@ html[dir="rtl"] .chevron-next {
   overflow-x: auto;
   padding-bottom: 4px;
   margin-bottom: 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+.collection-tabs::-webkit-scrollbar {
+  display: none;
 }
 .collection-panel {
   padding: 0;

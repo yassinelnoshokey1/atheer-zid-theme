@@ -201,9 +201,9 @@
     </div>
     <div class="modal-body">
       {% if safeget(settings, "promo_popup_image", none) %}
-        <img src="{{ image_url(settings.promo_popup_image, w=640, q=80, f='auto') }}" alt="{{ safeget(settings, 'promo_popup_title', '') }}" width="560" height="280" loading="lazy">
+        <img class="promo-popup__image" src="{{ image_url(settings.promo_popup_image, w=640, q=80, f='auto') }}" alt="{{ safeget(settings, 'promo_popup_title', '') }}" width="560" height="180" loading="lazy">
       {% else %}
-        <img src="{{ 'images/hero-mobile.svg' | asset_url }}" alt="" width="560" height="280">
+        <img class="promo-popup__image" src="{{ 'images/hero-mobile.svg' | asset_url }}" alt="" width="560" height="180">
       {% endif %}
       <p>{{ safeget(settings, "promo_popup_text", _("Use this code for a discount on your first order.")) }}</p>
       {% set promo_code = safeget(settings, "promo_popup_code", "ATHEER10") %}

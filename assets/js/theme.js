@@ -1355,6 +1355,11 @@
       '" aria-pressed="false" aria-label="' +
       escapeHtml(mount.getAttribute("data-label-wish") || "") +
       '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8"/></svg></button>' +
+      '<div class="product-card__actions"><button class="btn btn-outline" type="button" data-quick-view="' +
+      escapeHtml(product.id) +
+      '" data-testid="quick-view">' +
+      escapeHtml(mount.getAttribute("data-label-quick") || "") +
+      "</button></div>" +
       "</div>" +
       '<div class="product-body">' +
       (product.brand && product.brand.name

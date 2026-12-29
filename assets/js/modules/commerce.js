@@ -107,13 +107,15 @@ function initCartRecs() {
         if (!section.hidden) fillProductRail(list, 4);
       });
       observer.observe(section, { attributes: true, attributeFilter: ["hidden"] });
-      document.querySelector("[data-open-layer='cart-drawer']")?.addEventListener("click", () => {
-        window.setTimeout(() => {
-          const items = document.querySelector("[data-cart-drawer-items]");
-          const empty = !items || !!items.querySelector(".empty-state");
-          section.hidden = !empty;
-          if (empty) fillProductRail(list, 4);
-        }, 250);
+      document.querySelectorAll("[data-open-layer='cart-drawer']").forEach((button) => {
+        button.addEventListener("click", () => {
+          window.setTimeout(() => {
+            const items = document.querySelector("[data-cart-drawer-items]");
+            const empty = !items || !!items.querySelector(".empty-state");
+            section.hidden = !empty;
+            if (empty) fillProductRail(list, 4);
+          }, 250);
+        });
       });
     }
   });
