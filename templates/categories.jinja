@@ -17,7 +17,7 @@
             {% endif %}
             <h3>{{ category.name }}</h3>
             {% if category.products_count %}
-              <p class="product-brand">{{ category.products_count }} {{ _("products") }}</p>
+              <p class="product-brand" data-plural-count="{{ category.products_count }}" data-plural-unit="product">{{ category.products_count }} {{ _("products") }}</p>
             {% endif %}
           </a>
         {% endfor %}

@@ -4,8 +4,8 @@
     {% include "components/section-divider.jinja" %}
     <div class="section-head"><h2>{{ safeget(settings, "title", _("Write to the house")) }}</h2></div>
     <div class="atelier-panel">
-      {% if store.settings.contact.phone %}<p><a href="tel:{{ store.settings.contact.phone }}">{{ store.settings.contact.phone }}</a></p>{% endif %}
-      {% if store.settings.contact.email %}<p><a href="mailto:{{ store.settings.contact.email }}">{{ store.settings.contact.email }}</a></p>{% endif %}
+      {% if store.settings.contact.phone %}<p><a href="tel:{{ store.settings.contact.phone }}" dir="ltr"><bdi>{{ store.settings.contact.phone }}</bdi></a></p>{% endif %}
+      {% if store.settings.contact.email %}<p><a href="mailto:{{ store.settings.contact.email }}" dir="ltr"><bdi>{{ store.settings.contact.email }}</bdi></a></p>{% endif %}
       <p>{{ safeget(settings, "text", _("For scent advice, boutique visits, and gift orders.")) }}</p>
       <a class="btn btn-primary" href="{{ url_for('faqs') }}">{{ _("Read the answers") }}</a>
     </div>

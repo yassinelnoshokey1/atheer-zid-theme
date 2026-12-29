@@ -42,8 +42,8 @@
         <article class="branch-card">
           <div class="branch-copy">
             <h3>{{ store.name }}</h3>
-            {% if store.settings.contact.phone %}<p><a href="tel:{{ store.settings.contact.phone }}">{{ store.settings.contact.phone }}</a></p>{% endif %}
-            {% if store.settings.contact.email %}<p><a href="mailto:{{ store.settings.contact.email }}">{{ store.settings.contact.email }}</a></p>{% endif %}
+            {% if store.settings.contact.phone %}<p><a href="tel:{{ store.settings.contact.phone }}" dir="ltr"><bdi>{{ store.settings.contact.phone }}</bdi></a></p>{% endif %}
+            {% if store.settings.contact.email %}<p><a href="mailto:{{ store.settings.contact.email }}" dir="ltr"><bdi>{{ store.settings.contact.email }}</bdi></a></p>{% endif %}
             <p>{{ _("Contact the store for boutique details.") }}</p>
           </div>
         </article>

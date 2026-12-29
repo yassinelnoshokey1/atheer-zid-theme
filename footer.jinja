@@ -83,8 +83,8 @@
     <details class="footer-acc footer-contact" data-footer-acc>
       <summary><h3>{{ _("Contact") }}</h3></summary>
       <ul>
-        {% if store.settings.contact.phone %}<li><a href="tel:{{ store.settings.contact.phone }}">{{ store.settings.contact.phone }}</a></li>{% endif %}
-        {% if store.settings.contact.email %}<li><a href="mailto:{{ store.settings.contact.email }}">{{ store.settings.contact.email }}</a></li>{% endif %}
+        {% if store.settings.contact.phone %}<li><a href="tel:{{ store.settings.contact.phone }}" dir="ltr"><bdi>{{ store.settings.contact.phone }}</bdi></a></li>{% endif %}
+        {% if store.settings.contact.email %}<li><a href="mailto:{{ store.settings.contact.email }}" dir="ltr"><bdi>{{ store.settings.contact.email }}</bdi></a></li>{% endif %}
         <li>
           {% with variant='menu' %}
             {% include "components/region-switcher.jinja" %}

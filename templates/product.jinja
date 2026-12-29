@@ -178,12 +178,37 @@
       </div>
     </div>
 
+    {% set detail_state = namespace(has=false) %}
+    {% if product.attributes %}
+      {% for attribute in product.attributes %}
+        {% if attribute.value or attribute.name %}{% set detail_state.has = true %}{% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if product.metafields %}
+      {% for field in product.metafields %}
+        {% if field.value or field.text %}{% set detail_state.has = true %}{% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if product.options %}
+      {% for option in product.options %}
+        {% if option.name and (option.choices or option.values) %}{% set detail_state.has = true %}{% endif %}
+      {% endfor %}
+    {% endif %}
+    {% set size_guide_state = namespace(show=false, chart=none) %}
+    {% include "components/size-guide-match.jinja" %}
+    {% if size_guide_state.show %}{% set detail_state.has = true %}{% endif %}
+    {% set has_description = product.description or product.short_description %}
+    {% if has_description or detail_state.has or safeget(settings, "commerce_product_tabs", true) or store.settings.products.questions_enabled or store.settings.products.reviews_enabled %}
     <div class="tabs" data-tabs>
       <div class="tab-list" role="tablist" aria-label="{{ _('Product information') }}">
-        <button type="button" role="tab" data-tab aria-selected="true" aria-controls="tab-description" id="tab-btn-description">{{ _("Description") }}</button>
-        <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-notes" id="tab-btn-notes">{{ _("Details") }}</button>
+        {% if has_description %}
+          <button type="button" role="tab" data-tab aria-selected="true" aria-controls="tab-description" id="tab-btn-description">{{ _("Description") }}</button>
+        {% endif %}
+        {% if detail_state.has %}
+          <button type="button" role="tab" data-tab aria-selected="{{ 'false' if has_description else 'true' }}" aria-controls="tab-notes" id="tab-btn-notes">{{ _("Details") }}</button>
+        {% endif %}
         {% if safeget(settings, "commerce_product_tabs", true) %}
-          <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-shipping" id="tab-btn-shipping">{{ _("Shipping") }}</button>
+          <button type="button" role="tab" data-tab aria-selected="{{ 'true' if not has_description and not detail_state.has else 'false' }}" aria-controls="tab-shipping" id="tab-btn-shipping">{{ _("Shipping") }}</button>
           <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-faq" id="tab-btn-faq">{{ _("FAQ") }}</button>
         {% endif %}
         {% if store.settings.products.questions_enabled %}
@@ -193,31 +218,53 @@
           <button type="button" role="tab" data-tab aria-selected="false" aria-controls="tab-reviews" id="tab-btn-reviews">{{ _("Reviews") }}</button>
         {% endif %}
       </div>
-      <div class="tab-panel prose" role="tabpanel" id="tab-description" aria-labelledby="tab-btn-description">
-        {{ product.description | safe }}
-      </div>
-      <div class="tab-panel prose" role="tabpanel" id="tab-notes" aria-labelledby="tab-btn-notes" hidden>
-        {% if product.metafields %}
-          {% for field in product.metafields %}
-            <p><strong>{{ field.name or field.key }}:</strong> {{ field.value }}</p>
-          {% endfor %}
-        {% else %}
-          <p>{{ _("Product details appear here when the store adds them.") }}</p>
-        {% endif %}
-        {% set size_guide_state = namespace(show=false, chart=none) %}
-        {% include "components/size-guide-match.jinja" %}
-        {% if size_guide_state.show %}
-          <div id="size-guide">
-            <h2>{{ _("Size guide") }}</h2>
-            {% include "components/size-guide-body.jinja" %}
-          </div>
-        {% endif %}
-      </div>
+      {% if has_description %}
+        <div class="tab-panel prose" role="tabpanel" data-tab-panel id="tab-description" aria-labelledby="tab-btn-description">
+          {{ (product.description or product.short_description) | safe }}
+        </div>
+      {% endif %}
+      {% if detail_state.has %}
+        <div class="tab-panel prose" role="tabpanel" data-tab-panel id="tab-notes" aria-labelledby="tab-btn-notes"{% if has_description %} hidden{% endif %}>
+          {% if product.attributes %}
+            {% for attribute in product.attributes %}
+              {% if attribute.name or attribute.value %}
+                <p><strong>{{ attribute.name or attribute.slug }}:</strong> {{ attribute.value }}</p>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {% if product.metafields %}
+            {% for field in product.metafields %}
+              {% if field.value or field.text %}
+                <p><strong>{{ field.name or field.key }}:</strong> {{ field.value or field.text }}</p>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {% if product.options %}
+            {% for option in product.options %}
+              {% set choices = option.choices or option.values or [] %}
+              {% if option.name and choices %}
+                <p><strong>{{ option.name }}:</strong>
+                  {% for choice in choices %}{{ choice.name or choice.value or choice }}{% if not loop.last %}، {% endif %}{% endfor %}
+                </p>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {% if not product.attributes and not product.metafields and not product.options and (product.description or product.short_description) %}
+            <div>{{ (product.description or product.short_description) | safe }}</div>
+          {% endif %}
+          {% if size_guide_state.show %}
+            <div id="size-guide">
+              <h2>{{ _("Size guide") }}</h2>
+              {% include "components/size-guide-body.jinja" %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
       {% if safeget(settings, "commerce_product_tabs", true) %}
-        <div class="tab-panel prose" role="tabpanel" id="tab-shipping" aria-labelledby="tab-btn-shipping" hidden>
+        <div class="tab-panel prose" role="tabpanel" data-tab-panel id="tab-shipping" aria-labelledby="tab-btn-shipping"{% if has_description or detail_state.has %} hidden{% endif %}>
           <p>{{ safeget(settings, "commerce_shipping_text", _("Shipping options appear at checkout.")) }}</p>
         </div>
-        <div class="tab-panel" role="tabpanel" id="tab-faq" aria-labelledby="tab-btn-faq" hidden>
+        <div class="tab-panel" role="tabpanel" data-tab-panel id="tab-faq" aria-labelledby="tab-btn-faq" hidden>
           {% set faqs = safeget(settings, "commerce_product_faq", []) %}
           {% if faqs %}
             {% for item in faqs %}
@@ -232,7 +279,7 @@
         </div>
       {% endif %}
       {% if store.settings.products.questions_enabled %}
-        <div class="tab-panel" role="tabpanel" id="tab-questions" aria-labelledby="tab-btn-questions" hidden>
+        <div class="tab-panel" role="tabpanel" data-tab-panel id="tab-questions" aria-labelledby="tab-btn-questions" hidden>
           <p><a class="btn btn-outline" href="{{ url_for('product_questions', slug=product.slug) }}">{{ _("Ask about this product") }}</a></p>
           {% if product.questions and product.questions.results %}
             {% for question in product.questions.results[:5] %}
@@ -249,7 +296,7 @@
         </div>
       {% endif %}
       {% if store.settings.products.reviews_enabled %}
-        <div class="tab-panel" role="tabpanel" id="tab-reviews" aria-labelledby="tab-btn-reviews" hidden>
+        <div class="tab-panel" role="tabpanel" data-tab-panel id="tab-reviews" aria-labelledby="tab-btn-reviews" hidden>
           <p><a class="btn btn-primary" href="{{ url_for('product_reviews', slug=product.slug) }}">{{ _("See all reviews") }}</a></p>
           {% if product.reviews and product.reviews.results %}
             {% for review in product.reviews.results[:3] %}
@@ -263,6 +310,7 @@
         </div>
       {% endif %}
     </div>
+    {% endif %}
 
     {% if safeget(settings, "commerce_upsell", true) and product.related_products and product.related_products | length > 0 %}
       <section class="section">

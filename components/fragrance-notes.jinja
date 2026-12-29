@@ -20,6 +20,4 @@
     {% if note_state.heart %}<p><span>{{ _("Heart notes") }}</span><strong>{{ note_state.heart }}</strong></p>{% endif %}
     {% if note_state.base %}<p><span>{{ _("Base notes") }}</span><strong>{{ note_state.base }}</strong></p>{% endif %}
   </div>
-{% elif not compact | default(false) %}
-  <p class="note-empty">{{ _("Product details appear here when the store adds them.") }}</p>
 {% endif %}

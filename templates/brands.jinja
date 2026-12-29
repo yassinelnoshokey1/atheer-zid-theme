@@ -21,7 +21,7 @@
               {% endif %}
             </div>
             <h3>{{ brand.display_name or brand.name }}</h3>
-            {% if brand.products_count %}<p class="product-brand">{{ brand.products_count }} {{ _("products") }}</p>{% endif %}
+            {% if brand.products_count %}<p class="product-brand" data-plural-count="{{ brand.products_count }}" data-plural-unit="product">{{ brand.products_count }} {{ _("products") }}</p>{% endif %}
             {% if brand.description %}<p class="product-brand">{{ brand.description | striptags | truncate(80) }}</p>{% endif %}
           </a>
         {% endfor %}

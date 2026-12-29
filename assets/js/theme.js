@@ -199,7 +199,7 @@
     if (!list) return;
     $all("[data-tab]", list).forEach(function (t) { t.setAttribute("aria-selected", "false"); });
     tab.setAttribute("aria-selected", "true");
-    $all("[data-tab-panel]").forEach(function (p) {
+    $all("[data-tab-panel]", list).forEach(function (p) {
       p.hidden = p.id !== tab.getAttribute("aria-controls");
     });
   });
@@ -969,7 +969,44 @@
     }
   }
 
+  function dedupeFooterLinks() {
+    var grid = $(".footer-grid");
+    if (!grid) return;
+    var seenHref = {};
+    var seenTitle = {};
+    $all("a[href]", grid).forEach(function (link) {
+      if (link.closest(".pay-row") || link.closest(".footer-brand") || link.getAttribute("href").indexOf("tel:") === 0 || link.getAttribute("href").indexOf("mailto:") === 0) return;
+      var href = link.getAttribute("href") || "";
+      var path = href;
+      try { path = new URL(href, window.location.origin).pathname.replace(/\/$/, "") || "/"; } catch (err) { path = href.split("?")[0].split("#")[0]; }
+      var title = (link.textContent || "").replace(/\s+/g, " ").trim();
+      if ((path && seenHref[path]) || (title && seenTitle[title])) {
+        var item = link.closest("li") || link;
+        item.remove();
+        return;
+      }
+      if (path) seenHref[path] = true;
+      if (title) seenTitle[title] = true;
+    });
+    $all(".footer-acc", grid).forEach(function (col) {
+      var list = col.querySelector("ul");
+      if (!list) return;
+      col.hidden = !list.querySelector("li");
+    });
+  }
+
+  function formatPluralCounts() {
+    if (!window.AtheerPlural) return;
+    var locale = document.documentElement.lang || cfg.lang || "ar";
+    $all("[data-plural-count]").forEach(function (node) {
+      var count = Number(node.getAttribute("data-plural-count") || "0");
+      var kind = node.getAttribute("data-plural-unit") || "product";
+      node.textContent = window.AtheerPlural.phrase(kind, count, locale);
+    });
+  }
+
   function layoutFooter() {
+    dedupeFooterLinks();
     var grid = $(".footer-grid");
     if (!grid) return;
     var visible = $all(":scope > *", grid).filter(function (col) {
@@ -1620,10 +1657,21 @@
       function tick() {
         var diff = Math.max(0, end - Date.now());
         var total = Math.floor(diff / 1000);
-        if (days) days.textContent = pad(Math.floor(total / 86400));
-        if (hours) hours.textContent = pad(Math.floor((total % 86400) / 3600));
-        if (minutes) minutes.textContent = pad(Math.floor((total % 3600) / 60));
-        if (seconds) seconds.textContent = pad(total % 60);
+        var dayCount = Math.floor(total / 86400);
+        var hourCount = Math.floor((total % 86400) / 3600);
+        var minuteCount = Math.floor((total % 3600) / 60);
+        var secondCount = total % 60;
+        if (days) days.textContent = pad(dayCount);
+        if (hours) hours.textContent = pad(hourCount);
+        if (minutes) minutes.textContent = pad(minuteCount);
+        if (seconds) seconds.textContent = pad(secondCount);
+        if (window.AtheerPlural) {
+          var locale = document.documentElement.lang || cfg.lang || "ar";
+          [[days, "day", dayCount], [hours, "hour", hourCount], [minutes, "minute", minuteCount], [seconds, "second", secondCount]].forEach(function (entry) {
+            var label = entry[0] && entry[0].parentElement && (entry[0].parentElement.querySelector("[data-cd-unit]") || entry[0].parentElement.querySelector("span"));
+            if (label) label.textContent = window.AtheerPlural.unit(entry[1], entry[2], locale);
+          });
+        }
       }
       tick();
       setInterval(tick, 1000);
@@ -1760,6 +1808,7 @@
     normalizeBlogLinks();
     initLookbook();
     initCountdown();
+    formatPluralCounts();
     syncRegionSwitcher();
     trackRecent();
     renderRecent();

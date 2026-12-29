@@ -295,6 +295,24 @@ html[data-custom-colors="false"][data-style="minimal"] { --motion-distance: 8px;
 @media (max-width: 991px) {
   .sticky-atc { bottom: var(--bottom-nav-h); z-index: 46; }
 }
+.site-footer a[href^="tel:"],
+.site-footer a[href^="mailto:"],
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+@media (max-height: 740px), (max-width: 767px) and (max-height: 820px) {
+  .chat-stack a {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .chat-stack {
+    inset-inline-start: 10px;
+    bottom: calc(var(--bottom-nav-h) + 28px + var(--float-lift, 0px));
+  }
+}
 @media (max-width: 767px) {
   .footer-acc { border-bottom: 1px solid color-mix(in srgb, var(--atheer-footer-fg) 16%, transparent); padding-block: 8px; }
   .footer-acc > summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }

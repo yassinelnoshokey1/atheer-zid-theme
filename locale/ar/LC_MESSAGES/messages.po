@@ -1,7 +1,7 @@
 # Arabic translations for Atheer Zid Vitrin theme
 msgid ""
 msgstr ""
-"Project-Id-Version: 1.0.9\n"
+"Project-Id-Version: 1.0.10\n"
 "PO-Revision-Date: 2026-12-29 00:00+0000\n"
 "Last-Translator: Atheer\n"
 "Language: ar\n"
@@ -787,9 +787,6 @@ msgstr "السعر"
 
 msgid "Product collections"
 msgstr "تشكيلات المنتجات"
-
-msgid "Product details appear here when the store adds them."
-msgstr "تظهر تفاصيل المنتج هنا عندما يضيفها المتجر."
 
 msgid "Product information"
 msgstr "معلومات المنتج"

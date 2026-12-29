@@ -13,10 +13,10 @@
         <h2>{{ safeget(settings, "title", _("Limited-time offer")) }}</h2>
         <p>{{ safeget(settings, "text", _("A curated fragrance edit, available while the offer lasts.")) }}</p>
         <div class="countdown-timer" data-countdown-timer aria-live="polite">
-          <div><strong data-cd-days>00</strong><span>{{ _("Days") }}</span></div>
-          <div><strong data-cd-hours>00</strong><span>{{ _("Hours") }}</span></div>
-          <div><strong data-cd-minutes>00</strong><span>{{ _("Minutes") }}</span></div>
-          <div><strong data-cd-seconds>00</strong><span>{{ _("Seconds") }}</span></div>
+          <div><strong data-cd-days>00</strong><span data-cd-unit="day">{{ _("Days") }}</span></div>
+          <div><strong data-cd-hours>00</strong><span data-cd-unit="hour">{{ _("Hours") }}</span></div>
+          <div><strong data-cd-minutes>00</strong><span data-cd-unit="minute">{{ _("Minutes") }}</span></div>
+          <div><strong data-cd-seconds>00</strong><span data-cd-unit="second">{{ _("Seconds") }}</span></div>
         </div>
         <a class="btn" href="{{ safeget(settings, 'button_url', url_for('list_products') ~ '?on_sale=true') }}">{{ safeget(settings, "button_text", _("Shop the offer")) }}</a>
       </div>

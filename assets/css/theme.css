@@ -1280,6 +1280,13 @@ html[dir="rtl"] .progress-bar > span { transform-origin: right center; }
 .footer-group:not(:has(li)),
 .footer-pages:not(:has(li)) { display: none; }
 .site-footer a { color: var(--atheer-footer-fg); opacity: .9; }
+.site-footer a[href^="tel:"],
+.site-footer a[href^="mailto:"],
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
 .site-footer h2, .site-footer h3 { margin: 0 0 10px; font-size: 16px; }
 .footer-brand h2 { margin-bottom: 20px; }
 .footer-brand p, .footer-brand > div { margin-top: 0; }

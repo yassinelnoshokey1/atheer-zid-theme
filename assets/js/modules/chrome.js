@@ -71,6 +71,39 @@ export function initChrome() {
       lift += Math.max(0, occupied) + 12;
     }
     document.documentElement.style.setProperty("--float-lift", lift + "px");
+    const chat = document.querySelector(".chat-stack");
+    const footer = document.querySelector(".site-footer");
+    if (chat && footer && document.documentElement.hasAttribute("data-footer-in-view")) {
+      const stack = chat.getBoundingClientRect();
+      let blockTop = Infinity;
+      footer.querySelectorAll("a, summary, .footer-bottom, .legal-badge, .pay-row").forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.width < 2 || rect.height < 2) return;
+        const overlaps = !(rect.right < stack.left || rect.left > stack.right || rect.bottom < stack.top || rect.top > stack.bottom);
+        if (overlaps) blockTop = Math.min(blockTop, rect.top);
+      });
+      const credit = footer.querySelector(".footer-bottom");
+      if (credit) {
+        const creditRect = credit.getBoundingClientRect();
+        if (creditRect.top < window.innerHeight && stack.bottom > creditRect.top - 12) {
+          blockTop = Math.min(blockTop, creditRect.top);
+        }
+      }
+      if (blockTop < Infinity) {
+        lift += Math.max(0, stack.bottom - blockTop + 12);
+        document.documentElement.style.setProperty("--float-lift", lift + "px");
+      }
+    }
+    const heroCopy = document.querySelector(".hero-slide.is-active .hero-copy, .hero .hero-copy");
+    if (heroCopy && chat && window.scrollY < 80) {
+      const copy = heroCopy.getBoundingClientRect();
+      const stack = chat.getBoundingClientRect();
+      const overlaps = !(copy.right < stack.left || copy.left > stack.right || copy.bottom < stack.top || copy.top > stack.bottom);
+      if (overlaps) {
+        lift += Math.max(0, stack.bottom - copy.top + 12);
+        document.documentElement.style.setProperty("--float-lift", lift + "px");
+      }
+    }
     document.documentElement.toggleAttribute("data-sticky-atc-visible", !!stickyBar);
   }
 
@@ -94,4 +127,13 @@ export function initChrome() {
   if (stickyBar && "ResizeObserver" in window) {
     new ResizeObserver(syncFloatOffsets).observe(stickyBar);
   }
+  const footer = document.querySelector(".site-footer");
+  if (footer && "IntersectionObserver" in window) {
+    const footerObserver = new IntersectionObserver((entries) => {
+      document.documentElement.toggleAttribute("data-footer-in-view", entries[0].isIntersecting);
+      syncFloatOffsets();
+    }, { threshold: 0 });
+    footerObserver.observe(footer);
+  }
+  window.addEventListener("scroll", syncFloatOffsets, { passive: true });
 }
