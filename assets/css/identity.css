@@ -363,8 +363,8 @@ html[data-theme="dark"] .theme-toggle__sun {
   border-radius: 12px;
 }
 .trust-payments__row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 .payment-chip {
@@ -395,7 +395,7 @@ html[data-theme="dark"] .theme-toggle__sun {
   grid-template-columns: 1fr 1fr;
 }
 .stagger-looks article:nth-child(2) {
-  margin-top: 28px;
+  margin-top: 0;
 }
 .image-tabs__nav {
   display: flex;
@@ -429,7 +429,7 @@ html[data-theme="dark"] .theme-toggle__sun {
   .journal-rail,
   .house-links,
   .note-compare__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .banner-edit,
   .film-edit {

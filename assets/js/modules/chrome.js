@@ -14,7 +14,10 @@ export function initChrome() {
     const scrollBar = document.querySelector("[data-scroll-progress] span");
     if (scrollBar) scrollBar.style.setProperty("--progress", String(progress));
     const back = document.querySelector("[data-back-top]");
-    if (back) back.hidden = window.scrollY < window.innerHeight * 2;
+    if (back) {
+      back.hidden = window.scrollY < window.innerHeight * 2;
+      back.classList.toggle("back-top--dock", window.matchMedia("(max-width: 767px)").matches);
+    }
     syncMobileFloats();
   };
   let lastScrollY = window.scrollY;
@@ -42,10 +45,20 @@ export function initChrome() {
   }
   function syncMobileFloats() {
     const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const hideFloatChat = mobile && document.documentElement.getAttribute("data-wa-mobile") !== "float";
+    if (hideFloatChat) {
+      document.querySelectorAll(".chat-stack, .whatsapp-float").forEach((node) => {
+        node.hidden = true;
+      });
+    }
     const y = window.scrollY;
     const moved = Math.abs(y - lastScrollY) > 2;
     lastScrollY = y;
-    if (mobile && moved) setFloatsHidden(true);
+    if (mobile && moved) {
+      document.querySelectorAll(".chat-stack, .whatsapp-float").forEach((node) => {
+        node.classList.add("is-scroll-hidden");
+      });
+    }
     window.clearTimeout(floatIdleTimer);
     floatIdleTimer = window.setTimeout(() => {
       setFloatsHidden(false);

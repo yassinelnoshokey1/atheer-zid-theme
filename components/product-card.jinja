@@ -55,12 +55,26 @@
     {% endif %}
     <h3 class="product-title"><a href="{{ product_url }}">{{ product.name }}</a></h3>
     <div class="price-row">
-      {% if product.formatted_sale_price %}
-        <span class="price">{{ product.formatted_sale_price }}</span>
-        <span class="price-old">{{ product.formatted_price }}</span>
-      {% else %}
-        <span class="price">{{ product.formatted_price }}</span>
-      {% endif %}
+      <div class="price-row__values">
+        {% if product.formatted_sale_price %}
+          <span class="price">{{ product.formatted_sale_price }}</span>
+          <span class="price-old">{{ product.formatted_price }}</span>
+        {% else %}
+          <span class="price">{{ product.formatted_price }}</span>
+        {% endif %}
+      </div>
+      <div class="product-card__tools">
+        {% if store.settings.products.wishlist_enabled %}
+          <button class="wish-btn wish-btn--body" type="button" data-wishlist="{{ product.id }}" aria-pressed="false" aria-label="{{ _('Add to wishlist') }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+        {% endif %}
+        {% if safeget(settings, "product_card_show_compare", true) and safeget(settings, "commerce_compare", true) %}
+          <button class="compare-toggle compare-toggle--body" type="button" data-compare-add="{{ product.id }}" data-compare-name="{{ product.name }}" data-compare-price="{{ product.formatted_sale_price or product.formatted_price }}" data-compare-url="{{ product_url }}" data-compare-image="{{ image_url(img, w=80, q=70, f='auto') if img else '' }}" aria-label="{{ _('Add to compare') }}" title="{{ _('Add to compare') }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7h11M8 12h11M8 17h11M5 7h.01M5 12h.01M5 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        {% endif %}
+      </div>
     </div>
     {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
       <button class="btn btn-outline btn-block product-card__cta" type="button" data-quick-view="{{ product.id }}" data-testid="quick-view">{{ _("Quick view") }}</button>

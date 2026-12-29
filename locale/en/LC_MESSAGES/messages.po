@@ -1115,6 +1115,9 @@ msgstr "Warm light for the first hour."
 msgid "Watch it live"
 msgstr "Watch it live"
 
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
 msgid "We choose oils with care and blend them to stay quietly on the skin."
 msgstr "We choose oils with care and blend them to stay quietly on the skin."
 

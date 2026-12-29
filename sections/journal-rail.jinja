@@ -1,5 +1,5 @@
 {% if not safeget(settings, "hide", false) %}
-{% set journal_limit = safeget(settings, "limit", 3) | int %}
+{% set journal_limit = safeget(settings, "limit", 4) | int %}
 {% set journal_posts = [] %}
 {% if blogs is defined and blogs and blogs.results %}
   {% set journal_posts = blogs.results %}

@@ -1532,6 +1532,60 @@
           "default": "راسلنا على واتساب"
         },
         {
+          "id": "mobile_placement",
+          "type": "select",
+          "label": {
+            "ar": "مكان واتساب على الجوال",
+            "en": "WhatsApp placement on mobile"
+          },
+          "info": {
+            "ar": "الافتراضي يضع واتساب في شريط التنقل السفلي ويخفي الزر العائم حتى لا يغطي المنتجات.",
+            "en": "The default puts WhatsApp in the bottom navigation and hides the floating button so it does not cover products."
+          },
+          "default": "nav",
+          "options": [
+            {
+              "value": "nav",
+              "label": {
+                "ar": "داخل شريط التنقل السفلي",
+                "en": "Inside the bottom navigation"
+              }
+            },
+            {
+              "value": "float",
+              "label": {
+                "ar": "زر عائم",
+                "en": "Floating button"
+              }
+            }
+          ]
+        },
+        {
+          "id": "nav_slot",
+          "type": "select",
+          "label": {
+            "ar": "موضع واتساب في الشريط",
+            "en": "WhatsApp slot in the bar"
+          },
+          "default": "add",
+          "options": [
+            {
+              "value": "add",
+              "label": {
+                "ar": "إضافة عنصر واتساب",
+                "en": "Add a WhatsApp item"
+              }
+            },
+            {
+              "value": "replace_account",
+              "label": {
+                "ar": "استبدال الحساب",
+                "en": "Replace Account"
+              }
+            }
+          ]
+        },
+        {
           "id": "telegram_enabled",
           "type": "checkbox",
           "label": {

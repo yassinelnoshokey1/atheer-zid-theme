@@ -1115,6 +1115,9 @@ msgstr "دفء خفيف لأول الساعة."
 msgid "Watch it live"
 msgstr "شاهده مباشرة"
 
+msgid "WhatsApp"
+msgstr "واتساب"
+
 msgid "We choose oils with care and blend them to stay quietly on the skin."
 msgstr "نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة."
 

@@ -568,7 +568,7 @@
 }
 .product-card {
   position: relative;
-  height: 100%;
+  height: auto;
 }
 .product-card .compare-toggle {
   position: absolute;
@@ -619,7 +619,7 @@
 }
 
 .product-card .btn {
-  margin-top: auto;
+  margin-top: 2px;
 }
 
 .product-grid[data-view="list"] .product-card {

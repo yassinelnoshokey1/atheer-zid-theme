@@ -7,12 +7,13 @@
     <div class="house-links">
       {% if items %}
         {% for item in items %}
-          <a class="link-tile" href="{{ item.url or url_for('list_products') }}"><strong>{{ item.title }}</strong><span>{{ item.text }}</span></a>
+          <a class="link-tile" href="{{ item.url or url_for('list_products') }}"><strong>{{ item.title }}</strong>{% if item.text %}<span>{{ item.text }}</span>{% endif %}</a>
         {% endfor %}
       {% else %}
         <a class="link-tile" href="{{ url_for('list_products') }}"><strong>{{ _("New arrivals") }}</strong><span>{{ _("The latest bottles") }}</span></a>
         <a class="link-tile" href="{{ url_for('list_categories') }}"><strong>{{ _("Thobes") }}</strong><span>{{ _("Cut for presence") }}</span></a>
         <a class="link-tile" href="/blogs"><strong>{{ _("Journal") }}</strong><span>{{ _("Notes from the house") }}</span></a>
+        <a class="link-tile" href="{{ url_for('list_products') }}"><strong>{{ _("Gifting") }}</strong><span>{{ _("Ask for a gift finish on any fragrance order.") }}</span></a>
       {% endif %}
     </div>
   </div>
