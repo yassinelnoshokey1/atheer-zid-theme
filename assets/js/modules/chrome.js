@@ -161,7 +161,7 @@ export function initChrome() {
     anchorFloats();
     let lift = 0;
     const cookie = visibleBox("[data-cookie-bar]");
-    const compareBar = visibleBox("[data-compare-bar]");
+    const compareBar = visibleBox(".compare-bar");
     const stickyBar = document.querySelector("[data-sticky-atc].is-visible");
     const stickyCheckout = visibleBox(".sticky-checkout");
     if (cookie) lift += cappedLift(cookie.getBoundingClientRect().height + 12);
@@ -237,7 +237,7 @@ export function initChrome() {
   if (cookieBar && "MutationObserver" in window) {
     new MutationObserver(scheduleFloatOffsets).observe(cookieBar, { attributes: true, attributeFilter: ["hidden"] });
   }
-  const compareBar = document.querySelector("[data-compare-bar]");
+  const compareBar = document.querySelector(".compare-bar");
   if (compareBar && "MutationObserver" in window) {
     new MutationObserver(scheduleFloatOffsets).observe(compareBar, { attributes: true, attributeFilter: ["hidden"] });
   }

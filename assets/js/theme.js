@@ -1556,7 +1556,7 @@
       '<div class="price-row">' +
       price +
       "</div>" +
-      action +
+      action.replace('class="btn ', 'class="btn product-card__cta ') +
       "</div>" +
       "</article>"
     );
@@ -2348,6 +2348,8 @@
       var title = body && body.querySelector(".product-title");
       var price = body && body.querySelector(".price-row");
       if (title && price && title.nextElementSibling !== price) title.after(price);
+      var cta = body && body.querySelector(".btn, .product-card__cta");
+      if (price && cta && price.nextElementSibling !== cta) price.after(cta);
       $all(".compare-toggle", card).forEach(function (btn) {
         if (media && btn.parentNode !== media) media.appendChild(btn);
         var label = btn.getAttribute("aria-label") || btn.getAttribute("title") || btn.textContent.trim() || i18n.addToCompare || "Add to compare";

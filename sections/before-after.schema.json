@@ -51,6 +51,16 @@
       ]
     },
     {
+      "id": "layout",
+      "type": "select",
+      "label": { "ar": "تخطيط القسم", "en": "Section layout" },
+      "default": "full",
+      "options": [
+        { "value": "full", "label": { "ar": "عرض كامل في الوسط", "en": "Full width, centered" } },
+        { "value": "split", "label": { "ar": "نص بجانب الصورة", "en": "Text beside the image" } }
+      ]
+    },
+    {
       "id": "after_label",
       "type": "text",
       "label": { "ar": "تسمية بعد", "en": "After label" },

@@ -689,6 +689,31 @@
           "default": true
         },
         {
+          "id": "quick_view_placement",
+          "type": "select",
+          "label": {
+            "ar": "موضع العرض السريع على البطاقة",
+            "en": "Quick view placement on the card"
+          },
+          "default": "overlay",
+          "options": [
+            {
+              "value": "overlay",
+              "label": {
+                "ar": "فوق الصورة عند التحويم",
+                "en": "Over the image on hover"
+              }
+            },
+            {
+              "value": "button",
+              "label": {
+                "ar": "زر أسفل البطاقة",
+                "en": "Button at the bottom of the card"
+              }
+            }
+          ]
+        },
+        {
           "id": "show_compare",
           "type": "checkbox",
           "label": {

@@ -62,6 +62,13 @@
         <span class="price">{{ product.formatted_price }}</span>
       {% endif %}
     </div>
+    {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+      <button class="btn btn-outline btn-block product-card__cta" type="button" data-quick-view="{{ product.id }}" data-testid="quick-view">{{ _("Quick view") }}</button>
+    {% elif product.in_stock == false %}
+      <a class="btn btn-ghost btn-block product-card__cta" href="{{ product_url }}">{{ _("View product") }}</a>
+    {% else %}
+      <button class="btn btn-primary btn-block product-card__cta" type="button" data-add-to-cart="{{ product.id }}" data-testid="add-to-cart">{{ _("Add to cart") }}</button>
+    {% endif %}
     {% if show_notes %}
       {% with compact=true %}
         {% include "components/fragrance-notes.jinja" %}
@@ -113,13 +120,6 @@
     {% endif %}
     {% if safeget(settings, "product_card_show_countdown", true) and product.formatted_sale_price and safeget(settings, "commerce_sale_ends_at", "") %}
       <p class="product-chip" data-sale-countdown data-ends="{{ settings.commerce_sale_ends_at }}" data-label="{{ _('Offer ends in') }}" data-unit-day="{{ _('Days') }}" data-unit-hour="{{ _('Hours') }}" data-unit-minute="{{ _('Minutes') }}" data-unit-second="{{ _('Seconds') }}">{{ _("Offer ends in") }}</p>
-    {% endif %}
-    {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
-      <button class="btn btn-outline btn-block" type="button" data-quick-view="{{ product.id }}" data-testid="quick-view">{{ _("Quick view") }}</button>
-    {% elif product.in_stock == false %}
-      <a class="btn btn-ghost btn-block" href="{{ product_url }}">{{ _("View product") }}</a>
-    {% else %}
-      <button class="btn btn-primary btn-block" type="button" data-add-to-cart="{{ product.id }}" data-testid="add-to-cart">{{ _("Add to cart") }}</button>
     {% endif %}
   </div>
 </article>

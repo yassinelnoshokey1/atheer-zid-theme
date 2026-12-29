@@ -2,16 +2,19 @@
 {% set before_img = safeget(settings, "before_image", none) %}
 {% set after_img = safeget(settings, "after_image", none) %}
 {% set before_treatment = safeget(settings, "before_treatment", "filter") %}
+{% set layout_mode = safeget(settings, "layout", "full") %}
 {% set aligned_before = after_img if before_treatment == "filter" and after_img else before_img %}
 <section class="section before-after-section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
-  <div class="container">
+  <div class="container before-after-layout before-after-layout--{{ layout_mode }}">
     {% include "components/section-divider.jinja" %}
-    <div class="section-head">
-      <h2>{{ safeget(settings, "title", _("Before and after")) }}</h2>
+    <div class="before-after-copy">
+      <div class="section-head">
+        <h2>{{ safeget(settings, "title", _("Before and after")) }}</h2>
+      </div>
+      {% if safeget(settings, "text", "") %}
+        <p class="before-after__text">{{ settings.text }}</p>
+      {% endif %}
     </div>
-    {% if safeget(settings, "text", "") %}
-      <p class="before-after__text">{{ settings.text }}</p>
-    {% endif %}
     <div class="before-after" data-before-after data-before-treatment="{{ before_treatment }}" style="--split: 50%;">
       <div class="before-after__frame" data-before-after-frame tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="{{ _('Drag to compare') }}">
         {% if after_img %}

@@ -71,6 +71,7 @@ html {
   display: flex;
   gap: 8px;
   justify-content: center;
+  z-index: 4;
   transform: translateY(12px);
   opacity: 0;
   transition:
@@ -340,6 +341,13 @@ html[data-motion="off"] [data-reveal] {
   }
   .product-card__actions {
     display: flex;
+    z-index: 4;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-card__actions {
+    display: flex;
+    z-index: 4;
   }
 }
 @media (max-width: 991px) {

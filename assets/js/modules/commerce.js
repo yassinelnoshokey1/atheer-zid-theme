@@ -254,14 +254,33 @@ function ensureCompareChrome(bar) {
   }
 }
 
+function compareBarNode() {
+  return document.querySelector(".compare-bar");
+}
+
+function syncCompareDock(bar, visible) {
+  document.documentElement.toggleAttribute("data-compare-dock", visible);
+  if (!visible || !bar) {
+    document.documentElement.style.removeProperty("--compare-bar-space");
+    return;
+  }
+  const rect = bar.getBoundingClientRect();
+  const space = Math.ceil(Math.max(rect.height + 28, window.innerHeight - rect.top + 16));
+  document.documentElement.style.setProperty("--compare-bar-space", space + "px");
+}
+
 function renderCompareBar() {
-  const bar = document.querySelector("[data-compare-bar]");
+  const bar = compareBarNode();
   if (!bar) return;
   ensureCompareChrome(bar);
   const list = readCompare();
   const minimized = sessionStorage.getItem("atheer_compare_min") === "1";
   bar.hidden = list.length === 0;
   bar.classList.toggle("is-minimized", minimized && list.length > 0);
+  syncCompareDock(bar, list.length > 0);
+  if (list.length > 0) {
+    window.requestAnimationFrame(() => syncCompareDock(bar, true));
+  }
   const count = bar.querySelector("[data-compare-count]");
   if (count) count.textContent = String(list.length);
   const thumbs = bar.querySelector("[data-compare-thumbs]");
@@ -394,6 +413,10 @@ export function initCommerce() {
     }
   });
   renderCompareBar();
+  window.addEventListener("resize", () => {
+    const bar = compareBarNode();
+    if (bar && !bar.hidden) syncCompareDock(bar, true);
+  });
   initCatalogSort();
   initBeforeAfter();
   initFooterAccordions();
