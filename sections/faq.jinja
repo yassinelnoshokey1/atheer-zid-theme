@@ -28,5 +28,33 @@
       {% endif %}
     </div>
   </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+        {
+          "@type": "Question",
+          "name": {{ item.question | tojson }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | striptags | tojson }} }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      {% else %}
+        {
+          "@type": "Question",
+          "name": {{ _("How long does delivery take?") | tojson }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ _("Delivery usually takes 1 to 4 business days depending on the city.") | tojson }} }
+        },
+        {
+          "@type": "Question",
+          "name": {{ _("Are the perfumes original?") | tojson }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ _("Yes. We sell authentic products from trusted sources.") | tojson }} }
+        }
+      {% endif %}
+    ]
+  }
+  </script>
 </section>
 {% endif %}

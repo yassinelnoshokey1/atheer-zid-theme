@@ -12,7 +12,7 @@
     {% endwith %}
     <section class="page-hero">
       {% if category.cover_image or category.image %}
-        <img src="{{ image_url(category.cover_image or category.image, w=1200, q=80, f='auto') }}" alt="{{ category.name }}" width="1200" height="280" fetchpriority="high">
+        <img src="{{ image_url(category.cover_image or category.image, w=1200, q=80, f='auto') }}" srcset="{{ image_url(category.cover_image or category.image, w=640, q=76, f='auto') }} 640w, {{ image_url(category.cover_image or category.image, w=1200, q=80, f='auto') }} 1200w" sizes="100vw" alt="{{ category.name }}" width="1200" height="280" fetchpriority="high">
       {% endif %}
       <div class="copy">
         <h1>{{ category.name }}</h1>

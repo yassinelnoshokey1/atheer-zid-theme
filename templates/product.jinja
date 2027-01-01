@@ -35,7 +35,7 @@
             <span class="sale-badge">{{ _("Sale") }}{% if product.discount_percentage %} {{ product.discount_percentage }}%{% endif %}</span>
           {% endif %}
           {% if main_img %}
-            <img id="gallery-main-image" src="{{ image_url(main_img, w=900, q=82, f='auto') }}" alt="{{ product.name }}" width="640" height="800" fetchpriority="high">
+            <img id="gallery-main-image" src="{{ image_url(main_img, w=900, q=82, f='auto') }}" srcset="{{ image_url(main_img, w=480, q=78, f='auto') }} 480w, {{ image_url(main_img, w=900, q=82, f='auto') }} 900w" sizes="(max-width: 767px) 100vw, 640px" alt="{{ product.name }}" width="640" height="800" fetchpriority="high">
           {% else %}
             <img id="gallery-main-image" src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ product.name }}" width="640" height="800">
           {% endif %}

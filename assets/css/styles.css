@@ -768,8 +768,10 @@ html[data-footer-tone="dark"] .site-footer .payment-icons img,
 html[data-footer-tone="dark"] .site-footer .footer-bottom img,
 .site-footer.footer--dark .payment-icons img,
 .site-footer.footer--dark .footer-bottom img {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #fffaf6;
+  border: 1px solid #f3e6dc;
+  opacity: 1;
+  filter: none;
 }
 .site-footer:not(.footer--dark) .payment-icons img,
 .site-footer:not(.footer--dark) .footer-bottom img {

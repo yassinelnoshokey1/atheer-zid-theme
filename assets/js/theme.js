@@ -1935,7 +1935,7 @@
       '<button class="wish-btn" type="button" data-wishlist="' +
       escapeHtml(product.id) +
       '" aria-pressed="false" aria-label="' +
-      escapeHtml(mount.getAttribute("data-label-wish") || "") +
+      escapeHtml(mount.getAttribute("data-label-wish") || (document.documentElement.lang === "en" ? "Add to wishlist" : "أضف إلى المفضلة")) +
       '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8"/></svg></button>' +
       (cfg.compareEnabled !== false
         ? '<button class="compare-toggle" type="button" data-compare-add="' +
@@ -1982,7 +1982,7 @@
       '<button class="wish-btn wish-btn--body" type="button" data-wishlist="' +
       escapeHtml(product.id) +
       '" aria-pressed="false" aria-label="' +
-      escapeHtml(mount.getAttribute("data-label-wish") || "") +
+      escapeHtml(mount.getAttribute("data-label-wish") || (document.documentElement.lang === "en" ? "Add to wishlist" : "أضف إلى المفضلة")) +
       '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8"/></svg></button>' +
       (cfg.compareEnabled !== false
         ? '<button class="compare-toggle compare-toggle--body" type="button" data-compare-add="' +
@@ -2330,13 +2330,13 @@
       : '<span class="price">' + escapeHtml(product.formatted_price || "") + "</span>";
     var thumbs =
       images.length > 1
-        ? '<div class="product-spotlight-thumbs">' +
+        ? '<div class="product-spotlight-thumbs" role="list">' +
           images
             .map(function (src, index) {
               return (
                 '<button class="product-spotlight-thumb' +
                 (index === 0 ? " is-active" : "") +
-                '" type="button" data-spotlight-thumb="' +
+                '" type="button" role="listitem" data-spotlight-thumb="' +
                 escapeHtml(src) +
                 '" aria-label="' +
                 escapeHtml((mount.getAttribute("data-label-image") || "") + " " + (index + 1)) +

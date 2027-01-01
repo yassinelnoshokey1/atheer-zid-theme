@@ -479,11 +479,22 @@ function syncFbt() {
   const saveNode = root.querySelector("[data-fbt-save]");
   const button = root.querySelector("[data-fbt-add]");
   if (countNode) countNode.textContent = en ? "Total for " + count + " items" : "الإجمالي لـ " + count + " منتجات";
-  if (totalNode) totalNode.textContent = fbtMoney(total);
+  if (totalNode) {
+    totalNode.textContent = "";
+    const amount = document.createElement("bdi");
+    amount.textContent = fbtMoney(total);
+    totalNode.appendChild(amount);
+  }
   if (saveNode) {
     const saved = compare - total;
     saveNode.hidden = !(saved > 0.009);
-    saveNode.textContent = saved > 0.009 ? (en ? "You save " : "توفر ") + fbtMoney(saved) : "";
+    saveNode.textContent = "";
+    if (saved > 0.009) {
+      saveNode.append(en ? "You save " : "توفر ");
+      const savedAmount = document.createElement("bdi");
+      savedAmount.textContent = fbtMoney(saved);
+      saveNode.appendChild(savedAmount);
+    }
   }
   if (button && !button.classList.contains("is-loading")) {
     button.textContent = en ? "Add selected (" + count + ") to cart" : "أضف المحدد (" + count + ") للسلة";
@@ -492,9 +503,28 @@ function syncFbt() {
 }
 
 function fbtImage(product) {
-  if (product.main_image && product.main_image.image) return product.main_image.image.medium || product.main_image.image.thumbnail || "";
-  if (product.images && product.images[0] && product.images[0].image) return product.images[0].image.medium || product.images[0].image.thumbnail || "";
-  return "";
+  const image = (product.main_image && product.main_image.image)
+    || (product.images && product.images[0] && product.images[0].image)
+    || null;
+  if (image) return image.thumbnail || image.small || image.medium || image.full_size || "";
+  if (product.images && typeof product.images[0] === "string") return product.images[0];
+  return product.image || "";
+}
+
+function fbtPlaceholder() {
+  return document.querySelector("[data-fbt-fallback]")?.getAttribute("data-fbt-fallback")
+    || document.querySelector(".fbt-card__media img")?.getAttribute("data-fbt-fallback")
+    || "";
+}
+
+function bindFbtImage(img) {
+  if (!img || img.dataset.fbtBound) return;
+  img.dataset.fbtBound = "1";
+  img.alt = "";
+  img.addEventListener("error", () => {
+    const fallback = img.getAttribute("data-fbt-fallback") || fbtPlaceholder();
+    if (fallback && img.src !== fallback) img.src = fallback;
+  });
 }
 
 function paintFbtCard(product, currentId) {
@@ -506,11 +536,11 @@ function paintFbtCard(product, currentId) {
   return `<span class="fbt-plus" aria-hidden="true">+</span>
     <article class="fbt-card" data-fbt-card data-id="${product.id}" data-price="${price}" data-compare="${compare || ""}" data-stock="${stock}">
       <label class="fbt-check"><input type="checkbox" data-fbt-item value="${product.id}" ${stock === "1" ? "checked" : "disabled"}><span class="visually-hidden">${name}</span></label>
-      <div class="fbt-card__media">${img ? `<img src="${img}" alt="${name.replace(/"/g, "")}" width="160" height="160" loading="lazy">` : ""}</div>
+      <div class="fbt-card__media"><img src="${img || fbtPlaceholder()}" alt="" width="160" height="160" loading="lazy" data-fbt-fallback="${fbtPlaceholder()}"></div>
       <h3 class="fbt-card__name">${name}</h3>
       <p class="fbt-card__variant" data-fbt-variant-label></p>
       <select class="fbt-card__select" data-fbt-variant hidden aria-label="اختيار"></select>
-      <p class="fbt-card__price"><strong>${product.formatted_sale_price || product.formatted_price || fbtMoney(price)}</strong>${product.formatted_sale_price ? `<s>${product.formatted_price || ""}</s>` : ""}</p>
+      <p class="fbt-card__price"><strong><bdi>${product.formatted_sale_price || product.formatted_price || fbtMoney(price)}</bdi></strong>${product.formatted_sale_price ? `<s><bdi>${product.formatted_price || ""}</bdi></s>` : ""}</p>
       ${stock === "0" ? `<p class="fbt-card__stock">${document.documentElement.lang === "en" ? "Out of stock" : "نفد المخزون"}</p>` : ""}
     </article>`;
 }
@@ -543,7 +573,8 @@ async function hydrateFbtCard(card) {
     }
     const img = card.querySelector("img");
     const src = fbtImage(product);
-    if (img && src && !img.getAttribute("src")) img.src = src;
+    bindFbtImage(img);
+    if (img && src && (!img.getAttribute("src") || img.naturalWidth === 0)) img.src = src;
   } catch (err) {
     /* related card already has the server price */
   }
@@ -575,6 +606,7 @@ async function initFbt() {
     return;
   }
   root.hidden = false;
+  root.querySelectorAll(".fbt-card__media img").forEach(bindFbtImage);
   await Promise.all(cards.map(hydrateFbtCard));
   root.addEventListener("change", (event) => {
     const select = event.target.closest("[data-fbt-variant]");

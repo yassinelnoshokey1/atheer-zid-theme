@@ -70,6 +70,18 @@
 }
 </script>
 {% endif %}
+{% if session.template in ['list_products', 'category_details', 'brand_details'] %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": {{ _('Home') | tojson }}, "item": {{ store_url | tojson }} },
+    { "@type": "ListItem", "position": 2, "name": {{ (category.name if category is defined else (brand.name if brand is defined else _('All products'))) | tojson }}, "item": {{ (store_url ~ ('categories/' ~ category.id ~ '/' ~ category.slug if category is defined else ('brands/' ~ brand.slug if brand is defined and brand.slug else 'products'))) | tojson }} }
+  ]
+}
+</script>
+{% endif %}
 {% if session.template in ['list_products', 'category_details', 'brand_details'] and products is defined and products.results %}
 <script type="application/ld+json">
 {
@@ -109,16 +121,28 @@
 }
 </script>
 {% endif %}
-{% if session.template == 'blogs' and blog is defined %}
+{% if session.template in ['blogs', 'blog', 'blog_details', 'blog_post'] and blog is defined and blog.title %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
+  "@type": "Article",
   "headline": {{ blog.title | tojson }},
   "datePublished": {{ (blog.published_at or '') | tojson }},
   "image": {{ ((blog.cover.image.large if blog.cover and blog.cover.image else '') ) | tojson }},
   "author": { "@type": "Organization", "name": {{ store.name | tojson }} },
-  "publisher": { "@type": "Organization", "name": {{ store.name | tojson }} }
+  "publisher": { "@type": "Organization", "name": {{ store.name | tojson }}, "logo": { "@type": "ImageObject", "url": {{ (store.logo or '') | tojson }} } },
+  "mainEntityOfPage": {{ (store_url ~ 'blogs/' ~ (blog.slug or '')) | tojson }}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": {{ _('Home') | tojson }}, "item": {{ store_url | tojson }} },
+    { "@type": "ListItem", "position": 2, "name": {{ _('Blog') | tojson }}, "item": {{ (store_url ~ 'blogs') | tojson }} },
+    { "@type": "ListItem", "position": 3, "name": {{ blog.title | tojson }}, "item": {{ (store_url ~ 'blogs/' ~ (blog.slug or '')) | tojson }} }
+  ]
 }
 </script>
 {% endif %}

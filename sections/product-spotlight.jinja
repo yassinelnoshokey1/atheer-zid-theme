@@ -26,7 +26,7 @@
                 {% for image in gallery %}
                   {% set thumb = image.image.thumbnail or image.image.medium or image.image.large %}
                   {% set full = image.image.large or image.image.medium or image.image.full_size %}
-                  <button class="product-spotlight-thumb{% if loop.first %} is-active{% endif %}" type="button" data-spotlight-thumb="{{ image_url(full, w=900, q=82, f='auto') }}" aria-label="{{ _('Show image') }} {{ loop.index }}">
+                  <button class="product-spotlight-thumb{% if loop.first %} is-active{% endif %}" type="button" role="listitem" data-spotlight-thumb="{{ image_url(full, w=900, q=82, f='auto') }}" aria-label="{{ _('Show image') }} {{ loop.index }}">
                     <img src="{{ image_url(thumb, w=160, q=75, f='auto') }}" alt="" width="72" height="72" loading="lazy">
                   </button>
                 {% endfor %}

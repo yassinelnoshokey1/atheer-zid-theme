@@ -458,12 +458,22 @@ function escapeWheel(value) {
   return String(value || "").replace(/[<>&"]/g, "");
 }
 
+function wheelLabelLines(label) {
+  const text = String(label || "").trim();
+  if (text.length <= 11 || !/\s/.test(text)) return [text];
+  const words = text.split(/\s+/);
+  const cut = Math.ceil(words.length / 2);
+  return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")].filter(Boolean).slice(0, 2);
+}
+
 function renderWheel(disk, segments) {
   if (!disk || !segments.length) return false;
   const slice = 360 / segments.length;
   const cx = 100;
   const cy = 100;
   const radius = 78;
+  const textRadius = 54;
+  const arcWidth = Math.max(26, 2 * textRadius * Math.sin((slice * Math.PI) / 360) * 0.7);
   const paths = segments.map((item, index) => {
     const start = (index * slice - 90) * Math.PI / 180;
     const end = ((index + 1) * slice - 90) * Math.PI / 180;
@@ -476,16 +486,28 @@ function renderWheel(disk, segments) {
     const fill = item.color || (index % 2 ? "#3B1323" : "#C4A574");
     const ink = index % 2 ? "#FAF7F5" : "#3B1323";
     const label = escapeWheel(item.label || item.code || "");
-    const size = label.length > 14 ? 10 : label.length > 9 ? 12 : 14;
+    const lines = wheelLabelLines(label);
+    const longest = Math.max(...lines.map((line) => line.length), 1);
+    let size = 11;
+    while (size > 7 && longest * size * 0.66 > arcWidth) size -= 0.5;
     const rad = (mid - 90) * Math.PI / 180;
-    const lx = cx + 56 * Math.cos(rad);
-    const ly = cy + 56 * Math.sin(rad);
-    const textRot = mid > 90 && mid < 270 ? mid + 90 : mid - 90;
+    const lx = cx + textRadius * Math.cos(rad);
+    const ly = cy + textRadius * Math.sin(rad);
+    const leftHalf = mid > 180;
+    const textRot = leftHalf ? mid + 90 : mid - 90;
+    const lineHeight = size + 1;
+    const tspans = lines.map((line, lineIndex) => {
+      const dy = lineIndex === 0 ? ((lines.length - 1) * lineHeight) / -2 : lineHeight;
+      return `<tspan x="${lx}" dy="${dy}">${line}</tspan>`;
+    }).join("");
+    const clipId = "wheel-seg-" + index;
     return {
+      clip: `<clipPath id="${clipId}"><path d="M${cx} ${cy} L${x1} ${y1} A${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z"></path></clipPath>`,
       path: `<path d="M${cx} ${cy} L${x1} ${y1} A${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"></path>`,
-      label: `<text x="${lx}" y="${ly}" transform="rotate(${textRot} ${lx} ${ly})" text-anchor="middle" dominant-baseline="middle" font-size="${size}" font-weight="700" fill="${ink}">${label}</text>`,
+      label: `<g clip-path="url(#${clipId})"><text x="${lx}" y="${ly}" transform="rotate(${textRot} ${lx} ${ly})" text-anchor="middle" dominant-baseline="middle" font-size="${size}" font-weight="700" fill="${ink}">${tspans}</text></g>`,
     };
   });
+  const clips = paths.map((item) => item.clip).join("");
   const slices = paths.map((item) => item.path).join("");
   const labels = paths.map((item) => item.label).join("");
   const dots = Array.from({ length: 24 }, (_, index) => {
@@ -506,6 +528,7 @@ function renderWheel(disk, segments) {
         <stop offset="45%" stop-color="#C4A574"></stop>
         <stop offset="100%" stop-color="#8C6A3E"></stop>
       </linearGradient>
+      ${clips}
     </defs>
     <circle cx="100" cy="100" r="96" fill="url(#wheel-rim)"></circle>
     <circle cx="100" cy="100" r="86" fill="#3B1323"></circle>
@@ -631,11 +654,19 @@ function initWheel() {
   const growth = cfg();
   const previewQuery = /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
   const preview = !!growth.wheelPreview || previewQuery;
+  if (initWheel.started) {
+    if (preview && typeof initWheel.reopen === "function") initWheel.reopen();
+    return;
+  }
+  initWheel.started = true;
   if (inPreviewFrame() && !previewQuery) return;
   if (!growth.wheelEnabled && !preview) return;
   if (!preview && wheelDone()) return;
   const popup = document.querySelector("[data-wheel]");
-  if (!popup) return;
+  if (!popup) {
+    initWheel.started = false;
+    return;
+  }
   document.querySelector("#promo-popup")?.setAttribute("hidden", "");
   const segments = (growth.wheelSegments && growth.wheelSegments.length) ? growth.wheelSegments : defaultWheelSegments();
   const wheel = popup.querySelector("[data-wheel-disk]");
@@ -658,7 +689,7 @@ function initWheel() {
   };
   const open = () => {
     if (!popup.hidden && popup.classList.contains("is-open")) return;
-    if (document.querySelector("[data-layer]:not([hidden])")) return;
+    if (!preview && document.querySelector("[data-layer]:not([hidden])")) return;
     if (!renderWheel(wheel, segments)) return;
     opened = true;
     lastFocus = document.activeElement;
@@ -670,8 +701,13 @@ function initWheel() {
       popup.querySelector("[data-wheel-spin]")?.focus();
     });
     window.setTimeout(() => {
+      if (preview) return;
       if (!popup.hidden && !wheelPanelReady(popup)) close();
     }, 300);
+  };
+  initWheel.reopen = () => {
+    if (!preview || spun) return;
+    if (popup.hidden || !popup.classList.contains("is-open") || !wheelPanelReady(popup)) open();
   };
   const arm = () => {
     if (!renderWheel(wheel, segments)) return;
@@ -704,10 +740,15 @@ function initWheel() {
     }
   };
   whenReady(arm);
+  if (preview) {
+    window.addEventListener("load", () => initWheel.reopen && initWheel.reopen(), { once: true });
+    window.setTimeout(() => initWheel.reopen && initWheel.reopen(), 600);
+  }
   const finish = (segment) => {
     spun = true;
     if (!preview) markWheelDone();
     popup.classList.remove("is-spinning");
+    popup.classList.add("is-result");
     const play = popup.querySelector("[data-wheel-play]");
     const result = popup.querySelector("[data-wheel-result]");
     const codeBox = popup.querySelector("[data-wheel-code-box]");
