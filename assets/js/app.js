@@ -285,6 +285,19 @@ async function boot() {
   initProductFinder();
   initInnerPages();
   initPayments();
+  const config = window.AtheerConfig || {};
+  if (config.instantSearch !== false && (document.querySelector("[data-header-search]") || document.querySelector("[data-search-veil]"))) {
+    import(versionedModule("./modules/instant-search.js")).then((mod) => mod.initInstantSearch());
+  }
+  if (config.quickAdd !== false && document.querySelector("[data-quick-add]")) {
+    import(versionedModule("./modules/card-enhance.js")).then((mod) => mod.initCardEnhance());
+  }
+  if (config.mobileFilters !== false && document.querySelector("[data-filter-sheet]")) {
+    import(versionedModule("./modules/filter-sheet.js")).then((mod) => mod.initFilterSheet());
+  }
+  if (document.querySelector("[data-gift-box]")) {
+    import(versionedModule("./modules/gift-box.js")).then((mod) => mod.initGiftBox());
+  }
   const preview = /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
   const later = async () => {
     if (later.started) return;

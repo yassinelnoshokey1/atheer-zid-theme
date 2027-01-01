@@ -1480,3 +1480,28 @@ msgstr "Better luck next time"
 
 msgid "Store gift card"
 msgstr "Store gift card"
+
+msgid "Quick add"
+msgstr "Quick add"
+
+
+msgid "Scent pyramid"
+msgstr "Scent pyramid"
+
+msgid "Citrus and fresh opening"
+msgstr "Citrus and fresh opening"
+
+msgid "Floral heart of the scent"
+msgstr "Floral heart of the scent"
+
+msgid "Wood and amber trail"
+msgstr "Wood and amber trail"
+
+msgid "Build your gift box"
+msgstr "Build your gift box"
+
+msgid "Selected"
+msgstr "Selected"
+
+msgid "Add box to cart"
+msgstr "Add box to cart"

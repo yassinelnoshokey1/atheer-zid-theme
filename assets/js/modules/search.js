@@ -151,8 +151,9 @@ export function initSearchOverlay() {
   }
 
   input?.addEventListener("input", () => {
+    if (window.AtheerConfig && window.AtheerConfig.instantSearch !== false) return;
     clearTimeout(timer);
-    timer = setTimeout(() => run(input.value.trim()), 220);
+    timer = setTimeout(() => run(input.value.trim()), 250);
   });
   root.querySelector("form")?.addEventListener("submit", () => {
     const query = input?.value.trim();

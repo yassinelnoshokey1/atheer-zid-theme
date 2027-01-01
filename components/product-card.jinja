@@ -80,7 +80,9 @@
         {% endif %}
       </div>
     </div>
-    {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+    {% if safeget(settings, "cards_quick_add", true) and (product.has_options or product.has_fields or product.product_class == 'dynamic_bundle') %}
+      <button class="btn btn-primary btn-block product-card__cta" type="button" data-quick-add="{{ product.id }}">{{ _("Quick add") }}</button>
+    {% elif product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
       <button class="btn btn-outline btn-block product-card__cta" type="button" data-quick-view="{{ product.id }}" data-testid="quick-view">{{ _("Quick view") }}</button>
     {% elif product.in_stock == false %}
       <a class="btn btn-ghost btn-block product-card__cta" href="{{ product_url }}">{{ _("View product") }}</a>

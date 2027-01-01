@@ -54,6 +54,13 @@
       <button class="header-search-trigger" type="button" data-open-layer="search-veil" data-open-search aria-controls="search-veil" aria-expanded="false">
         <span>{{ _("Search products") }}</span>
       </button>
+      {% if safeget(settings, "cards_instant_search", true) %}
+        <form class="header-search" action="{{ url_for('list_products') }}" method="get" role="search" data-header-search>
+          <label class="visually-hidden" for="header-search-input">{{ _("Search products") }}</label>
+          <input id="header-search-input" type="search" name="q" placeholder="{{ _('Search products or brands') }}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="header-search-list" data-header-search-input>
+          <div class="header-search__panel" id="header-search-list" role="listbox" hidden data-header-search-panel></div>
+        </form>
+      {% endif %}
     {% endif %}
 
     <div class="header-actions">

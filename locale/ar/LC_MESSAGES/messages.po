@@ -1480,3 +1480,28 @@ msgstr "حظ أوفر في المرة القادمة"
 
 msgid "Store gift card"
 msgstr "بطاقة هدية المتجر"
+
+msgid "Quick add"
+msgstr "إضافة سريعة"
+
+
+msgid "Scent pyramid"
+msgstr "هرم النوتات العطرية"
+
+msgid "Citrus and fresh opening"
+msgstr "افتتاحية حمضية ومنعشة"
+
+msgid "Floral heart of the scent"
+msgstr "قلب زهري للعطر"
+
+msgid "Wood and amber trail"
+msgstr "أثر خشبي وعنبري"
+
+msgid "Build your gift box"
+msgstr "صمّم صندوق هديتك"
+
+msgid "Selected"
+msgstr "المحدد"
+
+msgid "Add box to cart"
+msgstr "أضف الصندوق للسلة"

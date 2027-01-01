@@ -225,7 +225,7 @@
       })();
     </script>
   </head>
-  <body data-template="{{ session.template | default('') }}" class="{% if not safeget(settings, 'cards_show_rating', safeget(settings, 'product_card_show_rating', true)) %}hide-card-rating {% endif %}{% if not safeget(settings, 'cards_show_sale_badge', safeget(settings, 'product_card_show_sale_badge', true)) %}hide-card-sale {% endif %}{% if not safeget(settings, 'cards_show_quick_add', safeget(settings, 'product_card_show_quick_add', true)) %}hide-card-quick-add{% endif %}">
+  <body data-template="{{ session.template | default('') }}" class="{% if not safeget(settings, 'cards_show_rating', safeget(settings, 'product_card_show_rating', true)) %}hide-card-rating {% endif %}{% if not safeget(settings, 'cards_show_sale_badge', safeget(settings, 'product_card_show_sale_badge', true)) %}hide-card-sale {% endif %}{% if not safeget(settings, 'cards_show_quick_add', safeget(settings, 'product_card_show_quick_add', true)) %}hide-card-quick-add{% endif %}{% if not safeget(settings, 'cards_hover_image', true) %} hide-card-hover{% endif %}{% if not safeget(settings, 'cards_show_swatches', safeget(settings, 'product_card_show_swatches', true)) %} hide-card-swatches{% endif %}">
     {% if safeget(settings, "advanced_loading_bar", safeget(settings, "experience_loading_bar", false)) %}
       <div class="loading-bar" data-loading-bar aria-hidden="true"><span></span></div>
     {% endif %}
@@ -283,6 +283,10 @@
       window.AtheerConfig = {
         profileUrl: "{{ url_for('profile') }}",
         cartUrl: "{{ url_for('cart_page') }}",
+        instantSearch: {{ 'true' if safeget(settings, 'cards_instant_search', true) else 'false' }},
+        searchCount: {{ safeget(settings, 'cards_search_count', 6) }},
+        quickAdd: {{ 'true' if safeget(settings, 'cards_quick_add', true) else 'false' }},
+        mobileFilters: {{ 'true' if safeget(settings, 'cards_mobile_filters', true) else 'false' }},
         checkoutUrl: "{{ checkout_url() }}",
         country: "{{ checkout_country() }}",
         productsUrl: "{{ url_for('list_products') }}",

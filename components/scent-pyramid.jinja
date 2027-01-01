@@ -1,0 +1,41 @@
+{% set pyramid = namespace(top="", heart="", base="", found=false) %}
+{% if product is defined and product %}
+  {% if product.attributes %}
+    {% for attribute in product.attributes %}
+      {% set label = ((attribute.name or "") ~ " " ~ (attribute.slug or "")) | lower %}
+      {% set value = attribute.value or "" %}
+      {% if value and (("top" in label) or ("قمة" in label) or ("مقدمة" in label)) %}
+        {% set pyramid.top = value %}{% set pyramid.found = true %}
+      {% elif value and (("heart" in label) or ("middle" in label) or ("قلب" in label) or ("وسط" in label)) %}
+        {% set pyramid.heart = value %}{% set pyramid.found = true %}
+      {% elif value and (("base" in label) or ("قاعدة" in label) or ("أساس" in label)) %}
+        {% set pyramid.base = value %}{% set pyramid.found = true %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if product.metafields %}
+    {% for field in product.metafields %}
+      {% set label = ((field.name or field.key or "") ~ " " ~ (field.slug or "")) | lower %}
+      {% set value = field.value or field.text or "" %}
+      {% if value and (("top" in label) or ("قمة" in label) or ("مقدمة" in label)) %}
+        {% set pyramid.top = value %}{% set pyramid.found = true %}
+      {% elif value and (("heart" in label) or ("قلب" in label)) %}
+        {% set pyramid.heart = value %}{% set pyramid.found = true %}
+      {% elif value and (("base" in label) or ("قاعدة" in label)) %}
+        {% set pyramid.base = value %}{% set pyramid.found = true %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endif %}
+{% if pyramid.found %}
+<section class="section scent-pyramid" data-scent-pyramid>
+  <div class="container">
+    <div class="section-head"><h2>{{ _("Scent pyramid") }}</h2></div>
+    <div class="scent-pyramid__grid">
+      <article class="scent-pyramid__tier"><h3>{{ _("Top notes") }}</h3><p>{{ pyramid.top }}</p></article>
+      <article class="scent-pyramid__tier"><h3>{{ _("Heart notes") }}</h3><p>{{ pyramid.heart }}</p></article>
+      <article class="scent-pyramid__tier"><h3>{{ _("Base notes") }}</h3><p>{{ pyramid.base }}</p></article>
+    </div>
+  </div>
+</section>
+{% endif %}

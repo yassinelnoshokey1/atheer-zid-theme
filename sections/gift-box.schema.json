@@ -1,0 +1,65 @@
+{
+  "template": "sections/gift-box.jinja",
+  "name": {
+    "ar": "صمّم صندوق هديتك",
+    "en": "Gift box builder"
+  },
+  "icon": "gift-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
+      "default": false,
+      "info": { "ar": "يخفي صانع صندوق الهدية", "en": "Hides the gift box builder" }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": { "ar": "العنوان", "en": "Title" },
+      "default": "صمّم صندوق هديتك",
+      "info": { "ar": "العنوان الظاهر فوق الصندوق", "en": "Heading above the gift box" }
+    },
+    {
+      "id": "category",
+      "type": "category",
+      "label": { "ar": "تصنيف المصدر", "en": "Source category" },
+      "info": { "ar": "المنتجات التي يختار منها العميل", "en": "Products the shopper can pick from" }
+    },
+    {
+      "id": "box_size",
+      "type": "select",
+      "label": { "ar": "حجم الصندوق", "en": "Box size" },
+      "default": "3",
+      "options": [
+        { "value": "3", "label": { "ar": "3 قطع", "en": "3 items" } },
+        { "value": "4", "label": { "ar": "4 قطع", "en": "4 items" } }
+      ],
+      "info": { "ar": "عدد القطع المطلوبة لإكمال الصندوق", "en": "Items required to complete the box" }
+    },
+    {
+      "id": "discount_text",
+      "type": "text",
+      "label": { "ar": "نص خصم الباقة", "en": "Bundle discount text" },
+      "info": { "ar": "نص توضيحي فقط. الخصم الفعلي يجب أن يأتي من عرض في زد", "en": "Display text only. The real discount must come from a Zid offer" }
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": { "ar": "المسافة العلوية", "en": "Top spacing" },
+      "default": 36,
+      "min": 0,
+      "max": 80,
+      "info": { "ar": "المسافة أعلى القسم", "en": "Space above the section" }
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" },
+      "default": 36,
+      "min": 0,
+      "max": 80,
+      "info": { "ar": "المسافة أسفل القسم", "en": "Space below the section" }
+    }
+  ]
+}

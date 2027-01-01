@@ -360,6 +360,8 @@
       </section>
     {% endif %}
 
+    {% include "components/scent-pyramid.jinja" %}
+
     {% if safeget(settings, "product_bundles", safeget(settings, "commerce_bundles", true)) and product.bundle_offer and product.bundle_offer.products and product.bundle_offer.products.results %}
       {% set bundle_mode = product.bundle_offer.bundle_mode or product.bundle_offer.bundlemode or 'standard' %}
       <section class="section" data-bundle-mode="{{ bundle_mode }}">
