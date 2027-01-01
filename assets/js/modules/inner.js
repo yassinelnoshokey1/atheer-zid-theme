@@ -319,6 +319,46 @@ function formatShippingCards() {
   });
 }
 
+function syncFaqIcons() {
+  document.querySelectorAll("[data-faq-btn]").forEach((button) => {
+    const icon = button.querySelector(".faq-icon") || button.querySelector("span:last-child");
+    if (!icon) return;
+    const open = button.getAttribute("aria-expanded") === "true";
+    if (icon.classList.contains("faq-icon") && !icon.textContent.trim()) return;
+    if (icon.textContent.trim() === "+" || icon.textContent.trim() === "–" || icon.textContent.trim() === "-") {
+      icon.textContent = open ? "–" : "+";
+    }
+  });
+}
+
+function initDrawerCoupon() {
+  const footer = document.querySelector("#cart-drawer .drawer-footer");
+  if (!footer || footer.querySelector("[data-coupon-form]")) return;
+  const form = document.createElement("form");
+  form.className = "search-form";
+  form.setAttribute("data-coupon-form", "");
+  form.innerHTML =
+    '<label class="visually-hidden" for="drawer-coupon-input">' +
+    (document.documentElement.lang === "en" ? "Coupon code" : "كود الخصم") +
+    '</label><input id="drawer-coupon-input" type="text" data-coupon-input placeholder="' +
+    (document.documentElement.lang === "en" ? "Coupon code" : "كود الخصم") +
+    '"><button class="btn btn-outline" type="submit">' +
+    (document.documentElement.lang === "en" ? "Apply" : "تطبيق") +
+    "</button>";
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const input = form.querySelector("[data-coupon-input]");
+    if (!input?.value.trim() || !window.zid?.cart?.applyCoupon) return;
+    try {
+      await window.zid.cart.applyCoupon({ coupon_code: input.value.trim() });
+      window.location.reload();
+    } catch (err) {
+      /* cart page toast handles coupon errors when the shared form is present */
+    }
+  });
+  footer.insertBefore(form, footer.firstChild);
+}
+
 function initMobileTabs() {
   const tabs = document.querySelector("[data-tabs]");
   if (!tabs || window.matchMedia("(min-width: 768px)").matches) return;
@@ -331,6 +371,11 @@ export function initInnerPages() {
   initBrandFilters().then(() => initFilterChips());
   initMobileTabs();
   formatShippingCards();
+  syncFaqIcons();
+  initDrawerCoupon();
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-faq-btn]")) window.setTimeout(syncFaqIcons, 0);
+  });
   document.addEventListener("click", () => {
     window.setTimeout(initSwatches, 0);
   });
