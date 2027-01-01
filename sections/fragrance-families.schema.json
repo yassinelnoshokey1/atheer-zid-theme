@@ -1,8 +1,8 @@
 {
   "template": "sections/fragrance-families.jinja",
   "name": {
-    "ar": "التشكيلات وبطاقات المزايا",
-    "en": "Collections and feature cards"
+    "ar": "التشكيلات والبطاقات",
+    "en": "Collections and cards"
   },
   "icon": "flask-line",
   "settings": [

@@ -53,8 +53,8 @@
           "id": "dark_invert",
           "type": "checkbox",
           "label": {
-            "ar": "عكس سطوع الشعار في الوضع",
-            "en": "Invert logo brightness in"
+            "ar": "عكس سطوع الشعار",
+            "en": "Invert logo in dark mode"
           },
           "default": true,
           "info": {
@@ -320,8 +320,8 @@
               "id": "url",
               "type": "url",
               "label": {
-                "ar": "الرابط",
-                "en": "URL"
+                "ar": "رابط احتياطي للرسائل",
+                "en": "Fallback link for messages"
               },
               "info": {
                 "ar": "الرابط الذي يفتح عند الضغط",
@@ -390,8 +390,8 @@
               "id": "use_subcategories",
               "type": "checkbox",
               "label": {
-                "ar": "املأ الأعمدة من التصنيفات",
-                "en": "Fill columns from"
+                "ar": "املأ الأعمدة تلقائياً",
+                "en": "Fill columns automatically"
               },
               "default": true,
               "info": {
@@ -549,8 +549,8 @@
           "id": "page_display",
           "type": "select",
           "label": {
-            "ar": "عرض الشريط في",
-            "en": "Show the bar on"
+            "ar": "صفحات ظهور الشريط",
+            "en": "Pages that show the bar"
           },
           "default": "all",
           "options": [
@@ -747,8 +747,8 @@
               "id": "url",
               "type": "url",
               "label": {
-                "ar": "الرابط",
-                "en": "Link"
+                "ar": "رابط احتياطي للرسائل",
+                "en": "Fallback link for messages"
               },
               "info": {
                 "ar": "الرابط الذي يفتح عند الضغط",
@@ -789,8 +789,8 @@
           "id": "url",
           "type": "url",
           "label": {
-            "ar": "رابط احتياطي لكل الرسائل",
-            "en": "Fallback link for all messages"
+            "ar": "رابط احتياطي للرسائل",
+            "en": "Fallback link for messages"
           },
           "info": {
             "ar": "الرابط الذي يفتح عند الضغط",
@@ -802,7 +802,7 @@
           "type": "text",
           "label": {
             "ar": "بداية الظهور",
-            "en": "Show from"
+            "en": "Show starting at"
           },
           "info": {
             "ar": "مثال: 2026-12-01T00:00:00. اتركه فارغاً للظهور فوراً",

@@ -15,8 +15,13 @@
 {% if fbt_on and (fbt_items.list | length >= 1 or fbt_source == "category") %}
   {% set current_img = none %}
   {% if product.main_image and product.main_image.image %}
-    {% set current_img = product.main_image.image.medium or product.main_image.image.full_size %}
+    {% set current_img = product.main_image.image.thumbnail or product.main_image.image.small or product.main_image.image.medium or product.main_image.image.full_size %}
+  {% elif product.images and product.images | length and product.images[0].image %}
+    {% set current_img = product.images[0].image.thumbnail or product.images[0].image.small or product.images[0].image.medium or product.images[0].image.full_size %}
+  {% elif product.images and product.images | length and product.images[0] is string %}
+    {% set current_img = product.images[0] %}
   {% endif %}
+  {% set fbt_placeholder = 'images/placeholder-product.svg' | asset_url %}
   {% set current_price = selected.sale_price or selected.price or product.sale_price or product.price or 0 %}
   {% set current_compare = selected.price if selected.sale_price else (product.price if product.sale_price else none) %}
   <section class="section fbt" data-fbt data-fbt-source="{{ fbt_source }}" data-fbt-max="{{ fbt_max }}" data-fbt-product="{{ product.id }}" data-fbt-category="{{ product.categories[0].id if product.categories else '' }}" {% if fbt_source != "category" and fbt_items.list | length < 1 %}hidden{% endif %}>
@@ -31,25 +36,29 @@
           <span class="fbt-badge">{{ _("This product") }}</span>
           <div class="fbt-card__media">
             {% if current_img %}
-              <img src="{{ image_url(current_img, w=320, q=78, f='auto') }}" srcset="{{ image_url(current_img, w=240, q=76, f='auto') }} 240w, {{ image_url(current_img, w=480, q=78, f='auto') }} 480w" sizes="160px" alt="{{ product.name }}" width="160" height="160" loading="lazy">
+              <img src="{{ image_url(current_img, w=240, q=78, f='auto') }}" alt="" width="160" height="160" loading="lazy" data-fbt-fallback="{{ fbt_placeholder }}" onerror="this.onerror=null;this.src=this.getAttribute('data-fbt-fallback')">
             {% else %}
-              <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ product.name }}" width="160" height="160" loading="lazy">
+              <img src="{{ fbt_placeholder }}" alt="" width="160" height="160" loading="lazy">
             {% endif %}
           </div>
           <h3 class="fbt-card__name">{{ product.name }}</h3>
           <p class="fbt-card__variant">{% if selected.name and selected.name != product.name %}{{ selected.name }}{% elif product.attributes and product.attributes | length %}{{ product.attributes[0].value if product.attributes[0].value is defined else product.attributes[0].name }}{% endif %}</p>
           <p class="fbt-card__price">
-            <strong>{{ selected.formatted_sale_price or selected.formatted_price or product.formatted_sale_price or product.formatted_price }}</strong>
-            {% if selected.formatted_sale_price or product.formatted_sale_price %}<s>{{ selected.formatted_price or product.formatted_price }}</s>{% endif %}
+            <strong><bdi>{{ selected.formatted_sale_price or selected.formatted_price or product.formatted_sale_price or product.formatted_price }}</bdi></strong>
+            {% if selected.formatted_sale_price or product.formatted_sale_price %}<s><bdi>{{ selected.formatted_price or product.formatted_price }}</bdi></s>{% endif %}
           </p>
           {% if selected.in_stock == false %}<p class="fbt-card__stock">{{ _("Out of stock") }}</p>{% endif %}
         </article>
         {% for related in fbt_items.list %}
           {% set rel_img = none %}
           {% if related.main_image and related.main_image.image %}
-            {% set rel_img = related.main_image.image.medium or related.main_image.image.full_size %}
+            {% set rel_img = related.main_image.image.thumbnail or related.main_image.image.small or related.main_image.image.medium or related.main_image.image.full_size %}
           {% elif related.images and related.images | length and related.images[0].image %}
-            {% set rel_img = related.images[0].image.medium or related.images[0].image.full_size %}
+            {% set rel_img = related.images[0].image.thumbnail or related.images[0].image.small or related.images[0].image.medium or related.images[0].image.full_size %}
+          {% elif related.images and related.images | length and related.images[0] is string %}
+            {% set rel_img = related.images[0] %}
+          {% elif related.image %}
+            {% set rel_img = related.image %}
           {% endif %}
           {% set rel_price = related.sale_price or related.price or 0 %}
           <span class="fbt-plus" aria-hidden="true">+</span>
@@ -60,17 +69,17 @@
             </label>
             <div class="fbt-card__media">
               {% if rel_img %}
-                <img src="{{ image_url(rel_img, w=320, q=78, f='auto') }}" srcset="{{ image_url(rel_img, w=240, q=76, f='auto') }} 240w, {{ image_url(rel_img, w=480, q=78, f='auto') }} 480w" sizes="160px" alt="{{ related.name }}" width="160" height="160" loading="lazy">
+                <img src="{{ image_url(rel_img, w=240, q=78, f='auto') }}" alt="" width="160" height="160" loading="lazy" data-fbt-fallback="{{ fbt_placeholder }}" onerror="this.onerror=null;this.src=this.getAttribute('data-fbt-fallback')">
               {% else %}
-                <img src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ related.name }}" width="160" height="160" loading="lazy">
+                <img src="{{ fbt_placeholder }}" alt="" width="160" height="160" loading="lazy">
               {% endif %}
             </div>
             <h3 class="fbt-card__name"><a href="{{ url_for('product_details', slug=related.slug) }}">{{ related.name }}</a></h3>
             <p class="fbt-card__variant" data-fbt-variant-label></p>
             <select class="fbt-card__select" data-fbt-variant hidden aria-label="{{ _('Choose an option') }}"></select>
             <p class="fbt-card__price">
-              <strong>{{ related.formatted_sale_price or related.formatted_price }}</strong>
-              {% if related.formatted_sale_price %}<s>{{ related.formatted_price }}</s>{% endif %}
+              <strong><bdi>{{ related.formatted_sale_price or related.formatted_price }}</bdi></strong>
+              {% if related.formatted_sale_price %}<s><bdi>{{ related.formatted_price }}</bdi></s>{% endif %}
             </p>
             {% if related.in_stock == false %}<p class="fbt-card__stock">{{ _("Out of stock") }}</p>{% endif %}
           </article>

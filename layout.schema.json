@@ -235,8 +235,8 @@
           "id": "show_toggle",
           "type": "checkbox",
           "label": {
-            "ar": "إظهار زر تبديل الوضع في الرأس",
-            "en": "Show the mode toggle in the"
+            "ar": "زر تبديل الوضع",
+            "en": "Show the mode toggle"
           },
           "default": true,
           "info": {
@@ -657,8 +657,8 @@
           "id": "show_notes",
           "type": "checkbox",
           "label": {
-            "ar": "عرض ملاحظات المنتج على البطاقة",
-            "en": "Show product notes on the card"
+            "ar": "ملاحظات المنتج",
+            "en": "Show product notes"
           },
           "default": true,
           "info": {
@@ -670,8 +670,8 @@
           "id": "show_swatches",
           "type": "checkbox",
           "label": {
-            "ar": "عرض عينات اللون على البطاقة",
-            "en": "Show color swatches on the"
+            "ar": "عينات اللون على البطاقة",
+            "en": "Show color swatches"
           },
           "default": true,
           "info": {
@@ -696,8 +696,8 @@
           "id": "quick_view_placement",
           "type": "select",
           "label": {
-            "ar": "موضع العرض السريع على البطاقة",
-            "en": "Quick view placement on the"
+            "ar": "موضع العرض السريع",
+            "en": "Quick view placement"
           },
           "default": "overlay",
           "options": [
@@ -738,8 +738,8 @@
           "id": "show_platforms",
           "type": "checkbox",
           "label": {
-            "ar": "شارات المنصة مثل PS وXbox وPC",
-            "en": "Platform tags such as PS,"
+            "ar": "شارات المنصة",
+            "en": "Show platform tags"
           },
           "default": false,
           "info": {
@@ -791,8 +791,8 @@
           "id": "show_bestsellers",
           "type": "checkbox",
           "label": {
-            "ar": "شريط الأكثر مبيعاً داخل البحث",
-            "en": "Best-seller rail inside search"
+            "ar": "الأكثر مبيعاً في البحث",
+            "en": "Best sellers in search"
           },
           "default": true,
           "info": {
@@ -827,8 +827,8 @@
           "id": "sticky_atc",
           "type": "checkbox",
           "label": {
-            "ar": "شريط إضافة ثابت في صفحة المنتج",
-            "en": "Sticky add-to-cart bar on"
+            "ar": "شريط إضافة ثابت",
+            "en": "Sticky add to cart"
           },
           "default": true,
           "info": {
@@ -917,8 +917,8 @@
           "id": "social_proof",
           "type": "checkbox",
           "label": {
-            "ar": "نص إثبات اجتماعي يكتبه التاجر",
-            "en": "Merchant-written social"
+            "ar": "نص الإثبات الاجتماعي",
+            "en": "Merchant social proof"
           },
           "default": false,
           "info": {
@@ -1049,8 +1049,8 @@
           "id": "upsell",
           "type": "checkbox",
           "label": {
-            "ar": "اقتراح ترقية من المنتجات",
-            "en": "Upgrade suggestion from"
+            "ar": "اقتراح ترقية المنتج",
+            "en": "Related product upgrade"
           },
           "default": true,
           "info": {
@@ -1101,8 +1101,8 @@
           "id": "tabs",
           "type": "checkbox",
           "label": {
-            "ar": "تبويبات الوصف والمواصفات",
-            "en": "Description, specs,"
+            "ar": "تبويبات وصف المنتج",
+            "en": "Product detail tabs"
           },
           "default": true,
           "info": {
@@ -1345,8 +1345,8 @@
           "id": "recently_viewed",
           "type": "checkbox",
           "label": {
-            "ar": "عرض المنتجات التي شوهدت مؤخراً",
-            "en": "Show recently viewed products"
+            "ar": "شوهدت مؤخراً",
+            "en": "Recently viewed products"
           },
           "default": true,
           "info": {
@@ -1450,8 +1450,8 @@
           "id": "empty_recs",
           "type": "checkbox",
           "label": {
-            "ar": "اقتراحات المنتجات في درج السلة",
-            "en": "Product suggestions in the"
+            "ar": "اقتراحات درج السلة",
+            "en": "Cart drawer suggestions"
           },
           "default": true,
           "info": {
@@ -2193,8 +2193,8 @@
           "id": "scroll_progress",
           "type": "checkbox",
           "label": {
-            "ar": "شريط تقدم القراءة أعلى الصفحة",
-            "en": "Reading progress bar at the"
+            "ar": "شريط تقدم القراءة",
+            "en": "Reading progress bar"
           },
           "default": false,
           "info": {
@@ -2219,8 +2219,8 @@
           "id": "loading_bar",
           "type": "checkbox",
           "label": {
-            "ar": "شريط التحميل أعلى الصفحة",
-            "en": "Loading bar at the top of"
+            "ar": "شريط التحميل",
+            "en": "Top loading bar"
           },
           "default": false,
           "info": {
@@ -2651,7 +2651,7 @@
           "type": "text",
           "label": {
             "ar": "إعلان الموسم بالعربية",
-            "en": "Season announcement in Arabic"
+            "en": "Arabic season notice"
           },
           "info": {
             "ar": "سطر يظهر أعلى الصفحة أثناء الموسم",
@@ -2664,7 +2664,7 @@
           "type": "text",
           "label": {
             "ar": "إعلان الموسم بالإنجليزية",
-            "en": "Season announcement in English"
+            "en": "English season notice"
           },
           "info": {
             "ar": "يظهر عندما تكون لغة المتجر إنجليزية",
@@ -2903,8 +2903,8 @@
           "id": "cart_shipping",
           "type": "checkbox",
           "label": {
-            "ar": "شريط الشحن المجاني في السلة",
-            "en": "Free-shipping bar in the cart"
+            "ar": "شحن مجاني في السلة",
+            "en": "Cart free shipping bar"
           },
           "info": {
             "ar": "المفتاح الأصلي commerce_cart_shipping. يبقى محفوظاً عند الترقية",
@@ -2916,8 +2916,8 @@
           "id": "header_shipping",
           "type": "checkbox",
           "label": {
-            "ar": "شريط الشحن المجاني في الرأس",
-            "en": "Free-shipping bar in the"
+            "ar": "شحن مجاني في الرأس",
+            "en": "Header free shipping bar"
           },
           "info": {
             "ar": "المفتاح الأصلي commerce_header_shipping. يبقى محفوظاً عند الترقية",
