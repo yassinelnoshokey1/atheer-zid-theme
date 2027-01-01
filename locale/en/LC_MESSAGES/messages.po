@@ -50,6 +50,9 @@ msgstr "Accept"
 msgid "Account"
 msgstr "Account"
 
+msgid "Address"
+msgstr "Address"
+
 msgid "Account holder"
 msgstr "Account holder"
 

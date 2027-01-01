@@ -8,6 +8,8 @@
 {% if session.query_params and session.query_params.get('price_max') %}{% set extra = extra ~ '&price_max=' ~ session.query_params.get('price_max') %}{% endif %}
 {% if session.query_params and session.query_params.get('sort_by') %}{% set extra = extra ~ '&sort_by=' ~ session.query_params.get('sort_by') %}{% endif %}
 {% if session.query_params and session.query_params.get('order') %}{% set extra = extra ~ '&order=' ~ session.query_params.get('order') %}{% endif %}
+{% if session.query_params and session.query_params.get('brand') %}{% set extra = extra ~ '&brand=' ~ session.query_params.get('brand') %}{% endif %}
+{% if session.query_params and session.query_params.get('availability') %}{% set extra = extra ~ '&availability=' ~ session.query_params.get('availability') %}{% endif %}
 {% if total > 1 %}
   <nav class="pagination" aria-label="{{ _('Pagination') }}">
     <ul class="pagination">

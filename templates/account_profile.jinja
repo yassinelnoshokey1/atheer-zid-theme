@@ -24,6 +24,17 @@
     <section class="form-card">
       <h2>{{ _("Addresses") }}</h2>
       <p>{{ _("Add or edit your delivery addresses.") }}</p>
+      {% set address_list = profile.addresses if profile and profile.addresses is defined else (addresses if addresses is defined else []) %}
+      {% if address_list %}
+        <ul class="address-list">
+          {% for address in address_list %}
+            <li>
+              <strong>{{ address.name or address.title or _("Address") }}</strong>
+              <p>{{ address.street or address.address or address.formatted }}{% if address.city %}، {{ address.city.name or address.city }}{% endif %}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
       <button class="btn btn-outline" type="button" onclick="window.atheerOpenAddress && window.atheerOpenAddress()">{{ _("Add address") }}</button>
     </section>
   </div>

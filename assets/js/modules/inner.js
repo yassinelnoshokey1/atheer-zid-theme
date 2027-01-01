@@ -1,4 +1,31 @@
 const COLOR_WORDS = /لون|اللون|color|colour/i;
+const COLOR_MAP = {
+  أبيض: "#f7f4ef",
+  white: "#f7f4ef",
+  أسود: "#1c1917",
+  black: "#1c1917",
+  بيج: "#d8c3a5",
+  beige: "#d8c3a5",
+  كحلي: "#1e2a44",
+  navy: "#1e2a44",
+  رمادي: "#8d8680",
+  gray: "#8d8680",
+  grey: "#8d8680",
+  بني: "#6b4226",
+  brown: "#6b4226",
+  زيتي: "#556b2f",
+  olive: "#556b2f",
+  أحمر: "#9f2d3a",
+  red: "#9f2d3a",
+  أزرق: "#2f5d8c",
+  blue: "#2f5d8c",
+  أخضر: "#2f6b4f",
+  green: "#2f6b4f",
+  وردي: "#d7a0ad",
+  pink: "#d7a0ad",
+  ذهبي: "#c4a574",
+  gold: "#c4a574",
+};
 
 function slugFromPath() {
   const parts = location.pathname.split("/").filter(Boolean);
@@ -152,6 +179,9 @@ async function initGallery() {
       dialog.addEventListener("click", (event) => {
         if (event.target === dialog || event.target.closest("[data-gallery-close]")) dialog.hidden = true;
       });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") dialog.hidden = true;
+      });
     }
     dialog.querySelector("img").src = slide.src;
     dialog.querySelector("img").alt = main.getAttribute("alt") || "";
@@ -169,7 +199,14 @@ function initSwatches() {
     group.classList.toggle("option-chips", !color);
     group.querySelectorAll("[data-option-choice], [data-qv-option]").forEach((button) => {
       button.classList.toggle("is-swatch", color);
-      if (button.disabled || button.getAttribute("aria-disabled") === "true") button.classList.add("is-soldout");
+      const label = (button.textContent || "").trim();
+      if (color) {
+        button.setAttribute("aria-label", label);
+        button.title = label;
+        const key = Object.keys(COLOR_MAP).find((name) => label.includes(name));
+        if (key) button.style.background = COLOR_MAP[key];
+      }
+      button.classList.toggle("is-soldout", button.disabled || button.getAttribute("aria-disabled") === "true");
     });
   });
 }
@@ -185,15 +222,18 @@ function initFilterChips() {
   if (existing && existing.childElementCount) return;
   const params = currentParams();
   const chips = [];
+  const brandName = document.querySelector(`[name='brand'][value="${CSS.escape(params.get("brand") || "")}"]`)?.closest("label")?.querySelector("span")?.textContent;
   const labels = {
     q: params.get("q"),
-    price_min: params.get("price_min"),
-    price_max: params.get("price_max"),
-    availability: params.get("availability"),
-    brand: params.get("brand"),
+    price_min: params.get("price_min") ? (document.documentElement.lang === "en" ? "From " : "من ") + params.get("price_min") : "",
+    price_max: params.get("price_max") ? (document.documentElement.lang === "en" ? "To " : "إلى ") + params.get("price_max") : "",
+    availability: params.get("availability") ? (document.documentElement.lang === "en" ? "In stock" : "متوفر") : "",
+    brand: brandName || params.get("brand"),
   };
   Object.entries(labels).forEach(([key, value]) => {
-    if (value) chips.push({ key, value, text: value });
+    if (!value) return;
+    const raw = key === "brand" || key === "availability" || key === "price_min" || key === "price_max" ? params.get(key) : value;
+    chips.push({ key, value: raw, text: value });
   });
   params.forEach((value, key) => {
     if (key.startsWith("attributes[")) chips.push({ key, value, text: value });
@@ -260,6 +300,7 @@ async function initBrandFilters() {
     const price = form.querySelector("[name='price_min']")?.closest("details");
     form.insertBefore(group, price || form.querySelector(".drawer-footer"));
   });
+  initFilterChips();
 }
 
 function formatShippingCards() {
@@ -287,8 +328,7 @@ function initMobileTabs() {
 export function initInnerPages() {
   initGallery();
   initSwatches();
-  initFilterChips();
-  initBrandFilters();
+  initBrandFilters().then(() => initFilterChips());
   initMobileTabs();
   formatShippingCards();
   document.addEventListener("click", () => {

@@ -122,7 +122,14 @@ export function initChrome() {
       { threshold: 0 },
     );
     observer.observe(anchor);
-    window.addEventListener("scroll", () => syncSticky(!anchor.getBoundingClientRect || anchor.getBoundingClientRect().bottom < 0 || anchor.getBoundingClientRect().top > window.innerHeight), { passive: true });
+    window.addEventListener(
+      "scroll",
+      () => {
+        const rect = anchor.getBoundingClientRect();
+        syncSticky(rect.bottom < 0 || rect.top > window.innerHeight);
+      },
+      { passive: true },
+    );
   }
 
   function visibleBox(selector) {

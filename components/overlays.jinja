@@ -24,6 +24,13 @@
     {% endif %}
   </div>
   <div class="drawer-footer">
+    {% if store.settings.checkout.is_coupon_form_enabled != false %}
+      <form data-coupon-form class="search-form">
+        <label class="visually-hidden" for="drawer-coupon-input">{{ _("Coupon code") }}</label>
+        <input id="drawer-coupon-input" type="text" data-coupon-input placeholder="{{ _('Coupon code') }}">
+        <button class="btn btn-outline" type="submit">{{ _("Apply") }}</button>
+      </form>
+    {% endif %}
     <div class="summary-row"><span>{{ _("Total") }}</span><strong data-cart-drawer-total></strong></div>
     {% include "components/checkout-href.jinja" %}
     <a class="btn btn-primary btn-block" href="{{ checkout_href }}">{{ _("Checkout") }}</a>

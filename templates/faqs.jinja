@@ -15,7 +15,7 @@
         {% for faq in faqs %}
           <div class="faq-item" data-faq-item>
             <button type="button" data-faq-btn aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="faq-{{ loop.index }}" id="faq-btn-{{ loop.index }}">
-              <span>{{ faq.question }}</span><span aria-hidden="true">+</span>
+              <span>{{ faq.question }}</span><span class="faq-icon" aria-hidden="true"></span>
             </button>
             <div class="faq-panel" id="faq-{{ loop.index }}" {% if not loop.first %}hidden{% endif %}>{{ faq.answer | safe }}</div>
           </div>

@@ -50,6 +50,9 @@ msgstr "موافق"
 msgid "Account"
 msgstr "الحساب"
 
+msgid "Address"
+msgstr "العنوان"
+
 msgid "Account holder"
 msgstr "اسم صاحب الحساب"
 

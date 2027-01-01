@@ -3,16 +3,29 @@
 {% block title %}{{ _("Orders") }} – {{ store.name }}{% endblock %}
 {% block content %}
   <div class="container section">
+    {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('Orders')}] %}
+      {% include "components/breadcrumbs.jinja" %}
+    {% endwith %}
     <h1>{{ _("Orders") }}</h1>
     {% include "components/account-nav.jinja" %}
+    {% if order is defined and order and order.id and not (orders is defined and orders.results) %}
+      {% set order_list = [order] %}
+    {% endif %}
     {% if order_list and order_list | length > 0 %}
       {% for order in order_list %}
         {% set order_paid = (order.payment_status or order.payment_state or '') in ['paid', 'Paid', 'success'] or order.is_paid or order.paid %}
         {% set order_lines = order.products or order.order_products or order.items or [] %}
-        <article class="review-card">
+        <article class="review-card order-card" id="order-{{ order.id or order.code }}">
           <strong>{{ _("Order") }} #{{ order.id or order.code }}</strong>
           <p>{{ order.created_at or order.date }} · {{ order.order_status or order.status }}</p>
           <p class="price">{{ order.order_total_string }}</p>
+          {% if order_lines %}
+            <ul class="order-lines">
+              {% for line in order_lines %}
+                <li>{{ line.name or line.product_name }} × {{ line.quantity or 1 }}{% if line.formatted_price or line.price_string %} — {{ line.formatted_price or line.price_string }}{% endif %}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
           {% if order_lines %}
             {% for line in order_lines %}
               {% set downloads = line.downloadables or line.downloads or [] %}

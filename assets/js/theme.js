@@ -982,12 +982,11 @@
     }
   });
 
-  var couponForm = $("[data-coupon-form]");
-  if (couponForm) {
+  $all("[data-coupon-form]").forEach(function (couponForm) {
     couponForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       var input = couponForm.querySelector("[data-coupon-input]");
-      if (!input || !sdkReady()) return;
+      if (!input || !input.value.trim() || !sdkReady()) return;
       try {
         await window.zid.cart.applyCoupon({ coupon_code: input.value.trim() });
         window.location.reload();
@@ -995,7 +994,7 @@
         toastWriteError(err);
       }
     });
-  }
+  });
   var removeCoupon = $("[data-remove-coupon]");
   if (removeCoupon) {
     removeCoupon.addEventListener("click", async function () {
@@ -1149,6 +1148,7 @@
       });
       btn.disabled = !possible;
       btn.setAttribute("aria-disabled", possible ? "false" : "true");
+      btn.classList.toggle("is-soldout", !possible);
     });
   }
 
