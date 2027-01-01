@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "إطلالات متدرجة"
+      "default": "إطلالات متدرجة",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "items",
@@ -39,18 +47,47 @@
           "label": {
             "ar": "الصورة",
             "en": "Image"
+          },
+          "info": {
+            "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+            "en": "Upload an image for Image. Leave empty to use the store image when one exists."
           }
         },
         {
           "id": "focal_point",
           "type": "select",
-          "label": { "ar": "نقطة التركيز", "en": "Focal point" },
+          "label": {
+            "ar": "نقطة التركيز",
+            "en": "Focal point"
+          },
           "default": "top",
           "options": [
-            { "value": "top", "label": { "ar": "أعلى", "en": "Top" } },
-            { "value": "center", "label": { "ar": "وسط", "en": "Center" } },
-            { "value": "bottom", "label": { "ar": "أسفل", "en": "Bottom" } }
-          ]
+            {
+              "value": "top",
+              "label": {
+                "ar": "أعلى",
+                "en": "Top"
+              }
+            },
+            {
+              "value": "center",
+              "label": {
+                "ar": "وسط",
+                "en": "Center"
+              }
+            },
+            {
+              "value": "bottom",
+              "label": {
+                "ar": "أسفل",
+                "en": "Bottom"
+              }
+            }
+          ],
+          "info": {
+            "ar": "نقطة التركيز. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Focal point. Leave the default unless you need a change."
+          }
         },
         {
           "id": "title",
@@ -58,9 +95,17 @@
           "label": {
             "ar": "العنوان",
             "en": "Title"
+          },
+          "info": {
+            "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Title. Leave the default unless you need a change."
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "أضف عناصر الصور. يمكن ترك القائمة فارغة.",
+        "en": "Add items for Images. The list can stay empty."
+      }
     },
     {
       "id": "padding_top",
@@ -73,7 +118,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
@@ -86,7 +135,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

@@ -1,18 +1,156 @@
 {
   "template": "sections/video-banner.jinja",
-  "name": { "ar": "بانر فيديو", "en": "Video banner" },
+  "name": {
+    "ar": "بانر فيديو",
+    "en": "Video banner"
+  },
   "icon": "film-line",
   "settings": [
-    { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء القسم", "en": "Hide section" }, "default": false },
-    { "id": "video", "type": "video", "label": { "ar": "ملف الفيديو", "en": "Video file" }, "info": { "ar": "mp4 بحد أقصى 10MB", "en": "mp4, max 10MB" } },
-    { "id": "video_url", "type": "text", "label": { "ar": "رابط MP4 أو يوتيوب", "en": "MP4 or YouTube URL" } },
-    { "id": "poster", "type": "image", "label": { "ar": "صورة الغلاف", "en": "Poster image" } },
-    { "id": "poster_mobile", "type": "image", "label": { "ar": "صورة الغلاف للجوال", "en": "Mobile poster image" } },
-    { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Heading" }, "default": "شاهد حضور العطر" },
-    { "id": "text", "type": "textarea", "label": { "ar": "النص", "en": "Text" }, "default": "لقطة قصيرة من عالم أثير قبل أن تختار عطرك." },
-    { "id": "button_text", "type": "text", "label": { "ar": "نص الزر", "en": "Button text" }, "default": "تسوق الآن" },
-    { "id": "button_url", "type": "url", "label": { "ar": "رابط الزر", "en": "Button URL" } },
-    { "id": "padding_top", "type": "range", "label": { "ar": "المسافة العلوية", "en": "Top spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 },
-    { "id": "padding_bottom", "type": "range", "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 }
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
+    },
+    {
+      "id": "video",
+      "type": "video",
+      "label": {
+        "ar": "ملف الفيديو",
+        "en": "Video file"
+      },
+      "info": {
+        "ar": "mp4 بحد أقصى 10MB",
+        "en": "mp4, max 10MB"
+      }
+    },
+    {
+      "id": "video_url",
+      "type": "text",
+      "label": {
+        "ar": "رابط MP4 أو يوتيوب",
+        "en": "MP4 or YouTube URL"
+      },
+      "info": {
+        "ar": "رابط MP4 أو يوتيوب. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "MP4 or YouTube URL. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "poster",
+      "type": "image",
+      "label": {
+        "ar": "صورة الغلاف",
+        "en": "Poster image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ صورة الغلاف. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for Poster image. Leave empty to use the store image when one exists."
+      }
+    },
+    {
+      "id": "poster_mobile",
+      "type": "image",
+      "label": {
+        "ar": "صورة الغلاف للجوال",
+        "en": "Mobile poster image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ صورة الغلاف للجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for Mobile poster image. Leave empty to use the store image when one exists."
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Heading"
+      },
+      "default": "شاهد حضور العطر",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Heading. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": {
+        "ar": "النص",
+        "en": "Text"
+      },
+      "default": "لقطة قصيرة من عالم أثير قبل أن تختار عطرك.",
+      "info": {
+        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "button_text",
+      "type": "text",
+      "label": {
+        "ar": "نص الزر",
+        "en": "Button text"
+      },
+      "default": "تسوق الآن",
+      "info": {
+        "ar": "نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Button text. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "button_url",
+      "type": "url",
+      "label": {
+        "ar": "رابط الزر",
+        "en": "Button URL"
+      },
+      "info": {
+        "ar": "رابط الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Button URL. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
+    }
   ]
 }

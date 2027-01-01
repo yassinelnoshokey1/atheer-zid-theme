@@ -5,9 +5,9 @@
     <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
   </div>
   <div class="drawer-body">
-    {% set shipping_placement = safeget(settings, "commerce_shipping_placement", "both") %}
-    {% if safeget(settings, "commerce_cart_shipping", true) and shipping_placement != "header" %}
-      {% set shipping_show_progress = safeget(settings, "commerce_cart_shipping_progress", false) %}
+    {% set shipping_placement = safeget(settings, "cart_shipping_where", safeget(settings, "commerce_shipping_placement", "both")) %}
+    {% if shipping_placement != "off" and shipping_placement != "header" and safeget(settings, "commerce_cart_shipping", true) %}
+      {% set shipping_show_progress = safeget(settings, "cart_shipping_progress", safeget(settings, "commerce_cart_shipping_progress", false)) %}
       {% include "components/free-shipping.jinja" %}
     {% endif %}
     {% include "components/gift-cart.jinja" %}
@@ -17,7 +17,7 @@
         <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
       </div>
     </div>
-    {% if safeget(settings, "commerce_empty_cart_recs", true) %}
+    {% if safeget(settings, "cart_empty_recs", safeget(settings, "commerce_empty_cart_recs", true)) %}
       <details class="cart-recs" data-cart-recs open>
         <summary class="section-head"><h2>{{ _("You may also like") }}</h2></summary>
         <div class="cart-recs__list" data-cart-recs-list></div>
@@ -138,7 +138,7 @@
       <button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
     </form>
     <div class="search-veil__recent" data-search-recent hidden></div>
-    {% set popular = safeget(settings, "search_popular", []) %}
+    {% set popular = safeget(settings, "cards_popular", safeget(settings, "search_popular", [])) %}
     {% if popular %}
       <div class="search-veil__popular">
         <p>{{ _("Popular searches") }}</p>
@@ -150,13 +150,13 @@
       </div>
     {% endif %}
     <div class="search-veil__results" data-search-results aria-live="polite"></div>
-    {% if safeget(settings, "search_show_brands", true) %}
+    {% if safeget(settings, "cards_show_brands", safeget(settings, "search_show_brands", true)) %}
       <div class="search-veil__brands" data-search-brands hidden>
         <p>{{ _("Brands") }}</p>
         <div class="search-brand-strip" data-search-brands-list></div>
       </div>
     {% endif %}
-    {% if safeget(settings, "search_show_bestsellers", true) %}
+    {% if safeget(settings, "cards_show_bestsellers", safeget(settings, "search_show_bestsellers", true)) %}
       <div class="search-veil__bestsellers" data-search-bestsellers hidden>
         <p>{{ _("Best sellers") }}</p>
         <div class="search-best-rail" data-search-bestsellers-list></div>
@@ -216,53 +216,53 @@
 </div>
 
 {# Promo popup #}
-{% if safeget(settings, "promo_popup_enabled", true) %}
+{% if safeget(settings, "sales_popup_enabled", safeget(settings, "promo_popup_enabled", true)) %}
 <div id="promo-popup" class="modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="promo-title">
   <div class="modal-card">
     <div class="modal-header">
-      <h2 id="promo-title">{{ safeget(settings, "promo_popup_title", _("Welcome offer")) }}</h2>
+      <h2 id="promo-title">{{ safeget(settings, "sales_popup_title", safeget(settings, "promo_popup_title", _("Welcome offer"))) }}</h2>
       <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
     </div>
     <div class="modal-body">
-      {% if safeget(settings, "promo_popup_image", none) %}
-        <img class="promo-popup__image" src="{{ image_url(settings.promo_popup_image, w=640, q=80, f='auto') }}" alt="{{ safeget(settings, 'promo_popup_title', '') }}" width="560" height="180" loading="lazy">
+      {% if safeget(settings, "sales_popup_image", safeget(settings, "promo_popup_image", none)) %}
+        <img class="promo-popup__image" src="{{ image_url(safeget(settings, "sales_popup_image", safeget(settings, "promo_popup_image", none)), w=640, q=80, f='auto') }}" alt="{{ safeget(settings, 'sales_popup_title', safeget(settings, 'promo_popup_title', '')) }}" width="560" height="180" loading="lazy">
       {% else %}
         <img class="promo-popup__image" src="{{ 'images/hero-mobile.svg' | asset_url }}" alt="" width="560" height="180">
       {% endif %}
-      <p>{{ safeget(settings, "promo_popup_text", _("Use this code for a discount on your first order.")) }}</p>
-      {% set promo_code = safeget(settings, "promo_popup_code", "ATHEER10") %}
+      <p>{{ safeget(settings, "sales_popup_text", safeget(settings, "promo_popup_text", _("Use this code for a discount on your first order."))) }}</p>
+      {% set promo_code = safeget(settings, "sales_popup_code", safeget(settings, "promo_popup_code", "ATHEER10")) %}
       <button class="btn btn-primary btn-block" type="button" data-copy="{{ promo_code }}">{{ _("Copy code") }} {{ promo_code }}</button>
     </div>
   </div>
 </div>
 {% endif %}
 
-{% if safeget(settings, "promo_popup_exit_enabled", false) %}
+{% if safeget(settings, "sales_popup_exit_enabled", safeget(settings, "promo_popup_exit_enabled", false)) %}
 <div id="exit-popup" class="modal" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="exit-title">
   <div class="modal-card">
     <div class="modal-header">
-      <h2 id="exit-title">{{ safeget(settings, "promo_popup_exit_title", _("Before you leave")) }}</h2>
+      <h2 id="exit-title">{{ safeget(settings, "sales_popup_exit_title", safeget(settings, "promo_popup_exit_title", _("Before you leave"))) }}</h2>
       <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
     </div>
     <div class="modal-body">
-      <p>{{ safeget(settings, "promo_popup_exit_text", _("Use this code before you finish your order.")) }}</p>
-      {% set exit_code = safeget(settings, "promo_popup_exit_code", "ATHEER10") %}
+      <p>{{ safeget(settings, "sales_popup_exit_text", safeget(settings, "promo_popup_exit_text", _("Use this code before you finish your order."))) }}</p>
+      {% set exit_code = safeget(settings, "sales_popup_exit_code", safeget(settings, "promo_popup_exit_code", "ATHEER10")) %}
       <button class="btn btn-primary btn-block" type="button" data-copy="{{ exit_code }}">{{ _("Copy code") }} {{ exit_code }}</button>
     </div>
   </div>
 </div>
 {% endif %}
 
-{% if safeget(settings, "growth_wheel_enabled", false) %}
+{% if safeget(settings, "sales_wheel_enabled", safeget(settings, "growth_wheel_enabled", false)) %}
 <div class="wheel-popup" data-wheel hidden role="dialog" aria-modal="true" aria-labelledby="wheel-title">
   <div class="modal-card">
     <div class="modal-header">
-      <h2 id="wheel-title">{{ safeget(settings, "growth_advanced_wheel_title", _("Spin for a coupon")) }}</h2>
+      <h2 id="wheel-title">{{ safeget(settings, "advanced_wheel_title", safeget(settings, "growth_advanced_wheel_title", _("Spin for a coupon"))) }}</h2>
       <button class="icon-btn" type="button" data-wheel-close aria-label="{{ _('Close') }}">×</button>
     </div>
     <div class="modal-body">
       <div class="wheel-disk" data-wheel-disk aria-hidden="true"></div>
-      {% if safeget(settings, "growth_advanced_wheel_capture", false) %}
+      {% if safeget(settings, "advanced_wheel_capture", safeget(settings, "growth_advanced_wheel_capture", false)) %}
         <label>
           <span>{{ _("Email or phone") }}</span>
           <input data-wheel-capture type="text" required>

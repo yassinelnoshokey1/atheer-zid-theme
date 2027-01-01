@@ -9,25 +9,49 @@
     {
       "id": "hide",
       "type": "checkbox",
-      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
-      "default": false
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "eyebrow",
       "type": "text",
-      "label": { "ar": "سطر تمهيدي", "en": "Eyebrow" },
-      "default": "تشكيلة مختارة"
+      "label": {
+        "ar": "سطر تمهيدي",
+        "en": "Eyebrow"
+      },
+      "default": "تشكيلة مختارة",
+      "info": {
+        "ar": "سطر تمهيدي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Eyebrow. Leave the default unless you need a change."
+      }
     },
     {
       "id": "title",
       "type": "text",
-      "label": { "ar": "العنوان", "en": "Title" },
-      "default": "قطع تليق بإطلالتك"
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "قطع تليق بإطلالتك",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "products",
       "type": "products",
-      "label": { "ar": "المنتجات", "en": "Products" },
+      "label": {
+        "ar": "المنتجات",
+        "en": "Products"
+      },
       "info": {
         "ar": "يُستخدم إذا لم تُضف إطلالات. اختر حتى 12 منتجاً.",
         "en": "Used when no looks are added. Choose up to 12 products."
@@ -36,7 +60,10 @@
     {
       "id": "category",
       "type": "category_products",
-      "label": { "ar": "منتجات التصنيف", "en": "Category products" },
+      "label": {
+        "ar": "منتجات التصنيف",
+        "en": "Category products"
+      },
       "info": {
         "ar": "مصدر بديل إذا لم تُضف إطلالات ولم تُختر منتجات.",
         "en": "Fallback source when no looks or selected products are set."
@@ -45,45 +72,172 @@
     {
       "id": "looks",
       "type": "list",
-      "label": { "ar": "الإطلالات", "en": "Looks" },
+      "label": {
+        "ar": "الإطلالات",
+        "en": "Looks"
+      },
       "max_items": 8,
       "settings": [
-        { "id": "image", "type": "image", "label": { "ar": "صورة الإطلالة", "en": "Look image" } },
-        { "id": "image_mobile", "type": "image", "label": { "ar": "صورة الإطلالة للجوال", "en": "Mobile look image" } },
-        { "id": "title", "type": "text", "label": { "ar": "عنوان الإطلالة", "en": "Look title" } },
-        { "id": "text", "type": "textarea", "label": { "ar": "وصف الإطلالة", "en": "Look text" } },
-        { "id": "products", "type": "products", "label": { "ar": "منتجات الإطلالة", "en": "Look products" } },
-        { "id": "hotspot_x", "type": "number", "label": { "ar": "موضع النقطة أفقياً %", "en": "Hotspot horizontal %" } },
-        { "id": "hotspot_y", "type": "number", "label": { "ar": "موضع النقطة رأسياً %", "en": "Hotspot vertical %" } },
-        { "id": "hotspot_x_2", "type": "number", "label": { "ar": "موضع النقطة الثانية أفقياً %", "en": "Second hotspot horizontal %" } },
-        { "id": "hotspot_y_2", "type": "number", "label": { "ar": "موضع النقطة الثانية رأسياً %", "en": "Second hotspot vertical %" } }
-      ]
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "صورة الإطلالة",
+            "en": "Look image"
+          },
+          "info": {
+            "ar": "ارفع صورة لـ صورة الإطلالة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+            "en": "Upload an image for Look image. Leave empty to use the store image when one exists."
+          }
+        },
+        {
+          "id": "image_mobile",
+          "type": "image",
+          "label": {
+            "ar": "صورة الإطلالة للجوال",
+            "en": "Mobile look image"
+          },
+          "info": {
+            "ar": "ارفع صورة لـ صورة الإطلالة للجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+            "en": "Upload an image for Mobile look image. Leave empty to use the store image when one exists."
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "عنوان الإطلالة",
+            "en": "Look title"
+          },
+          "info": {
+            "ar": "عنوان الإطلالة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Look title. Leave the default unless you need a change."
+          }
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": {
+            "ar": "وصف الإطلالة",
+            "en": "Look text"
+          },
+          "info": {
+            "ar": "وصف الإطلالة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Look text. Leave the default unless you need a change."
+          }
+        },
+        {
+          "id": "products",
+          "type": "products",
+          "label": {
+            "ar": "منتجات الإطلالة",
+            "en": "Look products"
+          },
+          "info": {
+            "ar": "منتجات الإطلالة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Look products. Leave the default unless you need a change."
+          }
+        },
+        {
+          "id": "hotspot_x",
+          "type": "number",
+          "label": {
+            "ar": "موضع النقطة أفقياً %",
+            "en": "Hotspot horizontal %"
+          },
+          "info": {
+            "ar": "موضع النقطة أفقياً %. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Hotspot horizontal %. Leave the default unless you need a change."
+          }
+        },
+        {
+          "id": "hotspot_y",
+          "type": "number",
+          "label": {
+            "ar": "موضع النقطة رأسياً %",
+            "en": "Hotspot vertical %"
+          },
+          "info": {
+            "ar": "موضع النقطة رأسياً %. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Hotspot vertical %. Leave the default unless you need a change."
+          }
+        },
+        {
+          "id": "hotspot_x_2",
+          "type": "number",
+          "label": {
+            "ar": "موضع النقطة الثانية أفقياً %",
+            "en": "Second hotspot horizontal %"
+          },
+          "info": {
+            "ar": "موضع النقطة الثانية أفقياً %. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Second hotspot horizontal %. Leave the default unless you need a change."
+          }
+        },
+        {
+          "id": "hotspot_y_2",
+          "type": "number",
+          "label": {
+            "ar": "موضع النقطة الثانية رأسياً %",
+            "en": "Second hotspot vertical %"
+          },
+          "info": {
+            "ar": "موضع النقطة الثانية رأسياً %. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Second hotspot vertical %. Leave the default unless you need a change."
+          }
+        }
+      ],
+      "info": {
+        "ar": "أضف عناصر الإطلالات. يمكن ترك القائمة فارغة.",
+        "en": "Add items for Looks. The list can stay empty."
+      }
     },
     {
       "id": "background",
       "type": "color",
-      "label": { "ar": "خلفية القسم", "en": "Section background" },
-      "default": "#F3EBE4"
+      "label": {
+        "ar": "خلفية القسم",
+        "en": "Section background"
+      },
+      "default": "#F3EBE4",
+      "info": {
+        "ar": "لون خلفية القسم. يظهر بعد تفعيل الألوان المخصصة.",
+        "en": "Color for Section background. Used after custom colors are turned on."
+      }
     },
     {
       "id": "padding_top",
       "type": "range",
-      "label": { "ar": "المسافة العلوية", "en": "Top spacing" },
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
       "min": 16,
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 48
+      "default": 48,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
       "type": "range",
-      "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" },
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
       "min": 16,
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 48
+      "default": 48,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

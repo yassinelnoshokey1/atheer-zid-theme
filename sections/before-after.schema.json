@@ -9,82 +9,183 @@
     {
       "id": "hide",
       "type": "checkbox",
-      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
-      "default": false
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "title",
       "type": "text",
-      "label": { "ar": "العنوان", "en": "Title" },
-      "default": "قبل وبعد"
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "قبل وبعد",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "text",
       "type": "textarea",
-      "label": { "ar": "النص", "en": "Text" },
-      "default": "اسحب للمقارنة بين الصورتين."
+      "label": {
+        "ar": "النص",
+        "en": "Text"
+      },
+      "default": "اسحب للمقارنة بين الصورتين.",
+      "info": {
+        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text. Leave the default unless you need a change."
+      }
     },
     {
       "id": "before_image",
       "type": "image",
-      "label": { "ar": "صورة قبل", "en": "Before image" }
+      "label": {
+        "ar": "صورة قبل",
+        "en": "Before image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ صورة قبل. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for Before image. Leave empty to use the store image when one exists."
+      }
     },
     {
       "id": "after_image",
       "type": "image",
-      "label": { "ar": "صورة بعد", "en": "After image" }
+      "label": {
+        "ar": "صورة بعد",
+        "en": "After image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ صورة بعد. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for After image. Leave empty to use the store image when one exists."
+      }
     },
     {
       "id": "before_label",
       "type": "text",
-      "label": { "ar": "تسمية قبل", "en": "Before label" },
-      "default": "قبل"
+      "label": {
+        "ar": "تسمية قبل",
+        "en": "Before label"
+      },
+      "default": "قبل",
+      "info": {
+        "ar": "تسمية قبل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Before label. Leave the default unless you need a change."
+      }
     },
     {
       "id": "before_treatment",
       "type": "select",
-      "label": { "ar": "معالجة صورة قبل", "en": "Before image treatment" },
+      "label": {
+        "ar": "معالجة صورة قبل",
+        "en": "Before image treatment"
+      },
       "default": "filter",
       "options": [
-        { "value": "filter", "label": { "ar": "نسخة معالجة من صورة بعد", "en": "Filtered copy of the after image" } },
-        { "value": "image", "label": { "ar": "استخدم صورة قبل", "en": "Use the before image" } }
-      ]
+        {
+          "value": "filter",
+          "label": {
+            "ar": "نسخة معالجة من صورة بعد",
+            "en": "Filtered copy of the after image"
+          }
+        },
+        {
+          "value": "image",
+          "label": {
+            "ar": "استخدم صورة قبل",
+            "en": "Use the before image"
+          }
+        }
+      ],
+      "info": {
+        "ar": "معالجة صورة قبل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Before image treatment. Leave the default unless you need a change."
+      }
     },
     {
       "id": "layout",
       "type": "select",
-      "label": { "ar": "تخطيط القسم", "en": "Section layout" },
+      "label": {
+        "ar": "تخطيط القسم",
+        "en": "Section layout"
+      },
       "default": "full",
       "options": [
-        { "value": "full", "label": { "ar": "عرض كامل في الوسط", "en": "Full width, centered" } },
-        { "value": "split", "label": { "ar": "نص بجانب الصورة", "en": "Text beside the image" } }
-      ]
+        {
+          "value": "full",
+          "label": {
+            "ar": "عرض كامل في الوسط",
+            "en": "Full width, centered"
+          }
+        },
+        {
+          "value": "split",
+          "label": {
+            "ar": "نص بجانب الصورة",
+            "en": "Text beside the image"
+          }
+        }
+      ],
+      "info": {
+        "ar": "تخطيط القسم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Section layout. Leave the default unless you need a change."
+      }
     },
     {
       "id": "after_label",
       "type": "text",
-      "label": { "ar": "تسمية بعد", "en": "After label" },
-      "default": "بعد"
+      "label": {
+        "ar": "تسمية بعد",
+        "en": "After label"
+      },
+      "default": "بعد",
+      "info": {
+        "ar": "تسمية بعد. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "After label. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_top",
       "type": "range",
-      "label": { "ar": "المسافة العلوية", "en": "Top spacing" },
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
       "min": 0,
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
       "type": "range",
-      "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" },
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
       "min": 0,
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

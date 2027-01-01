@@ -7,7 +7,7 @@
 {% elif product.in_stock == false %}
   {% set badge_state.labels = badge_state.labels + [_("Coming soon")] %}
 {% endif %}
-{% set rules = safeget(settings, "commerce_badge_rules", []) %}
+{% set rules = safeget(settings, "product_badge_rules", safeget(settings, "commerce_badge_rules", [])) %}
 {% set haystack = namespace(text=(product.name or "") ~ " ") %}
 {% if product.categories %}
   {% for category in product.categories %}
@@ -31,7 +31,7 @@
     {% endfor %}
   </div>
 {% endif %}
-{% if safeget(settings, "product_card_show_platforms", false) or safeget(settings, "style_preset", "luxury") == "gaming" %}
+{% if safeget(settings, "cards_show_platforms", safeget(settings, "product_card_show_platforms", false)) or safeget(settings, "identity_store_type", safeget(settings, "style_preset", "luxury")) == "gaming" %}
   {% set platform_state = namespace(items=[]) %}
   {% set platform_text = haystack.text | lower %}
   {% if "ps5" in platform_text or "playstation" in platform_text or "ps4" in platform_text %}

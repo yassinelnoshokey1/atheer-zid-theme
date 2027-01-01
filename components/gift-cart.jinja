@@ -1,5 +1,5 @@
-{% if safeget(settings, "growth_gift_enabled", true) %}
-  <section class="gift-cart form-card" data-gift-cart data-limit="{{ safeget(settings, 'growth_advanced_gift_limit', 180) }}" data-product="{{ safeget(settings, 'growth_advanced_gift_product', '') }}">
+{% if safeget(settings, "sales_gift_enabled", safeget(settings, "growth_gift_enabled", safeget(settings, "commerce_gift_options", true))) %}
+  <section class="gift-cart form-card" data-gift-cart data-limit="{{ safeget(settings, 'advanced_gift_limit', safeget(settings, 'growth_advanced_gift_limit', 180)) }}" data-product="{{ safeget(settings, 'advanced_gift_product', safeget(settings, 'growth_advanced_gift_product', '')) }}">
     <label class="gift-options__toggle">
       <input type="checkbox" data-gift-cart-toggle>
       <span>{{ _("Send as a gift") }}</span>
@@ -7,16 +7,16 @@
     <div data-gift-cart-fields hidden>
       <label class="gift-cart__option">
         <input type="checkbox" data-gift-cart-wrap checked>
-        {% if safeget(settings, "growth_advanced_gift_image", none) %}
-          <img src="{{ image_url(settings.growth_advanced_gift_image, w=96, q=78, f='auto') }}" alt="" width="48" height="48">
+        {% if safeget(settings, "advanced_gift_image", safeget(settings, "growth_advanced_gift_image", none)) %}
+          <img src="{{ image_url(safeget(settings, "advanced_gift_image", safeget(settings, "growth_advanced_gift_image", none)), w=96, q=78, f='auto') }}" alt="" width="48" height="48">
         {% endif %}
-        <span>{{ safeget(settings, "growth_gift_label", _("Gift wrapping")) }}</span>
+        <span>{{ safeget(settings, "sales_gift_label", safeget(settings, "growth_gift_label", _("Gift wrapping"))) }}</span>
       </label>
       <label>
         <span>{{ _("Gift message") }}</span>
-        <textarea data-gift-cart-message rows="3" maxlength="{{ safeget(settings, 'growth_advanced_gift_limit', 180) }}" placeholder="{{ _('Write a short note for the recipient') }}"></textarea>
+        <textarea data-gift-cart-message rows="3" maxlength="{{ safeget(settings, 'advanced_gift_limit', safeget(settings, 'growth_advanced_gift_limit', 180)) }}" placeholder="{{ _('Write a short note for the recipient') }}"></textarea>
       </label>
-      <p class="gift-cart__count"><span data-gift-cart-count>0</span> / {{ safeget(settings, "growth_advanced_gift_limit", 180) }}</p>
+      <p class="gift-cart__count"><span data-gift-cart-count>0</span> / {{ safeget(settings, "advanced_gift_limit", safeget(settings, "growth_advanced_gift_limit", 180)) }}</p>
       <button class="btn btn-outline" type="button" data-gift-cart-save>{{ _("Save gift details") }}</button>
       <p data-gift-cart-status hidden></p>
     </div>

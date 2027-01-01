@@ -1,32 +1,87 @@
 {
   "template": "sections/gift-cards.jinja",
-  "name": { "ar": "بطاقات الهدايا والشحن", "en": "Gift cards and top-up" },
+  "name": {
+    "ar": "بطاقات الهدايا والشحن",
+    "en": "Gift cards and top-up"
+  },
   "icon": "gift-line",
   "settings": [
     {
       "id": "hide",
       "type": "checkbox",
-      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
-      "info": { "ar": "يخفي شبكة بطاقات الهدايا في الصفحة الرئيسية.", "en": "Hides the gift-card grid on the homepage." },
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "info": {
+        "ar": "يخفي شبكة بطاقات الهدايا في الصفحة الرئيسية.",
+        "en": "Hides the gift-card grid on the homepage."
+      },
       "default": false
     },
     {
       "id": "title",
       "type": "text",
-      "label": { "ar": "العنوان", "en": "Title" },
-      "info": { "ar": "يظهر فوق بطاقات الشحن.", "en": "Shown above the top-up cards." },
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "info": {
+        "ar": "يظهر فوق بطاقات الشحن.",
+        "en": "Shown above the top-up cards."
+      },
       "default": "بطاقات الهدايا والشحن"
     },
     {
       "id": "cards",
       "type": "list",
-      "label": { "ar": "البطاقات", "en": "Cards" },
-      "info": { "ar": "كل بطاقة لها فئات مفصولة بفاصلة، مثل 50,100,200.", "en": "Each card has comma-separated amounts, such as 50,100,200." },
+      "label": {
+        "ar": "البطاقات",
+        "en": "Cards"
+      },
+      "info": {
+        "ar": "كل بطاقة لها فئات مفصولة بفاصلة، مثل 50,100,200.",
+        "en": "Each card has comma-separated amounts, such as 50,100,200."
+      },
       "max_items": 8,
       "settings": [
-        { "id": "name", "type": "text", "label": { "ar": "الاسم", "en": "Name" }, "info": { "ar": "اسم البطاقة أو اللعبة.", "en": "Card or game name." } },
-        { "id": "amounts", "type": "text", "label": { "ar": "الفئات", "en": "Amounts" }, "info": { "ar": "أرقام مفصولة بفاصلة تظهر كأزرار.", "en": "Comma-separated numbers shown as chips." }, "default": "50,100,200" },
-        { "id": "link", "type": "text", "label": { "ar": "الرابط", "en": "Link" }, "info": { "ar": "رابط منتج البطاقة.", "en": "Link to the gift-card product." } }
+        {
+          "id": "name",
+          "type": "text",
+          "label": {
+            "ar": "الاسم",
+            "en": "Name"
+          },
+          "info": {
+            "ar": "اسم البطاقة أو اللعبة.",
+            "en": "Card or game name."
+          }
+        },
+        {
+          "id": "amounts",
+          "type": "text",
+          "label": {
+            "ar": "الفئات",
+            "en": "Amounts"
+          },
+          "info": {
+            "ar": "أرقام مفصولة بفاصلة تظهر كأزرار.",
+            "en": "Comma-separated numbers shown as chips."
+          },
+          "default": "50,100,200"
+        },
+        {
+          "id": "link",
+          "type": "text",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          },
+          "info": {
+            "ar": "رابط منتج البطاقة.",
+            "en": "Link to the gift-card product."
+          }
+        }
       ]
     }
   ]

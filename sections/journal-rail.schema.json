@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "من المجلة"
+      "default": "من المجلة",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "limit",
@@ -34,7 +42,11 @@
       "min": 2,
       "max": 6,
       "step": 1,
-      "default": 4
+      "default": 4,
+      "info": {
+        "ar": "عدد المقالات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Article count. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_top",
@@ -47,7 +59,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
@@ -60,7 +76,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

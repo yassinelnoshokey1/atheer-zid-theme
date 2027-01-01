@@ -1,36 +1,178 @@
 {
   "template": "sections/features-icons.jinja",
-  "name": { "ar": "لماذا نحن", "en": "Why us" },
+  "name": {
+    "ar": "لماذا نحن",
+    "en": "Why us"
+  },
   "icon": "star-smile-line",
   "settings": [
-    { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء القسم", "en": "Hide section" }, "default": false },
-    { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" }, "default": "لماذا أثير" },
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "لماذا أثير",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
+    },
     {
       "id": "items",
       "type": "list",
-      "label": { "ar": "المزايا", "en": "Features" },
+      "label": {
+        "ar": "المزايا",
+        "en": "Features"
+      },
       "max_items": 6,
       "settings": [
         {
           "id": "icon",
           "type": "select",
-          "label": { "ar": "الأيقونة", "en": "Icon" },
+          "label": {
+            "ar": "الأيقونة",
+            "en": "Icon"
+          },
           "default": "sparkle",
           "options": [
-            { "value": "truck", "label": { "ar": "شحن", "en": "Shipping" } },
-            { "value": "shield", "label": { "ar": "أصالة", "en": "Authenticity" } },
-            { "value": "gift", "label": { "ar": "هدية", "en": "Gift" } },
-            { "value": "refresh", "label": { "ar": "إرجاع", "en": "Returns" } },
-            { "value": "sparkle", "label": { "ar": "تميز", "en": "Sparkle" } },
-            { "value": "leaf", "label": { "ar": "عناية", "en": "Care" } }
-          ]
+            {
+              "value": "truck",
+              "label": {
+                "ar": "شحن",
+                "en": "Shipping"
+              }
+            },
+            {
+              "value": "shield",
+              "label": {
+                "ar": "أصالة",
+                "en": "Authenticity"
+              }
+            },
+            {
+              "value": "gift",
+              "label": {
+                "ar": "هدية",
+                "en": "Gift"
+              }
+            },
+            {
+              "value": "refresh",
+              "label": {
+                "ar": "إرجاع",
+                "en": "Returns"
+              }
+            },
+            {
+              "value": "sparkle",
+              "label": {
+                "ar": "تميز",
+                "en": "Sparkle"
+              }
+            },
+            {
+              "value": "leaf",
+              "label": {
+                "ar": "عناية",
+                "en": "Care"
+              }
+            }
+          ],
+          "info": {
+            "ar": "الأيقونة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Icon. Leave the default unless you need a change."
+          }
         },
-        { "id": "image", "type": "image", "label": { "ar": "صورة بدل الأيقونة", "en": "Image instead of icon" } },
-        { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" } },
-        { "id": "text", "type": "textarea", "label": { "ar": "النص", "en": "Text" } }
-      ]
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "صورة بدل الأيقونة",
+            "en": "Image instead of icon"
+          },
+          "info": {
+            "ar": "ارفع صورة لـ صورة بدل الأيقونة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+            "en": "Upload an image for Image instead of icon. Leave empty to use the store image when one exists."
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          },
+          "info": {
+            "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Title. Leave the default unless you need a change."
+          }
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": {
+            "ar": "النص",
+            "en": "Text"
+          },
+          "info": {
+            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Text. Leave the default unless you need a change."
+          }
+        }
+      ],
+      "info": {
+        "ar": "أضف عناصر المزايا. يمكن ترك القائمة فارغة.",
+        "en": "Add items for Features. The list can stay empty."
+      }
     },
-    { "id": "padding_top", "type": "range", "label": { "ar": "المسافة العلوية", "en": "Top spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 },
-    { "id": "padding_bottom", "type": "range", "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 }
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
+    }
   ]
 }

@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "تشكيلة المساء"
+      "default": "تشكيلة المساء",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "text",
@@ -31,7 +39,11 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "بانر بجانب القوارير التي تناسبه."
+      "default": "بانر بجانب القوارير التي تناسبه.",
+      "info": {
+        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text. Leave the default unless you need a change."
+      }
     },
     {
       "id": "image",
@@ -39,6 +51,10 @@
       "label": {
         "ar": "الصورة",
         "en": "Image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for Image. Leave empty to use the store image when one exists."
       }
     },
     {
@@ -47,6 +63,10 @@
       "label": {
         "ar": "الرابط",
         "en": "URL"
+      },
+      "info": {
+        "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "URL. Leave the default unless you need a change."
       }
     },
     {
@@ -55,26 +75,56 @@
       "label": {
         "ar": "المنتجات",
         "en": "Products"
+      },
+      "info": {
+        "ar": "المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Products. Leave the default unless you need a change."
       }
     },
     {
       "id": "products_count",
       "type": "range",
-      "label": { "ar": "عدد المنتجات", "en": "Products count" },
+      "label": {
+        "ar": "عدد المنتجات",
+        "en": "Products count"
+      },
       "min": 3,
       "max": 4,
       "step": 1,
-      "default": 4
+      "default": 4,
+      "info": {
+        "ar": "عدد المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Products count. Leave the default unless you need a change."
+      }
     },
     {
       "id": "banner_side",
       "type": "select",
-      "label": { "ar": "جهة البانر", "en": "Banner side" },
+      "label": {
+        "ar": "جهة البانر",
+        "en": "Banner side"
+      },
       "default": "start",
       "options": [
-        { "value": "start", "label": { "ar": "البداية", "en": "Start" } },
-        { "value": "end", "label": { "ar": "النهاية", "en": "End" } }
-      ]
+        {
+          "value": "start",
+          "label": {
+            "ar": "البداية",
+            "en": "Start"
+          }
+        },
+        {
+          "value": "end",
+          "label": {
+            "ar": "النهاية",
+            "en": "End"
+          }
+        }
+      ],
+      "info": {
+        "ar": "جهة البانر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Banner side. Leave the default unless you need a change."
+      }
     },
     {
       "id": "text_x",
@@ -106,7 +156,11 @@
             "en": "End"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "موضع النص أفقياً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text position. Leave the default unless you need a change."
+      }
     },
     {
       "id": "text_y",
@@ -138,7 +192,11 @@
             "en": "Bottom"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "موضع النص رأسياً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text vertical position. Leave the default unless you need a change."
+      }
     },
     {
       "id": "text_panel",
@@ -147,7 +205,11 @@
         "ar": "لوحة خلف النص",
         "en": "Text background panel"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "فعّل أو أوقف: لوحة خلف النص. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Text background panel. The default suits most stores."
+      }
     },
     {
       "id": "text_panel_style",
@@ -172,7 +234,11 @@
             "en": "Solid"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "نمط لوحة النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text panel style. Leave the default unless you need a change."
+      }
     },
     {
       "id": "overlay_strength",
@@ -185,7 +251,11 @@
       "max": 90,
       "step": 2,
       "unit": "%",
-      "default": 46
+      "default": 46,
+      "info": {
+        "ar": "قوة التعتيم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Overlay strength. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_top",
@@ -198,7 +268,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
@@ -211,7 +285,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "أطقم الهدايا"
+      "default": "أطقم الهدايا",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "text",
@@ -30,6 +38,10 @@
       "label": {
         "ar": "النص",
         "en": "Text"
+      },
+      "info": {
+        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text. Leave the default unless you need a change."
       }
     },
     {
@@ -39,7 +51,11 @@
         "ar": "نص الزر",
         "en": "Button text"
       },
-      "default": "تسوق الهدايا"
+      "default": "تسوق الهدايا",
+      "info": {
+        "ar": "نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Button text. Leave the default unless you need a change."
+      }
     },
     {
       "id": "button_url",
@@ -47,6 +63,10 @@
       "label": {
         "ar": "رابط الزر",
         "en": "Button URL"
+      },
+      "info": {
+        "ar": "رابط الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Button URL. Leave the default unless you need a change."
       }
     },
     {
@@ -55,6 +75,10 @@
       "label": {
         "ar": "الصورة",
         "en": "Image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for Image. Leave empty to use the store image when one exists."
       }
     },
     {
@@ -63,6 +87,10 @@
       "label": {
         "ar": "صورة الجوال",
         "en": "Mobile image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists."
       }
     },
     {
@@ -95,7 +123,11 @@
             "en": "End"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "موضع النص أفقياً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text position. Leave the default unless you need a change."
+      }
     },
     {
       "id": "text_y",
@@ -127,7 +159,11 @@
             "en": "Bottom"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "موضع النص رأسياً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text vertical position. Leave the default unless you need a change."
+      }
     },
     {
       "id": "text_panel",
@@ -136,7 +172,11 @@
         "ar": "لوحة خلف النص",
         "en": "Text background panel"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "فعّل أو أوقف: لوحة خلف النص. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Text background panel. The default suits most stores."
+      }
     },
     {
       "id": "text_panel_style",
@@ -161,7 +201,11 @@
             "en": "Solid"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "نمط لوحة النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text panel style. Leave the default unless you need a change."
+      }
     },
     {
       "id": "overlay_strength",
@@ -174,7 +218,11 @@
       "max": 90,
       "step": 2,
       "unit": "%",
-      "default": 46
+      "default": 46,
+      "info": {
+        "ar": "قوة التعتيم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Overlay strength. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_top",
@@ -187,7 +235,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
@@ -200,7 +252,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

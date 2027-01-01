@@ -1,29 +1,59 @@
 {
-  "name": { "ar": "تذييل الصفحة", "en": "Footer" },
+  "name": {
+    "ar": "تذييل الصفحة",
+    "en": "Footer"
+  },
   "icon": "layout-bottom-line",
   "groups": [
     {
       "id": "about_us",
       "icon": "information-line",
-      "name": { "ar": "عن المتجر", "en": "About the store" },
+      "name": {
+        "ar": "عن المتجر",
+        "en": "About the store"
+      },
       "settings": [
-        { "id": "text", "type": "richtext", "label": { "ar": "النص", "en": "Text" } }
+        {
+          "id": "text",
+          "type": "richtext",
+          "label": {
+            "ar": "النص",
+            "en": "Text"
+          },
+          "info": {
+            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Text. Leave the default unless you need a change."
+          }
+        }
       ]
     },
     {
       "id": "legal",
       "icon": "shield-check-line",
-      "name": { "ar": "البيانات النظامية", "en": "Legal details" },
+      "name": {
+        "ar": "البيانات النظامية",
+        "en": "Legal details"
+      },
       "settings": [
         {
           "id": "commercial_registration",
           "type": "text",
-          "label": { "ar": "رقم السجل التجاري", "en": "Commercial registration number" }
+          "label": {
+            "ar": "رقم السجل التجاري",
+            "en": "Commercial registration number"
+          },
+          "info": {
+            "ar": "رقم السجل التجاري. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Commercial registration number. Leave the default unless you need a change."
+          }
         },
         {
           "id": "business_center",
           "type": "text",
-          "label": { "ar": "رقم المركز السعودي للأعمال", "en": "Saudi Business Center number" },
+          "label": {
+            "ar": "رقم المركز السعودي للأعمال",
+            "en": "Saudi Business Center number"
+          },
           "info": {
             "ar": "يظهر كشارة في تذييل المتجر.",
             "en": "Shown as a badge in the store footer."
@@ -34,25 +64,86 @@
     {
       "id": "link_groups",
       "icon": "links-line",
-      "name": { "ar": "مجموعات الروابط", "en": "Link groups" },
+      "name": {
+        "ar": "مجموعات الروابط",
+        "en": "Link groups"
+      },
       "settings": [
         {
           "id": "items",
           "type": "list",
-          "label": { "ar": "المجموعات", "en": "Groups" },
+          "label": {
+            "ar": "المجموعات",
+            "en": "Groups"
+          },
           "settings": [
-            { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء", "en": "Hide" } },
-            { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" } },
+            {
+              "id": "hide",
+              "type": "checkbox",
+              "label": {
+                "ar": "إخفاء",
+                "en": "Hide"
+              },
+              "info": {
+                "ar": "فعّل أو أوقف: إخفاء. الافتراضي مناسب لمعظم المتاجر.",
+                "en": "Turn this on or off: Hide. The default suits most stores."
+              }
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "label": {
+                "ar": "العنوان",
+                "en": "Title"
+              },
+              "info": {
+                "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Title. Leave the default unless you need a change."
+              }
+            },
             {
               "id": "links",
               "type": "list",
-              "label": { "ar": "الروابط", "en": "Links" },
+              "label": {
+                "ar": "الروابط",
+                "en": "Links"
+              },
               "settings": [
-                { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" } },
-                { "id": "url", "type": "url", "label": { "ar": "الرابط", "en": "URL" } }
-              ]
+                {
+                  "id": "title",
+                  "type": "text",
+                  "label": {
+                    "ar": "العنوان",
+                    "en": "Title"
+                  },
+                  "info": {
+                    "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                    "en": "Title. Leave the default unless you need a change."
+                  }
+                },
+                {
+                  "id": "url",
+                  "type": "url",
+                  "label": {
+                    "ar": "الرابط",
+                    "en": "URL"
+                  },
+                  "info": {
+                    "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                    "en": "URL. Leave the default unless you need a change."
+                  }
+                }
+              ],
+              "info": {
+                "ar": "أضف عناصر الروابط. يمكن ترك القائمة فارغة.",
+                "en": "Add items for Links. The list can stay empty."
+              }
             }
-          ]
+          ],
+          "info": {
+            "ar": "أضف عناصر المجموعات. يمكن ترك القائمة فارغة.",
+            "en": "Add items for Groups. The list can stay empty."
+          }
         }
       ]
     }

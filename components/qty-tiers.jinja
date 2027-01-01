@@ -1,5 +1,5 @@
-{% if safeget(settings, "growth_tiers_enabled", true) %}
-  {% set tiers = safeget(settings, "growth_advanced_tiers", []) %}
+{% if safeget(settings, "sales_tiers_enabled", safeget(settings, "growth_tiers_enabled", true)) %}
+  {% set tiers = safeget(settings, "advanced_tiers", safeget(settings, "growth_advanced_tiers", [])) %}
   <section class="qty-tiers" data-qty-tiers>
     <h2>{{ _("Buy more, save more") }}</h2>
     <div class="qty-tiers__grid">

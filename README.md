@@ -1,6 +1,6 @@
 # Atheer (أثير) — Zid Vitrin Theme
 
-**Version 1.0.22** · Arabic-first storefront theme for Zid · Apache License 2.0
+**Version 1.0.23** · Arabic-first storefront theme for Zid · Apache License 2.0
 
 This repository is the source of truth for the Atheer theme.
 
@@ -94,19 +94,18 @@ Open the store Theme Editor after the theme is installed. Settings are grouped a
 
 **Theme Settings** (`layout.schema.json`)
 
-- **Colors and design tokens:** primary `#3B1323`, hover, accent, page background `#FAF7F5`, cards, text, muted text, borders, announcement bar, header, footer, sale badge, buttons, success, danger, card radius, and button radius
-- **Store style:** Luxury/Perfume, Fashion/Thobes, Electronics, Gaming, Beauty, or Minimal. The preset switches colors, radius, shadow, type scale, and motion. Turn on the color override to keep merchant tokens
-- **Typography:** Arabic body font, heading font, Latin fallback, base size, and heading weight. Curated fonts include IBM Plex Sans Arabic, Cairo, Tajawal, Almarai, Alexandria, Readex Pro, Noto Kufi Arabic, El Messiri, Changa, and Rubik
-- **Product card:** columns, ratings, sale badge, quick add, notes, swatches, spec chips, badges, compare, countdown, and platform tags
-- **Commerce and conversion:** free-shipping threshold, quick view, recently viewed, sticky add-to-cart, Buy now, empty-cart recommendations, gift wrap, low-stock note, sale countdown, related products, size charts, delivery estimate, badges, product tabs, payment icons, WhatsApp order, and back-in-stock notify
-- **Welcome popup:** title, copy, coupon, image, delay, and exit intent
-- **Light and dark mode:** light, dark, or device, plus header toggle and browser icon
-- **Motion:** reveal on or off, subtle or full intensity
-- **Atheer experience:** preloader, back-to-top, section dividers, mobile bottom navigation, and related chrome
-- **WhatsApp button:** number, message, and Telegram option
-- **Search:** popular phrases, best-seller rail, and brand strip
-- **Storefront tools:** cookie bar, age gate, coming-soon screen, and store-closed banner
-- **Extra customization:** custom CSS. Platform `user_custom_css` still loads
+The merchant guide is `docs/merchant-guide.md`. Theme Settings now use eight groups, and every setting has Arabic and English help:
+
+- **Identity and colors:** one-click store type (perfume and luxury, fashion, electronics, gaming, beauty, or minimal), main colors, radius, light or dark mode, and favicon
+- **Fonts:** Arabic body font, heading font, Latin fallback, base size, and heading weight
+- **Product cards:** columns, ratings, sale badge, quick add, notes, swatches, badges, compare, platform tags, and search rails
+- **Product page:** sticky add-to-cart, Buy now, stock, delivery, related products, size guide, payment icons, and recently viewed
+- **Cart and shipping:** free-shipping threshold, where the shipping bar appears, empty-cart suggestions, and the payment icon override
+- **Sales tools:** installments, gift wrap, quantity tiers, pre-order, seasonal mode, coupon wheel, and welcome popup
+- **Contact:** WhatsApp and Telegram
+- **Advanced:** detailed colors, motion, cookie bar, age gate, coming-soon screen, and sales-tool details
+
+Older saved keys still work. The theme reads the new key first, then the previous key.
 
 **Header** (`header.schema.json`): logos and height, search, sticky behavior, menu style, and announcement bar messages, height, speed, and schedule.
 
@@ -151,8 +150,8 @@ vitrin preview <store-id> --build
 Manual ZIP, if you are not using the CLI: zip the theme files so `theme.json`, `layout.jinja`, `header.jinja`, `footer.jinja`, `sections/`, `templates/`, `components/`, `assets/`, `locale/`, and `presets/` sit at the **root of the archive**. Do not wrap them in an extra folder, and do not include `.git`.
 
 ```bash
-python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.22.zip
-zip -r atheer-zid-theme-1.0.22.zip \
+python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.23.zip
+zip -r atheer-zid-theme-1.0.23.zip \
   theme.json layout.jinja layout.json layout.schema.json \
   header.jinja header.json header.schema.json \
   footer.jinja footer.json footer.schema.json \
@@ -285,19 +284,18 @@ This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 
 **إعدادات الثيم** (`layout.schema.json`)
 
-- **الألوان والرموز البصرية:** اللون الأساسي `#3B1323`، ولون التحويم، واللون المساعد، وخلفية الصفحة `#FAF7F5`، والبطاقات، والنص، والنص الخافت، والحدود، وشريط الإعلان، والرأس، والتذييل، وشارة التخفيض، والأزرار، والنجاح، والخطر، وانحناء البطاقة، وانحناء الزر
-- **أسلوب المتجر:** فاخر/عطور، أزياء/أثواب، إلكترونيات، ألعاب، تجميل، أو بسيط. الأسلوب يبدّل الألوان والانحناء والظل ومقياس الخط والحركة. فعّل تجاوز الألوان للإبقاء على رموز التاجر
-- **الخطوط والطباعة:** خط النص العربي، وخط العناوين، والخط اللاتيني الاحتياطي، والحجم الأساسي، ووزن العنوان. الخطوط المتاحة تشمل IBM Plex Sans Arabic وCairo وTajawal وAlmarai وAlexandria وReadex Pro وNoto Kufi Arabic وEl Messiri وChanga وRubik
-- **بطاقة المنتج:** الأعمدة، والتقييم، وشارة التخفيض، والإضافة السريعة، والملاحظات، وعينات الألوان، وشرائح المواصفات، والشارات، والمقارنة، والعدّاد، وشارات المنصة
-- **التجارة والتحويل:** حد الشحن المجاني، والعرض السريع، وشوهد مؤخراً، وشريط الإضافة الثابت، واشتر الآن، واقتراحات السلة الفارغة، وتغليف الهدية، وتنبيه المخزون المنخفض، وعدّاد العرض، والمنتجات المرتبطة، وجداول المقاسات، وتقدير التوصيل، والشارات، وتبويبات المنتج، وأيقونات الدفع، والطلب عبر واتساب، والتنبيه عند التوفر
-- **نافذة الترحيب:** العنوان، والنص، والكود، والصورة، والتأخير، ونية المغادرة
-- **الوضع الفاتح والداكن:** فاتح أو داكن أو حسب الجهاز، مع زر في الرأس وأيقونة المتصفح
-- **الحركة:** تشغيل الظهور أو إيقافه، وكثافة خفيفة أو كاملة
-- **تجربة أثير:** شاشة التحميل، والعودة للأعلى، وفواصل الأقسام، وشريط تنقل الجوال، وعناصر الواجهة المرتبطة
-- **زر واتساب:** الرقم، والرسالة، وخيار تيليجرام
-- **البحث:** العبارات الشائعة، وشريط الأكثر مبيعاً، وشريط العلامات
-- **أدوات المتجر:** شريط ملفات الارتباط، وبوابة العمر، وشاشة قريباً، وشريط المتجر مغلق
-- **تخصيص إضافي:** CSS مخصص. ملف `user_custom_css` في المنصة يبقى محمّلاً
+دليل التاجر في `docs/merchant-guide.md`. إعدادات الثيم صارت ثماني مجموعات، ولكل إعداد شرح بالعربية والإنجليزية:
+
+- **الهوية والألوان:** نوع المتجر بنقرة واحدة، والألوان الأساسية، والاستدارة، والوضع الفاتح أو الداكن، وأيقونة المتصفح
+- **الخطوط:** خط النص، وخط العناوين، والخط اللاتيني، والحجم، وسُمك العناوين
+- **بطاقات المنتجات:** الأعمدة، والتقييم، وشارة التخفيض، والإضافة السريعة، والعينات، والمقارنة، وشارات المنصة، وخيارات البحث
+- **صفحة المنتج:** الشريط الثابت، واشتر الآن، والمخزون، والتوصيل، والمنتجات المرتبطة، ودليل المقاسات، وأيقونات الدفع
+- **السلة والشحن:** حد الشحن المجاني، ومكان شريط الشحن، واقتراحات السلة الفارغة، وتخصيص أيقونات الدفع
+- **أدوات زيادة المبيعات:** التقسيط، وتغليف الهدية، وخصم الكمية، والطلب المسبق، والموسم، وعجلة الكوبون، ونافذة الترحيب
+- **التواصل:** واتساب وتيليجرام
+- **متقدم:** الألوان التفصيلية، والحركة، وشريط الارتباط، وبوابة العمر، وصفحة قريباً، وتفاصيل أدوات المبيعات
+
+المفاتيح القديمة المحفوظة تستمر في العمل. الثيم يقرأ المفتاح الجديد أولاً ثم المفتاح السابق.
 
 **رأس الصفحة** (`header.schema.json`): الشعارات والارتفاع، والبحث، والتثبيت، ونمط القائمة، ورسائل شريط الإعلان وارتفاعه وسرعته وجدولته.
 
@@ -342,8 +340,8 @@ vitrin preview <store-id> --build
 إن لم تستخدم الأداة: اضغط ملفات الثيم بحيث تكون `theme.json` و`layout.jinja` و`header.jinja` و`footer.jinja` و`sections/` و`templates/` و`components/` و`assets/` و`locale/` و`presets/` في **جذر الأرشيف**. لا تضعها داخل مجلد إضافي، ولا تضمّن `.git`.
 
 ```bash
-python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.22.zip
-zip -r atheer-zid-theme-1.0.22.zip \
+python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.23.zip
+zip -r atheer-zid-theme-1.0.23.zip \
   theme.json layout.jinja layout.json layout.schema.json \
   header.jinja header.json header.schema.json \
   footer.jinja footer.json footer.schema.json \

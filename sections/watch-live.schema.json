@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "شاهده مباشرة"
+      "default": "شاهده مباشرة",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "overlay_opacity",
@@ -56,6 +64,10 @@
           "label": {
             "ar": "العنوان",
             "en": "Title"
+          },
+          "info": {
+            "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Title. Leave the default unless you need a change."
           }
         },
         {
@@ -64,6 +76,10 @@
           "label": {
             "ar": "صورة الغلاف",
             "en": "Cover image"
+          },
+          "info": {
+            "ar": "ارفع صورة لـ صورة الغلاف. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+            "en": "Upload an image for Cover image. Leave empty to use the store image when one exists."
           }
         },
         {
@@ -72,6 +88,10 @@
           "label": {
             "ar": "صورة الغلاف للجوال",
             "en": "Mobile cover image"
+          },
+          "info": {
+            "ar": "ارفع صورة لـ صورة الغلاف للجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+            "en": "Upload an image for Mobile cover image. Leave empty to use the store image when one exists."
           }
         },
         {
@@ -80,6 +100,10 @@
           "label": {
             "ar": "الفيديو",
             "en": "Video"
+          },
+          "info": {
+            "ar": "الفيديو. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Video. Leave the default unless you need a change."
           }
         },
         {
@@ -88,9 +112,17 @@
           "label": {
             "ar": "الرابط",
             "en": "URL"
+          },
+          "info": {
+            "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "URL. Leave the default unless you need a change."
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "أضف عناصر المقاطع. يمكن ترك القائمة فارغة.",
+        "en": "Add items for Reels. The list can stay empty."
+      }
     },
     {
       "id": "padding_top",
@@ -103,7 +135,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
@@ -116,7 +152,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "فيلم وقوارير"
+      "default": "فيلم وقوارير",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "video_url",
@@ -30,6 +38,10 @@
       "label": {
         "ar": "رابط الفيديو",
         "en": "Video URL"
+      },
+      "info": {
+        "ar": "رابط الفيديو. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Video URL. Leave the default unless you need a change."
       }
     },
     {
@@ -38,6 +50,10 @@
       "label": {
         "ar": "صورة بديلة",
         "en": "Fallback image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ صورة بديلة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for Fallback image. Leave empty to use the store image when one exists."
       }
     },
     {
@@ -46,6 +62,10 @@
       "label": {
         "ar": "المنتجات",
         "en": "Products"
+      },
+      "info": {
+        "ar": "المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Products. Leave the default unless you need a change."
       }
     },
     {
@@ -57,10 +77,32 @@
       },
       "default": "auto",
       "options": [
-        { "value": "auto", "label": { "ar": "تلقائي", "en": "Auto" } },
-        { "value": "portrait", "label": { "ar": "عمودي", "en": "Portrait" } },
-        { "value": "landscape", "label": { "ar": "أفقي", "en": "Landscape" } }
-      ]
+        {
+          "value": "auto",
+          "label": {
+            "ar": "تلقائي",
+            "en": "Auto"
+          }
+        },
+        {
+          "value": "portrait",
+          "label": {
+            "ar": "عمودي",
+            "en": "Portrait"
+          }
+        },
+        {
+          "value": "landscape",
+          "label": {
+            "ar": "أفقي",
+            "en": "Landscape"
+          }
+        }
+      ],
+      "info": {
+        "ar": "نسبة الفيديو. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Video aspect. Leave the default unless you need a change."
+      }
     },
     {
       "id": "products_count",
@@ -72,7 +114,11 @@
       "min": 2,
       "max": 4,
       "step": 1,
-      "default": 4
+      "default": 4,
+      "info": {
+        "ar": "عدد المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Products count. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_top",
@@ -85,7 +131,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
@@ -98,7 +148,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

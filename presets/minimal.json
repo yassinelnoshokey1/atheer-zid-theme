@@ -475,9 +475,9 @@
     }
   ],
   "settings": {
-    "style_preset": "minimal",
-    "style_custom_colors": false,
-    "product_card_show_platforms": false,
-    "storefront_age_gate": false
+    "identity_store_type": "minimal",
+    "identity_custom_colors": false,
+    "cards_show_platforms": false,
+    "advanced_age_gate": false
   }
 }

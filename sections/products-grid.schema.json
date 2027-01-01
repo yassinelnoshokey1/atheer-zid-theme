@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "أحدث المنتجات"
+      "default": "أحدث المنتجات",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "products",
@@ -30,6 +38,10 @@
       "label": {
         "ar": "المنتجات",
         "en": "Products"
+      },
+      "info": {
+        "ar": "المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Products. Leave the default unless you need a change."
       }
     },
     {
@@ -39,7 +51,11 @@
         "ar": "عرض زر المزيد",
         "en": "Show more button"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "فعّل أو أوقف: عرض زر المزيد. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Show more button. The default suits most stores."
+      }
     },
     {
       "id": "more_text",
@@ -48,25 +64,50 @@
         "ar": "نص زر المزيد",
         "en": "More button text"
       },
-      "default": "عرض الكل"
+      "default": "عرض الكل",
+      "info": {
+        "ar": "نص زر المزيد. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "More button text. Leave the default unless you need a change."
+      }
     },
     {
       "id": "show_rating",
       "type": "checkbox",
-      "label": { "ar": "عرض التقييم", "en": "Show rating" },
-      "default": true
+      "label": {
+        "ar": "عرض التقييم",
+        "en": "Show rating"
+      },
+      "default": true,
+      "info": {
+        "ar": "فعّل أو أوقف: عرض التقييم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Show rating. The default suits most stores."
+      }
     },
     {
       "id": "show_sale_badge",
       "type": "checkbox",
-      "label": { "ar": "عرض شارة التخفيض", "en": "Show sale badge" },
-      "default": true
+      "label": {
+        "ar": "عرض شارة التخفيض",
+        "en": "Show sale badge"
+      },
+      "default": true,
+      "info": {
+        "ar": "فعّل أو أوقف: عرض شارة التخفيض. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Show sale badge. The default suits most stores."
+      }
     },
     {
       "id": "show_quick_add",
       "type": "checkbox",
-      "label": { "ar": "عرض الإضافة السريعة للسلة", "en": "Show quick add to cart" },
-      "default": true
+      "label": {
+        "ar": "عرض الإضافة السريعة للسلة",
+        "en": "Show quick add to cart"
+      },
+      "default": true,
+      "info": {
+        "ar": "فعّل أو أوقف: عرض الإضافة السريعة للسلة. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Show quick add to cart. The default suits most stores."
+      }
     },
     {
       "id": "padding_top",
@@ -79,7 +120,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
@@ -92,7 +137,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

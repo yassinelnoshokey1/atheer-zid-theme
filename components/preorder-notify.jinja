@@ -1,4 +1,4 @@
-{% set preorder_tag = safeget(settings, "growth_advanced_preorder_tag", "") %}
+{% set preorder_tag = safeget(settings, "advanced_preorder_tag", safeget(settings, "growth_advanced_preorder_tag", "")) %}
 {% set tagged = false %}
 {% if preorder_tag and product.keywords and preorder_tag in product.keywords %}{% set tagged = true %}{% endif %}
 {% if product.categories %}
@@ -6,12 +6,12 @@
     {% if preorder_tag and (preorder_tag == category.name or preorder_tag == category.slug) %}{% set tagged = true %}{% endif %}
   {% endfor %}
 {% endif %}
-{% set show_preorder = safeget(settings, "growth_preorder_enabled", true) and (tagged or product.effective_preorder_campaign) %}
+{% set show_preorder = safeget(settings, "sales_preorder_enabled", safeget(settings, "growth_preorder_enabled", true)) and (tagged or product.effective_preorder_campaign) %}
 {% set show_notify = selected.in_stock == false and not product.can_be_preordered %}
 {% if show_preorder %}
-  <p class="stock-badge" data-preorder-badge>{{ safeget(settings, "growth_advanced_preorder_label", _("Pre-order")) }}</p>
-  {% if safeget(settings, "growth_advanced_preorder_date", "") %}
-    <p class="commerce-note">{{ _("Expected") }}: {{ settings.growth_advanced_preorder_date }}</p>
+  <p class="stock-badge" data-preorder-badge>{{ safeget(settings, "advanced_preorder_label", safeget(settings, "growth_advanced_preorder_label", _("Pre-order"))) }}</p>
+  {% if safeget(settings, "advanced_preorder_date", safeget(settings, "growth_advanced_preorder_date", "")) %}
+    <p class="commerce-note">{{ _("Expected") }}: {{ safeget(settings, "advanced_preorder_date", safeget(settings, "growth_advanced_preorder_date", "")) }}</p>
   {% endif %}
 {% endif %}
 {% if show_notify %}

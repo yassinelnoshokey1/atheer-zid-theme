@@ -1,39 +1,39 @@
-{% set theme_primary = safeget(settings, "theme_primary", "#3B1323") %}
-{% set theme_primary_hover = safeget(settings, "theme_primary_hover", "#2A0E19") %}
-{% set theme_primary_fg = safeget(settings, "theme_primary_foreground", "#FFFFFF") %}
-{% set theme_secondary = safeget(settings, "theme_secondary", safeget(settings, "theme_gold", "#C4A574")) %}
-{% set theme_surface = safeget(settings, "theme_surface", "#FAF7F5") %}
-{% set theme_card = safeget(settings, "theme_card", "#FFFFFF") %}
-{% set theme_text = safeget(settings, "theme_text", "#1C1917") %}
-{% set theme_muted = safeget(settings, "theme_muted", "#6B6560") %}
-{% set theme_border = safeget(settings, "theme_border", "#E7E0DA") %}
-{% set theme_announce_bg = safeget(settings, "theme_announce_bg", theme_primary) %}
-{% set theme_announce_fg = safeget(settings, "theme_announce_fg", theme_primary_fg) %}
-{% set theme_header_bg = safeget(settings, "theme_header_bg", theme_surface) %}
-{% set theme_header_fg = safeget(settings, "theme_header_fg", theme_text) %}
-{% set theme_footer_bg = safeget(settings, "theme_footer_bg", theme_primary) %}
-{% set theme_footer_fg = safeget(settings, "theme_footer_fg", theme_primary_fg) %}
-{% set theme_sale = safeget(settings, "theme_sale", theme_primary) %}
-{% set theme_button_bg = safeget(settings, "theme_button_bg", theme_primary) %}
-{% set theme_button_fg = safeget(settings, "theme_button_fg", theme_primary_fg) %}
-{% set theme_button_hover = safeget(settings, "theme_button_hover", theme_primary_hover) %}
-{% set theme_success = safeget(settings, "theme_success", "#2F6B4F") %}
-{% set theme_danger = safeget(settings, "theme_danger", "#9F2D3A") %}
-{% set theme_radius = safeget(settings, "theme_radius", 16) %}
-{% set theme_button_radius = safeget(settings, "theme_button_radius", 999) %}
-{% set font_body = safeget(settings, "font_body", safeget(settings, "font_family", "IBM+Plex+Sans+Arabic")) %}
-{% set font_heading = safeget(settings, "font_heading", font_body) %}
-{% set font_latin = safeget(settings, "font_latin", "Inter") %}
-{% set font_size = safeget(settings, "font_size", 16) %}
-{% set heading_weight = safeget(settings, "font_heading_weight", "700") %}
-{% set cols_desktop = safeget(settings, "product_card_columns_desktop", "4") %}
-{% set cols_mobile = safeget(settings, "product_card_columns_mobile", "2") %}
-{% set color_mode = safeget(settings, "appearance_color_mode", "light") %}
-{% set motion_on = safeget(settings, "motion_enabled", true) %}
-{% set motion_intensity = safeget(settings, "motion_intensity", "full") %}
-{% set style_preset = safeget(settings, "style_preset", "luxury") %}
-{% set style_custom = safeget(settings, "style_custom_colors", false) %}
-{% set favicon = safeget(settings, "appearance_favicon", none) or safeget(store, "settings.branding.icon", none) or safeget(store, "icon", none) %}
+{% set theme_primary = safeget(settings, "identity_primary", safeget(settings, "theme_primary", "#3B1323")) %}
+{% set theme_primary_hover = safeget(settings, "advanced_primary_hover", safeget(settings, "theme_primary_hover", "#2A0E19")) %}
+{% set theme_primary_fg = safeget(settings, "advanced_primary_foreground", safeget(settings, "theme_primary_foreground", "#FFFFFF")) %}
+{% set theme_secondary = safeget(settings, "identity_secondary", safeget(settings, "theme_secondary", safeget(settings, "theme_gold", "#C4A574"))) %}
+{% set theme_surface = safeget(settings, "identity_surface", safeget(settings, "theme_surface", "#FAF7F5")) %}
+{% set theme_card = safeget(settings, "identity_card", safeget(settings, "theme_card", "#FFFFFF")) %}
+{% set theme_text = safeget(settings, "identity_text", safeget(settings, "theme_text", "#1C1917")) %}
+{% set theme_muted = safeget(settings, "advanced_muted", safeget(settings, "theme_muted", "#6B6560")) %}
+{% set theme_border = safeget(settings, "advanced_border", safeget(settings, "theme_border", "#E7E0DA")) %}
+{% set theme_announce_bg = safeget(settings, "advanced_announce_bg", safeget(settings, "theme_announce_bg", theme_primary)) %}
+{% set theme_announce_fg = safeget(settings, "advanced_announce_fg", safeget(settings, "theme_announce_fg", theme_primary_fg)) %}
+{% set theme_header_bg = safeget(settings, "advanced_header_bg", safeget(settings, "theme_header_bg", theme_surface)) %}
+{% set theme_header_fg = safeget(settings, "advanced_header_fg", safeget(settings, "theme_header_fg", theme_text)) %}
+{% set theme_footer_bg = safeget(settings, "advanced_footer_bg", safeget(settings, "theme_footer_bg", theme_primary)) %}
+{% set theme_footer_fg = safeget(settings, "advanced_footer_fg", safeget(settings, "theme_footer_fg", theme_primary_fg)) %}
+{% set theme_sale = safeget(settings, "identity_sale", safeget(settings, "theme_sale", theme_primary)) %}
+{% set theme_button_bg = safeget(settings, "advanced_button_bg", safeget(settings, "theme_button_bg", theme_primary)) %}
+{% set theme_button_fg = safeget(settings, "advanced_button_fg", safeget(settings, "theme_button_fg", theme_primary_fg)) %}
+{% set theme_button_hover = safeget(settings, "advanced_button_hover", safeget(settings, "theme_button_hover", theme_primary_hover)) %}
+{% set theme_success = safeget(settings, "advanced_success", safeget(settings, "theme_success", "#2F6B4F")) %}
+{% set theme_danger = safeget(settings, "advanced_danger", safeget(settings, "theme_danger", "#9F2D3A")) %}
+{% set theme_radius = safeget(settings, "identity_radius", safeget(settings, "theme_radius", 16)) %}
+{% set theme_button_radius = safeget(settings, "identity_button_radius", safeget(settings, "theme_button_radius", 999)) %}
+{% set font_body = safeget(settings, "fonts_body", safeget(settings, "font_body", safeget(settings, "font_family", "IBM+Plex+Sans+Arabic"))) %}
+{% set font_heading = safeget(settings, "fonts_heading", safeget(settings, "font_heading", font_body)) %}
+{% set font_latin = safeget(settings, "fonts_latin", safeget(settings, "font_latin", "Inter")) %}
+{% set font_size = safeget(settings, "fonts_size", safeget(settings, "font_size", 16)) %}
+{% set heading_weight = safeget(settings, "fonts_heading_weight", safeget(settings, "font_heading_weight", "700")) %}
+{% set cols_desktop = safeget(settings, "cards_columns_desktop", safeget(settings, "product_card_columns_desktop", "4")) %}
+{% set cols_mobile = safeget(settings, "cards_columns_mobile", safeget(settings, "product_card_columns_mobile", "2")) %}
+{% set color_mode = safeget(settings, "identity_color_mode", safeget(settings, "appearance_color_mode", "light")) %}
+{% set motion_on = safeget(settings, "advanced_motion_enabled", safeget(settings, "motion_enabled", true)) %}
+{% set motion_intensity = safeget(settings, "advanced_motion_intensity", safeget(settings, "motion_intensity", "full")) %}
+{% set style_preset = safeget(settings, "identity_store_type", safeget(settings, "style_preset", "luxury")) %}
+{% set style_custom = safeget(settings, "identity_custom_colors", safeget(settings, "style_custom_colors", false)) %}
+{% set favicon = safeget(settings, "identity_favicon", safeget(settings, "appearance_favicon", none)) or safeget(store, "settings.branding.icon", none) or safeget(store, "icon", none) %}
 {% set body_weights = "400;700;800" if font_body == "Almarai" else "400;500;600;700" %}
 {% set heading_weights = "400;700;800" if font_heading == "Almarai" else "400;500;600;700" %}
 {% set latin_weights = "400;500;600;700" %}
@@ -47,7 +47,7 @@
 {% set font_href = font_href ~ "&display=swap" %}
 {% set latin_stack = "sans-serif" if font_latin == "system" else ('"' ~ (font_latin | replace('+', ' ')) ~ '", sans-serif') %}
 <!DOCTYPE html>
-<html lang="{{ session.lang | default('ar') }}" dir="{{ session.locale.language.direction | default('rtl') }}" data-currency="{{ session.currency.code if session.currency and session.currency.code is defined else (session.currency if session.currency is string else '') }}" data-theme="{{ 'dark' if color_mode == 'dark' else 'light' }}" data-wa-mobile="{{ safeget(settings, 'whatsapp_mobile_placement', 'nav') }}" data-wa-slot="{{ safeget(settings, 'whatsapp_nav_slot', 'add') }}" data-motion="{{ 'off' if not motion_on else motion_intensity }}" data-style="{{ style_preset }}" data-custom-colors="{{ 'true' if style_custom else 'false' }}" data-header-shipping-progress="{{ 'on' if safeget(settings, 'commerce_header_shipping_progress', false) else 'off' }}" data-cart-shipping-progress="{{ 'on' if safeget(settings, 'commerce_cart_shipping_progress', false) else 'off' }}" data-scroll-progress="{{ 'on' if safeget(settings, 'experience_scroll_progress', false) else 'off' }}" data-slider-progress="{{ 'on' if safeget(settings, 'experience_slider_progress', false) else 'off' }}" data-loading-bar="{{ 'on' if safeget(settings, 'experience_loading_bar', false) else 'off' }}" data-card-quick="{{ safeget(settings, 'product_card_quick_view_placement', 'overlay') }}">
+<html lang="{{ session.lang | default('ar') }}" dir="{{ session.locale.language.direction | default('rtl') }}" data-currency="{{ session.currency.code if session.currency and session.currency.code is defined else (session.currency if session.currency is string else '') }}" data-theme="{{ 'dark' if color_mode == 'dark' else 'light' }}" data-wa-mobile="{{ safeget(settings, 'contact_whatsapp_mobile', safeget(settings, 'whatsapp_mobile_placement', 'nav')) }}" data-wa-slot="{{ safeget(settings, 'contact_whatsapp_slot', safeget(settings, 'whatsapp_nav_slot', 'add')) }}" data-motion="{{ 'off' if not motion_on else motion_intensity }}" data-style="{{ style_preset }}" data-custom-colors="{{ 'true' if style_custom else 'false' }}" data-header-shipping-progress="{{ 'on' if safeget(settings, 'cart_shipping_progress', safeget(settings, 'commerce_header_shipping_progress', safeget(settings, 'commerce_cart_shipping_progress', false))) else 'off' }}" data-cart-shipping-progress="{{ 'on' if safeget(settings, 'cart_shipping_progress', safeget(settings, 'commerce_cart_shipping_progress', false)) else 'off' }}" data-scroll-progress="{{ 'on' if safeget(settings, 'advanced_scroll_progress', safeget(settings, 'experience_scroll_progress', false)) else 'off' }}" data-slider-progress="{{ 'on' if safeget(settings, 'advanced_slider_progress', safeget(settings, 'experience_slider_progress', false)) else 'off' }}" data-loading-bar="{{ 'on' if safeget(settings, 'advanced_loading_bar', safeget(settings, 'experience_loading_bar', false)) else 'off' }}" data-card-quick="{{ safeget(settings, 'cards_quick_view_placement', safeget(settings, 'product_card_quick_view_placement', 'overlay')) }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -135,7 +135,7 @@
     {% if user_custom_css %}
       <link rel="stylesheet" href="{{ user_custom_css }}">
     {% endif %}
-    {% set custom_css = safeget(settings, "custom_code_css", "") %}
+    {% set custom_css = safeget(settings, "advanced_css", safeget(settings, "custom_code_css", "")) %}
     {% if custom_css %}
       <style id="atheer-custom-css">{{ custom_css | replace('</style', '') | replace('</STYLE', '') | safe }}</style>
     {% endif %}
@@ -179,14 +179,14 @@
       })();
     </script>
   </head>
-  <body data-template="{{ session.template | default('') }}" class="{% if not safeget(settings, 'product_card_show_rating', true) %}hide-card-rating {% endif %}{% if not safeget(settings, 'product_card_show_sale_badge', true) %}hide-card-sale {% endif %}{% if not safeget(settings, 'product_card_show_quick_add', true) %}hide-card-quick-add{% endif %}">
-    {% if safeget(settings, "experience_loading_bar", false) %}
+  <body data-template="{{ session.template | default('') }}" class="{% if not safeget(settings, 'cards_show_rating', safeget(settings, 'product_card_show_rating', true)) %}hide-card-rating {% endif %}{% if not safeget(settings, 'cards_show_sale_badge', safeget(settings, 'product_card_show_sale_badge', true)) %}hide-card-sale {% endif %}{% if not safeget(settings, 'cards_show_quick_add', safeget(settings, 'product_card_show_quick_add', true)) %}hide-card-quick-add{% endif %}">
+    {% if safeget(settings, "advanced_loading_bar", safeget(settings, "experience_loading_bar", false)) %}
       <div class="loading-bar" data-loading-bar aria-hidden="true"><span></span></div>
     {% endif %}
-    {% if safeget(settings, "experience_scroll_progress", false) %}
+    {% if safeget(settings, "advanced_scroll_progress", safeget(settings, "experience_scroll_progress", false)) %}
       <div class="scroll-progress" data-scroll-progress aria-hidden="true"><span></span></div>
     {% endif %}
-    {% if safeget(settings, "experience_preloader", false) %}
+    {% if safeget(settings, "advanced_preloader", safeget(settings, "experience_preloader", false)) %}
       <div class="preloader" data-preloader aria-hidden="true"><span class="preloader__mark"></span></div>
     {% endif %}
     <a class="skip-link" href="#main">{{ _("Skip to content") }}</a>
@@ -198,7 +198,7 @@
       {% endblock %}
     </main>
     {% include "footer.jinja" %}
-    {% if safeget(settings, "experience_mobile_nav", true) %}
+    {% if safeget(settings, "advanced_mobile_nav", safeget(settings, "experience_mobile_nav", true)) %}
       {% include "components/mobile-nav.jinja" %}
     {% endif %}
     {% include "components/payment-sprite.jinja" %}
@@ -207,7 +207,7 @@
     <div id="atheer-overlay" class="overlay" hidden></div>
     <div id="atheer-toast" class="toast" hidden role="status"></div>
     <div id="atheer-live" class="live-region" aria-live="polite"></div>
-    {% if safeget(settings, "experience_back_to_top", true) %}
+    {% if safeget(settings, "advanced_back_to_top", safeget(settings, "experience_back_to_top", true)) %}
       <button class="back-top" type="button" data-back-top hidden aria-label="{{ _('Back to top') }}">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2"></circle>
@@ -219,16 +219,16 @@
     {% include "components/checkout-href.jinja" %}
     <script>
       window.AtheerGrowth = {
-        season: {{ safeget(settings, "growth_season", "off") | tojson }},
-        seasonStart: {{ safeget(settings, "growth_advanced_season_start", "") | tojson }},
-        seasonEnd: {{ safeget(settings, "growth_advanced_season_end", "") | tojson }},
-        seasonDate: {{ safeget(settings, "growth_advanced_season_date", "") | tojson }},
-        seasonAnnounce: {{ (safeget(settings, "growth_advanced_season_announce_en", "") if session.lang == "en" else safeget(settings, "growth_advanced_season_announce", "")) | tojson }},
-        wheelEnabled: {{ 'true' if safeget(settings, "growth_wheel_enabled", false) else 'false' }},
-        wheelTrigger: {{ safeget(settings, "growth_advanced_wheel_trigger", "delay") | tojson }},
-        wheelDelay: {{ safeget(settings, "growth_advanced_wheel_delay", 4) | tojson }},
-        wheelCapture: {{ 'true' if safeget(settings, "growth_advanced_wheel_capture", false) else 'false' }},
-        wheelSegments: {{ safeget(settings, "growth_advanced_wheel_segments", []) | tojson }}
+        season: {{ safeget(settings, "sales_season", safeget(settings, "growth_season", "off")) | tojson }},
+        seasonStart: {{ safeget(settings, "advanced_season_start", safeget(settings, "growth_advanced_season_start", "")) | tojson }},
+        seasonEnd: {{ safeget(settings, "advanced_season_end", safeget(settings, "growth_advanced_season_end", "")) | tojson }},
+        seasonDate: {{ safeget(settings, "advanced_season_date", safeget(settings, "growth_advanced_season_date", "")) | tojson }},
+        seasonAnnounce: {{ (safeget(settings, "advanced_season_announce_en", safeget(settings, "growth_advanced_season_announce_en", "")) if session.lang == "en" else safeget(settings, "advanced_season_announce", safeget(settings, "growth_advanced_season_announce", ""))) | tojson }},
+        wheelEnabled: {{ 'true' if safeget(settings, "sales_wheel_enabled", safeget(settings, "growth_wheel_enabled", false)) else 'false' }},
+        wheelTrigger: {{ safeget(settings, "advanced_wheel_trigger", safeget(settings, "growth_advanced_wheel_trigger", "delay")) | tojson }},
+        wheelDelay: {{ safeget(settings, "advanced_wheel_delay", safeget(settings, "growth_advanced_wheel_delay", 4)) | tojson }},
+        wheelCapture: {{ 'true' if safeget(settings, "advanced_wheel_capture", safeget(settings, "growth_advanced_wheel_capture", false)) else 'false' }},
+        wheelSegments: {{ safeget(settings, "advanced_wheel_segments", safeget(settings, "growth_advanced_wheel_segments", [])) | tojson }}
       };
       window.AtheerConfig = {
         profileUrl: "{{ url_for('profile') }}",
@@ -236,9 +236,9 @@
         checkoutUrl: "{{ checkout_href }}",
         country: "{{ checkout_country }}",
         productsUrl: "{{ url_for('list_products') }}",
-        promoEnabled: {{ 'true' if safeget(settings, "promo_popup_enabled", true) and not safeget(settings, "growth_wheel_enabled", false) else 'false' }},
-        promoDelay: {{ safeget(settings, "promo_popup_delay", 2) }},
-        compareEnabled: {{ 'true' if safeget(settings, "commerce_compare", true) and safeget(settings, "product_card_show_compare", true) else 'false' }},
+        promoEnabled: {{ 'true' if safeget(settings, "sales_popup_enabled", safeget(settings, "promo_popup_enabled", true)) and not safeget(settings, "sales_wheel_enabled", safeget(settings, "growth_wheel_enabled", false)) else 'false' }},
+        promoDelay: {{ safeget(settings, "sales_popup_delay", safeget(settings, "promo_popup_delay", 2)) }},
+        compareEnabled: {{ 'true' if safeget(settings, "commerce_compare", true) and safeget(settings, "cards_show_compare", safeget(settings, "product_card_show_compare", true)) else 'false' }},
         lang: "{{ session.lang | default('ar') }}",
         dir: "{{ session.locale.language.direction | default('rtl') }}",
         currency: {

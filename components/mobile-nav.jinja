@@ -1,6 +1,6 @@
-{% set wa_number = safeget(settings, "whatsapp_number", "") %}
-{% set wa_in_nav = safeget(settings, "whatsapp_enabled", false) and wa_number and safeget(settings, "whatsapp_mobile_placement", "nav") != "float" %}
-{% set wa_replace_account = wa_in_nav and safeget(settings, "whatsapp_nav_slot", "add") == "replace_account" %}
+{% set wa_number = safeget(settings, "contact_whatsapp_number", safeget(settings, "whatsapp_number", "")) %}
+{% set wa_in_nav = safeget(settings, "contact_whatsapp_enabled", safeget(settings, "whatsapp_enabled", false)) and wa_number and safeget(settings, "contact_whatsapp_mobile", safeget(settings, "whatsapp_mobile_placement", "nav")) != "float" %}
+{% set wa_replace_account = wa_in_nav and safeget(settings, "contact_whatsapp_slot", safeget(settings, "whatsapp_nav_slot", "add")) == "replace_account" %}
 <nav class="bottom-nav{% if wa_in_nav and not wa_replace_account %} bottom-nav--with-wa{% endif %}" aria-label="{{ _('Mobile navigation') }}">
   <a href="{{ url_for('home') }}" {% if session.template == 'home' %}aria-current="page"{% endif %}>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 10.5 12 4.5l7.5 6V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.2H10.2V20.5H6A1.5 1.5 0 0 1 4.5 19v-8.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>

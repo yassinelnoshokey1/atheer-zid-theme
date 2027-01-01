@@ -56,7 +56,11 @@
             "ar": "عكس سطوع الشعار في الوضع الداكن عند غياب شعار داكن",
             "en": "Invert logo brightness in dark mode when no dark logo is uploaded"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "فعّل أو أوقف: عكس سطوع الشعار في الوضع الداكن عند غياب شعار داكن. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Turn this on or off: Invert logo brightness in dark mode when no dark logo is uploaded. The default suits most stores."
+          }
         },
         {
           "id": "height",
@@ -69,7 +73,11 @@
           "max": 80,
           "step": 2,
           "unit": "px",
-          "default": 56
+          "default": 56,
+          "info": {
+            "ar": "ارتفاع الشعار على سطح المكتب. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Desktop logo height. Leave the default unless you need a change."
+          }
         },
         {
           "id": "height_mobile",
@@ -82,7 +90,11 @@
           "max": 56,
           "step": 2,
           "unit": "px",
-          "default": 40
+          "default": 40,
+          "info": {
+            "ar": "ارتفاع الشعار على الجوال. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Mobile logo height. Leave the default unless you need a change."
+          }
         }
       ]
     },
@@ -101,7 +113,11 @@
             "ar": "إخفاء البحث",
             "en": "Hide search"
           },
-          "default": false
+          "default": false,
+          "info": {
+            "ar": "فعّل أو أوقف: إخفاء البحث. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Turn this on or off: Hide search. The default suits most stores."
+          }
         },
         {
           "id": "hide_language",
@@ -110,7 +126,11 @@
             "ar": "إخفاء اللغة والعملة",
             "en": "Hide language and currency"
           },
-          "default": false
+          "default": false,
+          "info": {
+            "ar": "فعّل أو أوقف: إخفاء اللغة والعملة. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Turn this on or off: Hide language and currency. The default suits most stores."
+          }
         },
         {
           "id": "sticky",
@@ -119,7 +139,11 @@
             "ar": "تثبيت الرأس عند التمرير",
             "en": "Stick header on scroll"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "فعّل أو أوقف: تثبيت الرأس عند التمرير. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Turn this on or off: Stick header on scroll. The default suits most stores."
+          }
         },
         {
           "id": "background",
@@ -185,7 +209,11 @@
                 "en": "Direct links"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "نمط القائمة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Menu style. Leave the default unless you need a change."
+          }
         },
         {
           "id": "columns",
@@ -220,7 +248,11 @@
                 "en": "4 columns"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "أعمدة القائمة الضخمة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Mega menu columns. Leave the default unless you need a change."
+          }
         },
         {
           "id": "show_images",
@@ -229,7 +261,11 @@
             "ar": "إظهار صور عناصر القائمة إن وُجدت",
             "en": "Show menu item images when available"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "فعّل أو أوقف: إظهار صور عناصر القائمة إن وُجدت. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Turn this on or off: Show menu item images when available. The default suits most stores."
+          }
         },
         {
           "id": "open_on_hover",
@@ -238,7 +274,11 @@
             "ar": "فتح القائمة عند التحويم",
             "en": "Open menu on hover"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "فعّل أو أوقف: فتح القائمة عند التحويم. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Turn this on or off: Open menu on hover. The default suits most stores."
+          }
         },
         {
           "id": "banners",
@@ -270,6 +310,10 @@
               "label": {
                 "ar": "العنوان",
                 "en": "Title"
+              },
+              "info": {
+                "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Title. Leave the default unless you need a change."
               }
             },
             {
@@ -278,6 +322,10 @@
               "label": {
                 "ar": "الرابط",
                 "en": "URL"
+              },
+              "info": {
+                "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "URL. Leave the default unless you need a change."
               }
             },
             {
@@ -292,7 +340,11 @@
                 "en": "Leave empty to show the banner with every submenu."
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "أضف عناصر بانرات القائمة الضخمة. يمكن ترك القائمة فارغة.",
+            "en": "Add items for Mega menu banners. The list can stay empty."
+          }
         },
         {
           "id": "mega_panels",
@@ -316,6 +368,10 @@
               "label": {
                 "ar": "اسم عنصر القائمة",
                 "en": "Menu item label"
+              },
+              "info": {
+                "ar": "اسم عنصر القائمة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Menu item label. Leave the default unless you need a change."
               }
             },
             {
@@ -324,6 +380,10 @@
               "label": {
                 "ar": "التصنيف",
                 "en": "Category"
+              },
+              "info": {
+                "ar": "التصنيف. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Category. Leave the default unless you need a change."
               }
             },
             {
@@ -333,7 +393,11 @@
                 "ar": "املأ الأعمدة من التصنيفات الفرعية",
                 "en": "Fill columns from subcategories"
               },
-              "default": true
+              "default": true,
+              "info": {
+                "ar": "فعّل أو أوقف: املأ الأعمدة من التصنيفات الفرعية. الافتراضي مناسب لمعظم المتاجر.",
+                "en": "Turn this on or off: Fill columns from subcategories. The default suits most stores."
+              }
             },
             {
               "id": "column_one_title",
@@ -341,6 +405,10 @@
               "label": {
                 "ar": "عنوان العمود الأول",
                 "en": "First column title"
+              },
+              "info": {
+                "ar": "عنوان العمود الأول. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "First column title. Leave the default unless you need a change."
               }
             },
             {
@@ -349,6 +417,10 @@
               "label": {
                 "ar": "روابط العمود الأول، كل سطر: الاسم | الرابط",
                 "en": "First column links, each line: label | URL"
+              },
+              "info": {
+                "ar": "روابط العمود الأول، كل سطر: الاسم | الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "First column links, each line: label | URL. Leave the default unless you need a change."
               }
             },
             {
@@ -357,6 +429,10 @@
               "label": {
                 "ar": "عنوان العمود الثاني",
                 "en": "Second column title"
+              },
+              "info": {
+                "ar": "عنوان العمود الثاني. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Second column title. Leave the default unless you need a change."
               }
             },
             {
@@ -365,6 +441,10 @@
               "label": {
                 "ar": "روابط العمود الثاني، كل سطر: الاسم | الرابط",
                 "en": "Second column links, each line: label | URL"
+              },
+              "info": {
+                "ar": "روابط العمود الثاني، كل سطر: الاسم | الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Second column links, each line: label | URL. Leave the default unless you need a change."
               }
             },
             {
@@ -373,6 +453,10 @@
               "label": {
                 "ar": "عنوان العمود الثالث",
                 "en": "Third column title"
+              },
+              "info": {
+                "ar": "عنوان العمود الثالث. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Third column title. Leave the default unless you need a change."
               }
             },
             {
@@ -381,6 +465,10 @@
               "label": {
                 "ar": "روابط العمود الثالث، كل سطر: الاسم | الرابط",
                 "en": "Third column links, each line: label | URL"
+              },
+              "info": {
+                "ar": "روابط العمود الثالث، كل سطر: الاسم | الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Third column links, each line: label | URL. Leave the default unless you need a change."
               }
             },
             {
@@ -389,6 +477,10 @@
               "label": {
                 "ar": "صورة ترويجية",
                 "en": "Promo image"
+              },
+              "info": {
+                "ar": "ارفع صورة لـ صورة ترويجية. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+                "en": "Upload an image for Promo image. Leave empty to use the store image when one exists."
               }
             },
             {
@@ -397,6 +489,10 @@
               "label": {
                 "ar": "رابط الصورة الترويجية",
                 "en": "Promo link"
+              },
+              "info": {
+                "ar": "رابط الصورة الترويجية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Promo link. Leave the default unless you need a change."
               }
             },
             {
@@ -405,6 +501,10 @@
               "label": {
                 "ar": "عنوان الصورة الترويجية",
                 "en": "Promo title"
+              },
+              "info": {
+                "ar": "عنوان الصورة الترويجية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Promo title. Leave the default unless you need a change."
               }
             },
             {
@@ -439,7 +539,11 @@
             "ar": "إظهار الشريط",
             "en": "Show announcement bar"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "فعّل أو أوقف: إظهار الشريط. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Turn this on or off: Show announcement bar. The default suits most stores."
+          }
         },
         {
           "id": "page_display",
@@ -464,7 +568,11 @@
                 "en": "Home page only"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "عرض الشريط في. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Show the bar on. Leave the default unless you need a change."
+          }
         },
         {
           "id": "behavior",
@@ -496,7 +604,11 @@
                 "en": "Static message"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "سلوك الشريط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Bar behavior. Leave the default unless you need a change."
+          }
         },
         {
           "id": "speed",
@@ -512,6 +624,10 @@
           "default": 28,
           "visible_if": {
             "behavior": "marquee"
+          },
+          "info": {
+            "ar": "سرعة التمرير. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Scroll speed. Leave the default unless you need a change."
           }
         },
         {
@@ -528,6 +644,10 @@
           "default": 5,
           "visible_if": {
             "behavior": "slider"
+          },
+          "info": {
+            "ar": "مدة ظهور الرسالة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Message interval. Leave the default unless you need a change."
           }
         },
         {
@@ -537,7 +657,11 @@
             "ar": "إيقاف الحركة عند التحويم",
             "en": "Pause motion on hover"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "فعّل أو أوقف: إيقاف الحركة عند التحويم. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Turn this on or off: Pause motion on hover. The default suits most stores."
+          }
         },
         {
           "id": "background",
@@ -574,10 +698,14 @@
           "max": 56,
           "step": 2,
           "unit": "px",
-          "default": 40
+          "default": 40,
+          "info": {
+            "ar": "ارتفاع الشريط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Bar height. Leave the default unless you need a change."
+          }
         },
         {
-          "id": "font_size",
+          "id": "fonts_size",
           "type": "range",
           "label": {
             "ar": "حجم الخط",
@@ -587,7 +715,11 @@
           "max": 18,
           "step": 1,
           "unit": "px",
-          "default": 14
+          "default": 14,
+          "info": {
+            "ar": "حجم الخط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Font size. Leave the default unless you need a change."
+          }
         },
         {
           "id": "texts",
@@ -605,7 +737,11 @@
                 "ar": "النص",
                 "en": "Text"
               },
-              "default": "شحن مجاني للطلبات المؤهلة"
+              "default": "شحن مجاني للطلبات المؤهلة",
+              "info": {
+                "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Text. Leave the default unless you need a change."
+              }
             },
             {
               "id": "url",
@@ -613,6 +749,10 @@
               "label": {
                 "ar": "الرابط",
                 "en": "Link"
+              },
+              "info": {
+                "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+                "en": "Link. Leave the default unless you need a change."
               }
             },
             {
@@ -633,9 +773,17 @@
               "label": {
                 "ar": "لون الرسالة",
                 "en": "Message color"
+              },
+              "info": {
+                "ar": "لون لون الرسالة. يظهر بعد تفعيل الألوان المخصصة.",
+                "en": "Color for Message color. Used after custom colors are turned on."
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "أضف عناصر الرسائل. يمكن ترك القائمة فارغة.",
+            "en": "Add items for Messages. The list can stay empty."
+          }
         },
         {
           "id": "url",
@@ -643,6 +791,10 @@
           "label": {
             "ar": "رابط احتياطي لكل الرسائل",
             "en": "Fallback link for all messages"
+          },
+          "info": {
+            "ar": "رابط احتياطي لكل الرسائل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Fallback link for all messages. Leave the default unless you need a change."
           }
         },
         {

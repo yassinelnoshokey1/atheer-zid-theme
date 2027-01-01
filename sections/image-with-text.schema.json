@@ -1,31 +1,247 @@
 {
   "template": "sections/image-with-text.jinja",
-  "name": { "ar": "صورة مع نص", "en": "Image with text" },
+  "name": {
+    "ar": "صورة مع نص",
+    "en": "Image with text"
+  },
   "icon": "layout-left-line",
   "settings": [
-    { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء القسم", "en": "Hide section" }, "default": false },
-    { "id": "image", "type": "image", "label": { "ar": "الصورة", "en": "Image" } },
-    { "id": "image_mobile", "type": "image", "label": { "ar": "صورة الجوال", "en": "Mobile image" } },
-    { "id": "focal_point", "type": "select", "label": { "ar": "نقطة التركيز", "en": "Focal point" }, "default": "top", "options": [ { "value": "top", "label": { "ar": "أعلى", "en": "Top" } }, { "value": "center", "label": { "ar": "وسط", "en": "Center" } }, { "value": "bottom", "label": { "ar": "أسفل", "en": "Bottom" } } ] },
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
+    },
+    {
+      "id": "image",
+      "type": "image",
+      "label": {
+        "ar": "الصورة",
+        "en": "Image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for Image. Leave empty to use the store image when one exists."
+      }
+    },
+    {
+      "id": "image_mobile",
+      "type": "image",
+      "label": {
+        "ar": "صورة الجوال",
+        "en": "Mobile image"
+      },
+      "info": {
+        "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+        "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists."
+      }
+    },
+    {
+      "id": "focal_point",
+      "type": "select",
+      "label": {
+        "ar": "نقطة التركيز",
+        "en": "Focal point"
+      },
+      "default": "top",
+      "options": [
+        {
+          "value": "top",
+          "label": {
+            "ar": "أعلى",
+            "en": "Top"
+          }
+        },
+        {
+          "value": "center",
+          "label": {
+            "ar": "وسط",
+            "en": "Center"
+          }
+        },
+        {
+          "value": "bottom",
+          "label": {
+            "ar": "أسفل",
+            "en": "Bottom"
+          }
+        }
+      ],
+      "info": {
+        "ar": "نقطة التركيز. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Focal point. Leave the default unless you need a change."
+      }
+    },
     {
       "id": "image_side",
       "type": "select",
-      "label": { "ar": "موضع الصورة", "en": "Image side" },
+      "label": {
+        "ar": "موضع الصورة",
+        "en": "Image side"
+      },
       "default": "start",
       "options": [
-        { "value": "start", "label": { "ar": "بداية السطر", "en": "Start" } },
-        { "value": "end", "label": { "ar": "نهاية السطر", "en": "End" } }
-      ]
+        {
+          "value": "start",
+          "label": {
+            "ar": "بداية السطر",
+            "en": "Start"
+          }
+        },
+        {
+          "value": "end",
+          "label": {
+            "ar": "نهاية السطر",
+            "en": "End"
+          }
+        }
+      ],
+      "info": {
+        "ar": "موضع الصورة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Image side. Leave the default unless you need a change."
+      }
     },
-    { "id": "eyebrow", "type": "text", "label": { "ar": "سطر تمهيدي", "en": "Eyebrow" }, "default": "قصة العطر" },
-    { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Heading" }, "default": "عطر يُصنع على مهل" },
-    { "id": "text", "type": "richtext", "label": { "ar": "النص", "en": "Text" }, "default": "<p>نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة.</p>" },
-    { "id": "button_text", "type": "text", "label": { "ar": "نص الزر الأول", "en": "First button text" }, "default": "اكتشف القصة" },
-    { "id": "button_url", "type": "url", "label": { "ar": "رابط الزر الأول", "en": "First button URL" } },
-    { "id": "button_text_2", "type": "text", "label": { "ar": "نص الزر الثاني", "en": "Second button text" }, "default": "تسوق الآن" },
-    { "id": "button_url_2", "type": "url", "label": { "ar": "رابط الزر الثاني", "en": "Second button URL" } },
-    { "id": "video_url", "type": "text", "label": { "ar": "رابط فيديو اختياري", "en": "Optional video URL" } },
-    { "id": "padding_top", "type": "range", "label": { "ar": "المسافة العلوية", "en": "Top spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 },
-    { "id": "padding_bottom", "type": "range", "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 36 }
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": {
+        "ar": "سطر تمهيدي",
+        "en": "Eyebrow"
+      },
+      "default": "قصة العطر",
+      "info": {
+        "ar": "سطر تمهيدي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Eyebrow. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Heading"
+      },
+      "default": "عطر يُصنع على مهل",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Heading. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": {
+        "ar": "النص",
+        "en": "Text"
+      },
+      "default": "<p>نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة.</p>",
+      "info": {
+        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Text. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "button_text",
+      "type": "text",
+      "label": {
+        "ar": "نص الزر الأول",
+        "en": "First button text"
+      },
+      "default": "اكتشف القصة",
+      "info": {
+        "ar": "نص الزر الأول. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "First button text. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "button_url",
+      "type": "url",
+      "label": {
+        "ar": "رابط الزر الأول",
+        "en": "First button URL"
+      },
+      "info": {
+        "ar": "رابط الزر الأول. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "First button URL. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "button_text_2",
+      "type": "text",
+      "label": {
+        "ar": "نص الزر الثاني",
+        "en": "Second button text"
+      },
+      "default": "تسوق الآن",
+      "info": {
+        "ar": "نص الزر الثاني. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Second button text. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "button_url_2",
+      "type": "url",
+      "label": {
+        "ar": "رابط الزر الثاني",
+        "en": "Second button URL"
+      },
+      "info": {
+        "ar": "رابط الزر الثاني. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Second button URL. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "video_url",
+      "type": "text",
+      "label": {
+        "ar": "رابط فيديو اختياري",
+        "en": "Optional video URL"
+      },
+      "info": {
+        "ar": "رابط فيديو اختياري. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Optional video URL. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
+    }
   ]
 }

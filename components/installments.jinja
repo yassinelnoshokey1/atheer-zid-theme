@@ -1,10 +1,10 @@
-{% if safeget(settings, "growth_installments_enabled", true) %}
-  {% set installment_count = safeget(settings, "growth_installments_count", 4) %}
+{% if safeget(settings, "sales_installments_enabled", safeget(settings, "growth_installments_enabled", true)) %}
+  {% set installment_count = safeget(settings, "sales_installments_count", safeget(settings, "growth_installments_count", 4)) %}
   {% set installment_price = price if price is defined else none %}
-  <div class="installments" data-installments data-count="{{ installment_count }}" data-min="{{ safeget(settings, 'growth_advanced_installments_min', 100) }}" data-max="{{ safeget(settings, 'growth_advanced_installments_max', 5000) }}" data-price="{{ installment_price or '' }}">
+  <div class="installments" data-installments data-count="{{ installment_count }}" data-min="{{ safeget(settings, 'advanced_installments_min', safeget(settings, 'growth_advanced_installments_min', 100)) }}" data-max="{{ safeget(settings, 'advanced_installments_max', safeget(settings, 'growth_advanced_installments_max', 5000)) }}" data-price="{{ installment_price or '' }}">
     <p class="installments__text" data-installments-text></p>
     <div class="installments__logos" aria-hidden="true">
-      {% set providers = safeget(settings, "growth_installments_providers", "tabby,tamara") %}
+      {% set providers = safeget(settings, "sales_installments_providers", safeget(settings, "growth_installments_providers", "tabby,tamara")) %}
       {% if "tabby" in providers %}<span class="pay-logo">tabby</span>{% endif %}
       {% if "tamara" in providers %}<span class="pay-logo">tamara</span>{% endif %}
     </div>

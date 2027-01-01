@@ -15,10 +15,10 @@
 {% endif %}
 {% set product_url = url_for('product_details', slug=product.slug) if product.slug else '#' %}
 {% set card_index = index if index is defined else 0 %}
-{% set show_notes = safeget(settings, "product_card_show_notes", true) %}
-{% set show_swatches = safeget(settings, "product_card_show_swatches", true) %}
-{% set show_specs = safeget(settings, "product_card_show_specs", true) %}
-{% set show_quick = safeget(settings, "commerce_show_quick_view", true) %}
+{% set show_notes = safeget(settings, "cards_show_notes", safeget(settings, "product_card_show_notes", true)) %}
+{% set show_swatches = safeget(settings, "cards_show_swatches", safeget(settings, "product_card_show_swatches", true)) %}
+{% set show_specs = safeget(settings, "cards_show_specs", safeget(settings, "product_card_show_specs", true)) %}
+{% set show_quick = safeget(settings, "product_show_quick_view", safeget(settings, "commerce_show_quick_view", true)) %}
 <article class="product-card product-card--atelier" data-product-card="{{ product.id }}" data-keywords="{{ product.keywords or product.name }}" data-testid="product-card">
   <div class="product-media">
     <a href="{{ product_url }}" aria-label="{{ product.name }}">
@@ -34,7 +34,7 @@
     {% if product.formatted_sale_price %}
       <span class="sale-badge">{{ _("Sale") }}</span>
     {% endif %}
-    {% if safeget(settings, "product_card_show_badges", true) %}
+    {% if safeget(settings, "cards_show_badges", safeget(settings, "product_card_show_badges", true)) %}
       {% include "components/product-badges.jinja" %}
     {% endif %}
     {% if store.settings.products.wishlist_enabled %}
@@ -42,7 +42,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8"/></svg>
       </button>
     {% endif %}
-    {% if safeget(settings, "product_card_show_compare", true) and safeget(settings, "commerce_compare", true) %}
+    {% if safeget(settings, "cards_show_compare", safeget(settings, "product_card_show_compare", true)) and safeget(settings, "commerce_compare", true) %}
       <button class="compare-toggle" type="button" data-compare-add="{{ product.id }}" data-compare-name="{{ product.name }}" data-compare-price="{{ product.formatted_sale_price or product.formatted_price }}" data-compare-url="{{ product_url }}" data-compare-image="{{ image_url(img, w=80, q=70, f='auto') if img else '' }}" aria-label="{{ _('Add to compare') }}" title="{{ _('Add to compare') }}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7h11M8 12h11M8 17h11M5 7h.01M5 12h.01M5 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
@@ -73,7 +73,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8"/></svg>
           </button>
         {% endif %}
-        {% if safeget(settings, "product_card_show_compare", true) and safeget(settings, "commerce_compare", true) %}
+        {% if safeget(settings, "cards_show_compare", safeget(settings, "product_card_show_compare", true)) and safeget(settings, "commerce_compare", true) %}
           <button class="compare-toggle compare-toggle--body" type="button" data-compare-add="{{ product.id }}" data-compare-name="{{ product.name }}" data-compare-price="{{ product.formatted_sale_price or product.formatted_price }}" data-compare-url="{{ product_url }}" data-compare-image="{{ image_url(img, w=80, q=70, f='auto') if img else '' }}" aria-label="{{ _('Add to compare') }}" title="{{ _('Add to compare') }}">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7h11M8 12h11M8 17h11M5 7h.01M5 12h.01M5 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
@@ -136,8 +136,8 @@
     {% if store.settings.products.reviews_enabled and product.rating %}
       <div class="stars" aria-label="{{ product.rating.average }} / 5">★★★★★ <span class="product-brand">({{ product.rating.total_count or 0 }})</span></div>
     {% endif %}
-    {% if safeget(settings, "product_card_show_countdown", true) and product.formatted_sale_price and safeget(settings, "commerce_sale_ends_at", "") %}
-      <p class="product-chip" data-sale-countdown data-ends="{{ settings.commerce_sale_ends_at }}" data-label="{{ _('Offer ends in') }}" data-unit-day="{{ _('Days') }}" data-unit-hour="{{ _('Hours') }}" data-unit-minute="{{ _('Minutes') }}" data-unit-second="{{ _('Seconds') }}">{{ _("Offer ends in") }}</p>
+    {% if safeget(settings, "product_sale_countdown", safeget(settings, "commerce_sale_countdown", safeget(settings, "product_card_show_countdown", true))) and product.formatted_sale_price and safeget(settings, "product_sale_ends_at", safeget(settings, "commerce_sale_ends_at", "")) %}
+      <p class="product-chip" data-sale-countdown data-ends="{{ safeget(settings, 'product_sale_ends_at', safeget(settings, 'commerce_sale_ends_at', '')) }}" data-label="{{ _('Offer ends in') }}" data-unit-day="{{ _('Days') }}" data-unit-hour="{{ _('Hours') }}" data-unit-minute="{{ _('Minutes') }}" data-unit-second="{{ _('Seconds') }}">{{ _("Offer ends in") }}</p>
     {% endif %}
   </div>
 </article>

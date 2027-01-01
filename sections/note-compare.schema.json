@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
+        "en": "Turn this on or off: Hide section. The default suits most stores."
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "قارن المزايا"
+      "default": "قارن المزايا",
+      "info": {
+        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "top_label",
@@ -31,7 +39,11 @@
         "ar": "عنوان الميزة الأولى",
         "en": "First feature title"
       },
-      "default": "المقدمة"
+      "default": "المقدمة",
+      "info": {
+        "ar": "عنوان الميزة الأولى. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "First feature title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "top",
@@ -40,7 +52,11 @@
         "ar": "الميزة الأولى",
         "en": "First feature"
       },
-      "default": "الانطباع الأول."
+      "default": "الانطباع الأول.",
+      "info": {
+        "ar": "الميزة الأولى. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "First feature. Leave the default unless you need a change."
+      }
     },
     {
       "id": "heart_label",
@@ -49,7 +65,11 @@
         "ar": "عنوان الميزة الثانية",
         "en": "Second feature title"
       },
-      "default": "القلب"
+      "default": "القلب",
+      "info": {
+        "ar": "عنوان الميزة الثانية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Second feature title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "heart",
@@ -58,7 +78,11 @@
         "ar": "الميزة الثانية",
         "en": "Second feature"
       },
-      "default": "ما يميز المنتج أثناء الاستخدام."
+      "default": "ما يميز المنتج أثناء الاستخدام.",
+      "info": {
+        "ar": "الميزة الثانية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Second feature. Leave the default unless you need a change."
+      }
     },
     {
       "id": "base_label",
@@ -67,7 +91,11 @@
         "ar": "عنوان الميزة الثالثة",
         "en": "Third feature title"
       },
-      "default": "القاعدة"
+      "default": "القاعدة",
+      "info": {
+        "ar": "عنوان الميزة الثالثة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Third feature title. Leave the default unless you need a change."
+      }
     },
     {
       "id": "base",
@@ -76,7 +104,11 @@
         "ar": "الميزة الثالثة",
         "en": "Third feature"
       },
-      "default": "ما يبقى بعد التجربة."
+      "default": "ما يبقى بعد التجربة.",
+      "info": {
+        "ar": "الميزة الثالثة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Third feature. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_top",
@@ -89,7 +121,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Top spacing. Leave the default unless you need a change."
+      }
     },
     {
       "id": "padding_bottom",
@@ -102,7 +138,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+        "en": "Bottom spacing. Leave the default unless you need a change."
+      }
     }
   ]
 }

@@ -1,4 +1,4 @@
-{% set override = safeget(settings, "commerce_payment_override", "") | lower %}
+{% set override = safeget(settings, "cart_payment_override", safeget(settings, "commerce_payment_override", "")) | lower %}
 {% set methods = methods if methods is defined and methods else safeget(store, "settings.checkout.payment_methods", []) %}
 {% set shown = namespace(items=[], exposed=false) %}
 {% for method in methods or [] %}
