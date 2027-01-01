@@ -384,7 +384,8 @@ html[data-theme="dark"] .fbt-summary {
 .finder-question[hidden] {
   display: none !important;
 }
-html[data-sticky-atc-visible] body {
+html[data-sticky-atc-visible] body,
+html[data-sticky-atc-visible] main {
   padding-bottom: calc(var(--sticky-atc-h, 64px) + 16px);
 }
 html[data-sticky-atc-visible] .cookie-bar,
@@ -392,7 +393,8 @@ html[data-sticky-atc-visible] .compare-bar {
   bottom: calc(var(--sticky-atc-h, 64px) + 12px);
 }
 @media (max-width: 991px) {
-  html[data-sticky-atc-visible] body {
+  html[data-sticky-atc-visible] body,
+  html[data-sticky-atc-visible] main {
     padding-bottom: calc(var(--sticky-atc-h, 56px) + var(--bottom-nav-h, 64px) + 16px);
   }
   html[data-sticky-atc-visible] .cookie-bar,

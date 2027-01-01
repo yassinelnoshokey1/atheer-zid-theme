@@ -109,16 +109,13 @@ export function initChrome() {
   const sticky = document.querySelector("[data-sticky-atc]");
   const anchor = document.querySelector("#product-form [data-add-to-cart], .pdp-actions [data-add-to-cart]");
   if (sticky && anchor && "IntersectionObserver" in window) {
+    let stickyHeight = 0;
     const syncSticky = (away) => {
       const show = !!away;
       sticky.classList.toggle("is-visible", show);
       document.documentElement.toggleAttribute("data-sticky-atc-visible", show);
-      const barH = show ? Math.ceil(sticky.getBoundingClientRect().height) : 0;
-      const nav = document.querySelector(".bottom-nav");
-      const navH = nav && getComputedStyle(nav).display !== "none" ? Math.ceil(nav.getBoundingClientRect().height) : 0;
-      document.documentElement.style.setProperty("--sticky-atc-h", barH + "px");
-      document.documentElement.style.setProperty("--bottom-nav-h", (navH || 64) + "px");
-      document.body.style.paddingBottom = show ? barH + navH + 16 + "px" : "";
+      if (show && !stickyHeight) stickyHeight = Math.ceil(sticky.getBoundingClientRect().height) || 64;
+      if (stickyHeight) document.documentElement.style.setProperty("--sticky-atc-h", stickyHeight + "px");
       scheduleFloatOffsets();
     };
     const observer = new IntersectionObserver(

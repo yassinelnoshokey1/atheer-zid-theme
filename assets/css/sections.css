@@ -52,6 +52,10 @@
   position: relative;
   opacity: 1;
   pointer-events: auto;
+  z-index: 1;
+}
+.hero-slide.is-leaving {
+  z-index: 0;
 }
 
 .hero-slide picture {
@@ -141,10 +145,23 @@ html[data-theme="dark"] .hero-copy .btn {
 }
 
 @media (min-width: 768px) {
-  .hero-slide.is-active {
+  .hero {
+    min-height: 520px;
+  }
+  .hero-slide,
+  .hero-slide.is-active,
+  .hero-slide.is-leaving {
+    position: absolute;
+    inset: 0;
     display: grid;
     align-items: center;
     min-height: 520px;
+  }
+  .hero-slide.is-active {
+    opacity: 1;
+  }
+  .hero-slide.is-leaving {
+    opacity: 0;
   }
   .hero-slide picture,
   .hero-slide img.hero-bg {

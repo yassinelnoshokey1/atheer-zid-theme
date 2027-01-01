@@ -448,7 +448,7 @@ function defaultWheelSegments() {
   const en = lang() === "en";
   return [
     { label: en ? "10% off" : "خصم 10%", code: "ATHEER10", weight: 3 },
-    { label: en ? "Free shipping" : "شحن مجاني", code: "SHIPFREE", weight: 2 },
+    { label: en ? "Free shipping" : "شحن مجاني", code: "FREESHIP", weight: 2 },
     { label: en ? "Try again" : "حاول مرة أخرى", code: "", weight: 2 },
     { label: en ? "5% off" : "خصم 5%", code: "ATHEER5", weight: 3 },
   ];
@@ -487,7 +487,7 @@ function renderWheel(disk, segments) {
   const cx = 100;
   const cy = 100;
   const radius = 78;
-  const textRadius = 60;
+  const textRadius = 46;
   const arcWidth = Math.max(26, 2 * textRadius * Math.sin((slice * Math.PI) / 360) * 0.7);
   const paths = segments.map((item, index) => {
     const start = (index * slice - 90) * Math.PI / 180;
@@ -503,8 +503,8 @@ function renderWheel(disk, segments) {
     const label = escapeWheel(shortWheelLabel(item.label || item.code || ""));
     const lines = wheelLabelLines(label);
     const longest = Math.max(...lines.map((line) => line.length), 1);
-    let size = 15;
-    while (size > 13 && longest * size * 0.62 > arcWidth) size -= 0.5;
+    let size = 13;
+    while (size > 9 && longest * size * 0.58 > arcWidth) size -= 0.5;
     const rad = (mid - 90) * Math.PI / 180;
     const lx = cx + textRadius * Math.cos(rad);
     const ly = cy + textRadius * Math.sin(rad);
