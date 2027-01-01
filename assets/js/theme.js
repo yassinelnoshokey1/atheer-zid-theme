@@ -277,10 +277,21 @@
       toast(i18n.qtyClamped || "Only the available quantity can be added");
       next = max;
     }
-    input.value = Math.max(1, next);
+    input.value = Math.max(1, Math.min(max, next));
     input.dispatchEvent(new Event("change", { bubbles: true }));
     if (window.productObj && window.productObj.selected_product) {
       window.productObj.selected_product.selected_quantity = parseInt(input.value, 10);
+    }
+  });
+
+  document.addEventListener("change", function (e) {
+    var input = e.target;
+    if (!input || (input.id !== "product-quantity" && !input.hasAttribute("data-qv-qty"))) return;
+    var max = parseInt(input.getAttribute("max") || "99", 10) || 99;
+    var next = parseInt(input.value || "1", 10) || 1;
+    if (next > max) {
+      input.value = String(max);
+      toast(i18n.qtyClamped || "Only the available quantity can be added");
     }
   });
 
