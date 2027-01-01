@@ -45,6 +45,9 @@
   transition: opacity 0.45s ease;
 }
 
+.hero:not(.is-ready) .hero-slide {
+  transition: none;
+}
 .hero-slide.is-active {
   position: relative;
   opacity: 1;
@@ -89,9 +92,11 @@ html[dir="ltr"] .hero-slide::before {
 .hero-copy h1,
 .hero-copy .hero-title {
   margin: 0 0 12px;
+  font-family: var(--atheer-font-heading);
   font-size: clamp(28px, 5vw, 48px);
   color: var(--color-primary);
   line-height: 1.25;
+  min-height: 2.5em;
 }
 
 .hero-copy p {
@@ -183,7 +188,7 @@ html[data-theme="dark"] .hero-copy .btn {
   }
   .hero-copy {
     max-width: none;
-    padding: 20px 16px 56px;
+    padding: 20px 16px 12px;
   }
   html[data-theme="dark"] .hero-copy {
     background: #161014;
@@ -199,6 +204,21 @@ html[data-theme="dark"] .hero-copy .btn {
   justify-content: center;
   gap: 8px;
   z-index: 2;
+}
+@media (max-width: 767px) {
+  .hero,
+  .hero-slide,
+  .hero-slide.is-active {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: auto;
+  }
+  .hero-copy {
+    padding-bottom: 64px;
+  }
+  .hero-dots {
+    bottom: 14px;
+  }
 }
 
 .hero-dots button {
@@ -297,7 +317,17 @@ html[data-slider-progress="on"] .hero-progress {
   display: flex;
   gap: 12px;
   align-items: center;
+  min-height: 82px;
   box-shadow: var(--shadow);
+}
+.trust-item > [aria-hidden] {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
 }
 
 .trust-item strong {

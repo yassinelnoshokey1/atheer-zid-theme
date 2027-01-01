@@ -160,9 +160,53 @@
   });
 
   /* Hero slider */
+  function stampImageSize(img) {
+    if (!img || (img.getAttribute("width") && img.getAttribute("height"))) return;
+    var zid = (img.getAttribute("alt") || "") === "زد" || /media\.zid\.store\/b6aca386/.test(img.getAttribute("src") || "");
+    if (!zid && !img.naturalWidth) {
+      img.addEventListener("load", function () { stampImageSize(img); }, { once: true });
+      return;
+    }
+    img.setAttribute("width", zid ? "62" : String(img.naturalWidth));
+    img.setAttribute("height", zid ? "26" : String(img.naturalHeight));
+  }
+
+  function watchImageSizes() {
+    $all("img").forEach(stampImageSize);
+    if (!("MutationObserver" in window)) return;
+    new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        record.addedNodes.forEach(function (node) {
+          if (node.nodeName === "IMG") stampImageSize(node);
+          else if (node.querySelectorAll) node.querySelectorAll("img").forEach(stampImageSize);
+          if (node.nodeName === "IFRAME") deferFrame(node);
+          else if (node.querySelectorAll) node.querySelectorAll("iframe").forEach(deferFrame);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  function deferFrame(frame) {
+    if (!frame || frame.dataset.atheerFrame === "1") return;
+    var top = frame.getBoundingClientRect().top;
+    if (top > window.innerHeight) {
+      frame.loading = "lazy";
+      return;
+    }
+    frame.dataset.atheerFrame = "1";
+    frame.loading = "lazy";
+    var src = frame.getAttribute("src");
+    if (!src) return;
+    frame.removeAttribute("src");
+    window.addEventListener("load", function () {
+      frame.setAttribute("src", src);
+    }, { once: true });
+  }
+
   function initHero() {
     var root = $("[data-hero]");
     if (!root) return;
+    root.classList.add("is-ready");
     var slides = $all("[data-hero-slide]", root);
     var dots = $all("[data-hero-dot]", root);
     if (slides.length < 2) return;
@@ -3439,6 +3483,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    watchImageSizes();
     alignProductCards();
     balanceSectionGrids();
     ensureMobileWhatsAppNav();
