@@ -1,0 +1,20 @@
+{% if not safeget(settings, "hide", false) %}
+{% set reels = safeget(settings, "reels", []) %}
+<section class="section shoppable-reels" section-id="{{ sectionId }}" data-shoppable-reels style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Shoppable reels")) }}</h2></div>
+    <div class="shoppable-reels__row">
+      {% for reel in reels %}
+        {% set picked = reel.product.results[0] if reel.product and reel.product.results else none %}
+        {% set video_src = reel.video_url or "" %}
+        <button class="shoppable-reel" type="button" data-reel data-video="{{ video_src }}" data-poster="{{ image_url(reel.poster, w=480, q=74, f='auto') if reel.poster else '' }}" {% if picked %}data-product-id="{{ picked.id }}" data-product-name="{{ picked.name }}" data-product-price="{{ picked.formatted_sale_price or picked.formatted_price }}" data-product-url="{{ url_for('product_details', slug=picked.slug) if picked.slug else '#' }}"{% endif %}>
+          {% if reel.poster %}
+            <img src="{{ image_url(reel.poster, w=360, q=74, f='auto') }}" alt="{{ reel.title or _('Shoppable reels') }}" width="180" height="320" loading="lazy">
+          {% endif %}
+          <span>{{ reel.title or (picked.name if picked else _("Shoppable reels")) }}</span>
+        </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

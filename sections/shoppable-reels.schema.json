@@ -1,0 +1,129 @@
+{
+  "template": "sections/shoppable-reels.jinja",
+  "name": {
+    "ar": "ريلز قابلة للتسوق",
+    "en": "Shoppable reels"
+  },
+  "icon": "movie-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "info": {
+        "ar": "يخفي هذا القسم",
+        "en": "Hides this section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "info": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "ريلز قابلة للتسوق"
+    },
+    {
+      "id": "reels",
+      "type": "list",
+      "label": {
+        "ar": "الريلز",
+        "en": "Reels"
+      },
+      "info": {
+        "ar": "الريلز",
+        "en": "Reels"
+      },
+      "max_items": 8,
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          },
+          "info": {
+            "ar": "العنوان",
+            "en": "Title"
+          }
+        },
+        {
+          "id": "video_url",
+          "type": "url",
+          "label": {
+            "ar": "رابط الفيديو",
+            "en": "Video URL"
+          },
+          "info": {
+            "ar": "رابط الفيديو",
+            "en": "Video URL"
+          }
+        },
+        {
+          "id": "poster",
+          "type": "image",
+          "label": {
+            "ar": "صورة الغلاف",
+            "en": "Poster image"
+          },
+          "info": {
+            "ar": "صورة الغلاف",
+            "en": "Poster image"
+          }
+        },
+        {
+          "id": "product",
+          "type": "products",
+          "label": {
+            "ar": "المنتج",
+            "en": "Product"
+          },
+          "info": {
+            "ar": "المنتج",
+            "en": "Product"
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "info": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "default": 36,
+      "min": 0,
+      "max": 80
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "info": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "default": 36,
+      "min": 0,
+      "max": 80
+    }
+  ]
+}

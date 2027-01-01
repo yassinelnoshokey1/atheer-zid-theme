@@ -1,0 +1,102 @@
+{
+  "template": "sections/store-rating.jinja",
+  "name": {
+    "ar": "تقييم المتجر",
+    "en": "Store rating"
+  },
+  "icon": "star-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "info": {
+        "ar": "يخفي هذا القسم",
+        "en": "Hides this section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "info": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "تقييم المتجر"
+    },
+    {
+      "id": "rating",
+      "type": "text",
+      "label": {
+        "ar": "التقييم اليدوي",
+        "en": "Manual rating"
+      },
+      "info": {
+        "ar": "التقييم اليدوي",
+        "en": "Manual rating"
+      }
+    },
+    {
+      "id": "review_count",
+      "type": "text",
+      "label": {
+        "ar": "عدد التقييمات",
+        "en": "Review count"
+      },
+      "info": {
+        "ar": "عدد التقييمات",
+        "en": "Review count"
+      }
+    },
+    {
+      "id": "source_url",
+      "type": "url",
+      "label": {
+        "ar": "رابط المصدر",
+        "en": "Source link"
+      },
+      "info": {
+        "ar": "رابط المصدر",
+        "en": "Source link"
+      }
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "info": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "default": 36,
+      "min": 0,
+      "max": 80
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "info": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "default": 36,
+      "min": 0,
+      "max": 80
+    }
+  ]
+}

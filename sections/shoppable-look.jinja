@@ -1,0 +1,24 @@
+{% if not safeget(settings, "hide", false) %}
+{% set spots = safeget(settings, "hotspots", []) %}
+<section class="section shoppable-look" section-id="{{ sectionId }}" data-shoppable-look style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Shoppable look")) }}</h2></div>
+    <div class="shoppable-look__stage">
+      {% if safeget(settings, "image", none) %}
+        <img src="{{ image_url(settings.image, w=1200, q=76, f='auto') }}" alt="{{ safeget(settings, 'title', _('Shoppable look')) }}" width="1200" height="800" loading="lazy">
+      {% endif %}
+      {% for spot in spots %}
+        {% set picked = spot.product.results[0] if spot.product and spot.product.results else none %}
+        {% if picked %}
+          <button class="shoppable-look__hotspot" type="button" style="inset-inline-start: {{ spot.x or 50 }}%; top: {{ spot.y or 50 }}%;" data-hotspot data-product-id="{{ picked.id }}" data-product-name="{{ picked.name }}" data-product-price="{{ picked.formatted_sale_price or picked.formatted_price }}" data-product-url="{{ url_for('product_details', slug=picked.slug) if picked.slug else '#' }}" aria-label="{{ picked.name }}">+</button>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="shoppable-look__card" data-hotspot-card hidden>
+      <a data-hotspot-link href="#"><strong data-hotspot-name></strong></a>
+      <span class="price" data-hotspot-price></span>
+      <button class="btn btn-primary" type="button" data-hotspot-add>{{ _("Quick add") }}</button>
+    </div>
+  </div>
+</section>
+{% endif %}

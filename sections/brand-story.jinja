@@ -1,0 +1,19 @@
+{% if not safeget(settings, "hide", false) %}
+{% set stats = safeget(settings, "stats", []) %}
+{% set events = safeget(settings, "timeline", []) %}
+<section class="section brand-story" section-id="{{ sectionId }}" data-brand-story style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Brand story")) }}</h2></div>
+    <div class="brand-story__stats">
+      {% for stat in stats %}
+        <div class="brand-story__stat"><strong data-count-to="{{ stat.value or 0 }}">0</strong><span>{{ stat.label }}</span></div>
+      {% endfor %}
+    </div>
+    <ol class="brand-story__timeline">
+      {% for event in events %}
+        <li><span>{{ event.year }}</span><h3>{{ event.title }}</h3>{% if event.text %}<p>{{ event.text }}</p>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}

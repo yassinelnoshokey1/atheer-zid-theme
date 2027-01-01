@@ -1,0 +1,177 @@
+{
+  "template": "sections/store-locator.jinja",
+  "name": {
+    "ar": "فروعنا",
+    "en": "Our branches"
+  },
+  "icon": "map-pin-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "info": {
+        "ar": "يخفي هذا القسم",
+        "en": "Hides this section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "info": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "فروعنا"
+    },
+    {
+      "id": "lazy_map",
+      "type": "checkbox",
+      "label": {
+        "ar": "خريطة عند الطلب",
+        "en": "Map on request"
+      },
+      "info": {
+        "ar": "يحمّل الخريطة بعد الضغط فقط",
+        "en": "Loads the map only after a click"
+      },
+      "default": false
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": {
+        "ar": "الفروع",
+        "en": "Branches"
+      },
+      "info": {
+        "ar": "الفروع",
+        "en": "Branches"
+      },
+      "settings": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": {
+            "ar": "اسم الفرع",
+            "en": "Branch name"
+          },
+          "info": {
+            "ar": "اسم الفرع",
+            "en": "Branch name"
+          }
+        },
+        {
+          "id": "address",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Address"
+          },
+          "info": {
+            "ar": "العنوان",
+            "en": "Address"
+          }
+        },
+        {
+          "id": "hours",
+          "type": "text",
+          "label": {
+            "ar": "ساعات العمل",
+            "en": "Hours"
+          },
+          "info": {
+            "ar": "ساعات العمل",
+            "en": "Hours"
+          }
+        },
+        {
+          "id": "phone",
+          "type": "text",
+          "label": {
+            "ar": "الهاتف",
+            "en": "Phone"
+          },
+          "info": {
+            "ar": "الهاتف",
+            "en": "Phone"
+          }
+        },
+        {
+          "id": "map_url",
+          "type": "url",
+          "label": {
+            "ar": "رابط الخريطة",
+            "en": "Map link"
+          },
+          "info": {
+            "ar": "رابط الخريطة",
+            "en": "Map link"
+          }
+        },
+        {
+          "id": "map_image",
+          "type": "image",
+          "label": {
+            "ar": "صورة الخريطة",
+            "en": "Map image"
+          },
+          "info": {
+            "ar": "صورة الخريطة",
+            "en": "Map image"
+          }
+        },
+        {
+          "id": "map_embed",
+          "type": "url",
+          "label": {
+            "ar": "رابط التضمين",
+            "en": "Embed URL"
+          },
+          "info": {
+            "ar": "رابط التضمين",
+            "en": "Embed URL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "info": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "default": 36,
+      "min": 0,
+      "max": 80
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "info": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "default": 36,
+      "min": 0,
+      "max": 80
+    }
+  ]
+}

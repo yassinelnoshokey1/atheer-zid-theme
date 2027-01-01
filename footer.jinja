@@ -118,6 +118,9 @@
       {% endfor %}
     {% endif %}
   </div>
+  {% if safeget(settings, "product_rating_badge", false) %}
+    <p class="container rating-badge" data-rating-badge hidden></p>
+  {% endif %}
   {% if commercial_registration or business_center or vat_number or maroof_link %}
     <div class="container legal-badges" aria-label="{{ _('Store legal details') }}">
       {% if vat_number %}
