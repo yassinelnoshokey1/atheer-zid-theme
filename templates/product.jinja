@@ -13,7 +13,7 @@
 {% block title %}{{ product.name }} – {{ store.name }}{% endblock %}
 {% block head %}
   {% if main_img %}
-    <link rel="preload" as="image" href="{{ image_url(main_img, w=768, q=78, f='auto') }}" imagesrcset="{{ image_url(main_img, w=480, q=76, f='auto') }} 480w, {{ image_url(main_img, w=768, q=78, f='auto') }} 768w" imagesizes="(max-width: 767px) 100vw, 640px" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ image_url(main_img, w=768, q=78, f='auto') }}" imagesrcset="{{ image_url(main_img, w=480, q=76, f='auto') }} 480w, {{ image_url(main_img, w=768, q=78, f='auto') }} 768w, {{ image_url(main_img, w=900, q=82, f='auto') }} 900w" imagesizes="(max-width: 767px) 100vw, 640px" fetchpriority="high">
   {% endif %}
 {% endblock %}
 {% block content %}

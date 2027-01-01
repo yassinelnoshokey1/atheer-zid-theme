@@ -91,6 +91,21 @@ html[dir="ltr"] .hero-slide::before {
   padding: 48px 20px 72px;
   max-width: 520px;
   margin-inline-end: auto;
+  opacity: 0;
+  visibility: hidden;
+}
+.hero-slide.is-active .hero-copy {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 180ms ease 160ms, visibility 0s linear 160ms;
+}
+.hero:not(.is-ready) .hero-slide.is-active .hero-copy,
+.hero-slide.is-leaving .hero-copy {
+  transition: none;
+}
+.hero-slide.is-leaving .hero-copy {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .hero-copy h1,
@@ -145,8 +160,14 @@ html[data-theme="dark"] .hero-copy .btn {
 }
 
 @media (min-width: 768px) {
-  .hero {
-    min-height: 520px;
+  .hero,
+  .hero-slide,
+  .hero-slide.is-active,
+  .hero-slide.is-leaving {
+    height: clamp(420px, 75vh, 640px);
+    min-height: 420px;
+    max-height: 640px;
+    aspect-ratio: auto;
   }
   .hero-slide,
   .hero-slide.is-active,
@@ -155,7 +176,6 @@ html[data-theme="dark"] .hero-copy .btn {
     inset: 0;
     display: grid;
     align-items: center;
-    min-height: 520px;
   }
   .hero-slide.is-active {
     opacity: 1;
