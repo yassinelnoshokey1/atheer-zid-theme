@@ -103,12 +103,14 @@
 .payment-icons img,
 .pay-logo img {
   display: block;
+  box-sizing: border-box;
+  width: 48px;
   height: 28px;
-  width: auto;
-  max-width: 64px;
+  padding: 3px 4px;
   object-fit: contain;
-  border: 0;
-  background: transparent;
+  border: 1px solid #eadfd6;
+  border-radius: 8px;
+  background: #fffaf6;
 }
 .pay-row:has(.payment-icons[hidden]),
 .pay-row:has(.payment-icons:empty) {
@@ -180,14 +182,25 @@
   display: none !important;
 }
 html[data-sticky-atc-visible] body {
-  padding-bottom: calc(var(--sticky-atc-h, 76px) + 12px);
+  padding-bottom: calc(var(--sticky-atc-h, 64px) + 16px);
 }
 @media (max-width: 991px) {
   html[data-sticky-atc-visible] body {
-    padding-bottom: calc(var(--sticky-atc-h, 76px) + var(--bottom-nav-h, 64px) + 12px);
+    padding-bottom: calc(var(--sticky-atc-h, 56px) + var(--bottom-nav-h, 64px) + 16px);
   }
   .sticky-atc.is-visible {
-    bottom: calc(var(--bottom-nav-h, 64px) + 8px);
+    inset-inline: 8px;
+    bottom: calc(var(--bottom-nav-h, 64px) + 6px);
+    padding: 6px 10px;
+    gap: 8px;
+    min-height: 0;
+  }
+  .sticky-atc strong {
+    font-size: 12px;
+  }
+  .sticky-atc .btn {
+    min-height: 36px;
+    padding-block: 6px;
   }
 }
 .price-row,
@@ -352,7 +365,12 @@ html[data-season="founding"] .hero {
   background: rgba(28, 16, 20, 0.62);
 }
 .wheel-popup[hidden] {
-  display: none;
+  display: none !important;
+}
+.wheel-popup.is-open .modal-card,
+.gallery-lightbox .modal-card {
+  opacity: 1;
+  transform: none;
 }
 .wheel-disk {
   width: min(240px, 70vw);

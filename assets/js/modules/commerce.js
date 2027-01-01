@@ -459,8 +459,11 @@ async function addBundle() {
 export function initCommerce() {
   if (initCommerce.started) return;
   initCommerce.started = true;
+  const previewFrame = window.AtheerPreview || (function () {
+    try { return window.self !== window.top; } catch (err) { return true; }
+  })();
   const age = document.querySelector("[data-age-gate]");
-  if (age && localStorage.getItem("atheer_age_ok") !== "1") age.hidden = false;
+  if (age && !previewFrame && localStorage.getItem("atheer_age_ok") !== "1") age.hidden = false;
   age?.querySelector("[data-age-yes]")?.addEventListener("click", () => {
     localStorage.setItem("atheer_age_ok", "1");
     age.hidden = true;
@@ -577,12 +580,14 @@ export function initCommerce() {
   initSpecHydration();
 
   const exitPopup = document.getElementById("exit-popup");
-  if (exitPopup && sessionStorage.getItem("atheer_exit_closed") !== "1") {
+  if (exitPopup && !previewFrame && sessionStorage.getItem("atheer_exit_closed") !== "1") {
     document.addEventListener("mouseout", (event) => {
       if (event.clientY > 0 || sessionStorage.getItem("atheer_exit_closed") === "1") return;
-      if (window.atheerCloseLayers) window.atheerCloseLayers();
-      exitPopup.hidden = false;
-      exitPopup.classList.add("is-open");
+      if (window.atheerOpenLayer) window.atheerOpenLayer("exit-popup");
+      else {
+        exitPopup.hidden = false;
+        exitPopup.classList.add("is-open");
+      }
     });
     exitPopup.addEventListener("click", (event) => {
       if (event.target.closest("[data-close-layer]")) sessionStorage.setItem("atheer_exit_closed", "1");
