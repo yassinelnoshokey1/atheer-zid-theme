@@ -1,0 +1,8 @@
+{% set samples = safeget(settings, "product_samples_category", none) %}
+{% set sample_id = samples.id if samples and samples.id is defined else "" %}
+{% if safeget(settings, "product_samples_enabled", true) and sample_id %}
+  <div class="samples-strip" data-samples-strip data-samples-category="{{ sample_id }}">
+    <p>{{ _("Add a sample") }}</p>
+    <div class="samples-strip__row" data-samples-row></div>
+  </div>
+{% endif %}

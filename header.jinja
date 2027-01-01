@@ -81,6 +81,9 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.6"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
       {% endif %}
+      {% if safeget(settings, "product_rating_badge", false) %}
+        <span class="rating-badge" data-rating-badge hidden></span>
+      {% endif %}
       {% if store.settings.products.wishlist_enabled %}
         <a class="icon-btn" href="{{ url_for('wishlist') }}" aria-label="{{ _('Wishlist') }}">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19.2s-6.4-4-6.4-9.1A3.7 3.7 0 0 1 12 7.6a3.7 3.7 0 0 1 6.4 2.5c0 5.1-6.4 9.1-6.4 9.1z" stroke="currentColor" stroke-width="1.6"/></svg>

@@ -1508,3 +1508,39 @@ msgstr "أضف الصندوق للسلة"
 
 msgid "Maroof"
 msgstr "معروف"
+
+msgid "Shoppable look"
+msgstr "صورة قابلة للتسوق"
+
+msgid "Shoppable reels"
+msgstr "ريلز قابلة للتسوق"
+
+msgid "Our branches"
+msgstr "فروعنا"
+
+msgid "Show map"
+msgstr "عرض الخريطة"
+
+msgid "Store rating"
+msgstr "تقييم المتجر"
+
+msgid "reviews"
+msgstr "تقييمات"
+
+msgid "Rating source"
+msgstr "مصدر التقييم"
+
+msgid "Brand story"
+msgstr "قصة البراند"
+
+msgid "Add a sample"
+msgstr "أضف عينة"
+
+msgid "Bestseller"
+msgstr "الأكثر مبيعاً"
+
+msgid "New arrival"
+msgstr "وصل حديثاً"
+
+msgid "Limited stock"
+msgstr "كمية محدودة"

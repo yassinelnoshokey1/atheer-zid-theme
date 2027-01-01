@@ -1,0 +1,12 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section store-rating" section-id="{{ sectionId }}" data-store-rating data-fallback-rating="{{ safeget(settings, 'rating', '') }}" data-fallback-count="{{ safeget(settings, 'review_count', '') }}" data-source="{{ safeget(settings, 'source_url', '') }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Store rating")) }}</h2></div>
+    <p class="store-rating__score"><span data-rating-stars>★★★★★</span> <strong data-rating-value>{{ safeget(settings, "rating", "") }}</strong></p>
+    <p><span data-rating-count>{{ safeget(settings, "review_count", "") }}</span> {{ _("reviews") }}</p>
+    {% if safeget(settings, "source_url", "") %}
+      <a href="{{ settings.source_url }}" rel="noopener" target="_blank">{{ _("Rating source") }}</a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

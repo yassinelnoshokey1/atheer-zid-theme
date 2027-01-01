@@ -1,0 +1,15 @@
+{
+  "name": {{ store.name | tojson }},
+  "short_name": {{ store.name | tojson }},
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": {{ theme_surface | tojson }},
+  "theme_color": {{ theme_primary | tojson }},
+  "icons": [
+    {
+      "src": {{ (image_url(favicon, w=192, q=90, f='auto') if favicon else ('images/favicon.svg' | asset_url)) | tojson }},
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

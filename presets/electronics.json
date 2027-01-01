@@ -485,6 +485,10 @@
         "title": "صمّم صندوق هديتك",
         "box_size": "3"
       }
+    },
+    {
+      "path": "sections/store-locator.jinja",
+      "settings": {}
     }
   ],
   "settings": {

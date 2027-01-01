@@ -102,6 +102,7 @@
           {% include "components/fragrance-notes.jinja" %}
         {% endif %}
         {% include "components/product-commerce.jinja" %}
+        {% include "components/samples-strip.jinja" %}
 
         <form id="product-form" data-parent-id="{{ product.id }}" data-variant-id="{{ selected.id or product.id }}">
           <input type="hidden" id="product-parent-id" value="{{ product.id }}">

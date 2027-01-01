@@ -485,6 +485,18 @@
         "title": "صمّم صندوق هديتك",
         "box_size": "3"
       }
+    },
+    {
+      "path": "sections/shoppable-look.jinja",
+      "settings": {}
+    },
+    {
+      "path": "sections/shoppable-reels.jinja",
+      "settings": {}
+    },
+    {
+      "path": "sections/brand-story.jinja",
+      "settings": {}
     }
   ],
   "settings": {

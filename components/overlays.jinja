@@ -19,6 +19,7 @@
       {% endif %}
     {% endif %}
     {% include "components/gift-cart.jinja" %}
+    {% include "components/samples-strip.jinja" %}
     {% if safeget(settings, "cart_drawer_upsell", true) %}
       <div class="cart-upsell" data-cart-upsell hidden>
         <p data-upsell-remaining></p>

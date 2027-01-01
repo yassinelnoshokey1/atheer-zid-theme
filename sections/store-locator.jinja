@@ -1,0 +1,27 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section store-locator" section-id="{{ sectionId }}" data-store-locator style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Our branches")) }}</h2></div>
+    <div class="branch-grid">
+      {% for item in items %}
+        <article class="branch-card">
+          {% if item.map_image %}
+            <img src="{{ image_url(item.map_image, w=720, q=74, f='auto') }}" alt="" width="420" height="220" loading="lazy">
+          {% endif %}
+          <div class="branch-copy">
+            <h3>{{ item.name }}</h3>
+            {% if item.address %}<p>{{ item.address }}</p>{% endif %}
+            {% if item.hours %}<p>{{ item.hours }}</p>{% endif %}
+            {% if item.phone %}<p><a href="tel:{{ item.phone }}">{{ item.phone }}</a></p>{% endif %}
+            {% if item.map_url %}<a class="btn btn-outline" href="{{ item.map_url }}" rel="noopener" target="_blank">{{ _("Open map") }}</a>{% endif %}
+            {% if safeget(settings, "lazy_map", false) and item.map_embed and item.map_embed.startswith("https://") %}
+              <button class="btn btn-ghost" type="button" data-map-embed="{{ item.map_embed }}">{{ _("Show map") }}</button>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

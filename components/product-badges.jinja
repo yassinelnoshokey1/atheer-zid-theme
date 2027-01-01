@@ -1,4 +1,27 @@
 {% set badge_state = namespace(labels=[]) %}
+{% if safeget(settings, "cards_badge_bestseller", true) %}
+  {% set best_cat = safeget(settings, "cards_bestseller_category", none) %}
+  {% set best_hit = namespace(ok=false) %}
+  {% if best_cat and product.categories %}
+    {% for category in product.categories %}
+      {% if category.id == best_cat.id or category.name == best_cat.name %}{% set best_hit.ok = true %}{% endif %}
+    {% endfor %}
+  {% elif product.keywords %}
+    {% for tag in product.keywords %}
+      {% set tag_name = tag.name or tag %}
+      {% if tag_name in ["bestseller", "best-seller", "الأكثر مبيعاً", "الأكثر مبيعا"] %}{% set best_hit.ok = true %}{% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if best_hit.ok %}{% set badge_state.labels = badge_state.labels + [_("Bestseller")] %}{% endif %}
+{% endif %}
+{% if safeget(settings, "cards_badge_new", true) and product.created_at %}
+  {% set badge_state.labels = badge_state.labels + [] %}
+  <span class="product-chip" data-new-badge data-created="{{ product.created_at }}" data-days="{{ safeget(settings, 'cards_new_days', 21) }}" hidden>{{ _("New arrival") }}</span>
+{% endif %}
+{% set stock_qty = selected.quantity if selected.quantity is not none else product.quantity %}
+{% if safeget(settings, "cards_badge_limited", true) and stock_qty is number and stock_qty > 0 and stock_qty <= (safeget(settings, "cards_limited_stock", 5) | int) %}
+  {% set badge_state.labels = badge_state.labels + [_("Limited stock")] %}
+{% endif %}
 {% if product.badge and product.badge.name %}
   {% set badge_state.labels = badge_state.labels + [product.badge.name] %}
 {% endif %}

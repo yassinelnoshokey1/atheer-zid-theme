@@ -879,6 +879,47 @@
             "ar": "لوحة فلاتر تصعد من أسفل الشاشة",
             "en": "Filter panel that slides up on phones"
           }
+        },
+        {
+          "id": "badge_bestseller",
+          "type": "checkbox",
+          "label": { "ar": "شارة الأكثر مبيعاً", "en": "Bestseller badge" },
+          "default": true,
+          "info": { "ar": "تظهر من تصنيف أو وسم حقيقي", "en": "Shown from a real category or tag" }
+        },
+        {
+          "id": "bestseller_category",
+          "type": "category",
+          "label": { "ar": "تصنيف الأكثر مبيعاً", "en": "Bestseller category" },
+          "info": { "ar": "إن تُرك فارغاً يُستخدم وسم المنتج", "en": "Leave empty to use the product tag" }
+        },
+        {
+          "id": "badge_new",
+          "type": "checkbox",
+          "label": { "ar": "شارة وصل حديثاً", "en": "New arrival badge" },
+          "default": true,
+          "info": { "ar": "تعتمد على تاريخ إنشاء المنتج", "en": "Uses the product creation date" }
+        },
+        {
+          "id": "new_days",
+          "type": "number",
+          "label": { "ar": "أيام وصل حديثاً", "en": "New arrival days" },
+          "default": 21,
+          "info": { "ar": "عدد الأيام التي يبقى فيها المنتج جديداً", "en": "Days a product stays marked as new" }
+        },
+        {
+          "id": "badge_limited",
+          "type": "checkbox",
+          "label": { "ar": "شارة كمية محدودة", "en": "Limited stock badge" },
+          "default": true,
+          "info": { "ar": "تعتمد على المخزون الحقيقي", "en": "Uses the real stock quantity" }
+        },
+        {
+          "id": "limited_stock",
+          "type": "number",
+          "label": { "ar": "حد الكمية المحدودة", "en": "Limited stock limit" },
+          "default": 5,
+          "info": { "ar": "تظهر الشارة عند هذا المخزون أو أقل", "en": "Badge shows at this stock or below" }
         }
       ]
     },
@@ -1344,6 +1385,26 @@
             }
           ],
           "info": { "ar": "اترك القائمة فارغة لإظهار الدليل لكل التصنيفات", "en": "Leave empty to show the guide for every category" }
+        },
+        {
+          "id": "samples_enabled",
+          "type": "checkbox",
+          "label": { "ar": "شريط العينات", "en": "Samples strip" },
+          "default": true,
+          "info": { "ar": "يعرض منتجات تصنيف العينات", "en": "Shows products from the samples category" }
+        },
+        {
+          "id": "samples_category",
+          "type": "category",
+          "label": { "ar": "تصنيف العينات", "en": "Samples category" },
+          "info": { "ar": "المنتجات التي تُضاف بلمسة واحدة", "en": "Products added with one tap" }
+        },
+        {
+          "id": "rating_badge",
+          "type": "checkbox",
+          "label": { "ar": "شارة التقييم", "en": "Rating badge" },
+          "default": false,
+          "info": { "ar": "يعرض التقييم في الرأس والتذييل", "en": "Shows the rating in the header and footer" }
         },
         {
           "id": "badge_rules",

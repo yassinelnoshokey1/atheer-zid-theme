@@ -83,6 +83,7 @@
         document.documentElement.style.colorScheme = mode;
       })();
     </script>
+    <link rel="manifest" href="{{ 'manifest.jinja' | asset_url }}">
     {% if favicon %}
       <link rel="icon" href="{{ image_url(favicon, w=64, q=90, f='auto') }}">
       <link rel="apple-touch-icon" href="{{ image_url(favicon, w=180, q=90, f='auto') }}">

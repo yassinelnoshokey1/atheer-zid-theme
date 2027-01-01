@@ -1508,3 +1508,39 @@ msgstr "Add box to cart"
 
 msgid "Maroof"
 msgstr "Maroof"
+
+msgid "Shoppable look"
+msgstr "Shoppable look"
+
+msgid "Shoppable reels"
+msgstr "Shoppable reels"
+
+msgid "Our branches"
+msgstr "Our branches"
+
+msgid "Show map"
+msgstr "Show map"
+
+msgid "Store rating"
+msgstr "Store rating"
+
+msgid "reviews"
+msgstr "reviews"
+
+msgid "Rating source"
+msgstr "Rating source"
+
+msgid "Brand story"
+msgstr "Brand story"
+
+msgid "Add a sample"
+msgstr "Add a sample"
+
+msgid "Bestseller"
+msgstr "Bestseller"
+
+msgid "New arrival"
+msgstr "New arrival"
+
+msgid "Limited stock"
+msgstr "Limited stock"

@@ -1,0 +1,155 @@
+{
+  "template": "sections/brand-story.jinja",
+  "name": {
+    "ar": "قصة البراند",
+    "en": "Brand story"
+  },
+  "icon": "book-open-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": {
+        "ar": "إخفاء القسم",
+        "en": "Hide section"
+      },
+      "info": {
+        "ar": "يخفي هذا القسم",
+        "en": "Hides this section"
+      },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "info": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "قصة البراند"
+    },
+    {
+      "id": "stats",
+      "type": "list",
+      "label": {
+        "ar": "الأرقام",
+        "en": "Stats"
+      },
+      "info": {
+        "ar": "الأرقام",
+        "en": "Stats"
+      },
+      "settings": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": {
+            "ar": "الرقم",
+            "en": "Value"
+          },
+          "info": {
+            "ar": "الرقم",
+            "en": "Value"
+          },
+          "default": 0
+        },
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "التسمية",
+            "en": "Label"
+          },
+          "info": {
+            "ar": "التسمية",
+            "en": "Label"
+          }
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "type": "list",
+      "label": {
+        "ar": "الخط الزمني",
+        "en": "Timeline"
+      },
+      "info": {
+        "ar": "الخط الزمني",
+        "en": "Timeline"
+      },
+      "settings": [
+        {
+          "id": "year",
+          "type": "text",
+          "label": {
+            "ar": "السنة",
+            "en": "Year"
+          },
+          "info": {
+            "ar": "السنة",
+            "en": "Year"
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          },
+          "info": {
+            "ar": "العنوان",
+            "en": "Title"
+          }
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": {
+            "ar": "النص",
+            "en": "Text"
+          },
+          "info": {
+            "ar": "النص",
+            "en": "Text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "info": {
+        "ar": "المسافة العلوية",
+        "en": "Top spacing"
+      },
+      "default": 36,
+      "min": 0,
+      "max": 80
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "info": {
+        "ar": "المسافة السفلية",
+        "en": "Bottom spacing"
+      },
+      "default": 36,
+      "min": 0,
+      "max": 80
+    }
+  ]
+}
