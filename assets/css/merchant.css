@@ -767,9 +767,62 @@ html.hide-card-hover .product-media__hover, html.hide-card-swatches .card-swatch
 @media (max-width: 767px) {
   .filter-sheet.drawer { inset: auto 0 0 0; width: 100%; max-width: 100vw; height: auto; max-height: 86vh; border-radius: 20px 20px 0 0; overflow: auto; }
   .filter-sheet .drawer-body, .filter-sheet .filters-panel, .filter-sheet details { max-width: 100%; overflow-x: hidden; }
-  .search-veil { width: 100vw; max-width: 100vw; overflow-x: hidden; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
-  .search-veil__panel { width: 100%; max-width: 100%; margin-inline: 0; box-sizing: border-box; }
 }
+.search-veil {
+  inset-inline: 0;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.search-veil__panel,
+.search-veil__head,
+.search-veil__form,
+.search-veil__results,
+.search-veil__popular,
+.search-veil__recent,
+.search-veil__brands,
+.search-veil__bestsellers,
+.search-brand-strip,
+.search-best-rail {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.search-veil__panel {
+  width: min(100%, 760px);
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.search-veil__head { grid-template-columns: minmax(0, 1fr) auto; }
+.search-veil__form { grid-template-columns: minmax(0, 1fr); }
+.search-veil__form input,
+.search-veil__form select,
+.search-veil__results .search-hit,
+.search-veil__results .search-hit span,
+.search-veil__results .search-hit strong {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.search-veil__form select { overflow: hidden; text-overflow: ellipsis; }
+.search-hit { grid-template-columns: 56px minmax(0, 1fr); }
+@media (max-width: 767px) {
+  .search-veil {
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
+  .search-veil__panel { width: 100%; margin-inline: 0; }
+  .scent-pyramid__tier--top { width: 60%; }
+  .scent-pyramid__tier--heart { width: 80%; }
+  .scent-pyramid__tier--base { width: 100%; }
+}
+body.cart-drawer-open .toast {
+  bottom: calc(var(--cart-footer-h, 220px) + 12px);
+  z-index: 120;
+}
+.gift-box__total s { color: var(--atheer-muted); font-weight: 500; margin-inline-end: 8px; }
 .filters-panel__title[hidden] { display: none; }
 .price-dual { display: grid; gap: 8px; margin-top: 8px; width: 100%; max-width: 100%; min-width: 0; }
 .price-dual label { display: grid; gap: 4px; width: 100%; max-width: 100%; min-width: 0; }

@@ -2,7 +2,7 @@
 {% set box_size = safeget(settings, "box_size", "3") | int %}
 {% set category = safeget(settings, "category", none) %}
 {% set category_id = category.id if category and category.id is defined else "" %}
-<section class="section gift-box" section-id="{{ sectionId }}" data-gift-box data-box-size="{{ box_size }}" data-category-id="{{ category_id }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+<section class="section gift-box" section-id="{{ sectionId }}" data-gift-box data-box-size="{{ box_size }}" data-category-id="{{ category_id }}" data-box-discount="{{ safeget(settings, 'box_discount_percent', 0) }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
     <div class="section-head"><h2>{{ safeget(settings, "title", _("Build your gift box")) }}</h2></div>
     {% if safeget(settings, "discount_text", "") %}
@@ -11,7 +11,7 @@
     <p class="gift-box__progress" data-gift-progress>{{ _("Selected") }} <span data-gift-count>0</span> / {{ box_size }}</p>
     <div class="gift-box__grid" data-gift-grid aria-live="polite"></div>
     <div class="gift-box__bar">
-      <strong data-gift-total></strong>
+      <strong class="gift-box__total" data-gift-total></strong>
       <button class="btn btn-primary" type="button" data-gift-add disabled>{{ _("Add box to cart") }}</button>
     </div>
   </div>

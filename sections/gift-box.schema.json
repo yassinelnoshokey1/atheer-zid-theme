@@ -38,6 +38,13 @@
       "info": { "ar": "عدد القطع المطلوبة لإكمال الصندوق", "en": "Items required to complete the box" }
     },
     {
+      "id": "box_discount_percent",
+      "type": "number",
+      "label": { "ar": "نسبة خصم الصندوق", "en": "Box discount percent" },
+      "default": 0,
+      "info": { "ar": "0 يعني بلا خصم ظاهر. الخصم الفعلي من عرض زد", "en": "0 shows no discount. The real discount comes from a Zid offer" }
+    },
+    {
       "id": "discount_text",
       "type": "textarea",
       "label": { "ar": "نص خصم الباقة", "en": "Bundle discount text" },
