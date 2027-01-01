@@ -37,8 +37,8 @@
     <div class="pay-row pay-row--cart" aria-label="{{ _('Payment methods') }}">
       {% include "components/payment-icons.jinja" %}
     </div>
-    {% include "components/checkout-href.jinja" %}
-    <a class="btn btn-primary btn-block" href="{{ checkout_href }}">{{ _("Checkout") }}</a>
+    {% from "components/checkout-href.jinja" import checkout_url with context %}
+    <a class="btn btn-primary btn-block" href="{{ checkout_url() }}" data-checkout-link>{{ _("Checkout") }}</a>
     <a class="btn btn-outline btn-block" href="{{ url_for('cart_page') }}">{{ _("View cart") }}</a>
   </div>
 </aside>

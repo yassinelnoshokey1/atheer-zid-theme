@@ -287,6 +287,8 @@ async function boot() {
   initPayments();
   const preview = /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
   const later = async () => {
+    if (later.started) return;
+    later.started = true;
     const [{ initMerchant }, { initCommerce }] = await Promise.all([
       import(versionedModule("./modules/merchant.js")),
       import(versionedModule("./modules/commerce.js")),
@@ -299,8 +301,10 @@ async function boot() {
     initCommerce();
   };
   if (preview || template === "product_details") later();
-  else if ("requestIdleCallback" in window) window.requestIdleCallback(() => { later(); }, { timeout: 2200 });
-  else window.setTimeout(() => { later(); }, 1);
+  else {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(() => { later(); }, { timeout: 2200 });
+    window.setTimeout(() => { later(); }, 2200);
+  }
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

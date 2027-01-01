@@ -261,7 +261,7 @@
         </svg>
       </button>
     {% endif %}
-    {% include "components/checkout-href.jinja" %}
+    {% from "components/checkout-href.jinja" import checkout_url, checkout_country with context %}
     <script>
       window.AtheerGrowth = {
         season: {{ safeget(settings, "sales_season", safeget(settings, "growth_season", "off")) | tojson }},
@@ -283,8 +283,8 @@
       window.AtheerConfig = {
         profileUrl: "{{ url_for('profile') }}",
         cartUrl: "{{ url_for('cart_page') }}",
-        checkoutUrl: "{{ checkout_href }}",
-        country: "{{ checkout_country }}",
+        checkoutUrl: "{{ checkout_url() }}",
+        country: "{{ checkout_country() }}",
         productsUrl: "{{ url_for('list_products') }}",
         promoEnabled: {{ 'true' if safeget(settings, "sales_popup_enabled", safeget(settings, "promo_popup_enabled", true)) and not safeget(settings, "sales_wheel_enabled", safeget(settings, "growth_wheel_enabled", false)) else 'false' }},
         promoDelay: {{ safeget(settings, "sales_popup_delay", safeget(settings, "promo_popup_delay", 2)) }},
