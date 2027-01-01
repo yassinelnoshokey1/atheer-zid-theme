@@ -385,6 +385,8 @@ html[dir="ltr"] .loading-bar span {
   z-index: 62;
   display: grid;
   gap: 8px;
+  width: 44px;
+  min-height: 44px;
 }
 @media (max-width: 991px) {
   .chat-stack,
@@ -1818,6 +1820,7 @@ html[data-theme="dark"] .header-search-trigger {
   flex-wrap: nowrap;
   gap: 6px;
   width: 100%;
+  min-height: 32px;
 }
 .price-row__values {
   display: flex;

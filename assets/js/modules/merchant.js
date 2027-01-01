@@ -359,7 +359,7 @@ async function initPhotoReviews() {
       dialog = document.createElement("div");
       dialog.className = "gallery-lightbox";
       dialog.setAttribute("data-review-lightbox", "");
-      dialog.innerHTML = '<button type="button" data-gallery-close aria-label="Close">×</button><img alt="">';
+      dialog.innerHTML = '<button type="button" data-gallery-close aria-label="Close">×</button><img alt="" width="640" height="640">';
       document.body.appendChild(dialog);
       dialog.addEventListener("click", (closeEvent) => {
         if (closeEvent.target === dialog || closeEvent.target.closest("[data-gallery-close]")) dialog.hidden = true;
@@ -487,7 +487,7 @@ function renderWheel(disk, segments) {
   const cx = 100;
   const cy = 100;
   const radius = 78;
-  const textRadius = 64;
+  const textRadius = 60;
   const arcWidth = Math.max(26, 2 * textRadius * Math.sin((slice * Math.PI) / 360) * 0.7);
   const paths = segments.map((item, index) => {
     const start = (index * slice - 90) * Math.PI / 180;

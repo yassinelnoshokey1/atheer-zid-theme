@@ -174,7 +174,7 @@ async function initGallery() {
       dialog = document.createElement("div");
       dialog.className = "gallery-lightbox";
       dialog.setAttribute("data-gallery-lightbox", "");
-      dialog.innerHTML = '<button type="button" data-gallery-close aria-label="Close">×</button><img alt="">';
+      dialog.innerHTML = '<button type="button" data-gallery-close aria-label="Close">×</button><img alt="" width="640" height="640">';
       document.body.appendChild(dialog);
       dialog.addEventListener("click", (event) => {
         if (event.target === dialog || event.target.closest("[data-gallery-close]")) dialog.hidden = true;
