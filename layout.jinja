@@ -155,7 +155,7 @@
       .hero,.hero-slide{min-height:420px}
       .gallery-main{width:100%;aspect-ratio:1/1}
       @media (max-width:767px){.hero,.hero-slide,.hero-slide.is-active{min-height:0;aspect-ratio:auto;height:auto}.hero-slide img.hero-bg{height:280px}.hero-copy{padding-bottom:64px}}
-      @media (min-width:768px){.hero{aspect-ratio:768/640}}
+      @media (min-width:768px){.hero,.hero-slide,.hero-slide.is-active{height:clamp(420px,75vh,640px);min-height:420px;max-height:640px;aspect-ratio:auto}}
       .hero-slide.is-active{opacity:1}
       .hero-title{font-family:"IBM Plex Sans Arabic","Atheer Fallback",sans-serif;min-height:2.5em;line-height:1.25}
       .trust-item{min-height:82px}
