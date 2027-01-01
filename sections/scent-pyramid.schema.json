@@ -1,0 +1,81 @@
+{
+  "template": "sections/scent-pyramid.jinja",
+  "name": {
+    "ar": "هرم النوتات العطرية",
+    "en": "Scent pyramid"
+  },
+  "icon": "flask-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
+      "default": false,
+      "info": { "ar": "يخفي هرم النوتات من الصفحة", "en": "Hides the scent pyramid" }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": { "ar": "العنوان", "en": "Title" },
+      "default": "هرم النوتات العطرية",
+      "info": { "ar": "العنوان الظاهر فوق النوتات", "en": "Heading above the notes" }
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": { "ar": "النوتات", "en": "Notes" },
+      "max_items": 6,
+      "settings": [
+        {
+          "id": "tier",
+          "type": "select",
+          "label": { "ar": "الطبقة", "en": "Tier" },
+          "default": "top",
+          "options": [
+            { "value": "top", "label": { "ar": "القمة", "en": "Top" } },
+            { "value": "heart", "label": { "ar": "القلب", "en": "Heart" } },
+            { "value": "base", "label": { "ar": "القاعدة", "en": "Base" } }
+          ],
+          "info": { "ar": "قمة أو قلب أو قاعدة", "en": "Top, heart, or base" }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": { "ar": "اسم النوتة", "en": "Note name" },
+          "info": { "ar": "الاسم الظاهر للعميل", "en": "Name shown to shoppers" }
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": { "ar": "وصف قصير", "en": "Short text" },
+          "info": { "ar": "سطر قصير تحت الاسم", "en": "Short line under the name" }
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": { "ar": "أيقونة أو صورة", "en": "Icon or image" },
+          "info": { "ar": "صورة صغيرة للنوتة", "en": "Small image for the note" }
+        }
+      ],
+      "info": { "ar": "أضف طبقات الهرم. على صفحة المنتج تُقرأ خصائص المنتج إن وجدت", "en": "Add pyramid tiers. Product pages read product attributes when present" }
+    },
+    {
+      "id": "padding_top",
+      "type": "range",
+      "label": { "ar": "المسافة العلوية", "en": "Top spacing" },
+      "default": 36,
+      "min": 0,
+      "max": 80,
+      "info": { "ar": "المسافة أعلى القسم", "en": "Space above the section" }
+    },
+    {
+      "id": "padding_bottom",
+      "type": "range",
+      "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" },
+      "default": 36,
+      "min": 0,
+      "max": 80,
+      "info": { "ar": "المسافة أسفل القسم", "en": "Space below the section" }
+    }
+  ]
+}

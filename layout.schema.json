@@ -812,6 +812,73 @@
             "ar": "يعرض شريط العلامات داخل البحث",
             "en": "Shows a brand strip inside search"
           }
+        },
+        {
+          "id": "instant_search",
+          "type": "checkbox",
+          "label": {
+            "ar": "بحث فوري",
+            "en": "Instant search"
+          },
+          "default": true,
+          "info": {
+            "ar": "يعرض النتائج أثناء الكتابة",
+            "en": "Shows results while typing"
+          }
+        },
+        {
+          "id": "search_count",
+          "type": "range",
+          "label": {
+            "ar": "عدد نتائج البحث",
+            "en": "Search result count"
+          },
+          "default": 6,
+          "min": 3,
+          "max": 10,
+          "info": {
+            "ar": "عدد المنتجات في نتائج البحث الفوري",
+            "en": "Products shown in instant search"
+          }
+        },
+        {
+          "id": "hover_image",
+          "type": "checkbox",
+          "label": {
+            "ar": "صورة ثانية عند التمرير",
+            "en": "Second image on hover"
+          },
+          "default": true,
+          "info": {
+            "ar": "لسطح المكتب فقط",
+            "en": "Desktop only"
+          }
+        },
+        {
+          "id": "quick_add",
+          "type": "checkbox",
+          "label": {
+            "ar": "إضافة سريعة مع الخيارات",
+            "en": "Quick add with options"
+          },
+          "default": true,
+          "info": {
+            "ar": "يفتح اختيار المقاس أو اللون قبل الإضافة",
+            "en": "Opens a variant picker before adding"
+          }
+        },
+        {
+          "id": "mobile_filters",
+          "type": "checkbox",
+          "label": {
+            "ar": "فلاتر الجوال السفلية",
+            "en": "Mobile filter sheet"
+          },
+          "default": true,
+          "info": {
+            "ar": "لوحة فلاتر تصعد من أسفل الشاشة",
+            "en": "Filter panel that slides up on phones"
+          }
         }
       ]
     },

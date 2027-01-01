@@ -1,0 +1,23 @@
+{% if not safeget(settings, "hide", false) %}
+{% set items = safeget(settings, "items", []) %}
+<section class="section scent-pyramid" section-id="{{ sectionId }}" data-scent-pyramid style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+  <div class="container">
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Scent pyramid")) }}</h2></div>
+    <div class="scent-pyramid__grid">
+      {% if items and items | length > 0 %}
+        {% for item in items %}
+          <article class="scent-pyramid__tier">
+            {% if item.image %}<img src="{{ image_url(item.image, w=160, q=75, f='auto') }}" alt="" width="72" height="72" loading="lazy">{% endif %}
+            <h3>{{ item.title or item.tier }}</h3>
+            {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      {% else %}
+        <article class="scent-pyramid__tier"><h3>{{ _("Top notes") }}</h3><p>{{ _("Citrus and fresh opening") }}</p></article>
+        <article class="scent-pyramid__tier"><h3>{{ _("Heart notes") }}</h3><p>{{ _("Floral heart of the scent") }}</p></article>
+        <article class="scent-pyramid__tier"><h3>{{ _("Base notes") }}</h3><p>{{ _("Wood and amber trail") }}</p></article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

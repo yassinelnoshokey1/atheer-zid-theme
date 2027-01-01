@@ -472,6 +472,19 @@
       "settings": {
         "title": "بطاقات الهدايا والشحن"
       }
+    },
+    {
+      "path": "sections/scent-pyramid.jinja",
+      "settings": {
+        "title": "هرم النوتات العطرية"
+      }
+    },
+    {
+      "path": "sections/gift-box.jinja",
+      "settings": {
+        "title": "صمّم صندوق هديتك",
+        "box_size": "3"
+      }
     }
   ]
 }

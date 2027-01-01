@@ -130,7 +130,7 @@
     </div>
     <form class="search-veil__form" action="{{ url_for('list_products') }}" method="get" role="search">
       <label class="visually-hidden" for="veil-search-input">{{ _("Search products") }}</label>
-      <input id="veil-search-input" type="search" name="q" placeholder="{{ _('Search products or brands') }}" data-search-input autocomplete="off">
+      <input id="veil-search-input" type="search" name="q" placeholder="{{ _('Search products or brands') }}" data-search-input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="veil-search-list">
       <label class="visually-hidden" for="veil-search-category">{{ _('Category') }}</label>
       <select id="veil-search-category" data-search-category>
         <option value="">{{ _("All categories") }}</option>
@@ -149,7 +149,7 @@
         {% endfor %}
       </div>
     {% endif %}
-    <div class="search-veil__results" data-search-results aria-live="polite"></div>
+    <div class="search-veil__results" id="veil-search-list" data-search-results role="listbox" aria-live="polite"></div>
     {% if safeget(settings, "cards_show_brands", safeget(settings, "search_show_brands", true)) %}
       <div class="search-veil__brands" data-search-brands hidden>
         <p>{{ _("Brands") }}</p>
@@ -166,7 +166,7 @@
 </div>
 
 {# Filter drawer for mobile #}
-<aside id="filter-drawer" class="drawer drawer-end" data-layer hidden role="dialog" aria-modal="true" aria-labelledby="filter-drawer-title">
+<aside id="filter-drawer" class="drawer drawer-end{% if safeget(settings, 'cards_mobile_filters', true) %} filter-sheet{% endif %}" data-layer data-filter-sheet hidden role="dialog" aria-modal="true" aria-labelledby="filter-drawer-title">
   <div class="drawer-header">
     <h2 id="filter-drawer-title">{{ _("Filters") }}</h2>
     <button class="icon-btn" type="button" data-close-layer aria-label="{{ _('Close') }}">×</button>
