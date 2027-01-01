@@ -36,7 +36,14 @@
             data-skippable="{{ 'true' if question.skippable else 'false' }}"
             data-show-question="{{ question.show_if_question or '' }}"
             data-show-answer="{{ question.show_if_answer or '' }}">
-            <legend>{{ question.title or question.prompt }}</legend>
+            <legend>
+              {% if question.image %}
+                <img src="{{ image_url(question.image, w=64, q=80, f='auto') }}" alt="" width="28" height="28">
+              {% elif question.icon %}
+                <span aria-hidden="true">{{ question.icon }}</span>
+              {% endif %}
+              {{ question.title or question.prompt }}
+            </legend>
             <div class="finder-options">
               {% for answer in question.answers or [] %}
                 <button class="finder-option" type="button"

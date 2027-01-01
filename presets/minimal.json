@@ -206,7 +206,161 @@
     {
       "path": "sections/scent-finder.jinja",
       "settings": {
-        "title": "اختيار سريع"
+        "title": "اختيار سريع",
+        "questions": [
+          {
+            "id": "need",
+            "title": "عمّ تبحث؟",
+            "select_type": "single",
+            "skippable": false,
+            "answers": [
+              {
+                "id": "perfume",
+                "label": "عطر",
+                "map_type": "search",
+                "keyword": "عطر"
+              },
+              {
+                "id": "thobe",
+                "label": "ثوب سعودي",
+                "map_type": "category",
+                "category_id": "1847108",
+                "keyword": "ثوب"
+              },
+              {
+                "id": "gift",
+                "label": "هدية",
+                "map_type": "category",
+                "category_id": "1847032",
+                "keyword": "طقم"
+              },
+              {
+                "id": "home",
+                "label": "بخور ومعطرات المنزل",
+                "map_type": "category",
+                "category_id": "1847033",
+                "keyword": "بخور"
+              }
+            ]
+          },
+          {
+            "id": "who",
+            "title": "لمن؟",
+            "select_type": "single",
+            "skippable": true,
+            "show_if_question": "need",
+            "show_if_answer": "perfume",
+            "answers": [
+              {
+                "id": "him",
+                "label": "له",
+                "map_type": "category",
+                "category_id": "1847029"
+              },
+              {
+                "id": "her",
+                "label": "لها",
+                "map_type": "category",
+                "category_id": "1847028"
+              },
+              {
+                "id": "unisex",
+                "label": "للجنسين",
+                "map_type": "category",
+                "category_id": "1847030"
+              }
+            ]
+          },
+          {
+            "id": "mood",
+            "title": "الطابع المفضل",
+            "select_type": "single",
+            "skippable": true,
+            "show_if_question": "need",
+            "show_if_answer": "perfume",
+            "answers": [
+              {
+                "id": "oud",
+                "label": "عود ودهن",
+                "map_type": "search",
+                "keyword": "عود"
+              },
+              {
+                "id": "floral",
+                "label": "زهري ورد",
+                "map_type": "search",
+                "keyword": "ورد"
+              },
+              {
+                "id": "musk",
+                "label": "مسك وعنبر",
+                "map_type": "search",
+                "keyword": "مسك عنبر"
+              },
+              {
+                "id": "fresh",
+                "label": "فريش وحمضي",
+                "map_type": "search",
+                "keyword": "نسيم حمض منعش"
+              }
+            ]
+          },
+          {
+            "id": "color",
+            "title": "لون الثوب",
+            "select_type": "single",
+            "skippable": true,
+            "show_if_question": "need",
+            "show_if_answer": "thobe",
+            "answers": [
+              {
+                "id": "light",
+                "label": "أبيض أو فاتح",
+                "map_type": "search",
+                "keyword": "أبيض فاتح عاجي"
+              },
+              {
+                "id": "warm",
+                "label": "بيج أو بني",
+                "map_type": "search",
+                "keyword": "بيج بني"
+              },
+              {
+                "id": "deep",
+                "label": "رمادي أو كحلي أو زيتي",
+                "map_type": "search",
+                "keyword": "رمادي كحلي زيتي"
+              }
+            ]
+          },
+          {
+            "id": "budget",
+            "title": "الميزانية",
+            "select_type": "single",
+            "skippable": true,
+            "answers": [
+              {
+                "id": "low",
+                "label": "أقل من 250",
+                "map_type": "price",
+                "price_max": "249"
+              },
+              {
+                "id": "mid",
+                "label": "250–400",
+                "map_type": "price",
+                "price_min": "250",
+                "price_max": "400"
+              },
+              {
+                "id": "high",
+                "label": "أكثر من 400",
+                "map_type": "price",
+                "price_min": "401"
+              }
+            ]
+          }
+        ]
       }
     },
     {

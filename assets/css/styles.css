@@ -2778,12 +2778,24 @@ html[data-theme="dark"] {
   padding-top: 12px;
 }
 
+.scent-finder fieldset.finder-question,
+.finder-question {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+}
 .finder,
 .finder form,
 .finder-question,
-.finder-results {
+.finder-results,
+.finder-results .product-grid {
   width: 100%;
   max-width: 100%;
+}
+.finder-results .product-grid {
+  display: grid;
 }
 .finder {
   display: grid;

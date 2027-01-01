@@ -124,14 +124,15 @@ export function initProductFinder() {
       questions().forEach((question) => {
         const shown = visible.includes(question);
         question.hidden = !shown;
-        question.classList.toggle("is-current", shown && visible[index] === question);
+        question.classList.toggle("is-current", shown && (!mobile || visible[index] === question));
       });
       const current = visible[index];
-      const last = index >= visible.length - 1;
-      if (backBtn) backBtn.hidden = index === 0;
-      if (skipBtn) skipBtn.hidden = !current || current.getAttribute("data-skippable") !== "true" || last;
+      const last = !mobile || index >= visible.length - 1;
+      if (backBtn) backBtn.hidden = !mobile || index === 0;
+      if (skipBtn) skipBtn.hidden = !mobile || !current || current.getAttribute("data-skippable") !== "true" || last;
       if (nextBtn) nextBtn.hidden = last;
       if (submitBtn) submitBtn.hidden = !last;
+      if (steps) steps.hidden = !mobile;
       paintSteps();
     }
 

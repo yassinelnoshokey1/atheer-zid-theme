@@ -850,6 +850,7 @@
     delete payloadExtra.skipDrawer;
     delete payloadExtra.scope;
     delete payloadExtra.variantChosen;
+    delete payloadExtra.preferInStock;
     var resolved;
     try {
       resolved = await resolveCartTarget(productId, scope);
@@ -858,7 +859,10 @@
     }
     var stocked = resolved.product ? inStockVariants(resolved.product) : [];
     var passedParent = resolved.product && String(productId) === String(resolved.product.id);
-    if (passedParent && stocked.length !== 1 && !(extra && extra.variantChosen)) {
+    if (passedParent && stocked.length > 1 && extra && extra.preferInStock) {
+      resolved.id = stocked[0].id;
+      resolved.stock = variantStock(stocked[0]);
+    } else if (passedParent && stocked.length !== 1 && !(extra && extra.variantChosen)) {
       if (!stocked.length) {
         toast(i18n.outOfStock || "This option is sold out");
         return false;
@@ -952,7 +956,11 @@
         var qty = row ? parseInt(row.textContent, 10) : 1;
         qty = plus ? qty + 1 : Math.max(1, qty - 1);
         if (plus) {
-          var stockInfo = await resolveCartTarget(id);
+          var cartNow = await window.zid.cart.get();
+          var line = (cartNow.products || []).find(function (item) {
+            return String(item.id) === String(id);
+          });
+          var stockInfo = await resolveCartTarget((line && (line.product_id || line.id)) || id);
           if (stockInfo.stock != null && qty > stockInfo.stock) {
             toast(i18n.qtyClamped || "Only the available quantity can be added");
             return;
@@ -2850,6 +2858,10 @@
       { sel: ".reels", max: width >= 1100 ? 4 : width >= 768 ? 3 : 2 },
       { sel: ".circle-strip", max: width >= 1100 ? 6 : width >= 768 ? 4 : 3 },
     ];
+    $all(".brand-grid").forEach(function (grid) {
+      var count = visibleGridItems(grid).length;
+      grid.setAttribute("data-brand-rail", width < 768 && count > 6 ? "true" : "false");
+    });
     specs.forEach(function (spec) {
       $all(spec.sel).forEach(function (grid) {
         var count = visibleGridItems(grid).length;
@@ -2860,9 +2872,6 @@
         if (spec.sel === ".reels" && width < 768) {
           centerLastRow(grid, 0);
           return;
-        }
-        if (spec.sel === ".brand-grid") {
-          grid.setAttribute("data-brand-rail", width < 768 && count > 6 ? "true" : "false");
         }
         centerLastRow(grid, cols);
       });
