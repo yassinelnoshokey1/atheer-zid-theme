@@ -447,7 +447,8 @@ async function addBundle() {
   if (!boxes.length || !window.zid || !window.zid.cart) return;
   try {
     for (const box of boxes) {
-      await window.zid.cart.addProduct({ product_id: box.value, quantity: 1 }, { showErrorNotification: true });
+      if (window.atheerAddToCart) await window.atheerAddToCart(box.value, 1, { skipDrawer: true });
+      else await window.zid.cart.addProduct({ product_id: box.value, quantity: 1 }, { showErrorNotification: true });
     }
     await window.zid.cart.get();
   } catch (err) {

@@ -80,7 +80,8 @@
         {% endif %}
         {% include "components/product-commerce.jinja" %}
 
-        <form id="product-form">
+        <form id="product-form" data-parent-id="{{ product.id }}" data-variant-id="{{ selected.id or product.id }}">
+          <input type="hidden" id="product-parent-id" value="{{ product.id }}">
           <input type="hidden" name="product_id" id="product-id" value="{{ selected.id or product.id }}">
           {% if product.options %}
             {% for option in product.options %}
@@ -122,7 +123,7 @@
           <div class="qty">
             <button type="button" data-qty="minus" aria-label="{{ _('Decrease quantity') }}">−</button>
             <label class="visually-hidden" for="product-quantity">{{ _("Quantity") }}</label>
-            <input id="product-quantity" name="quantity" type="number" min="1" value="1" inputmode="numeric">
+            <input id="product-quantity" name="quantity" type="number" min="1" value="1" max="{{ selected.quantity or product.quantity or 99 }}" inputmode="numeric">
             <button type="button" data-qty="plus" aria-label="{{ _('Increase quantity') }}">+</button>
           </div>
 
