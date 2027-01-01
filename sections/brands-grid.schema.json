@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "title",
@@ -26,11 +22,7 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "الماركات",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
-      }
+      "default": "الماركات"
     },
     {
       "id": "items",
@@ -47,10 +39,6 @@
           "label": {
             "ar": "الاسم",
             "en": "Name"
-          },
-          "info": {
-            "ar": "الاسم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Name. Leave the default unless you need a change."
           }
         },
         {
@@ -61,8 +49,8 @@
             "en": "Logo"
           },
           "info": {
-            "ar": "ارفع صورة لـ الشعار. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Logo. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ الشعار. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Logo. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -71,16 +59,12 @@
           "label": {
             "ar": "الرابط",
             "en": "URL"
-          },
-          "info": {
-            "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "URL. Leave the default unless you need a change."
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر الماركات. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Brands. The list can stay empty."
+        "ar": "أضف عناصر الماركات. يمكن ترك القائمة فارغة",
+        "en": "Add items for Brands. The list can stay empty"
       }
     },
     {
@@ -94,11 +78,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -111,11 +91,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

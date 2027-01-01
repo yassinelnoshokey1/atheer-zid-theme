@@ -254,26 +254,50 @@
 {% endif %}
 
 {% if safeget(settings, "sales_wheel_enabled", safeget(settings, "growth_wheel_enabled", false)) or safeget(settings, "sales_wheel_preview", false) %}
+{% set wheel_logo = safeget(settings, "logo_desktop", none) or store.logo or safeget(store, "settings.branding.logo", none) %}
 <div class="wheel-popup" data-wheel hidden role="dialog" aria-modal="true" aria-labelledby="wheel-title">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h2 id="wheel-title">{{ safeget(settings, "advanced_wheel_title", safeget(settings, "growth_advanced_wheel_title", _("Spin for a coupon"))) }}</h2>
-      <button class="icon-btn" type="button" data-wheel-close aria-label="{{ _('Close') }}">×</button>
-    </div>
-    <div class="modal-body">
+  <div class="wheel-card modal-card">
+    <button class="icon-btn wheel-card__close" type="button" data-wheel-close aria-label="{{ _('Close') }}">×</button>
+    <div class="wheel-stage">
+      <div class="wheel-pointer" data-wheel-pointer aria-hidden="true"></div>
       <div class="wheel-disk" data-wheel-disk aria-hidden="true"></div>
-      {% if safeget(settings, "advanced_wheel_capture", safeget(settings, "growth_advanced_wheel_capture", false)) %}
-        <label>
-          <span>{{ _("Email or phone") }}</span>
-          <input data-wheel-capture type="text" required>
-        </label>
-      {% endif %}
-      <button class="btn btn-primary btn-block" type="button" data-wheel-spin>{{ _("Spin") }}</button>
-      <p data-wheel-result hidden>
-        <strong data-wheel-code></strong>
-        <button class="btn btn-outline" type="button" data-wheel-copy>{{ _("Copy code") }}</button>
-      </p>
+      <div class="wheel-hub" aria-hidden="true">
+        {% if wheel_logo %}
+          <img src="{{ image_url(wheel_logo, w=96, q=85, f='auto') }}" alt="">
+        {% else %}
+          <span>{{ store.name }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="wheel-copy">
+      <p class="wheel-kicker">{{ store.name }}</p>
+      <h2 id="wheel-title">{{ safeget(settings, "advanced_wheel_title", safeget(settings, "growth_advanced_wheel_title", _("Spin for a coupon"))) }}</h2>
+      <p class="wheel-sub">{{ safeget(settings, "advanced_wheel_subtitle", _("Spin once for a chance at a store coupon.")) }}</p>
+      <div data-wheel-play>
+        {% if safeget(settings, "advanced_wheel_capture", safeget(settings, "growth_advanced_wheel_capture", false)) %}
+          <label class="wheel-capture">
+            <span>{{ _("Email or phone") }}</span>
+            <input data-wheel-capture type="text" required>
+          </label>
+        {% endif %}
+        <button class="btn btn-primary btn-block" type="button" data-wheel-spin>{{ _("Spin") }}</button>
+      </div>
+      <div class="wheel-result" data-wheel-result hidden aria-live="polite" data-wheel-win="{{ _('Your coupon is ready') }}" data-wheel-lose="{{ _('Better luck next time') }}" data-wheel-copied="{{ _('Copied') }}">
+        <p class="wheel-result__title" data-wheel-result-title></p>
+        <div class="wheel-code" data-wheel-code-box hidden>
+          <strong data-wheel-code></strong>
+          <button class="btn btn-outline" type="button" data-wheel-copy>{{ _("Copy code") }}</button>
+        </div>
+        <a class="btn btn-primary btn-block" data-wheel-shop href="{{ url_for('list_products') }}" hidden>{{ _("Apply and shop") }}</a>
+        <p class="wheel-expiry" data-wheel-expiry hidden>{{ safeget(settings, "advanced_wheel_expiry", _("This code is valid for a limited time.")) }}</p>
+      </div>
     </div>
   </div>
+  <canvas class="wheel-confetti" data-wheel-confetti hidden></canvas>
 </div>
+{% if safeget(settings, "advanced_wheel_launcher", true) %}
+<button class="wheel-launcher" type="button" data-wheel-launcher hidden aria-label="{{ _('Open the coupon wheel') }}">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M12 10v10M4 14h16M12 10c0-3 2.2-5 4.2-3.4C17.8 7.8 16.4 10 12 10zm0 0c0-3-2.2-5-4.2-3.4C6.2 7.8 7.6 10 12 10z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+</button>
+{% endif %}
 {% endif %}

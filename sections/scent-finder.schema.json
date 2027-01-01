@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "title",
@@ -26,11 +22,7 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "اعثر على المنتج المناسب",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
-      }
+      "default": "اعثر على المنتج المناسب"
     },
     {
       "id": "text",
@@ -39,11 +31,7 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "أجب عن أسئلة قصيرة وسنعرض منتجات مطابقة من المتجر.",
-      "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
-      }
+      "default": "أجب عن أسئلة قصيرة وسنعرض منتجات مطابقة من المتجر."
     },
     {
       "id": "questions",
@@ -60,10 +48,6 @@
           "label": {
             "ar": "معرّف السؤال",
             "en": "Question id"
-          },
-          "info": {
-            "ar": "معرّف السؤال. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Question id. Leave the default unless you need a change."
           }
         },
         {
@@ -72,10 +56,6 @@
           "label": {
             "ar": "عنوان السؤال",
             "en": "Question title"
-          },
-          "info": {
-            "ar": "عنوان السؤال. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Question title. Leave the default unless you need a change."
           }
         },
         {
@@ -84,10 +64,6 @@
           "label": {
             "ar": "أيقونة",
             "en": "Icon"
-          },
-          "info": {
-            "ar": "أيقونة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Icon. Leave the default unless you need a change."
           }
         },
         {
@@ -98,8 +74,8 @@
             "en": "Image"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -125,11 +101,7 @@
                 "en": "Multi select"
               }
             }
-          ],
-          "info": {
-            "ar": "نوع الاختيار. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Selection type. Leave the default unless you need a change."
-          }
+          ]
         },
         {
           "id": "skippable",
@@ -138,11 +110,7 @@
             "ar": "يمكن تخطي السؤال",
             "en": "Question can be skipped"
           },
-          "default": false,
-          "info": {
-            "ar": "فعّل أو أوقف: يمكن تخطي السؤال. الافتراضي مناسب لمعظم المتاجر.",
-            "en": "Turn this on or off: Question can be skipped. The default suits most stores."
-          }
+          "default": false
         },
         {
           "id": "show_if_question",
@@ -150,10 +118,6 @@
           "label": {
             "ar": "يظهر إذا أجيب عن السؤال",
             "en": "Show if question"
-          },
-          "info": {
-            "ar": "معرّف سؤال سابق",
-            "en": "Id of an earlier question"
           }
         },
         {
@@ -183,10 +147,6 @@
               "label": {
                 "ar": "معرّف الإجابة",
                 "en": "Answer id"
-              },
-              "info": {
-                "ar": "معرّف الإجابة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Answer id. Leave the default unless you need a change."
               }
             },
             {
@@ -195,10 +155,6 @@
               "label": {
                 "ar": "النص",
                 "en": "Label"
-              },
-              "info": {
-                "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Label. Leave the default unless you need a change."
               }
             },
             {
@@ -207,10 +163,6 @@
               "label": {
                 "ar": "أيقونة",
                 "en": "Icon"
-              },
-              "info": {
-                "ar": "أيقونة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Icon. Leave the default unless you need a change."
               }
             },
             {
@@ -221,8 +173,8 @@
                 "en": "Image"
               },
               "info": {
-                "ar": "ارفع صورة لـ صورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-                "en": "Upload an image for Image. Leave empty to use the store image when one exists."
+                "ar": "ارفع صورة لـ صورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+                "en": "Upload an image for Image. Leave empty to use the store image when one exists"
               }
             },
             {
@@ -262,11 +214,7 @@
                     "en": "Price range"
                   }
                 }
-              ],
-              "info": {
-                "ar": "الربط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Mapping. Leave the default unless you need a change."
-              }
+              ]
             },
             {
               "id": "category_id",
@@ -274,10 +222,6 @@
               "label": {
                 "ar": "معرّف التصنيف",
                 "en": "Category id"
-              },
-              "info": {
-                "ar": "معرّف التصنيف. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Category id. Leave the default unless you need a change."
               }
             },
             {
@@ -286,10 +230,6 @@
               "label": {
                 "ar": "معرّف الماركة",
                 "en": "Brand id"
-              },
-              "info": {
-                "ar": "معرّف الماركة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Brand id. Leave the default unless you need a change."
               }
             },
             {
@@ -298,10 +238,6 @@
               "label": {
                 "ar": "كلمة البحث",
                 "en": "Search keyword"
-              },
-              "info": {
-                "ar": "كلمة البحث. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Search keyword. Leave the default unless you need a change."
               }
             },
             {
@@ -310,10 +246,6 @@
               "label": {
                 "ar": "أقل سعر",
                 "en": "Minimum price"
-              },
-              "info": {
-                "ar": "أقل سعر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Minimum price. Leave the default unless you need a change."
               }
             },
             {
@@ -322,16 +254,12 @@
               "label": {
                 "ar": "أعلى سعر",
                 "en": "Maximum price"
-              },
-              "info": {
-                "ar": "أعلى سعر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Maximum price. Leave the default unless you need a change."
               }
             }
           ],
           "info": {
-            "ar": "أضف عناصر الإجابات. يمكن ترك القائمة فارغة.",
-            "en": "Add items for Answers. The list can stay empty."
+            "ar": "أضف عناصر الإجابات. يمكن ترك القائمة فارغة",
+            "en": "Add items for Answers. The list can stay empty"
           }
         }
       ],
@@ -490,8 +418,8 @@
         }
       ],
       "info": {
-        "ar": "أضف عناصر الأسئلة. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Questions. The list can stay empty."
+        "ar": "أضف عناصر الأسئلة. يمكن ترك القائمة فارغة",
+        "en": "Add items for Questions. The list can stay empty"
       }
     },
     {
@@ -505,11 +433,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 44,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 44
     },
     {
       "id": "padding_bottom",
@@ -522,11 +446,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 44,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 44
     }
   ]
 }

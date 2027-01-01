@@ -442,17 +442,190 @@ function compareModalOpen() {
   return !!(modal && !modal.hidden && modal.classList.contains("is-open"));
 }
 
+function fbtMoney(amount) {
+  const currency = window.AtheerConfig?.currency?.symbol || window.AtheerConfig?.currency?.code || "";
+  const value = Number(amount) || 0;
+  try {
+    return new Intl.NumberFormat(document.documentElement.lang === "en" ? "en" : "ar", {
+      style: currency && currency.length === 3 ? "currency" : "decimal",
+      currency: currency && currency.length === 3 ? currency : undefined,
+      maximumFractionDigits: 2,
+    }).format(value) + (currency && currency.length !== 3 ? " " + currency : "");
+  } catch (err) {
+    return value.toFixed(2) + (currency ? " " + currency : "");
+  }
+}
+
+function syncFbt() {
+  const root = document.querySelector("[data-fbt]");
+  if (!root) return;
+  const cards = [...root.querySelectorAll("[data-fbt-card]")];
+  let count = 0;
+  let total = 0;
+  let compare = 0;
+  cards.forEach((card) => {
+    const box = card.querySelector("[data-fbt-item]");
+    const on = box && box.checked && !box.disabled;
+    card.classList.toggle("is-selected", !!on);
+    if (!on) return;
+    count += 1;
+    total += Number(card.getAttribute("data-price") || 0);
+    const was = Number(card.getAttribute("data-compare") || 0);
+    compare += was > 0 ? was : Number(card.getAttribute("data-price") || 0);
+  });
+  const en = document.documentElement.lang === "en";
+  const countNode = root.querySelector("[data-fbt-count]");
+  const totalNode = root.querySelector("[data-fbt-total]");
+  const saveNode = root.querySelector("[data-fbt-save]");
+  const button = root.querySelector("[data-fbt-add]");
+  if (countNode) countNode.textContent = en ? "Total for " + count + " items" : "الإجمالي لـ " + count + " منتجات";
+  if (totalNode) totalNode.textContent = fbtMoney(total);
+  if (saveNode) {
+    const saved = compare - total;
+    saveNode.hidden = !(saved > 0.009);
+    saveNode.textContent = saved > 0.009 ? (en ? "You save " : "توفر ") + fbtMoney(saved) : "";
+  }
+  if (button && !button.classList.contains("is-loading")) {
+    button.textContent = en ? "Add selected (" + count + ") to cart" : "أضف المحدد (" + count + ") للسلة";
+    button.disabled = count < 1;
+  }
+}
+
+function fbtImage(product) {
+  if (product.main_image && product.main_image.image) return product.main_image.image.medium || product.main_image.image.thumbnail || "";
+  if (product.images && product.images[0] && product.images[0].image) return product.images[0].image.medium || product.images[0].image.thumbnail || "";
+  return "";
+}
+
+function paintFbtCard(product, currentId) {
+  const price = Number(product.sale_price || product.price || 0);
+  const compare = product.sale_price ? Number(product.price || 0) : 0;
+  const stock = product.in_stock === false || product.quantity === 0 ? "0" : "1";
+  const img = fbtImage(product);
+  const name = product.name || "";
+  return `<span class="fbt-plus" aria-hidden="true">+</span>
+    <article class="fbt-card" data-fbt-card data-id="${product.id}" data-price="${price}" data-compare="${compare || ""}" data-stock="${stock}">
+      <label class="fbt-check"><input type="checkbox" data-fbt-item value="${product.id}" ${stock === "1" ? "checked" : "disabled"}><span class="visually-hidden">${name}</span></label>
+      <div class="fbt-card__media">${img ? `<img src="${img}" alt="${name.replace(/"/g, "")}" width="160" height="160" loading="lazy">` : ""}</div>
+      <h3 class="fbt-card__name">${name}</h3>
+      <p class="fbt-card__variant" data-fbt-variant-label></p>
+      <select class="fbt-card__select" data-fbt-variant hidden aria-label="اختيار"></select>
+      <p class="fbt-card__price"><strong>${product.formatted_sale_price || product.formatted_price || fbtMoney(price)}</strong>${product.formatted_sale_price ? `<s>${product.formatted_price || ""}</s>` : ""}</p>
+      ${stock === "0" ? `<p class="fbt-card__stock">${document.documentElement.lang === "en" ? "Out of stock" : "نفد المخزون"}</p>` : ""}
+    </article>`;
+}
+
+async function hydrateFbtCard(card) {
+  const id = card.getAttribute("data-id");
+  if (!id || card.classList.contains("is-current")) return;
+  try {
+    const response = await fetch("/api/v1/products/" + encodeURIComponent(id), { headers: { Accept: "application/json" } });
+    if (!response.ok) return;
+    const product = await response.json();
+    const variants = product.variants || product.variants_list || [];
+    const select = card.querySelector("[data-fbt-variant]");
+    const label = card.querySelector("[data-fbt-variant-label]");
+    if (select && variants.length > 1) {
+      const available = variants.filter((item) => item.in_stock !== false && item.quantity !== 0);
+      const choices = available.length ? available : variants;
+      select.innerHTML = choices.map((item) => `<option value="${item.id}" data-price="${item.sale_price || item.price || ""}" data-compare="${item.sale_price ? item.price : ""}">${item.name || item.sku || ""}</option>`).join("");
+      select.hidden = false;
+      const first = choices[0];
+      if (first) {
+        card.setAttribute("data-id", first.id);
+        const box = card.querySelector("[data-fbt-item]");
+        if (box) box.value = first.id;
+        if (first.sale_price || first.price) card.setAttribute("data-price", first.sale_price || first.price);
+        if (label) label.textContent = first.name || "";
+      }
+    } else if (label && product.attributes && product.attributes[0]) {
+      label.textContent = product.attributes[0].value || product.attributes[0].name || "";
+    }
+    const img = card.querySelector("img");
+    const src = fbtImage(product);
+    if (img && src && !img.getAttribute("src")) img.src = src;
+  } catch (err) {
+    /* related card already has the server price */
+  }
+}
+
+async function initFbt() {
+  const root = document.querySelector("[data-fbt]");
+  if (!root) return;
+  const track = root.querySelector("[data-fbt-track]");
+  const currentId = root.getAttribute("data-fbt-product");
+  const max = Math.min(4, Math.max(2, Number(root.getAttribute("data-fbt-max") || 4)));
+  if (root.getAttribute("data-fbt-source") === "category" && track) {
+    const category = root.getAttribute("data-fbt-category");
+    if (category) {
+      try {
+        const response = await fetch("/api/v1/products?categories=" + encodeURIComponent(category) + "&page_size=8", { headers: { Accept: "application/json" } });
+        const payload = await response.json();
+        const rows = (payload.results || []).filter((item) => String(item.id) !== String(currentId)).slice(0, max - 1);
+        track.querySelectorAll("[data-fbt-card]:not(.is-current), .fbt-plus").forEach((node) => node.remove());
+        rows.forEach((item) => track.insertAdjacentHTML("beforeend", paintFbtCard(item, currentId)));
+      } catch (err) {
+        /* keep related cards */
+      }
+    }
+  }
+  const cards = [...root.querySelectorAll("[data-fbt-card]")];
+  if (cards.length < 2) {
+    root.hidden = true;
+    return;
+  }
+  root.hidden = false;
+  await Promise.all(cards.map(hydrateFbtCard));
+  root.addEventListener("change", (event) => {
+    const select = event.target.closest("[data-fbt-variant]");
+    if (select) {
+      const card = select.closest("[data-fbt-card]");
+      const option = select.selectedOptions[0];
+      if (card && option) {
+        card.setAttribute("data-id", option.value);
+        const box = card.querySelector("[data-fbt-item]");
+        if (box) box.value = option.value;
+        if (option.getAttribute("data-price")) card.setAttribute("data-price", option.getAttribute("data-price"));
+        card.setAttribute("data-compare", option.getAttribute("data-compare") || "");
+      }
+    }
+    syncFbt();
+  });
+  syncFbt();
+}
+
 async function addBundle() {
-  const boxes = Array.from(document.querySelectorAll("[data-fbt-item]:checked"));
+  const root = document.querySelector("[data-fbt]");
+  const button = root?.querySelector("[data-fbt-add]");
+  const status = root?.querySelector("[data-fbt-status]");
+  const boxes = Array.from(document.querySelectorAll("[data-fbt-item]:checked")).filter((box) => !box.disabled);
   if (!boxes.length || !window.zid || !window.zid.cart) return;
+  const en = document.documentElement.lang === "en";
+  if (button) {
+    button.classList.add("is-loading");
+    button.disabled = true;
+    button.textContent = en ? "Adding…" : "جارٍ الإضافة…";
+  }
   try {
     for (const box of boxes) {
-      if (window.atheerAddToCart) await window.atheerAddToCart(box.value, 1, { skipDrawer: true, preferInStock: true });
+      if (window.atheerAddToCart) await window.atheerAddToCart(box.value, 1, { skipDrawer: true, variantChosen: true, preferInStock: true });
       else await window.zid.cart.addProduct({ product_id: box.value, quantity: 1 }, { showErrorNotification: true });
     }
     await window.zid.cart.get();
+    if (status) {
+      status.hidden = false;
+      status.textContent = en ? "Added to the cart" : "أُضيفت المنتجات إلى السلة";
+    }
+    if (button) {
+      button.classList.remove("is-loading");
+      button.classList.add("is-added");
+      button.textContent = en ? "Added" : "تمت الإضافة";
+    }
+    if (window.atheerOpenLayer) window.atheerOpenLayer("cart-drawer");
   } catch (err) {
     if (window.atheerToastWriteError) window.atheerToastWriteError(err);
+    if (button) button.classList.remove("is-loading");
+    syncFbt();
   }
 }
 
@@ -573,6 +746,7 @@ export function initCommerce() {
     const bar = compareBarNode();
     if (bar && !bar.hidden) syncCompareDock(bar, true);
   });
+  initFbt();
   initCatalogSort();
   initBeforeAfter();
   initFooterAccordions();

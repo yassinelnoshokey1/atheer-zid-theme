@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "eyebrow",
@@ -26,11 +22,7 @@
         "ar": "سطر تمهيدي",
         "en": "Eyebrow"
       },
-      "default": "أثير",
-      "info": {
-        "ar": "سطر تمهيدي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Eyebrow. Leave the default unless you need a change."
-      }
+      "default": "أثير"
     },
     {
       "id": "title",
@@ -39,11 +31,7 @@
         "ar": "العنوان",
         "en": "Heading"
       },
-      "default": "عطر يرافق حضورك",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Heading. Leave the default unless you need a change."
-      }
+      "default": "عطر يرافق حضورك"
     },
     {
       "id": "text",
@@ -52,11 +40,7 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "<p>نصنع تجربة عطرية هادئة، من اختيار الزيت حتى وصول الزجاجة إليك.</p>",
-      "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
-      }
+      "default": "<p>نصنع تجربة عطرية هادئة، من اختيار الزيت حتى وصول الزجاجة إليك.</p>"
     },
     {
       "id": "signature",
@@ -66,8 +50,8 @@
         "en": "Signature image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة التوقيع. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Signature image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة التوقيع. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Signature image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -77,11 +61,7 @@
         "ar": "نص الزر",
         "en": "Button text"
       },
-      "default": "اقرأ القصة",
-      "info": {
-        "ar": "نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Button text. Leave the default unless you need a change."
-      }
+      "default": "اقرأ القصة"
     },
     {
       "id": "button_url",
@@ -89,10 +69,6 @@
       "label": {
         "ar": "رابط الزر",
         "en": "Button URL"
-      },
-      "info": {
-        "ar": "رابط الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Button URL. Leave the default unless you need a change."
       }
     },
     {
@@ -106,11 +82,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -123,11 +95,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

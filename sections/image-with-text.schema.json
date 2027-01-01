@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "image",
@@ -27,8 +23,8 @@
         "en": "Image"
       },
       "info": {
-        "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -39,8 +35,8 @@
         "en": "Mobile image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -73,11 +69,7 @@
             "en": "Bottom"
           }
         }
-      ],
-      "info": {
-        "ar": "نقطة التركيز. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Focal point. Leave the default unless you need a change."
-      }
+      ]
     },
     {
       "id": "image_side",
@@ -102,11 +94,7 @@
             "en": "End"
           }
         }
-      ],
-      "info": {
-        "ar": "موضع الصورة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Image side. Leave the default unless you need a change."
-      }
+      ]
     },
     {
       "id": "eyebrow",
@@ -115,11 +103,7 @@
         "ar": "سطر تمهيدي",
         "en": "Eyebrow"
       },
-      "default": "قصة العطر",
-      "info": {
-        "ar": "سطر تمهيدي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Eyebrow. Leave the default unless you need a change."
-      }
+      "default": "قصة العطر"
     },
     {
       "id": "title",
@@ -128,11 +112,7 @@
         "ar": "العنوان",
         "en": "Heading"
       },
-      "default": "عطر يُصنع على مهل",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Heading. Leave the default unless you need a change."
-      }
+      "default": "عطر يُصنع على مهل"
     },
     {
       "id": "text",
@@ -141,11 +121,7 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "<p>نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة.</p>",
-      "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
-      }
+      "default": "<p>نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة.</p>"
     },
     {
       "id": "button_text",
@@ -154,11 +130,7 @@
         "ar": "نص الزر الأول",
         "en": "First button text"
       },
-      "default": "اكتشف القصة",
-      "info": {
-        "ar": "نص الزر الأول. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "First button text. Leave the default unless you need a change."
-      }
+      "default": "اكتشف القصة"
     },
     {
       "id": "button_url",
@@ -166,10 +138,6 @@
       "label": {
         "ar": "رابط الزر الأول",
         "en": "First button URL"
-      },
-      "info": {
-        "ar": "رابط الزر الأول. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "First button URL. Leave the default unless you need a change."
       }
     },
     {
@@ -179,11 +147,7 @@
         "ar": "نص الزر الثاني",
         "en": "Second button text"
       },
-      "default": "تسوق الآن",
-      "info": {
-        "ar": "نص الزر الثاني. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Second button text. Leave the default unless you need a change."
-      }
+      "default": "تسوق الآن"
     },
     {
       "id": "button_url_2",
@@ -191,10 +155,6 @@
       "label": {
         "ar": "رابط الزر الثاني",
         "en": "Second button URL"
-      },
-      "info": {
-        "ar": "رابط الزر الثاني. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Second button URL. Leave the default unless you need a change."
       }
     },
     {
@@ -203,10 +163,6 @@
       "label": {
         "ar": "رابط فيديو اختياري",
         "en": "Optional video URL"
-      },
-      "info": {
-        "ar": "رابط فيديو اختياري. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Optional video URL. Leave the default unless you need a change."
       }
     },
     {
@@ -220,11 +176,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -237,11 +189,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "title",
@@ -26,11 +22,7 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "قبل وبعد",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
-      }
+      "default": "قبل وبعد"
     },
     {
       "id": "text",
@@ -39,11 +31,7 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "اسحب للمقارنة بين الصورتين.",
-      "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
-      }
+      "default": "اسحب للمقارنة بين الصورتين."
     },
     {
       "id": "before_image",
@@ -53,8 +41,8 @@
         "en": "Before image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة قبل. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Before image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة قبل. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Before image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -65,8 +53,8 @@
         "en": "After image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة بعد. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for After image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة بعد. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for After image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -76,11 +64,7 @@
         "ar": "تسمية قبل",
         "en": "Before label"
       },
-      "default": "قبل",
-      "info": {
-        "ar": "تسمية قبل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Before label. Leave the default unless you need a change."
-      }
+      "default": "قبل"
     },
     {
       "id": "before_treatment",
@@ -95,7 +79,7 @@
           "value": "filter",
           "label": {
             "ar": "نسخة معالجة من صورة بعد",
-            "en": "Filtered copy of the after image"
+            "en": "Filtered copy of the after"
           }
         },
         {
@@ -105,11 +89,7 @@
             "en": "Use the before image"
           }
         }
-      ],
-      "info": {
-        "ar": "معالجة صورة قبل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Before image treatment. Leave the default unless you need a change."
-      }
+      ]
     },
     {
       "id": "layout",
@@ -134,11 +114,7 @@
             "en": "Text beside the image"
           }
         }
-      ],
-      "info": {
-        "ar": "تخطيط القسم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Section layout. Leave the default unless you need a change."
-      }
+      ]
     },
     {
       "id": "after_label",
@@ -147,11 +123,7 @@
         "ar": "تسمية بعد",
         "en": "After label"
       },
-      "default": "بعد",
-      "info": {
-        "ar": "تسمية بعد. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "After label. Leave the default unless you need a change."
-      }
+      "default": "بعد"
     },
     {
       "id": "padding_top",
@@ -164,11 +136,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -181,11 +149,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

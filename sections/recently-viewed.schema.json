@@ -14,8 +14,8 @@
         "en": "Hide section"
       },
       "info": {
-        "ar": "يخفي صف المنتجات التي شاهدها الزائر في الصفحة الرئيسية.",
-        "en": "Hides the recently viewed row on the homepage."
+        "ar": "يخفي صف المنتجات التي شاهدها الزائر في الصفحة الرئيسية",
+        "en": "Hides the recently viewed row on the homepage"
       },
       "default": false
     },
@@ -27,8 +27,8 @@
         "en": "Title"
       },
       "info": {
-        "ar": "يظهر فوق المنتجات التي شاهدها الزائر مؤخراً.",
-        "en": "Shown above the products this visitor opened recently."
+        "ar": "يظهر فوق المنتجات التي شاهدها الزائر مؤخراً",
+        "en": "Shown above the products this visitor opened recently"
       },
       "default": "شوهد مؤخراً"
     }

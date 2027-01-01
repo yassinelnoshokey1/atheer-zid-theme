@@ -19,10 +19,6 @@
           "label": {
             "ar": "النص",
             "en": "Text"
-          },
-          "info": {
-            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text. Leave the default unless you need a change."
           }
         }
       ]
@@ -41,10 +37,6 @@
           "label": {
             "ar": "رقم السجل التجاري",
             "en": "Commercial registration number"
-          },
-          "info": {
-            "ar": "رقم السجل التجاري. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Commercial registration number. Leave the default unless you need a change."
           }
         },
         {
@@ -55,8 +47,8 @@
             "en": "Saudi Business Center number"
           },
           "info": {
-            "ar": "يظهر كشارة في تذييل المتجر.",
-            "en": "Shown as a badge in the store footer."
+            "ar": "يظهر كشارة في تذييل المتجر",
+            "en": "Shown as a badge in the store footer"
           }
         }
       ]
@@ -83,10 +75,6 @@
               "label": {
                 "ar": "إخفاء",
                 "en": "Hide"
-              },
-              "info": {
-                "ar": "فعّل أو أوقف: إخفاء. الافتراضي مناسب لمعظم المتاجر.",
-                "en": "Turn this on or off: Hide. The default suits most stores."
               }
             },
             {
@@ -95,10 +83,6 @@
               "label": {
                 "ar": "العنوان",
                 "en": "Title"
-              },
-              "info": {
-                "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Title. Leave the default unless you need a change."
               }
             },
             {
@@ -115,10 +99,6 @@
                   "label": {
                     "ar": "العنوان",
                     "en": "Title"
-                  },
-                  "info": {
-                    "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                    "en": "Title. Leave the default unless you need a change."
                   }
                 },
                 {
@@ -127,22 +107,18 @@
                   "label": {
                     "ar": "الرابط",
                     "en": "URL"
-                  },
-                  "info": {
-                    "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                    "en": "URL. Leave the default unless you need a change."
                   }
                 }
               ],
               "info": {
-                "ar": "أضف عناصر الروابط. يمكن ترك القائمة فارغة.",
-                "en": "Add items for Links. The list can stay empty."
+                "ar": "أضف عناصر الروابط. يمكن ترك القائمة فارغة",
+                "en": "Add items for Links. The list can stay empty"
               }
             }
           ],
           "info": {
-            "ar": "أضف عناصر المجموعات. يمكن ترك القائمة فارغة.",
-            "en": "Add items for Groups. The list can stay empty."
+            "ar": "أضف عناصر المجموعات. يمكن ترك القائمة فارغة",
+            "en": "Add items for Groups. The list can stay empty"
           }
         }
       ]

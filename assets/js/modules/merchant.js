@@ -31,19 +31,55 @@ function currentPrice() {
   return parsePrice(sale && sale.textContent);
 }
 
+function bnplCount(method) {
+  const blob = [method.code, method.type, method.name, method.title].join(" ").toLowerCase();
+  if (blob.includes("mispay") || blob.includes("mis pay")) return 3;
+  if (blob.includes("emkan")) return 5;
+  return 4;
+}
+
+function enabledBnpl(methods) {
+  return (methods || []).filter((method) => {
+    if (method.enabled === false) return false;
+    const blob = [method.code, method.type, method.name, method.title].join(" ").toLowerCase();
+    return /tabby|tamara|mispay|madfu|emkan|bnpl|installment|تقسيط/.test(blob);
+  });
+}
+
+function officialWidgetsVisible() {
+  return [...document.querySelectorAll("[data-payment-widgets] *")].some((node) => {
+    const blob = ((node.className || "") + " " + (node.id || "") + " " + (node.tagName || "")).toLowerCase();
+    return /tabby|tamara|mispay|madfu|emkan/.test(blob) && node.getClientRects().length > 0;
+  });
+}
+
+async function loadBnplMethods() {
+  if (window.AtheerPayMethods) return enabledBnpl(window.AtheerPayMethods);
+  try {
+    const response = await fetch("/api/v1/shipping-and-payment", { credentials: "same-origin", headers: { Accept: "application/json" } });
+    if (!response.ok) return [];
+    const payload = await response.json();
+    return enabledBnpl(payload.payment_methods || []);
+  } catch (err) {
+    return [];
+  }
+}
+
 function renderInstallments() {
   const price = currentPrice();
   document.querySelectorAll("[data-installments]").forEach((box) => {
-    const count = Math.max(2, Number(box.getAttribute("data-count") || 4));
+    const methods = enabledBnpl(window.AtheerPayMethods || []);
     const min = Number(box.getAttribute("data-min") || 0);
     const max = Number(box.getAttribute("data-max") || 0);
     const value = price || parsePrice(box.getAttribute("data-price"));
     const text = box.querySelector("[data-installments-text]");
-    if (!value || (min && value < min) || (max && value > max)) {
+    if (!methods.length || officialWidgetsVisible() || !value || (min && value < min) || (max && value > max)) {
       box.hidden = true;
       return;
     }
+    const count = bnplCount(methods[0]);
     box.hidden = false;
+    box.setAttribute("data-count", String(count));
     const part = money(value / count);
     if (text) {
       text.textContent =
@@ -54,31 +90,41 @@ function renderInstallments() {
   });
 }
 
-function initInstallments() {
-  if (!document.querySelector("[data-installments]")) return;
+async function initInstallments() {
+  const boxes = [...document.querySelectorAll("[data-installments]")];
+  if (!boxes.length) return;
+  const methods = await loadBnplMethods();
+  window.AtheerPayMethods = window.AtheerPayMethods || methods;
+  if (!methods.length) {
+    boxes.forEach((box) => {
+      box.hidden = true;
+    });
+    return;
+  }
+  boxes.forEach((box) => {
+    const logos = box.querySelector("[data-installments-logos]");
+    if (!logos) return;
+    logos.innerHTML = "";
+    methods.forEach((method) => {
+      const src = (method.icons && method.icons[0]) || method.icon || "";
+      if (!src) return;
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = method.name || method.code || "";
+      img.width = 48;
+      img.height = 28;
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        img.hidden = true;
+      });
+      logos.appendChild(img);
+    });
+  });
   renderInstallments();
   document.addEventListener("click", (event) => {
     if (event.target.closest("[data-option-choice], [data-qty]")) window.setTimeout(renderInstallments, 50);
-    const info = event.target.closest("[data-installments-info]");
-    if (!info) return;
-    let dialog = document.querySelector("[data-installments-modal]");
-    if (!dialog) {
-      dialog = document.createElement("div");
-      dialog.className = "gallery-lightbox";
-      dialog.setAttribute("data-installments-modal", "");
-      dialog.innerHTML =
-        '<div class="modal-card is-open" role="dialog" aria-modal="true"><button type="button" data-gallery-close aria-label="Close">×</button><p>' +
-        (lang() === "en"
-          ? "The amount is the current price divided by the number of payments. The provider confirms the plan at checkout."
-          : "المبلغ هو السعر الحالي مقسوماً على عدد الدفعات. يؤكد مزود التقسيط الخطة عند إتمام الطلب.") +
-        "</p></div>";
-      document.body.appendChild(dialog);
-      dialog.addEventListener("click", (closeEvent) => {
-        if (closeEvent.target === dialog || closeEvent.target.closest("[data-gallery-close]")) dialog.hidden = true;
-      });
-    }
-    dialog.hidden = false;
   });
+  window.setTimeout(renderInstallments, 1200);
 }
 
 async function saveGift(root) {
@@ -408,26 +454,59 @@ function defaultWheelSegments() {
   ];
 }
 
+function escapeWheel(value) {
+  return String(value || "").replace(/[<>&"]/g, "");
+}
+
 function renderWheel(disk, segments) {
   if (!disk || !segments.length) return false;
   const slice = 360 / segments.length;
+  const cx = 100;
+  const cy = 100;
+  const radius = 78;
   const paths = segments.map((item, index) => {
     const start = (index * slice - 90) * Math.PI / 180;
     const end = ((index + 1) * slice - 90) * Math.PI / 180;
-    const x1 = 50 + 48 * Math.cos(start);
-    const y1 = 50 + 48 * Math.sin(start);
-    const x2 = 50 + 48 * Math.cos(end);
-    const y2 = 50 + 48 * Math.sin(end);
+    const x1 = cx + radius * Math.cos(start);
+    const y1 = cy + radius * Math.sin(start);
+    const x2 = cx + radius * Math.cos(end);
+    const y2 = cy + radius * Math.sin(end);
     const large = slice > 180 ? 1 : 0;
-    const mid = (index + 0.5) * slice - 90;
-    const lx = 50 + 28 * Math.cos(mid * Math.PI / 180);
-    const ly = 50 + 28 * Math.sin(mid * Math.PI / 180);
-    const fill = index % 2 ? "var(--atheer-primary)" : "var(--atheer-secondary)";
-    const ink = index % 2 ? "var(--atheer-primary-fg, #fff)" : "#1C1917";
-    const label = String(item.label || item.code || "").slice(0, 16);
-    return `<path d="M50 50 L${x1} ${y1} A48 48 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"></path><text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="6" fill="${ink}">${label.replace(/[<>&]/g, "")}</text>`;
+    const mid = index * slice + slice / 2;
+    const fill = item.color || (index % 2 ? "var(--atheer-primary)" : "var(--atheer-secondary)");
+    const ink = index % 2 ? "var(--atheer-primary-fg, #FAF7F5)" : "#3B1323";
+    const label = escapeWheel(item.label || item.code || "");
+    const size = label.length > 14 ? 7 : label.length > 10 ? 8.5 : 10;
+    const flip = mid > 90 && mid < 270 ? 180 : 0;
+    return `<path d="M${cx} ${cy} L${x1} ${y1} A${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"></path>` +
+      `<g transform="rotate(${mid} ${cx} ${cy})"><text x="${cx}" y="46" text-anchor="middle" dominant-baseline="middle" font-size="${size}" font-weight="700" fill="${ink}" transform="rotate(${flip} ${cx} 46)">${label}</text></g>`;
   }).join("");
-  disk.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-hidden="true">${paths}</svg>`;
+  const dots = Array.from({ length: 24 }, (_, index) => {
+    const angle = (index / 24) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + 90 * Math.cos(angle);
+    const y = cy + 90 * Math.sin(angle);
+    return `<circle cx="${x}" cy="${y}" r="2.1" fill="#F6E7C1"></circle>`;
+  }).join("");
+  disk.innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-hidden="true">
+    <defs>
+      <radialGradient id="wheel-shade" cx="50%" cy="42%" r="62%">
+        <stop offset="0%" stop-color="#fff" stop-opacity=".18"></stop>
+        <stop offset="70%" stop-color="#000" stop-opacity="0"></stop>
+        <stop offset="100%" stop-color="#000" stop-opacity=".28"></stop>
+      </radialGradient>
+      <linearGradient id="wheel-rim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F3E2B8"></stop>
+        <stop offset="45%" stop-color="#C4A574"></stop>
+        <stop offset="100%" stop-color="#8C6A3E"></stop>
+      </linearGradient>
+    </defs>
+    <circle cx="100" cy="100" r="96" fill="url(#wheel-rim)"></circle>
+    <circle cx="100" cy="100" r="86" fill="#3B1323"></circle>
+    ${paths}
+    <circle cx="100" cy="100" r="78" fill="url(#wheel-shade)"></circle>
+    ${dots}
+    <circle cx="100" cy="100" r="22" fill="none" stroke="#C4A574" stroke-width="3"></circle>
+  </svg>`;
   return !!disk.querySelector("svg path");
 }
 
@@ -463,31 +542,91 @@ function inPreviewFrame() {
   }
 }
 
+function wheelDone() {
+  return localStorage.getItem("atheer_wheel_done") === "1" || !!readCookie("atheer_wheel_done");
+}
+
+function markWheelDone() {
+  localStorage.setItem("atheer_wheel_done", "1");
+  document.cookie = "atheer_wheel_done=1; path=/; max-age=31536000; SameSite=Lax";
+}
+
+function launchConfetti(popup) {
+  const canvas = popup.querySelector("[data-wheel-confetti]");
+  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  canvas.hidden = false;
+  canvas.width = popup.clientWidth;
+  canvas.height = popup.clientHeight;
+  const colors = ["#C4A574", "#FAF7F5", "#3B1323", "#F3E2B8"];
+  const bits = Array.from({ length: 42 }, () => ({
+    x: canvas.width / 2,
+    y: canvas.height * 0.35,
+    vx: (Math.random() - 0.5) * 7,
+    vy: Math.random() * -6 - 2,
+    size: 3 + Math.random() * 4,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    life: 1,
+  }));
+  const start = performance.now();
+  const tick = (now) => {
+    const t = (now - start) / 1600;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    bits.forEach((bit) => {
+      bit.x += bit.vx;
+      bit.y += bit.vy;
+      bit.vy += 0.18;
+      bit.life = 1 - t;
+      ctx.globalAlpha = Math.max(0, bit.life);
+      ctx.fillStyle = bit.color;
+      ctx.fillRect(bit.x, bit.y, bit.size, bit.size * 0.6);
+    });
+    if (t < 1) window.requestAnimationFrame(tick);
+    else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.hidden = true;
+    }
+  };
+  window.requestAnimationFrame(tick);
+}
+
 function initWheel() {
   const growth = cfg();
-  if (inPreviewFrame()) return;
-  if (!growth.wheelEnabled && !growth.wheelPreview) return;
-  const preview = !!growth.wheelPreview || /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
-  if (!preview && (localStorage.getItem("atheer_wheel_done") || readCookie("atheer_wheel_done"))) return;
+  const previewQuery = /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
+  const preview = !!growth.wheelPreview || previewQuery;
+  if (inPreviewFrame() && !previewQuery) return;
+  if (!growth.wheelEnabled && !preview) return;
+  if (!preview && wheelDone()) return;
   const popup = document.querySelector("[data-wheel]");
   if (!popup) return;
   document.querySelector("#promo-popup")?.setAttribute("hidden", "");
   const segments = (growth.wheelSegments && growth.wheelSegments.length) ? growth.wheelSegments : defaultWheelSegments();
   const wheel = popup.querySelector("[data-wheel-disk]");
+  const launcher = document.querySelector("[data-wheel-launcher]");
+  const en = lang() === "en";
   let opened = false;
+  let spun = false;
   let lastFocus = null;
+  const showLauncher = () => {
+    if (!launcher || preview || spun || wheelDone() || growth.wheelLauncher === false || growth.wheelLauncher === "false") return;
+    launcher.hidden = false;
+  };
   const close = () => {
     popup.hidden = true;
-    popup.classList.remove("is-open");
+    popup.classList.remove("is-open", "is-spinning");
     document.body.style.overflow = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus = null;
+    if (!spun) showLauncher();
   };
   const open = () => {
-    if (opened || document.querySelector("[data-layer]:not([hidden])")) return;
+    if (!popup.hidden && popup.classList.contains("is-open")) return;
+    if (document.querySelector("[data-layer]:not([hidden])")) return;
     if (!renderWheel(wheel, segments)) return;
     opened = true;
     lastFocus = document.activeElement;
+    if (launcher) launcher.hidden = true;
     popup.hidden = false;
     document.body.style.overflow = "hidden";
     requestAnimationFrame(() => {
@@ -505,8 +644,10 @@ function initWheel() {
     if (trigger === "scroll") {
       const listingBlocked = catalogListing() && growth.wheelOnListing !== true;
       if (listingBlocked || sessionStorage.getItem("atheer_scroll_popup") === "1") return;
+      const percent = Math.min(90, Math.max(5, Number(growth.wheelScroll) || 40)) / 100;
       const onScroll = () => {
-        if (window.scrollY > Math.min(240, window.innerHeight * 0.4)) {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY / max >= percent) {
           sessionStorage.setItem("atheer_scroll_popup", "1");
           open();
           window.removeEventListener("scroll", onScroll);
@@ -524,46 +665,93 @@ function initWheel() {
   };
   whenReady(arm);
   const finish = (segment) => {
-    if (!preview) {
-      localStorage.setItem("atheer_wheel_done", "1");
-      document.cookie = "atheer_wheel_done=1; path=/; max-age=31536000; SameSite=Lax";
-    }
+    spun = true;
+    if (!preview) markWheelDone();
+    popup.classList.remove("is-spinning");
+    const play = popup.querySelector("[data-wheel-play]");
     const result = popup.querySelector("[data-wheel-result]");
-    if (result) {
-      result.hidden = false;
-      result.querySelector("[data-wheel-code]").textContent = segment.code || "";
-    }
+    const codeBox = popup.querySelector("[data-wheel-code-box]");
+    const shop = popup.querySelector("[data-wheel-shop]");
+    const expiry = popup.querySelector("[data-wheel-expiry]");
+    const title = popup.querySelector("[data-wheel-result-title]");
+    if (play) play.hidden = true;
+    if (result) result.hidden = false;
+    const won = !!(segment.code && String(segment.code).trim());
+    if (title) title.textContent = won ? (result.getAttribute("data-wheel-win") || "") : (result.getAttribute("data-wheel-lose") || "");
+    if (codeBox) codeBox.hidden = !won;
+    if (shop) shop.hidden = !won;
+    if (expiry) expiry.hidden = !won;
+    const codeNode = popup.querySelector("[data-wheel-code]");
+    if (codeNode) codeNode.textContent = won ? segment.code : "";
+    if (won) launchConfetti(popup);
+    popup.querySelector("[data-wheel-copy]")?.focus();
   };
   popup.querySelector("[data-wheel-spin]")?.addEventListener("click", () => {
+    if (spun) return;
     const capture = popup.querySelector("[data-wheel-capture]");
-    if (growth.wheelCapture && capture && !capture.value.trim()) {
+    if ((growth.wheelCapture === true || growth.wheelCapture === "true") && capture && !capture.value.trim()) {
       capture.reportValidity();
       return;
     }
     const segment = pickSegment(segments);
+    const index = Math.max(0, segments.indexOf(segment));
+    const slice = 360 / segments.length;
+    const center = index * slice + slice / 2;
+    const jitter = (Math.random() - 0.5) * slice * 0.56;
+    const target = 360 * 6 + ((360 - center) % 360) + jitter;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const spinBtn = popup.querySelector("[data-wheel-spin]");
+    if (spinBtn) spinBtn.disabled = true;
     if (!reduce && wheel) {
-      const index = segments.indexOf(segment);
-      wheel.style.transform = "rotate(" + (1440 + index * (360 / segments.length)) + "deg)";
-      window.setTimeout(() => finish(segment), 1200);
+      popup.classList.add("is-spinning");
+      wheel.style.transition = "transform 4.6s cubic-bezier(.12,.72,.08,1)";
+      wheel.style.transform = "rotate(" + target + "deg)";
+      const done = () => {
+        wheel.removeEventListener("transitionend", done);
+        finish(segment);
+      };
+      wheel.addEventListener("transitionend", done);
+      window.setTimeout(() => {
+        if (!spun) finish(segment);
+      }, 5000);
     } else {
-      finish(segment);
+      popup.classList.add("is-fading");
+      window.setTimeout(() => finish(segment), 280);
     }
   });
   popup.querySelector("[data-wheel-copy]")?.addEventListener("click", async () => {
     const code = popup.querySelector("[data-wheel-code]")?.textContent || "";
+    const button = popup.querySelector("[data-wheel-copy]");
     try {
       await navigator.clipboard.writeText(code);
+      if (button) button.textContent = popup.querySelector("[data-wheel-result]")?.getAttribute("data-wheel-copied") || button.textContent;
     } catch (err) {
       /* copy support varies */
     }
   });
   popup.querySelector("[data-wheel-close]")?.addEventListener("click", close);
+  launcher?.addEventListener("click", open);
   popup.addEventListener("click", (event) => {
     if (event.target === popup) close();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !popup.hidden) close();
+    if (popup.hidden) return;
+    if (event.key === "Escape") {
+      close();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const nodes = [...popup.querySelectorAll("button, a, input")].filter((node) => !node.hidden && !node.disabled && node.offsetParent !== null);
+    if (!nodes.length) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 }
 

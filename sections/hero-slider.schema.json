@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "slides",
@@ -36,8 +32,8 @@
             "en": "Desktop image"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة سطح المكتب. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Desktop image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة سطح المكتب. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Desktop image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -48,8 +44,8 @@
             "en": "Mobile image"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -82,11 +78,7 @@
                 "en": "Bottom"
               }
             }
-          ],
-          "info": {
-            "ar": "نقطة التركيز. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Focal point. Leave the default unless you need a change."
-          }
+          ]
         },
         {
           "id": "heading",
@@ -95,11 +87,7 @@
             "ar": "العنوان",
             "en": "Heading"
           },
-          "default": "عطور تحكي حضورك",
-          "info": {
-            "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Heading. Leave the default unless you need a change."
-          }
+          "default": "عطور تحكي حضورك"
         },
         {
           "id": "text",
@@ -107,10 +95,6 @@
           "label": {
             "ar": "النص",
             "en": "Text"
-          },
-          "info": {
-            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text. Leave the default unless you need a change."
           }
         },
         {
@@ -120,11 +104,7 @@
             "ar": "نص الزر",
             "en": "Button text"
           },
-          "default": "تسوق الآن",
-          "info": {
-            "ar": "نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Button text. Leave the default unless you need a change."
-          }
+          "default": "تسوق الآن"
         },
         {
           "id": "button_url",
@@ -132,16 +112,12 @@
           "label": {
             "ar": "رابط الزر",
             "en": "Button URL"
-          },
-          "info": {
-            "ar": "رابط الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Button URL. Leave the default unless you need a change."
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر الشرائح. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Slides. The list can stay empty."
+        "ar": "أضف عناصر الشرائح. يمكن ترك القائمة فارغة",
+        "en": "Add items for Slides. The list can stay empty"
       }
     },
     {
@@ -155,11 +131,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -172,11 +144,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "title",
@@ -26,11 +22,7 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "تسوق حسب التشكيلة",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
-      }
+      "default": "تسوق حسب التشكيلة"
     },
     {
       "id": "tabs",
@@ -47,10 +39,6 @@
           "label": {
             "ar": "عنوان التبويب",
             "en": "Tab title"
-          },
-          "info": {
-            "ar": "عنوان التبويب. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Tab title. Leave the default unless you need a change."
           }
         },
         {
@@ -97,11 +85,7 @@
                 "en": "Selected products"
               }
             }
-          ],
-          "info": {
-            "ar": "مصدر المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Product source. Leave the default unless you need a change."
-          }
+          ]
         },
         {
           "id": "category",
@@ -109,10 +93,6 @@
           "label": {
             "ar": "منتجات التصنيف",
             "en": "Category products"
-          },
-          "info": {
-            "ar": "منتجات التصنيف. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Category products. Leave the default unless you need a change."
           }
         },
         {
@@ -121,16 +101,12 @@
           "label": {
             "ar": "منتجات مختارة",
             "en": "Selected products"
-          },
-          "info": {
-            "ar": "منتجات مختارة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Selected products. Leave the default unless you need a change."
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر التبويبات. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Tabs. The list can stay empty."
+        "ar": "أضف عناصر التبويبات. يمكن ترك القائمة فارغة",
+        "en": "Add items for Tabs. The list can stay empty"
       }
     },
     {
@@ -140,11 +116,7 @@
         "ar": "عرض التقييم",
         "en": "Show rating"
       },
-      "default": true,
-      "info": {
-        "ar": "فعّل أو أوقف: عرض التقييم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show rating. The default suits most stores."
-      }
+      "default": true
     },
     {
       "id": "show_sale_badge",
@@ -153,11 +125,7 @@
         "ar": "عرض شارة التخفيض",
         "en": "Show sale badge"
       },
-      "default": true,
-      "info": {
-        "ar": "فعّل أو أوقف: عرض شارة التخفيض. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show sale badge. The default suits most stores."
-      }
+      "default": true
     },
     {
       "id": "show_quick_add",
@@ -166,11 +134,7 @@
         "ar": "عرض الإضافة السريعة للسلة",
         "en": "Show quick add to cart"
       },
-      "default": true,
-      "info": {
-        "ar": "فعّل أو أوقف: عرض الإضافة السريعة للسلة. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show quick add to cart. The default suits most stores."
-      }
+      "default": true
     },
     {
       "id": "padding_top",
@@ -183,11 +147,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -200,11 +160,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

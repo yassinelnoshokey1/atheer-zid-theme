@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "title",
@@ -26,11 +22,7 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "اكتب إلى الدار",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
-      }
+      "default": "اكتب إلى الدار"
     },
     {
       "id": "text",
@@ -39,11 +31,7 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "لنصيحة العطر وزيارات البوتيك وطلبات الهدايا.",
-      "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
-      }
+      "default": "لنصيحة العطر وزيارات البوتيك وطلبات الهدايا."
     },
     {
       "id": "map_embed_url",
@@ -53,8 +41,8 @@
         "en": "Map embed URL"
       },
       "info": {
-        "ar": "الصق رابط https لتضمين الخريطة.",
-        "en": "Paste an https map embed URL."
+        "ar": "الصق رابط https لتضمين الخريطة",
+        "en": "Paste an https map embed URL"
       }
     },
     {
@@ -68,11 +56,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -85,11 +69,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

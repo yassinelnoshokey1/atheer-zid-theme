@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "title",
@@ -26,11 +22,7 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "إطلالات حسب الساعة",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
-      }
+      "default": "إطلالات حسب الساعة"
     },
     {
       "id": "items",
@@ -47,10 +39,6 @@
           "label": {
             "ar": "العنوان",
             "en": "Title"
-          },
-          "info": {
-            "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Title. Leave the default unless you need a change."
           }
         },
         {
@@ -59,10 +47,6 @@
           "label": {
             "ar": "النص",
             "en": "Text"
-          },
-          "info": {
-            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text. Leave the default unless you need a change."
           }
         },
         {
@@ -73,14 +57,14 @@
             "en": "Image"
           },
           "info": {
-            "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Image. Leave empty to use the store image when one exists"
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر التبويبات. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Tabs. The list can stay empty."
+        "ar": "أضف عناصر التبويبات. يمكن ترك القائمة فارغة",
+        "en": "Add items for Tabs. The list can stay empty"
       }
     },
     {
@@ -94,11 +78,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -111,11 +91,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

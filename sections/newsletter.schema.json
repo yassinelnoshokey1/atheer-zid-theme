@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "title",
@@ -26,11 +22,7 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "انضم إلى نشرة أثير",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
-      }
+      "default": "انضم إلى نشرة أثير"
     },
     {
       "id": "text",
@@ -39,11 +31,7 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "كن أول من يعرف بالإصدارات الجديدة والعروض الخاصة.",
-      "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
-      }
+      "default": "كن أول من يعرف بالإصدارات الجديدة والعروض الخاصة."
     },
     {
       "id": "image",
@@ -53,8 +41,8 @@
         "en": "Background image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة الخلفية. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Background image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة الخلفية. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Background image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -65,8 +53,8 @@
         "en": "Mobile background image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة الخلفية للجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Mobile background image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة الخلفية للجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Mobile background image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -76,11 +64,7 @@
         "ar": "النص داخل الحقل",
         "en": "Input placeholder"
       },
-      "default": "بريدك الإلكتروني",
-      "info": {
-        "ar": "النص داخل الحقل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Input placeholder. Leave the default unless you need a change."
-      }
+      "default": "بريدك الإلكتروني"
     },
     {
       "id": "button_text",
@@ -89,11 +73,7 @@
         "ar": "نص الزر",
         "en": "Button text"
       },
-      "default": "اشترك",
-      "info": {
-        "ar": "نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Button text. Leave the default unless you need a change."
-      }
+      "default": "اشترك"
     },
     {
       "id": "consent",
@@ -102,11 +82,7 @@
         "ar": "نص الموافقة",
         "en": "Consent text"
       },
-      "default": "أوافق على استلام رسائل تسويقية ويمكنني إلغاء الاشتراك في أي وقت.",
-      "info": {
-        "ar": "نص الموافقة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Consent text. Leave the default unless you need a change."
-      }
+      "default": "أوافق على استلام رسائل تسويقية ويمكنني إلغاء الاشتراك في أي وقت."
     },
     {
       "id": "subscribe_url",
@@ -116,8 +92,8 @@
         "en": "Subscribe form URL"
       },
       "info": {
-        "ar": "اختياري. يجب أن يكون مساراً على نطاق هذا المتجر فقط. الروابط من نطاق آخر تُرفض.",
-        "en": "Optional. Must be a path on this store's domain. Links to another origin are refused."
+        "ar": "اختياري. يجب أن يكون مساراً على نطاق هذا المتجر فقط. الروابط من نطاق آخر تُرفض",
+        "en": "Optional. Must be a path on this store's domain. Links to another origin are refused"
       }
     },
     {
@@ -127,11 +103,7 @@
         "ar": "اسم حقل البريد في النموذج",
         "en": "Email field name"
       },
-      "default": "EMAIL",
-      "info": {
-        "ar": "اسم حقل البريد في النموذج. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Email field name. Leave the default unless you need a change."
-      }
+      "default": "EMAIL"
     },
     {
       "id": "fallback_email",
@@ -139,10 +111,6 @@
       "label": {
         "ar": "بريد احتياطي",
         "en": "Fallback email"
-      },
-      "info": {
-        "ar": "بريد احتياطي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Fallback email. Leave the default unless you need a change."
       }
     },
     {
@@ -168,11 +136,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -185,11 +149,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

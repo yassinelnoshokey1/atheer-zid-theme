@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "title",
@@ -26,11 +22,7 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "الدار في أرقام",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
-      }
+      "default": "الدار في أرقام"
     },
     {
       "id": "items",
@@ -47,10 +39,6 @@
           "label": {
             "ar": "الرقم",
             "en": "Value"
-          },
-          "info": {
-            "ar": "الرقم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Value. Leave the default unless you need a change."
           }
         },
         {
@@ -59,16 +47,12 @@
           "label": {
             "ar": "الوصف",
             "en": "Label"
-          },
-          "info": {
-            "ar": "الوصف. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Label. Leave the default unless you need a change."
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر الأرقام. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Figures. The list can stay empty."
+        "ar": "أضف عناصر الأرقام. يمكن ترك القائمة فارغة",
+        "en": "Add items for Figures. The list can stay empty"
       }
     },
     {
@@ -82,11 +66,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     },
     {
       "id": "padding_bottom",
@@ -99,11 +79,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 36
     }
   ]
 }

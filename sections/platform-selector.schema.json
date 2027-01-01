@@ -14,8 +14,8 @@
         "en": "Hide section"
       },
       "info": {
-        "ar": "يخفي أزرار المنصات في الصفحة الرئيسية.",
-        "en": "Hides the platform buttons on the homepage."
+        "ar": "يخفي أزرار المنصات في الصفحة الرئيسية",
+        "en": "Hides the platform buttons on the homepage"
       },
       "default": false
     },
@@ -27,8 +27,8 @@
         "en": "Title"
       },
       "info": {
-        "ar": "يظهر فوق بطاقات المنصات.",
-        "en": "Shown above the platform cards."
+        "ar": "يظهر فوق بطاقات المنصات",
+        "en": "Shown above the platform cards"
       },
       "default": "تسوق حسب المنصة"
     },
@@ -40,8 +40,8 @@
         "en": "Platforms"
       },
       "info": {
-        "ar": "كل بطاقة تفتح تصنيفاً أو بحثاً. اتركها فارغة لعرض المنصات الافتراضية.",
-        "en": "Each card opens a category or search. Leave empty to show the default platforms."
+        "ar": "كل بطاقة تفتح تصنيفاً أو بحثاً. اتركها فارغة لعرض المنصات الافتراضية",
+        "en": "Each card opens a category or search. Leave empty to show the default platforms"
       },
       "max_items": 8,
       "settings": [
@@ -53,8 +53,8 @@
             "en": "Name"
           },
           "info": {
-            "ar": "اسم المنصة على البطاقة.",
-            "en": "Platform name on the card."
+            "ar": "اسم المنصة على البطاقة",
+            "en": "Platform name on the card"
           }
         },
         {
@@ -65,8 +65,8 @@
             "en": "Icon"
           },
           "info": {
-            "ar": "حرفان أو رمز قصير، مثل PS.",
-            "en": "Two letters or a short mark, such as PS."
+            "ar": "حرفان أو رمز قصير، مثل PS",
+            "en": "Two letters or a short mark, such as PS"
           }
         },
         {
@@ -77,8 +77,8 @@
             "en": "Link"
           },
           "info": {
-            "ar": "رابط التصنيف أو البحث.",
-            "en": "Category or search link."
+            "ar": "رابط التصنيف أو البحث",
+            "en": "Category or search link"
           }
         }
       ]

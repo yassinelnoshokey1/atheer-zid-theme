@@ -13,11 +13,7 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false,
-      "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
-      }
+      "default": false
     },
     {
       "id": "eyebrow",
@@ -26,11 +22,7 @@
         "ar": "سطر تمهيدي",
         "en": "Eyebrow"
       },
-      "default": "تشكيلة مختارة",
-      "info": {
-        "ar": "سطر تمهيدي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Eyebrow. Leave the default unless you need a change."
-      }
+      "default": "تشكيلة مختارة"
     },
     {
       "id": "title",
@@ -39,11 +31,7 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "قطع تليق بإطلالتك",
-      "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
-      }
+      "default": "قطع تليق بإطلالتك"
     },
     {
       "id": "products",
@@ -53,8 +41,8 @@
         "en": "Products"
       },
       "info": {
-        "ar": "يُستخدم إذا لم تُضف إطلالات. اختر حتى 12 منتجاً.",
-        "en": "Used when no looks are added. Choose up to 12 products."
+        "ar": "يُستخدم إذا لم تُضف إطلالات. اختر حتى 12 منتجاً",
+        "en": "Used when no looks are added. Choose up to 12 products"
       }
     },
     {
@@ -65,8 +53,8 @@
         "en": "Category products"
       },
       "info": {
-        "ar": "مصدر بديل إذا لم تُضف إطلالات ولم تُختر منتجات.",
-        "en": "Fallback source when no looks or selected products are set."
+        "ar": "مصدر بديل إذا لم تُضف إطلالات ولم تُختر منتجات",
+        "en": "Fallback source when no looks or selected products are set"
       }
     },
     {
@@ -86,8 +74,8 @@
             "en": "Look image"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة الإطلالة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Look image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة الإطلالة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Look image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -98,8 +86,8 @@
             "en": "Mobile look image"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة الإطلالة للجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Mobile look image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة الإطلالة للجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Mobile look image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -108,10 +96,6 @@
           "label": {
             "ar": "عنوان الإطلالة",
             "en": "Look title"
-          },
-          "info": {
-            "ar": "عنوان الإطلالة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Look title. Leave the default unless you need a change."
           }
         },
         {
@@ -120,10 +104,6 @@
           "label": {
             "ar": "وصف الإطلالة",
             "en": "Look text"
-          },
-          "info": {
-            "ar": "وصف الإطلالة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Look text. Leave the default unless you need a change."
           }
         },
         {
@@ -132,10 +112,6 @@
           "label": {
             "ar": "منتجات الإطلالة",
             "en": "Look products"
-          },
-          "info": {
-            "ar": "منتجات الإطلالة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Look products. Leave the default unless you need a change."
           }
         },
         {
@@ -144,10 +120,6 @@
           "label": {
             "ar": "موضع النقطة أفقياً %",
             "en": "Hotspot horizontal %"
-          },
-          "info": {
-            "ar": "موضع النقطة أفقياً %. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Hotspot horizontal %. Leave the default unless you need a change."
           }
         },
         {
@@ -156,10 +128,6 @@
           "label": {
             "ar": "موضع النقطة رأسياً %",
             "en": "Hotspot vertical %"
-          },
-          "info": {
-            "ar": "موضع النقطة رأسياً %. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Hotspot vertical %. Leave the default unless you need a change."
           }
         },
         {
@@ -168,10 +136,6 @@
           "label": {
             "ar": "موضع النقطة الثانية أفقياً %",
             "en": "Second hotspot horizontal %"
-          },
-          "info": {
-            "ar": "موضع النقطة الثانية أفقياً %. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Second hotspot horizontal %. Leave the default unless you need a change."
           }
         },
         {
@@ -180,16 +144,12 @@
           "label": {
             "ar": "موضع النقطة الثانية رأسياً %",
             "en": "Second hotspot vertical %"
-          },
-          "info": {
-            "ar": "موضع النقطة الثانية رأسياً %. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Second hotspot vertical %. Leave the default unless you need a change."
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر الإطلالات. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Looks. The list can stay empty."
+        "ar": "أضف عناصر الإطلالات. يمكن ترك القائمة فارغة",
+        "en": "Add items for Looks. The list can stay empty"
       }
     },
     {
@@ -199,11 +159,7 @@
         "ar": "خلفية القسم",
         "en": "Section background"
       },
-      "default": "#F3EBE4",
-      "info": {
-        "ar": "لون خلفية القسم. يظهر بعد تفعيل الألوان المخصصة.",
-        "en": "Color for Section background. Used after custom colors are turned on."
-      }
+      "default": "#F3EBE4"
     },
     {
       "id": "padding_top",
@@ -216,11 +172,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 48,
-      "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
-      }
+      "default": 48
     },
     {
       "id": "padding_bottom",
@@ -233,11 +185,7 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 48,
-      "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
-      }
+      "default": 48
     }
   ]
 }
