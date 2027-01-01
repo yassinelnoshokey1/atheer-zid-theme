@@ -113,26 +113,21 @@ export function initChrome() {
       const show = !!away;
       sticky.classList.toggle("is-visible", show);
       document.documentElement.toggleAttribute("data-sticky-atc-visible", show);
-      if (show) {
-        document.documentElement.style.setProperty("--sticky-atc-h", Math.ceil(sticky.getBoundingClientRect().height) + "px");
-      }
+      const barH = show ? Math.ceil(sticky.getBoundingClientRect().height) : 0;
+      const nav = document.querySelector(".bottom-nav");
+      const navH = nav && getComputedStyle(nav).display !== "none" ? Math.ceil(nav.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty("--sticky-atc-h", barH + "px");
+      document.documentElement.style.setProperty("--bottom-nav-h", (navH || 64) + "px");
+      document.body.style.paddingBottom = show ? barH + navH + 16 + "px" : "";
       scheduleFloatOffsets();
     };
     const observer = new IntersectionObserver(
       (entries) => {
         syncSticky(!entries[0].isIntersecting);
       },
-      { threshold: 0 },
+      { threshold: 0, rootMargin: "0px" },
     );
     observer.observe(anchor);
-    window.addEventListener(
-      "scroll",
-      () => {
-        const rect = anchor.getBoundingClientRect();
-        syncSticky(rect.bottom < 0 || rect.top > window.innerHeight);
-      },
-      { passive: true },
-    );
   }
 
   function visibleBox(selector) {

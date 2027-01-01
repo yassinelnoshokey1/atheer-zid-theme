@@ -17,6 +17,15 @@ function logo(src, alt) {
   img.height = 28;
   img.loading = "lazy";
   img.decoding = "async";
+  img.addEventListener("error", () => {
+    img.hidden = true;
+    const row = img.closest("[data-payment-icons]");
+    if (row && ![...row.querySelectorAll("img")].some((item) => !item.hidden)) {
+      row.hidden = true;
+      const wrap = row.closest(".pay-row");
+      if (wrap) wrap.hidden = true;
+    }
+  });
   return img;
 }
 

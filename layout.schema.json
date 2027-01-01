@@ -14,11 +14,23 @@
       },
       "settings": [
         {
+          "id": "group_help",
+          "type": "paragraph",
+          "label": {
+            "ar": "نوع المتجر والألوان الأساسية. اترك الافتراضي إن لم تحتج تغييراً.",
+            "en": "Store type and main colors. Leave the defaults unless you need a change."
+          },
+          "info": {
+            "ar": "نوع المتجر والألوان الأساسية. اترك الافتراضي إن لم تحتج تغييراً.",
+            "en": "Store type and main colors. Leave the defaults unless you need a change."
+          }
+        },
+        {
           "id": "store_type",
           "type": "select",
           "label": {
-            "ar": "نوع المتجر",
-            "en": "Store type"
+            "ar": "نوع المتجر — اختيار واحد يضبط ألوان المتجر واستدارته وحركته. مثال: عطور وفخامة.",
+            "en": "Store type — One choice sets the store colors, radius, and motion. Example: perfume and luxury."
           },
           "info": {
             "ar": "اختيار واحد يضبط ألوان المتجر واستدارته وحركته. مثال: عطور وفخامة.",
@@ -74,8 +86,8 @@
           "id": "custom_colors",
           "type": "checkbox",
           "label": {
-            "ar": "استخدام ألوان واستدارة الإعدادات بدل الأسلوب",
-            "en": "Use my color and radius settings instead of the preset"
+            "ar": "استخدام ألوان واستدارة الإعدادات بدل الأسلوب — فعّله فقط إذا أردت استخدام الألوان أدناه بدل ألوان نوع المتجر.",
+            "en": "Use my color and radius settings instead of the preset — Turn this on only to use the colors below instead of the store-type colors."
           },
           "default": false,
           "info": {
@@ -87,8 +99,8 @@
           "id": "primary",
           "type": "color",
           "label": {
-            "ar": "اللون الأساسي",
-            "en": "Primary brand color"
+            "ar": "اللون الأساسي — لون اللون الأساسي. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Primary brand color — Color for Primary brand color. Used after custom colors are turned on."
           },
           "default": "#3B1323",
           "info": {
@@ -100,8 +112,8 @@
           "id": "secondary",
           "type": "color",
           "label": {
-            "ar": "اللون الثانوي / التمييز",
-            "en": "Secondary / accent"
+            "ar": "اللون الثانوي / التمييز — لون اللون الثانوي / التمييز. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Secondary / accent — Color for Secondary / accent. Used after custom colors are turned on."
           },
           "default": "#C4A574",
           "info": {
@@ -113,8 +125,8 @@
           "id": "surface",
           "type": "color",
           "label": {
-            "ar": "خلفية الصفحة",
-            "en": "Page background"
+            "ar": "خلفية الصفحة — لون خلفية الصفحة. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Page background — Color for Page background. Used after custom colors are turned on."
           },
           "default": "#FAF7F5",
           "info": {
@@ -126,8 +138,8 @@
           "id": "card",
           "type": "color",
           "label": {
-            "ar": "خلفية البطاقات",
-            "en": "Card / surface background"
+            "ar": "خلفية البطاقات — لون خلفية البطاقات. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Card / surface background — Color for Card / surface background. Used after custom colors are turned on."
           },
           "default": "#FFFFFF",
           "info": {
@@ -139,8 +151,8 @@
           "id": "text",
           "type": "color",
           "label": {
-            "ar": "لون النص الأساسي",
-            "en": "Primary text"
+            "ar": "لون النص الأساسي — لون لون النص الأساسي. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Primary text — Color for Primary text. Used after custom colors are turned on."
           },
           "default": "#1C1917",
           "info": {
@@ -152,8 +164,8 @@
           "id": "sale",
           "type": "color",
           "label": {
-            "ar": "لون شارة التخفيض",
-            "en": "Sale / discount badge"
+            "ar": "لون شارة التخفيض — لون لون شارة التخفيض. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Sale / discount badge — Color for Sale / discount badge. Used after custom colors are turned on."
           },
           "default": "#3B1323",
           "info": {
@@ -165,8 +177,8 @@
           "id": "radius",
           "type": "range",
           "label": {
-            "ar": "استدارة البطاقات",
-            "en": "Card border radius"
+            "ar": "استدارة البطاقات — استدارة البطاقات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Card border radius — Card border radius. Leave the default unless you need a change."
           },
           "min": 0,
           "max": 28,
@@ -182,8 +194,8 @@
           "id": "button_radius",
           "type": "range",
           "label": {
-            "ar": "استدارة الأزرار",
-            "en": "Button border radius"
+            "ar": "استدارة الأزرار — استدارة الأزرار. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Button border radius — Button border radius. Leave the default unless you need a change."
           },
           "min": 0,
           "max": 999,
@@ -199,8 +211,8 @@
           "id": "color_mode",
           "type": "select",
           "label": {
-            "ar": "الوضع الافتراضي",
-            "en": "Default color mode"
+            "ar": "الوضع الافتراضي — الوضع الافتراضي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Default color mode — Default color mode. Leave the default unless you need a change."
           },
           "default": "light",
           "options": [
@@ -235,8 +247,8 @@
           "id": "show_toggle",
           "type": "checkbox",
           "label": {
-            "ar": "إظهار زر تبديل الوضع في الرأس",
-            "en": "Show the mode toggle in the header"
+            "ar": "إظهار زر تبديل الوضع في الرأس — فعّل أو أوقف: إظهار زر تبديل الوضع في الرأس. الافتراضي مناسب لمعظم …",
+            "en": "Show the mode toggle in the header — Turn this on or off: Show the mode toggle in the header. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -248,8 +260,8 @@
           "id": "favicon",
           "type": "image",
           "label": {
-            "ar": "أيقونة المتصفح",
-            "en": "Browser icon"
+            "ar": "أيقونة المتصفح — ارفع صورة لـ أيقونة المتصفح. اتركه فارغاً لاستخدام صورة المتجر إن و…",
+            "en": "Browser icon — Upload an image for Browser icon. Leave empty to use the store image when one exists."
           },
           "info": {
             "ar": "ارفع صورة لـ أيقونة المتصفح. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
@@ -267,11 +279,23 @@
       },
       "settings": [
         {
+          "id": "group_help",
+          "type": "paragraph",
+          "label": {
+            "ar": "خطوط النص والعناوين. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Body and heading fonts. The defaults suit most stores."
+          },
+          "info": {
+            "ar": "خطوط النص والعناوين. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Body and heading fonts. The defaults suit most stores."
+          }
+        },
+        {
           "id": "body",
           "type": "select",
           "label": {
-            "ar": "خط النص العربي",
-            "en": "Arabic body font"
+            "ar": "خط النص العربي — خط النص العربي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Arabic body font — Arabic body font. Leave the default unless you need a change."
           },
           "default": "IBM+Plex+Sans+Arabic",
           "options": [
@@ -355,8 +379,8 @@
           "id": "heading",
           "type": "select",
           "label": {
-            "ar": "خط العناوين",
-            "en": "Heading font"
+            "ar": "خط العناوين — خط العناوين. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Heading font — Heading font. Leave the default unless you need a change."
           },
           "default": "IBM+Plex+Sans+Arabic",
           "options": [
@@ -440,8 +464,8 @@
           "id": "latin",
           "type": "select",
           "label": {
-            "ar": "الخط اللاتيني الاحتياطي",
-            "en": "English / Latin fallback"
+            "ar": "الخط اللاتيني الاحتياطي — الخط اللاتيني الاحتياطي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "English / Latin fallback — English / Latin fallback. Leave the default unless you need a change."
           },
           "default": "Inter",
           "options": [
@@ -490,8 +514,8 @@
           "id": "size",
           "type": "range",
           "label": {
-            "ar": "حجم الخط الأساسي",
-            "en": "Base font size"
+            "ar": "حجم الخط الأساسي — حجم الخط الأساسي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Base font size — Base font size. Leave the default unless you need a change."
           },
           "min": 14,
           "max": 18,
@@ -507,8 +531,8 @@
           "id": "heading_weight",
           "type": "select",
           "label": {
-            "ar": "سُمك العناوين",
-            "en": "Heading weight"
+            "ar": "سُمك العناوين — سُمك العناوين. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Heading weight — Heading weight. Leave the default unless you need a change."
           },
           "default": "700",
           "options": [
@@ -550,11 +574,23 @@
       },
       "settings": [
         {
+          "id": "group_help",
+          "type": "paragraph",
+          "label": {
+            "ar": "شكل بطاقة المنتج وخيارات البحث.",
+            "en": "Product card layout and search options."
+          },
+          "info": {
+            "ar": "شكل بطاقة المنتج وخيارات البحث.",
+            "en": "Product card layout and search options."
+          }
+        },
+        {
           "id": "columns_desktop",
           "type": "select",
           "label": {
-            "ar": "أعمدة سطح المكتب",
-            "en": "Desktop columns"
+            "ar": "أعمدة سطح المكتب — أعمدة سطح المكتب. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Desktop columns — Desktop columns. Leave the default unless you need a change."
           },
           "default": "4",
           "options": [
@@ -589,8 +625,8 @@
           "id": "columns_mobile",
           "type": "select",
           "label": {
-            "ar": "أعمدة الجوال",
-            "en": "Mobile columns"
+            "ar": "أعمدة الجوال — أعمدة الجوال. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Mobile columns — Mobile columns. Leave the default unless you need a change."
           },
           "default": "2",
           "options": [
@@ -618,8 +654,8 @@
           "id": "show_rating",
           "type": "checkbox",
           "label": {
-            "ar": "عرض التقييم على البطاقة",
-            "en": "Show rating on card"
+            "ar": "عرض التقييم على البطاقة — فعّل أو أوقف: عرض التقييم على البطاقة. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Show rating on card — Turn this on or off: Show rating on card. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -631,8 +667,8 @@
           "id": "show_sale_badge",
           "type": "checkbox",
           "label": {
-            "ar": "عرض شارة التخفيض",
-            "en": "Show sale badge"
+            "ar": "عرض شارة التخفيض — فعّل أو أوقف: عرض شارة التخفيض. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Show sale badge — Turn this on or off: Show sale badge. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -644,8 +680,8 @@
           "id": "show_quick_add",
           "type": "checkbox",
           "label": {
-            "ar": "عرض زر الإضافة السريعة للسلة",
-            "en": "Show quick add to cart"
+            "ar": "عرض زر الإضافة السريعة للسلة — فعّل أو أوقف: عرض زر الإضافة السريعة للسلة. الافتراضي مناسب لمعظم ا…",
+            "en": "Show quick add to cart — Turn this on or off: Show quick add to cart. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -657,8 +693,8 @@
           "id": "show_notes",
           "type": "checkbox",
           "label": {
-            "ar": "عرض ملاحظات المنتج على البطاقة",
-            "en": "Show product notes on the card"
+            "ar": "عرض ملاحظات المنتج على البطاقة — فعّل أو أوقف: عرض ملاحظات المنتج على البطاقة. الافتراضي مناسب لمعظم…",
+            "en": "Show product notes on the card — Turn this on or off: Show product notes on the card. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -670,8 +706,8 @@
           "id": "show_swatches",
           "type": "checkbox",
           "label": {
-            "ar": "عرض عينات اللون على البطاقة",
-            "en": "Show color swatches on the card"
+            "ar": "عرض عينات اللون على البطاقة — فعّل أو أوقف: عرض عينات اللون على البطاقة. الافتراضي مناسب لمعظم ال…",
+            "en": "Show color swatches on the card — Turn this on or off: Show color swatches on the card. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -683,8 +719,8 @@
           "id": "show_badges",
           "type": "checkbox",
           "label": {
-            "ar": "عرض شارات المنتج",
-            "en": "Show product badges"
+            "ar": "عرض شارات المنتج — فعّل أو أوقف: عرض شارات المنتج. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Show product badges — Turn this on or off: Show product badges. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -696,8 +732,8 @@
           "id": "quick_view_placement",
           "type": "select",
           "label": {
-            "ar": "موضع العرض السريع على البطاقة",
-            "en": "Quick view placement on the card"
+            "ar": "موضع العرض السريع على البطاقة — موضع العرض السريع على البطاقة. اترك القيمة الافتراضية إن لم تحتج تغ…",
+            "en": "Quick view placement on the card — Quick view placement on the card. Leave the default unless you need a change."
           },
           "default": "overlay",
           "options": [
@@ -725,8 +761,8 @@
           "id": "show_compare",
           "type": "checkbox",
           "label": {
-            "ar": "زر المقارنة",
-            "en": "Compare button"
+            "ar": "زر المقارنة — فعّل أو أوقف: زر المقارنة. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Compare button — Turn this on or off: Compare button. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -738,8 +774,8 @@
           "id": "show_platforms",
           "type": "checkbox",
           "label": {
-            "ar": "شارات المنصة مثل PS وXbox وPC",
-            "en": "Platform tags such as PS, Xbox, and PC"
+            "ar": "شارات المنصة مثل PS وXbox وPC — فعّل أو أوقف: شارات المنصة مثل PS وXbox وPC. الافتراضي مناسب لمعظم …",
+            "en": "Platform tags such as PS, Xbox, and PC — Turn this on or off: Platform tags such as PS, Xbox, and PC. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -751,8 +787,8 @@
           "id": "show_specs",
           "type": "checkbox",
           "label": {
-            "ar": "شرائح المواصفات من خصائص المنتج",
-            "en": "Spec chips from product attributes"
+            "ar": "شرائح المواصفات من خصائص المنتج — فعّل أو أوقف: شرائح المواصفات من خصائص المنتج. الافتراضي مناسب لمعظ…",
+            "en": "Spec chips from product attributes — Turn this on or off: Spec chips from product attributes. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -764,8 +800,8 @@
           "id": "popular",
           "type": "list",
           "label": {
-            "ar": "عمليات البحث الشائعة",
-            "en": "Popular searches"
+            "ar": "عمليات البحث الشائعة — أضف عناصر عمليات البحث الشائعة. يمكن ترك القائمة فارغة.",
+            "en": "Popular searches — Add items for Popular searches. The list can stay empty."
           },
           "max_items": 8,
           "settings": [
@@ -791,8 +827,8 @@
           "id": "show_bestsellers",
           "type": "checkbox",
           "label": {
-            "ar": "شريط الأكثر مبيعاً داخل البحث",
-            "en": "Best-seller rail inside search"
+            "ar": "شريط الأكثر مبيعاً داخل البحث — فعّل أو أوقف: شريط الأكثر مبيعاً داخل البحث. الافتراضي مناسب لمعظم …",
+            "en": "Best-seller rail inside search — Turn this on or off: Best-seller rail inside search. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -804,8 +840,8 @@
           "id": "show_brands",
           "type": "checkbox",
           "label": {
-            "ar": "شريط العلامات داخل البحث",
-            "en": "Brand strip inside search"
+            "ar": "شريط العلامات داخل البحث — فعّل أو أوقف: شريط العلامات داخل البحث. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Brand strip inside search — Turn this on or off: Brand strip inside search. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -824,11 +860,23 @@
       },
       "settings": [
         {
+          "id": "group_help",
+          "type": "paragraph",
+          "label": {
+            "ar": "أدوات صفحة المنتج: الشراء، المخزون، التوصيل، والمقاسات.",
+            "en": "Product page tools: purchase, stock, delivery, and sizes."
+          },
+          "info": {
+            "ar": "أدوات صفحة المنتج: الشراء، المخزون، التوصيل، والمقاسات.",
+            "en": "Product page tools: purchase, stock, delivery, and sizes."
+          }
+        },
+        {
           "id": "sticky_atc",
           "type": "checkbox",
           "label": {
-            "ar": "شريط إضافة ثابت في صفحة المنتج",
-            "en": "Sticky add-to-cart bar on the product page"
+            "ar": "شريط إضافة ثابت في صفحة المنتج — فعّل أو أوقف: شريط إضافة ثابت في صفحة المنتج. الافتراضي مناسب لمعظم…",
+            "en": "Sticky add-to-cart bar on the product page — Turn this on or off: Sticky add-to-cart bar on the product page. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -840,8 +888,8 @@
           "id": "buy_now",
           "type": "checkbox",
           "label": {
-            "ar": "زر اشتر الآن منفصل",
-            "en": "Separate Buy now button"
+            "ar": "زر اشتر الآن منفصل — فعّل أو أوقف: زر اشتر الآن منفصل. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Separate Buy now button — Turn this on or off: Separate Buy now button. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -853,8 +901,8 @@
           "id": "show_quick_view",
           "type": "checkbox",
           "label": {
-            "ar": "تفعيل العرض السريع",
-            "en": "Enable quick view"
+            "ar": "تفعيل العرض السريع — فعّل أو أوقف: تفعيل العرض السريع. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Enable quick view — Turn this on or off: Enable quick view. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -866,8 +914,8 @@
           "id": "low_stock",
           "type": "checkbox",
           "label": {
-            "ar": "تنبيه المخزون المنخفض من الكمية الحقيقية",
-            "en": "Low-stock note from the real quantity"
+            "ar": "تنبيه المخزون المنخفض من الكمية الحقيقية — فعّل أو أوقف: تنبيه المخزون المنخفض من الكمية الحقيقية. الافتراضي م…",
+            "en": "Low-stock note from the real quantity — Turn this on or off: Low-stock note from the real quantity. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -879,8 +927,8 @@
           "id": "low_stock_threshold",
           "type": "number",
           "label": {
-            "ar": "حد المخزون المنخفض",
-            "en": "Low-stock threshold"
+            "ar": "حد المخزون المنخفض — حد المخزون المنخفض. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Low-stock threshold — Low-stock threshold. Leave the default unless you need a change."
           },
           "default": 5,
           "info": {
@@ -892,8 +940,8 @@
           "id": "sale_countdown",
           "type": "checkbox",
           "label": {
-            "ar": "عدّاد انتهاء العرض",
-            "en": "Sale countdown"
+            "ar": "عدّاد انتهاء العرض — فعّل أو أوقف: عدّاد انتهاء العرض. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Sale countdown — Turn this on or off: Sale countdown. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -905,8 +953,8 @@
           "id": "sale_ends_at",
           "type": "text",
           "label": {
-            "ar": "تاريخ انتهاء العرض",
-            "en": "Sale end date"
+            "ar": "تاريخ انتهاء العرض — مثال: 2026-12-31T23:59:00. يظهر فقط مع سعر مخفّض.",
+            "en": "Sale end date — Example: 2026-12-31T23:59:00. Shown only when a sale price exists."
           },
           "info": {
             "ar": "مثال: 2026-12-31T23:59:00. يظهر فقط مع سعر مخفّض.",
@@ -917,8 +965,8 @@
           "id": "social_proof",
           "type": "checkbox",
           "label": {
-            "ar": "نص إثبات اجتماعي يكتبه التاجر",
-            "en": "Merchant-written social proof text"
+            "ar": "نص إثبات اجتماعي يكتبه التاجر — فعّل أو أوقف: نص إثبات اجتماعي يكتبه التاجر. الافتراضي مناسب لمعظم …",
+            "en": "Merchant-written social proof text — Turn this on or off: Merchant-written social proof text. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -930,8 +978,8 @@
           "id": "social_proof_text",
           "type": "text",
           "label": {
-            "ar": "نص الإثبات الاجتماعي",
-            "en": "Social proof text"
+            "ar": "نص الإثبات الاجتماعي — اكتب نصاً حقيقياً فقط. الثيم لا يخترع عدد المشاهدات أو الطلبات.",
+            "en": "Social proof text — Write only real text. The theme does not invent viewer or order counts."
           },
           "info": {
             "ar": "اكتب نصاً حقيقياً فقط. الثيم لا يخترع عدد المشاهدات أو الطلبات.",
@@ -942,8 +990,8 @@
           "id": "delivery_estimate",
           "type": "checkbox",
           "label": {
-            "ar": "تقدير موعد التوصيل",
-            "en": "Delivery date estimate"
+            "ar": "تقدير موعد التوصيل — فعّل أو أوقف: تقدير موعد التوصيل. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Delivery date estimate — Turn this on or off: Delivery date estimate. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -955,8 +1003,8 @@
           "id": "delivery_text",
           "type": "text",
           "label": {
-            "ar": "نص تقدير التوصيل",
-            "en": "Delivery estimate label"
+            "ar": "نص تقدير التوصيل — نص تقدير التوصيل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Delivery estimate label — Delivery estimate label. Leave the default unless you need a change."
           },
           "default": "التوصيل المتوقع",
           "info": {
@@ -968,8 +1016,8 @@
           "id": "delivery_days",
           "type": "number",
           "label": {
-            "ar": "أيام التوصيل المتوقعة",
-            "en": "Estimated delivery days"
+            "ar": "أيام التوصيل المتوقعة — أيام التوصيل المتوقعة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Estimated delivery days — Estimated delivery days. Leave the default unless you need a change."
           },
           "default": 3,
           "info": {
@@ -981,8 +1029,8 @@
           "id": "cross_sell",
           "type": "checkbox",
           "label": {
-            "ar": "منتجات تُشترى معاً من المنتجات المرتبطة",
-            "en": "Frequently bought together from related products"
+            "ar": "منتجات تُشترى معاً من المنتجات المرتبطة — فعّل أو أوقف: منتجات تُشترى معاً من المنتجات المرتبطة. الافتراضي من…",
+            "en": "Frequently bought together from related products — Turn this on or off: Frequently bought together from related products. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -994,8 +1042,8 @@
           "id": "upsell",
           "type": "checkbox",
           "label": {
-            "ar": "اقتراح ترقية من المنتجات المرتبطة",
-            "en": "Upgrade suggestion from related products"
+            "ar": "اقتراح ترقية من المنتجات المرتبطة — فعّل أو أوقف: اقتراح ترقية من المنتجات المرتبطة. الافتراضي مناسب لم…",
+            "en": "Upgrade suggestion from related products — Turn this on or off: Upgrade suggestion from related products. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -1007,8 +1055,8 @@
           "id": "bundles",
           "type": "checkbox",
           "label": {
-            "ar": "عرض حزم المنتج",
-            "en": "Show product bundles"
+            "ar": "عرض حزم المنتج — فعّل أو أوقف: عرض حزم المنتج. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Show product bundles — Turn this on or off: Show product bundles. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -1020,8 +1068,8 @@
           "id": "notify_back",
           "type": "checkbox",
           "label": {
-            "ar": "أبلغني عند التوفر عبر واتساب أو البريد",
-            "en": "Back-in-stock notify via WhatsApp or email"
+            "ar": "أبلغني عند التوفر عبر واتساب أو البريد — فعّل أو أوقف: أبلغني عند التوفر عبر واتساب أو البريد. الافتراضي منا…",
+            "en": "Back-in-stock notify via WhatsApp or email — Turn this on or off: Back-in-stock notify via WhatsApp or email. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -1033,8 +1081,8 @@
           "id": "order_whatsapp",
           "type": "checkbox",
           "label": {
-            "ar": "زر اطلب عبر واتساب",
-            "en": "Order via WhatsApp button"
+            "ar": "زر اطلب عبر واتساب — فعّل أو أوقف: زر اطلب عبر واتساب. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Order via WhatsApp button — Turn this on or off: Order via WhatsApp button. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -1046,8 +1094,8 @@
           "id": "tabs",
           "type": "checkbox",
           "label": {
-            "ar": "تبويبات الوصف والمواصفات والشحن والأسئلة",
-            "en": "Description, specs, shipping, and FAQ tabs"
+            "ar": "تبويبات الوصف والمواصفات والشحن والأسئلة — فعّل أو أوقف: تبويبات الوصف والمواصفات والشحن والأسئلة. الافتراضي م…",
+            "en": "Description, specs, shipping, and FAQ tabs — Turn this on or off: Description, specs, shipping, and FAQ tabs. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -1059,8 +1107,8 @@
           "id": "shipping_text",
           "type": "textarea",
           "label": {
-            "ar": "نص تبويب الشحن",
-            "en": "Shipping tab text"
+            "ar": "نص تبويب الشحن — نص تبويب الشحن. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Shipping tab text — Shipping tab text. Leave the default unless you need a change."
           },
           "default": "تظهر خيارات الشحن والتوصيل عند إتمام الطلب.",
           "info": {
@@ -1072,8 +1120,8 @@
           "id": "trust_one",
           "type": "text",
           "label": {
-            "ar": "شارة الثقة الأولى",
-            "en": "First trust badge"
+            "ar": "شارة الثقة الأولى — شارة الثقة الأولى. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "First trust badge — First trust badge. Leave the default unless you need a change."
           },
           "default": "منتجات أصلية",
           "info": {
@@ -1085,8 +1133,8 @@
           "id": "trust_two",
           "type": "text",
           "label": {
-            "ar": "شارة الثقة الثانية",
-            "en": "Second trust badge"
+            "ar": "شارة الثقة الثانية — شارة الثقة الثانية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Second trust badge — Second trust badge. Leave the default unless you need a change."
           },
           "default": "شحن سريع",
           "info": {
@@ -1098,8 +1146,8 @@
           "id": "trust_three",
           "type": "text",
           "label": {
-            "ar": "شارة الثقة الثالثة",
-            "en": "Third trust badge"
+            "ar": "شارة الثقة الثالثة — شارة الثقة الثالثة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Third trust badge — Third trust badge. Leave the default unless you need a change."
           },
           "default": "إرجاع سهل",
           "info": {
@@ -1111,8 +1159,8 @@
           "id": "payment_icons",
           "type": "checkbox",
           "label": {
-            "ar": "صف أيقونات الدفع في صفحة المنتج",
-            "en": "Payment icons on the product page"
+            "ar": "صف أيقونات الدفع في صفحة المنتج — يعرض وسائل الدفع المفعّلة في المتجر تحت زر الشراء. الأيقونات نفسها …",
+            "en": "Payment icons on the product page — Shows the store enabled payment methods under the buy button. The same icons appear in the cart and footer."
           },
           "info": {
             "ar": "يعرض وسائل الدفع المفعّلة في المتجر تحت زر الشراء. الأيقونات نفسها تظهر في السلة والتذييل.",
@@ -1124,8 +1172,8 @@
           "id": "size_guide",
           "type": "checkbox",
           "label": {
-            "ar": "دليل المقاسات",
-            "en": "Size guide"
+            "ar": "دليل المقاسات — فعّل أو أوقف: دليل المقاسات. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Size guide — Turn this on or off: Size guide. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -1137,8 +1185,8 @@
           "id": "size_guide_mode",
           "type": "select",
           "label": {
-            "ar": "محتوى دليل المقاسات",
-            "en": "Size guide content"
+            "ar": "محتوى دليل المقاسات — محتوى دليل المقاسات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Size guide content — Size guide content. Leave the default unless you need a change."
           },
           "default": "demo",
           "options": [
@@ -1173,8 +1221,8 @@
           "id": "badge_rules",
           "type": "list",
           "label": {
-            "ar": "شارات حسب الوسم أو التصنيف",
-            "en": "Badges by tag or category"
+            "ar": "شارات حسب الوسم أو التصنيف — أضف عناصر شارات حسب الوسم أو التصنيف. يمكن ترك القائمة فارغة.",
+            "en": "Badges by tag or category — Add items for Badges by tag or category. The list can stay empty."
           },
           "max_items": 8,
           "settings": [
@@ -1212,8 +1260,8 @@
           "id": "size_charts",
           "type": "list",
           "label": {
-            "ar": "جداول المقاسات حسب التصنيف",
-            "en": "Size charts by category"
+            "ar": "جداول المقاسات حسب التصنيف — أضف عناصر جداول المقاسات حسب التصنيف. يمكن ترك القائمة فارغة.",
+            "en": "Size charts by category — Add items for Size charts by category. The list can stay empty."
           },
           "max_items": 8,
           "settings": [
@@ -1251,8 +1299,8 @@
           "id": "faq",
           "type": "list",
           "label": {
-            "ar": "أسئلة صفحة المنتج",
-            "en": "Product page FAQ"
+            "ar": "أسئلة صفحة المنتج — أضف عناصر أسئلة صفحة المنتج. يمكن ترك القائمة فارغة.",
+            "en": "Product page FAQ — Add items for Product page FAQ. The list can stay empty."
           },
           "max_items": 8,
           "settings": [
@@ -1290,8 +1338,8 @@
           "id": "recently_viewed",
           "type": "checkbox",
           "label": {
-            "ar": "عرض المنتجات التي شوهدت مؤخراً",
-            "en": "Show recently viewed products"
+            "ar": "عرض المنتجات التي شوهدت مؤخراً — فعّل أو أوقف: عرض المنتجات التي شوهدت مؤخراً. الافتراضي مناسب لمعظم…",
+            "en": "Show recently viewed products — Turn this on or off: Show recently viewed products. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -1310,11 +1358,23 @@
       },
       "settings": [
         {
+          "id": "group_help",
+          "type": "paragraph",
+          "label": {
+            "ar": "الشحن المجاني والسلة وأيقونات الدفع.",
+            "en": "Free shipping, cart, and payment icons."
+          },
+          "info": {
+            "ar": "الشحن المجاني والسلة وأيقونات الدفع.",
+            "en": "Free shipping, cart, and payment icons."
+          }
+        },
+        {
           "id": "free_shipping_threshold",
           "type": "number",
           "label": {
-            "ar": "حد الشحن المجاني",
-            "en": "Free shipping threshold"
+            "ar": "حد الشحن المجاني — حد الشحن المجاني. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Free shipping threshold — Free shipping threshold. Leave the default unless you need a change."
           },
           "default": 300,
           "info": {
@@ -1326,8 +1386,8 @@
           "id": "shipping_where",
           "type": "select",
           "label": {
-            "ar": "أين يظهر شريط الشحن المجاني",
-            "en": "Where the free-shipping bar appears"
+            "ar": "أين يظهر شريط الشحن المجاني — اختر الرأس أو السلة أو الاثنين. اختر الإخفاء إذا كان الشحن يظهر في …",
+            "en": "Where the free-shipping bar appears — Choose the header, the cart, or both. Choose hidden if shipping is shown elsewhere."
           },
           "info": {
             "ar": "اختر الرأس أو السلة أو الاثنين. اختر الإخفاء إذا كان الشحن يظهر في مكان آخر.",
@@ -1369,8 +1429,8 @@
           "id": "shipping_progress",
           "type": "checkbox",
           "label": {
-            "ar": "إظهار تقدّم الشحن المجاني",
-            "en": "Show free-shipping progress"
+            "ar": "إظهار تقدّم الشحن المجاني — فعّل أو أوقف: إظهار تقدّم الشحن المجاني. الافتراضي مناسب لمعظم المت…",
+            "en": "Show free-shipping progress — Turn this on or off: Show free-shipping progress. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -1382,8 +1442,8 @@
           "id": "empty_text",
           "type": "text",
           "label": {
-            "ar": "نص السلة الفارغة",
-            "en": "Empty cart text"
+            "ar": "نص السلة الفارغة — يظهر تحت عنوان السلة الفارغة. مثال: اكتشف منتجاتنا.",
+            "en": "Empty cart text — Shown under the empty-cart title. Example: Discover our products."
           },
           "info": {
             "ar": "يظهر تحت عنوان السلة الفارغة. مثال: اكتشف منتجاتنا.",
@@ -1395,8 +1455,8 @@
           "id": "empty_recs",
           "type": "checkbox",
           "label": {
-            "ar": "اقتراحات المنتجات في درج السلة",
-            "en": "Product suggestions in the cart drawer"
+            "ar": "اقتراحات المنتجات في درج السلة — فعّل أو أوقف: اقتراحات المنتجات في درج السلة. الافتراضي مناسب لمعظم…",
+            "en": "Product suggestions in the cart drawer — Turn this on or off: Product suggestions in the cart drawer. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -1408,8 +1468,8 @@
           "id": "payment_override",
           "type": "text",
           "label": {
-            "ar": "تخصيص أيقونات الدفع",
-            "en": "Payment icon override"
+            "ar": "تخصيص أيقونات الدفع — اتركه فارغاً لعرض وسائل الدفع المفعّلة في زد. أو اكتب قائمة مثل mad…",
+            "en": "Payment icon override — Leave empty to show the payment methods enabled in Zid. Or enter a list such as mada,visa,apple_pay."
           },
           "info": {
             "ar": "اتركه فارغاً لعرض وسائل الدفع المفعّلة في زد. أو اكتب قائمة مثل mada,visa,apple_pay.",
@@ -1428,11 +1488,23 @@
       },
       "settings": [
         {
+          "id": "group_help",
+          "type": "paragraph",
+          "label": {
+            "ar": "التقسيط والهدية والعروض والعجلة. القوائم الفارغة تستخدم القيم الافتراضية.",
+            "en": "Installments, gifts, offers, and the wheel. Empty lists use the defaults."
+          },
+          "info": {
+            "ar": "التقسيط والهدية والعروض والعجلة. القوائم الفارغة تستخدم القيم الافتراضية.",
+            "en": "Installments, gifts, offers, and the wheel. Empty lists use the defaults."
+          }
+        },
+        {
           "id": "installments_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "إظهار التقسيط",
-            "en": "Show installments"
+            "ar": "إظهار التقسيط — يعرض قسّطها على دفعات تحت السعر في صفحة المنتج وفي السلة. مثال: 4 د…",
+            "en": "Show installments — Shows the installment line under the product price and in the cart. Example: 4 payments."
           },
           "info": {
             "ar": "يعرض قسّطها على دفعات تحت السعر في صفحة المنتج وفي السلة. مثال: 4 دفعات.",
@@ -1444,8 +1516,8 @@
           "id": "installments_count",
           "type": "number",
           "label": {
-            "ar": "عدد الدفعات",
-            "en": "Number of payments"
+            "ar": "عدد الدفعات — يقسم السعر الحالي على هذا العدد. الافتراضي 4.",
+            "en": "Number of payments — Divides the current price by this number. Default is 4."
           },
           "info": {
             "ar": "يقسم السعر الحالي على هذا العدد. الافتراضي 4.",
@@ -1457,8 +1529,8 @@
           "id": "installments_providers",
           "type": "text",
           "label": {
-            "ar": "شعارات التقسيط",
-            "en": "Installment logos"
+            "ar": "شعارات التقسيط — اكتب tabby أو tamara أو الاثنين مفصولين بفاصلة. لا يتصل الثيم بمزود…",
+            "en": "Installment logos — Enter tabby, tamara, or both separated by a comma. The theme does not call the provider."
           },
           "info": {
             "ar": "اكتب tabby أو tamara أو الاثنين مفصولين بفاصلة. لا يتصل الثيم بمزود التقسيط.",
@@ -1470,8 +1542,8 @@
           "id": "gift_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "تغليف الهدية",
-            "en": "Gift wrap"
+            "ar": "تغليف الهدية — يظهر خيار التغليف ورسالة الهدية في صفحة السلة ودرج السلة.",
+            "en": "Gift wrap — Shows gift wrap and a gift message on the cart page and in the cart drawer."
           },
           "info": {
             "ar": "يظهر خيار التغليف ورسالة الهدية في صفحة السلة ودرج السلة.",
@@ -1483,8 +1555,8 @@
           "id": "gift_label",
           "type": "text",
           "label": {
-            "ar": "اسم خيار التغليف",
-            "en": "Wrap option name"
+            "ar": "اسم خيار التغليف — النص بجانب خانة التغليف. مثال: تغليف هدية.",
+            "en": "Wrap option name — Text beside the wrap checkbox. Example: Gift wrapping."
           },
           "info": {
             "ar": "النص بجانب خانة التغليف. مثال: تغليف هدية.",
@@ -1496,8 +1568,8 @@
           "id": "tiers_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "خصم الكمية",
-            "en": "Quantity discount"
+            "ar": "خصم الكمية — يعرض بطاقات مثل اشترِ 2 ووفر 10% في صفحة المنتج، والضغط يضبط الكمية.",
+            "en": "Quantity discount — Shows cards such as buy 2 save 10% on the product page. A tap sets the quantity."
           },
           "info": {
             "ar": "يعرض بطاقات مثل اشترِ 2 ووفر 10% في صفحة المنتج، والضغط يضبط الكمية.",
@@ -1509,8 +1581,8 @@
           "id": "preorder_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "شارة الطلب المسبق",
-            "en": "Pre-order badge"
+            "ar": "شارة الطلب المسبق — تظهر شارة الطلب المسبق إذا طابق المنتج الوسم أو التصنيف المحدد في ا…",
+            "en": "Pre-order badge — Shows a pre-order badge when the product matches the tag or category set under Advanced."
           },
           "info": {
             "ar": "تظهر شارة الطلب المسبق إذا طابق المنتج الوسم أو التصنيف المحدد في المتقدم.",
@@ -1522,8 +1594,8 @@
           "id": "season",
           "type": "select",
           "label": {
-            "ar": "الموسم",
-            "en": "Season"
+            "ar": "الموسم — يضيف زينة الموسم والإعلان والعدّاد. يتوقف وحده بعد تاريخ النهاية.",
+            "en": "Season — Adds seasonal decoration, the announcement, and the countdown. It turns off after the end date."
           },
           "info": {
             "ar": "يضيف زينة الموسم والإعلان والعدّاد. يتوقف وحده بعد تاريخ النهاية.",
@@ -1579,8 +1651,8 @@
           "id": "wheel_preview",
           "type": "checkbox",
           "label": {
-            "ar": "معاينة عجلة الكوبون",
-            "en": "Preview the coupon wheel"
+            "ar": "معاينة عجلة الكوبون — يعرض العجلة فوراً في المتجر حتى لو سبق للزائر أن أدارها. أوقفه بعد …",
+            "en": "Preview the coupon wheel — Shows the wheel immediately, even if this visitor already spun. Turn it off after preview."
           },
           "info": {
             "ar": "يعرض العجلة فوراً في المتجر حتى لو سبق للزائر أن أدارها. أوقفه بعد المعاينة.",
@@ -1592,8 +1664,8 @@
           "id": "wheel_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "عجلة الكوبون",
-            "en": "Coupon wheel"
+            "ar": "عجلة الكوبون — تظهر مرة واحدة لكل زائر. عند تشغيلها تتوقف نافذة الترحيب حتى لا تظه…",
+            "en": "Coupon wheel — Shows once per visitor. Turning it on hides the welcome popup so two popups do not appear."
           },
           "info": {
             "ar": "تظهر مرة واحدة لكل زائر. عند تشغيلها تتوقف نافذة الترحيب حتى لا تظهر نافذتان.",
@@ -1605,8 +1677,8 @@
           "id": "popup_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "إظهار نافذة الترحيب",
-            "en": "Show welcome popup"
+            "ar": "إظهار نافذة الترحيب — فعّل أو أوقف: إظهار نافذة الترحيب. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Show welcome popup — Turn this on or off: Show welcome popup. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -1618,8 +1690,8 @@
           "id": "popup_title",
           "type": "text",
           "label": {
-            "ar": "العنوان",
-            "en": "Title"
+            "ar": "العنوان — العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Title — Title. Leave the default unless you need a change."
           },
           "default": "خصم ترحيبي",
           "info": {
@@ -1631,8 +1703,8 @@
           "id": "popup_text",
           "type": "textarea",
           "label": {
-            "ar": "النص",
-            "en": "Text"
+            "ar": "النص — النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Text — Text. Leave the default unless you need a change."
           },
           "default": "استخدم الكود واحصل على خصم على طلبك الأول.",
           "info": {
@@ -1644,8 +1716,8 @@
           "id": "popup_code",
           "type": "text",
           "label": {
-            "ar": "كود الخصم",
-            "en": "Coupon code"
+            "ar": "كود الخصم — كود الخصم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Coupon code — Coupon code. Leave the default unless you need a change."
           },
           "default": "ATHEER10",
           "info": {
@@ -1657,8 +1729,8 @@
           "id": "popup_image",
           "type": "image",
           "label": {
-            "ar": "الصورة",
-            "en": "Image"
+            "ar": "الصورة — ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
+            "en": "Image — Upload an image for Image. Leave empty to use the store image when one exists."
           },
           "info": {
             "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
@@ -1669,8 +1741,8 @@
           "id": "popup_delay",
           "type": "number",
           "label": {
-            "ar": "تأخير النافذة بالثواني",
-            "en": "Popup delay in seconds"
+            "ar": "تأخير النافذة بالثواني — تأخير النافذة بالثواني. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Popup delay in seconds — Popup delay in seconds. Leave the default unless you need a change."
           },
           "default": 2,
           "info": {
@@ -1682,8 +1754,8 @@
           "id": "popup_exit_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "نافذة عند نية المغادرة",
-            "en": "Exit-intent popup"
+            "ar": "نافذة عند نية المغادرة — فعّل أو أوقف: نافذة عند نية المغادرة. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Exit-intent popup — Turn this on or off: Exit-intent popup. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -1695,8 +1767,8 @@
           "id": "popup_exit_title",
           "type": "text",
           "label": {
-            "ar": "عنوان نافذة المغادرة",
-            "en": "Exit popup title"
+            "ar": "عنوان نافذة المغادرة — عنوان نافذة المغادرة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Exit popup title — Exit popup title. Leave the default unless you need a change."
           },
           "default": "قبل أن تغادر",
           "info": {
@@ -1708,8 +1780,8 @@
           "id": "popup_exit_text",
           "type": "textarea",
           "label": {
-            "ar": "نص نافذة المغادرة",
-            "en": "Exit popup text"
+            "ar": "نص نافذة المغادرة — نص نافذة المغادرة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Exit popup text — Exit popup text. Leave the default unless you need a change."
           },
           "default": "استخدم هذا الكود قبل إكمال طلبك.",
           "info": {
@@ -1721,8 +1793,8 @@
           "id": "popup_exit_code",
           "type": "text",
           "label": {
-            "ar": "كود نافذة المغادرة",
-            "en": "Exit popup coupon"
+            "ar": "كود نافذة المغادرة — كود نافذة المغادرة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Exit popup coupon — Exit popup coupon. Leave the default unless you need a change."
           },
           "default": "ATHEER10",
           "info": {
@@ -1741,11 +1813,23 @@
       },
       "settings": [
         {
+          "id": "group_help",
+          "type": "paragraph",
+          "label": {
+            "ar": "واتساب وتيليجرام. اكتب الرقم مع رمز الدولة.",
+            "en": "WhatsApp and Telegram. Enter the number with the country code."
+          },
+          "info": {
+            "ar": "واتساب وتيليجرام. اكتب الرقم مع رمز الدولة.",
+            "en": "WhatsApp and Telegram. Enter the number with the country code."
+          }
+        },
+        {
           "id": "whatsapp_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "إظهار زر واتساب العائم",
-            "en": "Show the floating WhatsApp button"
+            "ar": "إظهار زر واتساب العائم — فعّل أو أوقف: إظهار زر واتساب العائم. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Show the floating WhatsApp button — Turn this on or off: Show the floating WhatsApp button. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -1757,8 +1841,8 @@
           "id": "whatsapp_number",
           "type": "text",
           "label": {
-            "ar": "رقم واتساب مع رمز الدولة",
-            "en": "WhatsApp number with country code"
+            "ar": "رقم واتساب مع رمز الدولة — رقم واتساب مع رمز الدولة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "WhatsApp number with country code — WhatsApp number with country code. Leave the default unless you need a change."
           },
           "info": {
             "ar": "رقم واتساب مع رمز الدولة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
@@ -1769,8 +1853,8 @@
           "id": "whatsapp_label",
           "type": "text",
           "label": {
-            "ar": "نص الزر",
-            "en": "Button label"
+            "ar": "نص الزر — نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Button label — Button label. Leave the default unless you need a change."
           },
           "default": "راسلنا على واتساب",
           "info": {
@@ -1782,8 +1866,8 @@
           "id": "whatsapp_mobile",
           "type": "select",
           "label": {
-            "ar": "مكان واتساب على الجوال",
-            "en": "WhatsApp placement on mobile"
+            "ar": "مكان واتساب على الجوال — الافتراضي يضع واتساب في شريط التنقل السفلي ويخفي الزر العائم حتى لا…",
+            "en": "WhatsApp placement on mobile — The default puts WhatsApp in the bottom navigation and hides the floating button so it does not cover products."
           },
           "info": {
             "ar": "الافتراضي يضع واتساب في شريط التنقل السفلي ويخفي الزر العائم حتى لا يغطي المنتجات.",
@@ -1811,8 +1895,8 @@
           "id": "whatsapp_slot",
           "type": "select",
           "label": {
-            "ar": "موضع واتساب في الشريط",
-            "en": "WhatsApp slot in the bar"
+            "ar": "موضع واتساب في الشريط — موضع واتساب في الشريط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "WhatsApp slot in the bar — WhatsApp slot in the bar. Leave the default unless you need a change."
           },
           "default": "add",
           "options": [
@@ -1840,8 +1924,8 @@
           "id": "telegram_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "زر تيليجرام العائم",
-            "en": "Floating Telegram button"
+            "ar": "زر تيليجرام العائم — فعّل أو أوقف: زر تيليجرام العائم. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Floating Telegram button — Turn this on or off: Floating Telegram button. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -1853,8 +1937,8 @@
           "id": "telegram_username",
           "type": "text",
           "label": {
-            "ar": "اسم مستخدم تيليجرام بدون @",
-            "en": "Telegram username without @"
+            "ar": "اسم مستخدم تيليجرام بدون @ — اسم مستخدم تيليجرام بدون @. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Telegram username without @ — Telegram username without @. Leave the default unless you need a change."
           },
           "info": {
             "ar": "اسم مستخدم تيليجرام بدون @. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
@@ -1865,8 +1949,8 @@
           "id": "telegram_label",
           "type": "text",
           "label": {
-            "ar": "نص زر تيليجرام",
-            "en": "Telegram button label"
+            "ar": "نص زر تيليجرام — نص زر تيليجرام. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Telegram button label — Telegram button label. Leave the default unless you need a change."
           },
           "default": "راسلنا على تيليجرام",
           "info": {
@@ -1885,11 +1969,23 @@
       },
       "settings": [
         {
+          "id": "group_help",
+          "type": "paragraph",
+          "label": {
+            "ar": "ألوان تفصيلية وحركة وأدوات المتجر. غيّرها فقط عند الحاجة.",
+            "en": "Detailed colors, motion, and store tools. Change these only when needed."
+          },
+          "info": {
+            "ar": "ألوان تفصيلية وحركة وأدوات المتجر. غيّرها فقط عند الحاجة.",
+            "en": "Detailed colors, motion, and store tools. Change these only when needed."
+          }
+        },
+        {
           "id": "primary_hover",
           "type": "color",
           "label": {
-            "ar": "اللون الأساسي عند التحويم",
-            "en": "Primary hover"
+            "ar": "اللون الأساسي عند التحويم — لون اللون الأساسي عند التحويم. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Primary hover — Color for Primary hover. Used after custom colors are turned on."
           },
           "default": "#2A0E19",
           "info": {
@@ -1901,8 +1997,8 @@
           "id": "primary_foreground",
           "type": "color",
           "label": {
-            "ar": "نص اللون الأساسي",
-            "en": "Primary text"
+            "ar": "نص اللون الأساسي — لون نص اللون الأساسي. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Primary text — Color for Primary text. Used after custom colors are turned on."
           },
           "default": "#FFFFFF",
           "info": {
@@ -1914,8 +2010,8 @@
           "id": "muted",
           "type": "color",
           "label": {
-            "ar": "النص الثانوي",
-            "en": "Muted text"
+            "ar": "النص الثانوي — لون النص الثانوي. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Muted text — Color for Muted text. Used after custom colors are turned on."
           },
           "default": "#6B6560",
           "info": {
@@ -1927,8 +2023,8 @@
           "id": "border",
           "type": "color",
           "label": {
-            "ar": "لون الحدود",
-            "en": "Border color"
+            "ar": "لون الحدود — لون لون الحدود. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Border color — Color for Border color. Used after custom colors are turned on."
           },
           "default": "#E7E0DA",
           "info": {
@@ -1940,8 +2036,8 @@
           "id": "announce_bg",
           "type": "color",
           "label": {
-            "ar": "خلفية شريط الإعلان",
-            "en": "Announcement bar background"
+            "ar": "خلفية شريط الإعلان — لون خلفية شريط الإعلان. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Announcement bar background — Color for Announcement bar background. Used after custom colors are turned on."
           },
           "default": "#3B1323",
           "info": {
@@ -1953,8 +2049,8 @@
           "id": "announce_fg",
           "type": "color",
           "label": {
-            "ar": "نص شريط الإعلان",
-            "en": "Announcement bar text"
+            "ar": "نص شريط الإعلان — لون نص شريط الإعلان. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Announcement bar text — Color for Announcement bar text. Used after custom colors are turned on."
           },
           "default": "#FFFFFF",
           "info": {
@@ -1966,8 +2062,8 @@
           "id": "header_bg",
           "type": "color",
           "label": {
-            "ar": "خلفية الرأس",
-            "en": "Header background"
+            "ar": "خلفية الرأس — لون خلفية الرأس. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Header background — Color for Header background. Used after custom colors are turned on."
           },
           "default": "#FAF7F5",
           "info": {
@@ -1979,8 +2075,8 @@
           "id": "header_fg",
           "type": "color",
           "label": {
-            "ar": "نص الرأس",
-            "en": "Header text"
+            "ar": "نص الرأس — لون نص الرأس. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Header text — Color for Header text. Used after custom colors are turned on."
           },
           "default": "#1C1917",
           "info": {
@@ -1992,8 +2088,8 @@
           "id": "footer_bg",
           "type": "color",
           "label": {
-            "ar": "خلفية التذييل",
-            "en": "Footer background"
+            "ar": "خلفية التذييل — لون خلفية التذييل. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Footer background — Color for Footer background. Used after custom colors are turned on."
           },
           "default": "#3B1323",
           "info": {
@@ -2005,8 +2101,8 @@
           "id": "footer_fg",
           "type": "color",
           "label": {
-            "ar": "نص التذييل",
-            "en": "Footer text"
+            "ar": "نص التذييل — لون نص التذييل. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Footer text — Color for Footer text. Used after custom colors are turned on."
           },
           "default": "#FFFFFF",
           "info": {
@@ -2018,8 +2114,8 @@
           "id": "button_bg",
           "type": "color",
           "label": {
-            "ar": "خلفية الزر",
-            "en": "Button background"
+            "ar": "خلفية الزر — لون خلفية الزر. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Button background — Color for Button background. Used after custom colors are turned on."
           },
           "default": "#3B1323",
           "info": {
@@ -2031,8 +2127,8 @@
           "id": "button_fg",
           "type": "color",
           "label": {
-            "ar": "نص الزر",
-            "en": "Button text"
+            "ar": "نص الزر — لون نص الزر. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Button text — Color for Button text. Used after custom colors are turned on."
           },
           "default": "#FFFFFF",
           "info": {
@@ -2044,8 +2140,8 @@
           "id": "button_hover",
           "type": "color",
           "label": {
-            "ar": "خلفية الزر عند التحويم",
-            "en": "Button hover"
+            "ar": "خلفية الزر عند التحويم — لون خلفية الزر عند التحويم. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Button hover — Color for Button hover. Used after custom colors are turned on."
           },
           "default": "#2A0E19",
           "info": {
@@ -2057,8 +2153,8 @@
           "id": "success",
           "type": "color",
           "label": {
-            "ar": "لون النجاح",
-            "en": "Success color"
+            "ar": "لون النجاح — لون لون النجاح. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Success color — Color for Success color. Used after custom colors are turned on."
           },
           "default": "#2F6B4F",
           "info": {
@@ -2070,8 +2166,8 @@
           "id": "danger",
           "type": "color",
           "label": {
-            "ar": "لون التنبيه",
-            "en": "Danger color"
+            "ar": "لون التنبيه — لون لون التنبيه. يظهر بعد تفعيل الألوان المخصصة.",
+            "en": "Danger color — Color for Danger color. Used after custom colors are turned on."
           },
           "default": "#9F2D3A",
           "info": {
@@ -2083,8 +2179,8 @@
           "id": "motion_enabled",
           "type": "checkbox",
           "label": {
-            "ar": "تفعيل حركة الظهور",
-            "en": "Enable reveal motion"
+            "ar": "تفعيل حركة الظهور — فعّل أو أوقف: تفعيل حركة الظهور. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Enable reveal motion — Turn this on or off: Enable reveal motion. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -2096,8 +2192,8 @@
           "id": "motion_intensity",
           "type": "select",
           "label": {
-            "ar": "شدة الحركة",
-            "en": "Motion intensity"
+            "ar": "شدة الحركة — شدة الحركة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Motion intensity — Motion intensity. Leave the default unless you need a change."
           },
           "default": "full",
           "options": [
@@ -2125,8 +2221,8 @@
           "id": "preloader",
           "type": "checkbox",
           "label": {
-            "ar": "شاشة تحميل أنيقة",
-            "en": "Elegant preloader"
+            "ar": "شاشة تحميل أنيقة — فعّل أو أوقف: شاشة تحميل أنيقة. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Elegant preloader — Turn this on or off: Elegant preloader. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -2138,8 +2234,8 @@
           "id": "scroll_progress",
           "type": "checkbox",
           "label": {
-            "ar": "شريط تقدم القراءة أعلى الصفحة",
-            "en": "Reading progress bar at the top of the page"
+            "ar": "شريط تقدم القراءة أعلى الصفحة — فعّل أو أوقف: شريط تقدم القراءة أعلى الصفحة. الافتراضي مناسب لمعظم …",
+            "en": "Reading progress bar at the top of the page — Turn this on or off: Reading progress bar at the top of the page. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -2151,8 +2247,8 @@
           "id": "slider_progress",
           "type": "checkbox",
           "label": {
-            "ar": "شريط تقدم شريط الصور",
-            "en": "Slider progress bar"
+            "ar": "شريط تقدم شريط الصور — فعّل أو أوقف: شريط تقدم شريط الصور. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Slider progress bar — Turn this on or off: Slider progress bar. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -2164,8 +2260,8 @@
           "id": "loading_bar",
           "type": "checkbox",
           "label": {
-            "ar": "شريط التحميل أعلى الصفحة",
-            "en": "Loading bar at the top of the page"
+            "ar": "شريط التحميل أعلى الصفحة — فعّل أو أوقف: شريط التحميل أعلى الصفحة. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Loading bar at the top of the page — Turn this on or off: Loading bar at the top of the page. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -2177,8 +2273,8 @@
           "id": "back_to_top",
           "type": "checkbox",
           "label": {
-            "ar": "زر العودة للأعلى مع حلقة التقدم",
-            "en": "Back to top with a progress ring"
+            "ar": "زر العودة للأعلى مع حلقة التقدم — فعّل أو أوقف: زر العودة للأعلى مع حلقة التقدم. الافتراضي مناسب لمعظ…",
+            "en": "Back to top with a progress ring — Turn this on or off: Back to top with a progress ring. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -2190,8 +2286,8 @@
           "id": "show_dividers",
           "type": "checkbox",
           "label": {
-            "ar": "فواصل الأقسام",
-            "en": "Section dividers"
+            "ar": "فواصل الأقسام — فعّل أو أوقف: فواصل الأقسام. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Section dividers — Turn this on or off: Section dividers. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -2203,8 +2299,8 @@
           "id": "divider_mark",
           "type": "text",
           "label": {
-            "ar": "علامة الفاصل",
-            "en": "Divider mark"
+            "ar": "علامة الفاصل — علامة الفاصل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Divider mark — Divider mark. Leave the default unless you need a change."
           },
           "default": "أثير",
           "info": {
@@ -2216,8 +2312,8 @@
           "id": "mobile_nav",
           "type": "checkbox",
           "label": {
-            "ar": "شريط التنقل السفلي للجوال",
-            "en": "Mobile bottom navigation"
+            "ar": "شريط التنقل السفلي للجوال — فعّل أو أوقف: شريط التنقل السفلي للجوال. الافتراضي مناسب لمعظم المت…",
+            "en": "Mobile bottom navigation — Turn this on or off: Mobile bottom navigation. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -2229,8 +2325,8 @@
           "id": "cookie_bar",
           "type": "checkbox",
           "label": {
-            "ar": "شريط الموافقة على ملفات الارتباط",
-            "en": "Cookie consent bar"
+            "ar": "شريط الموافقة على ملفات الارتباط — فعّل أو أوقف: شريط الموافقة على ملفات الارتباط. الافتراضي مناسب لمع…",
+            "en": "Cookie consent bar — Turn this on or off: Cookie consent bar. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -2242,8 +2338,8 @@
           "id": "cookie_text",
           "type": "textarea",
           "label": {
-            "ar": "نص شريط الارتباط",
-            "en": "Cookie bar text"
+            "ar": "نص شريط الارتباط — نص شريط الارتباط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Cookie bar text — Cookie bar text. Leave the default unless you need a change."
           },
           "default": "نستخدم ملفات الارتباط لتشغيل المتجر وتذكر تفضيلاتك.",
           "info": {
@@ -2255,8 +2351,8 @@
           "id": "age_gate",
           "type": "checkbox",
           "label": {
-            "ar": "بوابة التحقق من العمر",
-            "en": "Age verification gate"
+            "ar": "بوابة التحقق من العمر — فعّل أو أوقف: بوابة التحقق من العمر. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Age verification gate — Turn this on or off: Age verification gate. The default suits most stores."
           },
           "default": false,
           "info": {
@@ -2268,8 +2364,8 @@
           "id": "age_title",
           "type": "text",
           "label": {
-            "ar": "عنوان بوابة العمر",
-            "en": "Age gate title"
+            "ar": "عنوان بوابة العمر — عنوان بوابة العمر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Age gate title — Age gate title. Leave the default unless you need a change."
           },
           "default": "تأكيد العمر",
           "info": {
@@ -2281,8 +2377,8 @@
           "id": "age_text",
           "type": "textarea",
           "label": {
-            "ar": "نص بوابة العمر",
-            "en": "Age gate text"
+            "ar": "نص بوابة العمر — نص بوابة العمر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Age gate text — Age gate text. Leave the default unless you need a change."
           },
           "default": "هذا المتجر للزوار بعمر 18 عاماً فأكثر.",
           "info": {
@@ -2294,8 +2390,8 @@
           "id": "maintenance",
           "type": "checkbox",
           "label": {
-            "ar": "وضع صفحة قريباً داخل الثيم",
-            "en": "Theme coming-soon screen"
+            "ar": "وضع صفحة قريباً داخل الثيم — هذا غطاء داخل الثيم. وضع الصيانة الرسمي يبقى في إعدادات المتجر.",
+            "en": "Theme coming-soon screen — This is a theme overlay. Official maintenance stays in the store settings."
           },
           "info": {
             "ar": "هذا غطاء داخل الثيم. وضع الصيانة الرسمي يبقى في إعدادات المتجر.",
@@ -2307,8 +2403,8 @@
           "id": "maintenance_title",
           "type": "text",
           "label": {
-            "ar": "عنوان صفحة قريباً",
-            "en": "Coming-soon title"
+            "ar": "عنوان صفحة قريباً — عنوان صفحة قريباً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Coming-soon title — Coming-soon title. Leave the default unless you need a change."
           },
           "default": "نعود قريباً",
           "info": {
@@ -2320,8 +2416,8 @@
           "id": "maintenance_text",
           "type": "textarea",
           "label": {
-            "ar": "نص صفحة قريباً",
-            "en": "Coming-soon text"
+            "ar": "نص صفحة قريباً — نص صفحة قريباً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Coming-soon text — Coming-soon text. Leave the default unless you need a change."
           },
           "default": "المتجر في تحديث قصير. عد لاحقاً.",
           "info": {
@@ -2333,8 +2429,8 @@
           "id": "closed_banner",
           "type": "checkbox",
           "label": {
-            "ar": "شريط المتجر مغلق",
-            "en": "Store-closed banner"
+            "ar": "شريط المتجر مغلق — فعّل أو أوقف: شريط المتجر مغلق. الافتراضي مناسب لمعظم المتاجر.",
+            "en": "Store-closed banner — Turn this on or off: Store-closed banner. The default suits most stores."
           },
           "default": true,
           "info": {
@@ -2346,8 +2442,8 @@
           "id": "closed_text",
           "type": "text",
           "label": {
-            "ar": "نص شريط الإغلاق",
-            "en": "Closed banner text"
+            "ar": "نص شريط الإغلاق — نص شريط الإغلاق. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
+            "en": "Closed banner text — Closed banner text. Leave the default unless you need a change."
           },
           "default": "المتجر مغلق لاستقبال طلبات جديدة الآن.",
           "info": {
@@ -2359,8 +2455,8 @@
           "id": "installments_min",
           "type": "number",
           "label": {
-            "ar": "أقل مبلغ للتقسيط",
-            "en": "Minimum installment amount"
+            "ar": "أقل مبلغ للتقسيط — يخفي التقسيط إذا كان السعر أقل من هذا المبلغ.",
+            "en": "Minimum installment amount — Hides installments when the price is below this amount."
           },
           "info": {
             "ar": "يخفي التقسيط إذا كان السعر أقل من هذا المبلغ.",
@@ -2372,8 +2468,8 @@
           "id": "installments_max",
           "type": "number",
           "label": {
-            "ar": "أعلى مبلغ للتقسيط",
-            "en": "Maximum installment amount"
+            "ar": "أعلى مبلغ للتقسيط — يخفي التقسيط إذا كان السعر أعلى من هذا المبلغ.",
+            "en": "Maximum installment amount — Hides installments when the price is above this amount."
           },
           "info": {
             "ar": "يخفي التقسيط إذا كان السعر أعلى من هذا المبلغ.",
@@ -2385,8 +2481,8 @@
           "id": "gift_product",
           "type": "text",
           "label": {
-            "ar": "معرّف منتج التغليف",
-            "en": "Gift wrap product id"
+            "ar": "معرّف منتج التغليف — إذا كان للتغليف سعر، ضع معرّف منتج التغليف ليُضاف إلى السلة. اتركه …",
+            "en": "Gift wrap product id — If wrap has a price, enter the gift-wrap product id so it is added to the cart. Leave empty when wrap is free."
           },
           "info": {
             "ar": "إذا كان للتغليف سعر، ضع معرّف منتج التغليف ليُضاف إلى السلة. اتركه فارغاً إذا كان التغليف مجانياً.",
@@ -2398,8 +2494,8 @@
           "id": "gift_limit",
           "type": "number",
           "label": {
-            "ar": "حد أحرف رسالة الهدية",
-            "en": "Gift message character limit"
+            "ar": "حد أحرف رسالة الهدية — أقصى عدد أحرف لرسالة الهدية في السلة.",
+            "en": "Gift message character limit — Maximum characters for the cart gift message."
           },
           "info": {
             "ar": "أقصى عدد أحرف لرسالة الهدية في السلة.",
@@ -2411,8 +2507,8 @@
           "id": "gift_image",
           "type": "image",
           "label": {
-            "ar": "صورة التغليف",
-            "en": "Wrap image"
+            "ar": "صورة التغليف — صورة صغيرة بجانب خيار التغليف في السلة.",
+            "en": "Wrap image — Small image beside the wrap option in the cart."
           },
           "info": {
             "ar": "صورة صغيرة بجانب خيار التغليف في السلة.",
@@ -2423,8 +2519,8 @@
           "id": "tier_rules",
           "type": "list",
           "label": {
-            "ar": "خصم الكمية حسب المنتج",
-            "en": "Quantity discount by product"
+            "ar": "خصم الكمية حسب المنتج — كل صف يخص منتجاً أو وسماً أو تصنيفاً. اكتب معرّف المنتج أو اسم الوس…",
+            "en": "Quantity discount by product — Each row targets a product, tag, or category. Enter a product id, tag, or category in Match. When rows exist, tiers show only on matching products."
           },
           "info": {
             "ar": "كل صف يخص منتجاً أو وسماً أو تصنيفاً. اكتب معرّف المنتج أو اسم الوسم أو اسم التصنيف في خانة المطابقة. إذا وُجدت صفوف تظهر الشرائح فقط على المنتجات المطابقة.",
@@ -2476,8 +2572,8 @@
           "id": "tiers",
           "type": "list",
           "label": {
-            "ar": "شرائح خصم الكمية",
-            "en": "Quantity discount tiers"
+            "ar": "شرائح خصم الكمية — مثال: الكمية 2 والخصم 10. تُستخدم إذا لم يعرض زد عرض كمية.",
+            "en": "Quantity discount tiers — Example: quantity 2 and discount 10. Used when Zid does not expose a quantity offer."
           },
           "info": {
             "ar": "مثال: الكمية 2 والخصم 10. تُستخدم إذا لم يعرض زد عرض كمية.",
@@ -2517,8 +2613,8 @@
           "id": "preorder_tag",
           "type": "text",
           "label": {
-            "ar": "وسم أو تصنيف الطلب المسبق",
-            "en": "Pre-order tag or category"
+            "ar": "وسم أو تصنيف الطلب المسبق — إذا وُجد هذا النص في كلمات المنتج أو اسم التصنيف تظهر شارة الطلب ال…",
+            "en": "Pre-order tag or category — If this text is in the product keywords or category name, the pre-order badge appears."
           },
           "info": {
             "ar": "إذا وُجد هذا النص في كلمات المنتج أو اسم التصنيف تظهر شارة الطلب المسبق.",
@@ -2530,8 +2626,8 @@
           "id": "preorder_date",
           "type": "text",
           "label": {
-            "ar": "تاريخ التوفر المتوقع",
-            "en": "Expected date"
+            "ar": "تاريخ التوفر المتوقع — يظهر تحت شارة الطلب المسبق. مثال: 15 رمضان.",
+            "en": "Expected date — Shown under the pre-order badge. Example: 15 Ramadan."
           },
           "info": {
             "ar": "يظهر تحت شارة الطلب المسبق. مثال: 15 رمضان.",
@@ -2543,8 +2639,8 @@
           "id": "preorder_label",
           "type": "text",
           "label": {
-            "ar": "نص شارة الطلب المسبق",
-            "en": "Pre-order badge text"
+            "ar": "نص شارة الطلب المسبق — النص الظاهر على الشارة.",
+            "en": "Pre-order badge text — Text shown on the badge."
           },
           "info": {
             "ar": "النص الظاهر على الشارة.",
@@ -2556,8 +2652,8 @@
           "id": "season_start",
           "type": "text",
           "label": {
-            "ar": "بداية الموسم",
-            "en": "Season start"
+            "ar": "بداية الموسم — تاريخ بصيغة سنة-شهر-يوم. قبل هذا اليوم لا تظهر الزينة.",
+            "en": "Season start — Date as year-month-day. Decoration stays off before this day."
           },
           "info": {
             "ar": "تاريخ بصيغة سنة-شهر-يوم. قبل هذا اليوم لا تظهر الزينة.",
@@ -2569,8 +2665,8 @@
           "id": "season_end",
           "type": "text",
           "label": {
-            "ar": "نهاية الموسم",
-            "en": "Season end"
+            "ar": "نهاية الموسم — بعد هذا التاريخ يتوقف الموسم تلقائياً.",
+            "en": "Season end — The season turns off automatically after this date."
           },
           "info": {
             "ar": "بعد هذا التاريخ يتوقف الموسم تلقائياً.",
@@ -2582,8 +2678,8 @@
           "id": "season_date",
           "type": "text",
           "label": {
-            "ar": "تاريخ العدّاد",
-            "en": "Countdown date"
+            "ar": "تاريخ العدّاد — تاريخ نهاية العدّاد في الواجهة الرئيسية.",
+            "en": "Countdown date — Countdown end date on the homepage hero."
           },
           "info": {
             "ar": "تاريخ نهاية العدّاد في الواجهة الرئيسية.",
@@ -2595,8 +2691,8 @@
           "id": "season_announce",
           "type": "text",
           "label": {
-            "ar": "إعلان الموسم بالعربية",
-            "en": "Season announcement in Arabic"
+            "ar": "إعلان الموسم بالعربية — سطر يظهر أعلى الصفحة أثناء الموسم.",
+            "en": "Season announcement in Arabic — A line shown at the top of the page during the season."
           },
           "info": {
             "ar": "سطر يظهر أعلى الصفحة أثناء الموسم.",
@@ -2608,8 +2704,8 @@
           "id": "season_announce_en",
           "type": "text",
           "label": {
-            "ar": "إعلان الموسم بالإنجليزية",
-            "en": "Season announcement in English"
+            "ar": "إعلان الموسم بالإنجليزية — يظهر عندما تكون لغة المتجر إنجليزية.",
+            "en": "Season announcement in English — Shown when the store language is English."
           },
           "info": {
             "ar": "يظهر عندما تكون لغة المتجر إنجليزية.",
@@ -2621,8 +2717,8 @@
           "id": "wheel_trigger",
           "type": "select",
           "label": {
-            "ar": "متى تظهر العجلة",
-            "en": "When the wheel appears"
+            "ar": "متى تظهر العجلة — بعد ثوانٍ، أو عند محاولة المغادرة، أو بعد التمرير.",
+            "en": "When the wheel appears — After a delay, on exit intent, or after scrolling."
           },
           "info": {
             "ar": "بعد ثوانٍ، أو عند محاولة المغادرة، أو بعد التمرير.",
@@ -2657,8 +2753,8 @@
           "id": "wheel_delay",
           "type": "number",
           "label": {
-            "ar": "ثواني الانتظار",
-            "en": "Delay in seconds"
+            "ar": "ثواني الانتظار — تُستخدم إذا كان الظهور بعد ثوانٍ.",
+            "en": "Delay in seconds — Used when the trigger is a delay."
           },
           "info": {
             "ar": "تُستخدم إذا كان الظهور بعد ثوانٍ.",
@@ -2670,8 +2766,8 @@
           "id": "wheel_capture",
           "type": "checkbox",
           "label": {
-            "ar": "طلب البريد أو الجوال قبل الدوران",
-            "en": "Ask for email or phone before the spin"
+            "ar": "طلب البريد أو الجوال قبل الدوران — اختياري. الحقل يظهر داخل نافذة العجلة.",
+            "en": "Ask for email or phone before the spin — Optional. The field appears inside the wheel popup."
           },
           "info": {
             "ar": "اختياري. الحقل يظهر داخل نافذة العجلة.",
@@ -2683,8 +2779,8 @@
           "id": "wheel_title",
           "type": "text",
           "label": {
-            "ar": "عنوان العجلة",
-            "en": "Wheel title"
+            "ar": "عنوان العجلة — العنوان أعلى نافذة العجلة.",
+            "en": "Wheel title — Title at the top of the wheel popup."
           },
           "info": {
             "ar": "العنوان أعلى نافذة العجلة.",
@@ -2696,8 +2792,8 @@
           "id": "wheel_segments",
           "type": "list",
           "label": {
-            "ar": "أقسام العجلة",
-            "en": "Wheel segments"
+            "ar": "أقسام العجلة — كل قسم له اسم وكود ووزن احتمال. الوزن الأكبر يظهر أكثر.",
+            "en": "Wheel segments — Each segment has a label, a coupon code, and a probability weight. A higher weight wins more often."
           },
           "info": {
             "ar": "كل قسم له اسم وكود ووزن احتمال. الوزن الأكبر يظهر أكثر.",
@@ -2748,13 +2844,98 @@
           "id": "css",
           "type": "snippet",
           "label": {
-            "ar": "CSS مخصص",
-            "en": "Custom CSS"
+            "ar": "CSS مخصص — يُضاف بعد أنماط الثيم. سكربتات التتبع تبقى في مقتطفات زد.",
+            "en": "Custom CSS — Added after the theme styles. Tracking scripts stay in Zid storefront snippets."
           },
           "info": {
             "ar": "يُضاف بعد أنماط الثيم. سكربتات التتبع تبقى في مقتطفات زد.",
             "en": "Added after the theme styles. Tracking scripts stay in Zid storefront snippets."
           }
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "icon": "shopping-bag-line",
+      "name": {
+        "ar": "خيارات محفوظة من الإصدار السابق",
+        "en": "Saved options from the previous version"
+      },
+      "settings": [
+        {
+          "id": "compare",
+          "type": "checkbox",
+          "label": {
+            "ar": "مقارنة المنتجات",
+            "en": "Product compare"
+          },
+          "info": {
+            "ar": "المفتاح الأصلي commerce_compare. يبقى محفوظاً عند الترقية.",
+            "en": "Original key commerce_compare. Kept on upgrade."
+          },
+          "default": true
+        },
+        {
+          "id": "gift_options",
+          "type": "checkbox",
+          "label": {
+            "ar": "خيارات التغليف ورسالة الهدية",
+            "en": "Gift wrap and gift message"
+          },
+          "info": {
+            "ar": "المفتاح الأصلي commerce_gift_options. يبقى محفوظاً عند الترقية.",
+            "en": "Original key commerce_gift_options. Kept on upgrade."
+          },
+          "default": true
+        },
+        {
+          "id": "cart_shipping",
+          "type": "checkbox",
+          "label": {
+            "ar": "شريط الشحن المجاني في السلة",
+            "en": "Free-shipping bar in the cart"
+          },
+          "info": {
+            "ar": "المفتاح الأصلي commerce_cart_shipping. يبقى محفوظاً عند الترقية.",
+            "en": "Original key commerce_cart_shipping. Kept on upgrade."
+          },
+          "default": true
+        },
+        {
+          "id": "header_shipping",
+          "type": "checkbox",
+          "label": {
+            "ar": "شريط الشحن المجاني في الرأس",
+            "en": "Free-shipping bar in the header"
+          },
+          "info": {
+            "ar": "المفتاح الأصلي commerce_header_shipping. يبقى محفوظاً عند الترقية.",
+            "en": "Original key commerce_header_shipping. Kept on upgrade."
+          },
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "product_card",
+      "icon": "layout-grid-line",
+      "name": {
+        "ar": "عدّاد بطاقة المنتج",
+        "en": "Product card countdown"
+      },
+      "settings": [
+        {
+          "id": "show_countdown",
+          "type": "checkbox",
+          "label": {
+            "ar": "عداد العرض على البطاقة",
+            "en": "Sale countdown on the card"
+          },
+          "info": {
+            "ar": "المفتاح الأصلي product_card_show_countdown. يبقى محفوظاً عند الترقية.",
+            "en": "Original key product_card_show_countdown. Kept on upgrade."
+          },
+          "default": true
         }
       ]
     }
