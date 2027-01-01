@@ -270,16 +270,17 @@ function initGiftOptions() {
 async function boot() {
   if (boot.started) return;
   boot.started = true;
-  const [{ initThemeMode }, { initChrome }, { initSearchOverlay }, { initCommerce }] = await Promise.all([
+  const [{ initThemeMode }, { initChrome }, { initSearchOverlay }, { initCommerce }, { initProductFinder }] = await Promise.all([
     import(versionedModule("./modules/theme-mode.js")),
     import(versionedModule("./modules/chrome.js")),
     import(versionedModule("./modules/search.js")),
     import(versionedModule("./modules/commerce.js")),
+    import(versionedModule("./modules/finder.js")),
   ]);
   initThemeMode();
   initChrome();
   initSearchOverlay();
-  initScentFinder();
+  initProductFinder();
   initJournalRail();
   initMegaBuilder();
   initImageTabs();

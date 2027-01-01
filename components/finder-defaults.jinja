@@ -1,0 +1,42 @@
+<fieldset class="finder-question" data-finder-question data-question-id="need" data-select="single" data-skippable="false" data-show-question="" data-show-answer="">
+  <legend>{{ _("What are you looking for?") }}</legend>
+  <div class="finder-options">
+    <button class="finder-option" type="button" data-answer-id="perfume" data-map="search" data-query="عطر"><span>{{ _("Perfume") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="thobe" data-map="category" data-category="1847108" data-query="ثوب"><span>{{ _("Saudi thobe") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="gift" data-map="category" data-category="1847032" data-query="طقم"><span>{{ _("Gift") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="home" data-map="category" data-category="1847033" data-query="بخور"><span>{{ _("Incense and home scent") }}</span></button>
+  </div>
+</fieldset>
+<fieldset class="finder-question" data-finder-question data-question-id="who" data-select="single" data-skippable="true" data-show-question="need" data-show-answer="perfume">
+  <legend>{{ _("Who is it for?") }}</legend>
+  <div class="finder-options">
+    <button class="finder-option" type="button" data-answer-id="him" data-map="category" data-category="1847029"><span>{{ _("For him") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="her" data-map="category" data-category="1847028"><span>{{ _("For her") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="unisex" data-map="category" data-category="1847030"><span>{{ _("Unisex") }}</span></button>
+  </div>
+</fieldset>
+<fieldset class="finder-question" data-finder-question data-question-id="mood" data-select="single" data-skippable="true" data-show-question="need" data-show-answer="perfume">
+  <legend>{{ _("Preferred character") }}</legend>
+  <div class="finder-options">
+    <button class="finder-option" type="button" data-answer-id="oud" data-map="search" data-query="عود"><span>{{ _("Oud and oils") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="floral" data-map="search" data-query="ورد"><span>{{ _("Floral rose") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="musk" data-map="search" data-query="مسك عنبر"><span>{{ _("Musk and amber") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="fresh" data-map="search" data-query="نسيم حمض منعش"><span>{{ _("Fresh and citrus") }}</span></button>
+  </div>
+</fieldset>
+<fieldset class="finder-question" data-finder-question data-question-id="color" data-select="single" data-skippable="true" data-show-question="need" data-show-answer="thobe">
+  <legend>{{ _("Thobe color") }}</legend>
+  <div class="finder-options">
+    <button class="finder-option" type="button" data-answer-id="light" data-map="search" data-query="أبيض فاتح عاجي"><span>{{ _("White or light") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="warm" data-map="search" data-query="بيج بني"><span>{{ _("Beige or brown") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="deep" data-map="search" data-query="رمادي كحلي زيتي"><span>{{ _("Grey, navy, or olive") }}</span></button>
+  </div>
+</fieldset>
+<fieldset class="finder-question" data-finder-question data-question-id="budget" data-select="single" data-skippable="true" data-show-question="" data-show-answer="">
+  <legend>{{ _("Budget") }}</legend>
+  <div class="finder-options">
+    <button class="finder-option" type="button" data-answer-id="low" data-map="price" data-price-max="249"><span>{{ _("Under 250") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="mid" data-map="price" data-price-min="250" data-price-max="400"><span>{{ _("250 to 400") }}</span></button>
+    <button class="finder-option" type="button" data-answer-id="high" data-map="price" data-price-min="401"><span>{{ _("Above 400") }}</span></button>
+  </div>
+</fieldset>

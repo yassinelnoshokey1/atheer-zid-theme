@@ -410,9 +410,6 @@ msgstr "تظهر التصفية في صفحات المنتجات."
 msgid "Find a product"
 msgstr "ابحث عن منتج"
 
-msgid "Find your scent"
-msgstr "اعثر على عطرك"
-
 msgid "Floral"
 msgstr "زهري"
 
@@ -595,9 +592,6 @@ msgstr "اجعلها هدية"
 
 msgid "Maximum"
 msgstr "الحد الأعلى"
-
-msgid "Medium"
-msgstr "متوسط"
 
 msgid "Menu"
 msgstr "القائمة"
@@ -995,9 +989,6 @@ msgstr "اشترك"
 msgid "Subscribe to newsletter"
 msgstr "الاشتراك في النشرة"
 
-msgid "Suggest products"
-msgstr "اقترح منتجات"
-
 msgid "Switch to dark mode"
 msgstr "التبديل إلى الوضع الداكن"
 
@@ -1136,9 +1127,6 @@ msgstr "عرض ترحيبي"
 msgid "What customers say"
 msgstr "ماذا يقول عملاؤنا"
 
-msgid "Which family?"
-msgstr "أي عائلة؟"
-
 msgid "Why Atheer"
 msgstr "لماذا أثير"
 
@@ -1238,18 +1226,11 @@ msgstr "ترتيب حسب"
 msgid "Store legal details"
 msgstr "البيانات النظامية للمتجر"
 
-
-msgid "200 to 400"
-msgstr "من 200 إلى 400"
-
 msgid "Above 400"
 msgstr "أكثر من 400"
 
 msgid "American Express"
 msgstr "أمريكان إكسبريس"
-
-msgid "Answer four short questions and we will suggest products from the store."
-msgstr "أجب عن أربعة أسئلة قصيرة وسنقترح منتجات من المتجر."
 
 msgid "Apple Pay"
 msgstr "Apple Pay"
@@ -1257,23 +1238,11 @@ msgstr "Apple Pay"
 msgid "Bank transfer"
 msgstr "تحويل بنكي"
 
-msgid "How strong should it be?"
-msgstr "ما قوة العطر التي تفضلها؟"
-
-msgid "Light"
-msgstr "خفيف"
-
 msgid "Mastercard"
 msgstr "ماستركارد"
 
-msgid "Men"
-msgstr "رجالي"
-
 msgid "PayPal"
 msgstr "باي بال"
-
-msgid "Strong"
-msgstr "قوي"
 
 msgid "Tabby"
 msgstr "تابي"
@@ -1281,23 +1250,14 @@ msgstr "تابي"
 msgid "Tamara"
 msgstr "تمارا"
 
-msgid "Under 200"
-msgstr "أقل من 200"
-
 msgid "Unisex"
 msgstr "للجنسين"
 
 msgid "Visa"
 msgstr "فيزا"
 
-msgid "What is your budget?"
-msgstr "ما ميزانيتك؟"
-
 msgid "Who is it for?"
 msgstr "لمن هذا المنتج؟"
-
-msgid "Women"
-msgstr "نسائي"
 
 msgid "mada"
 msgstr "مدى"
@@ -1355,3 +1315,87 @@ msgstr "تنزيل"
 
 msgid "Expires"
 msgstr "ينتهي في"
+
+msgid "250 to 400"
+msgstr "250 إلى 400"
+
+msgid "Answer a few questions and we will show matching products from this store."
+msgstr "أجب عن أسئلة قصيرة وسنعرض منتجات مطابقة من هذا المتجر."
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Beige or brown"
+msgstr "بيج أو بني"
+
+msgid "Budget"
+msgstr "الميزانية"
+
+msgid "Find the right product"
+msgstr "اعثر على المنتج المناسب"
+
+msgid "Floral rose"
+msgstr "زهري ورد"
+
+msgid "For her"
+msgstr "لها"
+
+msgid "For him"
+msgstr "له"
+
+msgid "Fresh and citrus"
+msgstr "فريش وحمضي"
+
+msgid "Gift"
+msgstr "هدية"
+
+msgid "Grey, navy, or olive"
+msgstr "رمادي أو كحلي أو زيتي"
+
+msgid "Incense and home scent"
+msgstr "بخور ومعطرات المنزل"
+
+msgid "Musk and amber"
+msgstr "مسك وعنبر"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No exact match. We relaxed the last answer."
+msgstr "لا توجد مطابقة تامة. خففنا الإجابة الأخيرة."
+
+msgid "No matching products yet. Try another answer."
+msgstr "لا توجد منتجات مطابقة بعد. جرّب إجابة أخرى."
+
+msgid "Oud and oils"
+msgstr "عود ودهن"
+
+msgid "Perfume"
+msgstr "عطر"
+
+msgid "Preferred character"
+msgstr "الطابع المفضل"
+
+msgid "Saudi thobe"
+msgstr "ثوب سعودي"
+
+msgid "Show products"
+msgstr "عرض المنتجات"
+
+msgid "Skip"
+msgstr "تخطي"
+
+msgid "Start over"
+msgstr "البدء من جديد"
+
+msgid "Thobe color"
+msgstr "لون الثوب"
+
+msgid "Under 250"
+msgstr "أقل من 250"
+
+msgid "What are you looking for?"
+msgstr "عمّ تبحث؟"
+
+msgid "White or light"
+msgstr "أبيض أو فاتح"

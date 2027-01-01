@@ -1,129 +1,66 @@
 {
   "template": "sections/scent-finder.jinja",
-  "name": {
-    "ar": "باحث المنتج",
-    "en": "Product finder"
-  },
+  "name": { "ar": "باحث المنتج", "en": "Product finder" },
   "icon": "flask-line",
   "settings": [
-    {
-      "id": "hide",
-      "type": "checkbox",
-      "label": {
-        "ar": "إخفاء القسم",
-        "en": "Hide section"
-      },
-      "default": false
-    },
-    {
-      "id": "title",
-      "type": "text",
-      "label": {
-        "ar": "العنوان",
-        "en": "Title"
-      },
-      "default": "اعثر على المنتج المناسب"
-    },
-    {
-      "id": "text",
-      "type": "textarea",
-      "label": {
-        "ar": "النص",
-        "en": "Text"
-      },
-      "default": "أجب عن أربعة أسئلة قصيرة وسنقترح منتجات من المتجر."
-    },
+    { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء القسم", "en": "Hide section" }, "default": false },
+    { "id": "title", "type": "text", "label": { "ar": "العنوان", "en": "Title" }, "default": "اعثر على المنتج المناسب" },
+    { "id": "text", "type": "textarea", "label": { "ar": "النص", "en": "Text" }, "default": "أجب عن أسئلة قصيرة وسنعرض منتجات مطابقة من المتجر." },
     {
       "id": "questions",
       "type": "list",
-      "label": {
-        "ar": "الأسئلة والخيارات",
-        "en": "Questions and choices"
-      },
-      "max_items": 4,
+      "label": { "ar": "الأسئلة", "en": "Questions" },
+      "max_items": 5,
       "settings": [
+        { "id": "id", "type": "text", "label": { "ar": "معرّف السؤال", "en": "Question id" } },
+        { "id": "title", "type": "text", "label": { "ar": "عنوان السؤال", "en": "Question title" } },
+        { "id": "icon", "type": "text", "label": { "ar": "أيقونة", "en": "Icon" } },
+        { "id": "image", "type": "image", "label": { "ar": "صورة", "en": "Image" } },
         {
-          "id": "prompt",
-          "type": "text",
-          "label": {
-            "ar": "السؤال",
-            "en": "Question"
-          }
-        },
-        {
-          "id": "filter",
+          "id": "select_type",
           "type": "select",
-          "label": {
-            "ar": "عامل التصفية",
-            "en": "Filter"
-          },
-          "default": "family",
+          "label": { "ar": "نوع الاختيار", "en": "Selection type" },
+          "default": "single",
           "options": [
-            { "value": "category", "label": { "ar": "التصنيف أو الجنس", "en": "Category or gender" } },
-            { "value": "family", "label": { "ar": "العائلة العطرية", "en": "Scent family" } },
-            { "value": "intensity", "label": { "ar": "التركيز", "en": "Intensity" } },
-            { "value": "budget", "label": { "ar": "الميزانية", "en": "Budget" } }
+            { "value": "single", "label": { "ar": "اختيار واحد", "en": "Single select" } },
+            { "value": "multi", "label": { "ar": "اختيار متعدد", "en": "Multi select" } }
           ]
         },
+        { "id": "skippable", "type": "checkbox", "label": { "ar": "يمكن تخطي السؤال", "en": "Question can be skipped" }, "default": false },
+        { "id": "show_if_question", "type": "text", "label": { "ar": "يظهر إذا أجيب عن السؤال", "en": "Show if question" }, "info": { "ar": "معرّف سؤال سابق", "en": "Id of an earlier question" } },
+        { "id": "show_if_answer", "type": "text", "label": { "ar": "يظهر إذا كانت الإجابة", "en": "Show if answer" }, "info": { "ar": "معرّف الإجابة أو نصها", "en": "Answer id or label" } },
         {
-          "id": "choice_one",
-          "type": "text",
-          "label": {
-            "ar": "الخيار الأول",
-            "en": "First choice"
-          }
-        },
-        {
-          "id": "choice_two",
-          "type": "text",
-          "label": {
-            "ar": "الخيار الثاني",
-            "en": "Second choice"
-          }
-        },
-        {
-          "id": "choice_three",
-          "type": "text",
-          "label": {
-            "ar": "الخيار الثالث",
-            "en": "Third choice"
-          }
-        },
-        {
-          "id": "choice_four",
-          "type": "text",
-          "label": {
-            "ar": "الخيار الرابع",
-            "en": "Fourth choice"
-          }
+          "id": "answers",
+          "type": "list",
+          "label": { "ar": "الإجابات", "en": "Answers" },
+          "max_items": 6,
+          "settings": [
+            { "id": "id", "type": "text", "label": { "ar": "معرّف الإجابة", "en": "Answer id" } },
+            { "id": "label", "type": "text", "label": { "ar": "النص", "en": "Label" } },
+            { "id": "icon", "type": "text", "label": { "ar": "أيقونة", "en": "Icon" } },
+            { "id": "image", "type": "image", "label": { "ar": "صورة", "en": "Image" } },
+            {
+              "id": "map_type",
+              "type": "select",
+              "label": { "ar": "الربط", "en": "Mapping" },
+              "default": "search",
+              "options": [
+                { "value": "category", "label": { "ar": "تصنيف", "en": "Category" } },
+                { "value": "brand", "label": { "ar": "ماركة", "en": "Brand" } },
+                { "value": "search", "label": { "ar": "كلمة أو وسم", "en": "Tag or keyword" } },
+                { "value": "price", "label": { "ar": "نطاق سعر", "en": "Price range" } }
+              ]
+            },
+            { "id": "category_id", "type": "text", "label": { "ar": "معرّف التصنيف", "en": "Category id" } },
+            { "id": "brand_id", "type": "text", "label": { "ar": "معرّف الماركة", "en": "Brand id" } },
+            { "id": "keyword", "type": "text", "label": { "ar": "كلمة البحث", "en": "Search keyword" } },
+            { "id": "price_min", "type": "text", "label": { "ar": "أقل سعر", "en": "Minimum price" } },
+            { "id": "price_max", "type": "text", "label": { "ar": "أعلى سعر", "en": "Maximum price" } }
+          ]
         }
       ]
     },
-    {
-      "id": "padding_top",
-      "type": "range",
-      "label": {
-        "ar": "المسافة العلوية",
-        "en": "Top spacing"
-      },
-      "min": 0,
-      "max": 96,
-      "step": 4,
-      "unit": "px",
-      "default": 36
-    },
-    {
-      "id": "padding_bottom",
-      "type": "range",
-      "label": {
-        "ar": "المسافة السفلية",
-        "en": "Bottom spacing"
-      },
-      "min": 0,
-      "max": 96,
-      "step": 4,
-      "unit": "px",
-      "default": 36
-    }
+    { "id": "padding_top", "type": "range", "label": { "ar": "المسافة العلوية", "en": "Top spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 44 },
+    { "id": "padding_bottom", "type": "range", "label": { "ar": "المسافة السفلية", "en": "Bottom spacing" }, "min": 0, "max": 96, "step": 4, "unit": "px", "default": 44 }
   ]
 }

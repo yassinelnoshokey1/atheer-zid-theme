@@ -1,66 +1,74 @@
 {% if not safeget(settings, "hide", false) %}
 {% set questions = safeget(settings, "questions", []) %}
-{% set questions_repeat = namespace(yes=false) %}
-{% if questions and questions | length > 1 %}
-  {% set questions_repeat.yes = true %}
-  {% for question in questions[1:] %}
-    {% if question.choice_one != questions[0].choice_one or question.choice_two != questions[0].choice_two or question.choice_three != questions[0].choice_three %}
-      {% set questions_repeat.yes = false %}
-    {% endif %}
-  {% endfor %}
-{% endif %}
-{% if questions_repeat.yes %}
-  {% set questions = [] %}
-{% endif %}
-<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 48) }}px {{ safeget(settings, 'padding_bottom', 48) }}px;">
-  <div class="container scent-finder" data-scent-finder-root>
+<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 44) }}px {{ safeget(settings, 'padding_bottom', 44) }}px;">
+  <div class="container scent-finder finder" data-scent-finder-root data-finder>
     {% include "components/section-divider.jinja" %}
     <div class="section-head">
-      <h2>{{ safeget(settings, "title", _("Find your scent")) }}</h2>
-      <p>{{ safeget(settings, "text", _("Answer four short questions and we will suggest products from the store.")) }}</p>
+      <h2>{{ safeget(settings, "title", _("Find the right product")) }}</h2>
     </div>
-    <form data-scent-finder data-loading-label="{{ _('Looking through the catalog') }}" data-empty-label="{{ _('No matching products') }}">
-      {% if questions %}
-        {% for question in questions %}
-          {% set inferred = ["category", "family", "intensity", "budget"] %}
-          {% set filter_name = question.filter or inferred[loop.index0] or "family" %}
-          <fieldset data-filter="{{ filter_name }}">
-            <legend>{{ question.prompt }}</legend>
-            {% if question.choice_one %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_one }}" data-price-min="{{ question.price_min or '' }}" data-price-max="{{ question.price_max or '' }}" checked> <span>{{ question.choice_one }}</span></label>{% endif %}
-            {% if question.choice_two %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_two }}" data-price-min="{{ question.price_min_two or question.price_min or '' }}" data-price-max="{{ question.price_max_two or question.price_max or '' }}"> <span>{{ question.choice_two }}</span></label>{% endif %}
-            {% if question.choice_three %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_three }}" data-price-min="{{ question.price_min_three or '' }}" data-price-max="{{ question.price_max_three or '' }}"> <span>{{ question.choice_three }}</span></label>{% endif %}
-            {% if question.choice_four %}<label class="choice"><input type="radio" name="q{{ loop.index }}" value="{{ question.choice_four }}"> <span>{{ question.choice_four }}</span></label>{% endif %}
+    {% if safeget(settings, "text", "") %}
+      <p>{{ settings.text }}</p>
+    {% else %}
+      <p>{{ _("Answer a few questions and we will show matching products from this store.") }}</p>
+    {% endif %}
+    <div class="finder-steps" data-finder-steps aria-hidden="true"></div>
+    <form data-scent-finder data-finder-form
+      data-label-next="{{ _('Next') }}"
+      data-label-back="{{ _('Back') }}"
+      data-label-skip="{{ _('Skip') }}"
+      data-label-submit="{{ _('Show products') }}"
+      data-label-restart="{{ _('Start over') }}"
+      data-label-all="{{ _('View all') }}"
+      data-label-add="{{ _('Add to cart') }}"
+      data-label-quick="{{ _('Quick view') }}"
+      data-label-sale="{{ _('Sale') }}"
+      data-label-view="{{ _('View product') }}"
+      data-label-wish="{{ _('Add to wishlist') }}"
+      data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}"
+      data-loading="{{ _('Looking through the catalog') }}"
+      data-empty="{{ _('No exact match. We relaxed the last answer.') }}"
+      data-none="{{ _('No matching products yet. Try another answer.') }}">
+      {% if questions and questions | length > 0 %}
+        {% for question in questions[:5] %}
+          <fieldset class="finder-question" data-finder-question
+            data-question-id="{{ question.id or ('q' ~ loop.index) }}"
+            data-select="{{ question.select_type or 'single' }}"
+            data-skippable="{{ 'true' if question.skippable else 'false' }}"
+            data-show-question="{{ question.show_if_question or '' }}"
+            data-show-answer="{{ question.show_if_answer or '' }}">
+            <legend>{{ question.title or question.prompt }}</legend>
+            <div class="finder-options">
+              {% for answer in question.answers or [] %}
+                <button class="finder-option" type="button"
+                  data-answer-id="{{ answer.id or ('a' ~ loop.index) }}"
+                  data-map="{{ answer.map_type or 'search' }}"
+                  data-category="{{ answer.category_id or '' }}"
+                  data-brand="{{ answer.brand_id or '' }}"
+                  data-query="{{ answer.keyword or answer.label or '' }}"
+                  data-price-min="{{ answer.price_min or '' }}"
+                  data-price-max="{{ answer.price_max or '' }}">
+                  {% if answer.image %}
+                    <img src="{{ image_url(answer.image, w=64, q=80, f='auto') }}" alt="" width="28" height="28">
+                  {% elif answer.icon %}
+                    <span aria-hidden="true">{{ answer.icon }}</span>
+                  {% endif %}
+                  <span>{{ answer.label }}</span>
+                </button>
+              {% endfor %}
+            </div>
           </fieldset>
         {% endfor %}
       {% else %}
-        <fieldset data-filter="category">
-          <legend>{{ _("Who is it for?") }}</legend>
-          <label class="choice"><input type="radio" name="category" value="{{ _('Women') }}" checked> <span>{{ _("Women") }}</span></label>
-          <label class="choice"><input type="radio" name="category" value="{{ _('Men') }}"> <span>{{ _("Men") }}</span></label>
-          <label class="choice"><input type="radio" name="category" value="{{ _('Unisex') }}"> <span>{{ _("Unisex") }}</span></label>
-        </fieldset>
-        <fieldset data-filter="family">
-          <legend>{{ _("Which family?") }}</legend>
-          <label class="choice"><input type="radio" name="family" value="{{ _('Oud') }}" checked> <span>{{ _("Oud") }}</span></label>
-          <label class="choice"><input type="radio" name="family" value="{{ _('Floral') }}"> <span>{{ _("Floral") }}</span></label>
-          <label class="choice"><input type="radio" name="family" value="{{ _('Musk') }}"> <span>{{ _("Musk") }}</span></label>
-          <label class="choice"><input type="radio" name="family" value="{{ _('Amber') }}"> <span>{{ _("Amber") }}</span></label>
-        </fieldset>
-        <fieldset data-filter="intensity">
-          <legend>{{ _("How strong should it be?") }}</legend>
-          <label class="choice"><input type="radio" name="intensity" value="{{ _('Light') }}" checked> <span>{{ _("Light") }}</span></label>
-          <label class="choice"><input type="radio" name="intensity" value="{{ _('Medium') }}"> <span>{{ _("Medium") }}</span></label>
-          <label class="choice"><input type="radio" name="intensity" value="{{ _('Strong') }}"> <span>{{ _("Strong") }}</span></label>
-        </fieldset>
-        <fieldset data-filter="budget">
-          <legend>{{ _("What is your budget?") }}</legend>
-          <label class="choice"><input type="radio" name="budget" value="under" data-price-max="200" checked> <span>{{ _("Under 200") }}</span></label>
-          <label class="choice"><input type="radio" name="budget" value="mid" data-price-min="200" data-price-max="400"> <span>{{ _("200 to 400") }}</span></label>
-          <label class="choice"><input type="radio" name="budget" value="above" data-price-min="400"> <span>{{ _("Above 400") }}</span></label>
-        </fieldset>
+        {% include "components/finder-defaults.jinja" %}
       {% endif %}
-      <button class="btn btn-primary" type="submit">{{ _("Suggest products") }}</button>
-      <div class="scent-finder__result" data-scent-result hidden></div>
+      <div class="finder-nav">
+        <button class="btn btn-outline" type="button" data-finder-back hidden>{{ _("Back") }}</button>
+        <button class="btn btn-ghost" type="button" data-finder-skip hidden>{{ _("Skip") }}</button>
+        <button class="btn btn-primary" type="button" data-finder-next>{{ _("Next") }}</button>
+        <button class="btn btn-primary" type="submit" data-finder-submit hidden>{{ _("Show products") }}</button>
+        <button class="btn btn-outline" type="button" data-finder-restart hidden>{{ _("Start over") }}</button>
+      </div>
+      <div class="finder-results" data-scent-result data-finder-results hidden></div>
     </form>
   </div>
 </section>
