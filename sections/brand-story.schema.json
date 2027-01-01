@@ -59,7 +59,7 @@
         },
         {
           "id": "label",
-          "type": "text",
+          "type": "textarea",
           "label": {
             "ar": "التسمية",
             "en": "Label"

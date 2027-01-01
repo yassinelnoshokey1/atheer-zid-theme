@@ -1,0 +1,27 @@
+{# Resolve one Theme Editor product picker value.
+   Input: product_pick, picked_state namespace
+   Output: picked_state.product, picked_state.ref
+   Accepts an id, slug, product object, array, or a products payload.
+   A paginated results page is ignored unless a selected id matches it. #}
+{% set picked_state.product = none %}
+{% set picked_state.ref = "" %}
+{% set product_pick_state = namespace(products=[], ids=[], raw_products=[]) %}
+{% include "components/product-source.jinja" %}
+{% set raw = product_pick if product_pick is defined else none %}
+{% set paginated = raw is mapping and (raw.count is defined or raw.page is defined or raw.pages_count is defined or raw.next is defined) %}
+{% if raw is mapping and raw.name and (raw.id or raw.slug) and not raw.results %}
+  {% set picked_state.product = raw %}
+  {% set picked_state.ref = raw.id or raw.slug %}
+{% elif product_pick_state.ids %}
+  {% set picked_state.ref = product_pick_state.ids[0] %}
+  {% for product in product_pick_state.products %}
+    {% if not picked_state.product and ((product.id | string) == (picked_state.ref | string) or product.slug == picked_state.ref) %}
+      {% set picked_state.product = product %}
+    {% endif %}
+  {% endfor %}
+{% elif product_pick_state.products and not paginated %}
+  {% set picked_state.product = product_pick_state.products[0] %}
+  {% set picked_state.ref = picked_state.product.id or picked_state.product.slug or "" %}
+{% elif raw is string or raw is number %}
+  {% set picked_state.ref = raw %}
+{% endif %}

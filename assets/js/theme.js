@@ -455,6 +455,7 @@
       var cart = await window.zid.cart.get();
       updateCartBadge(cart.products_count || (cart.products && cart.products.length) || 0);
       renderShipping(cart);
+      document.dispatchEvent(new CustomEvent("atheer:cart-updated", { detail: cart }));
       return cart;
     } catch (err) {
       return null;
@@ -955,18 +956,23 @@
     var source = document.querySelector("#gallery-main-image, [data-product-card='" + productId + "'] img, [data-quick-add='" + productId + "']");
     var target = document.querySelector("[data-cart-badge], [data-testid='cart-toggle-mobile'], [data-open-layer='cart-drawer']");
     if (!source || !target) return;
-    var from = source.getBoundingClientRect();
+    var image = source.tagName === "IMG" ? source : source.querySelector && source.querySelector("img");
+    var from = (image || source).getBoundingClientRect();
     var to = target.getBoundingClientRect();
-    var dot = document.createElement("span");
-    dot.className = "fly-cart";
-    dot.style.left = from.left + from.width / 2 + "px";
-    dot.style.top = from.top + from.height / 2 + "px";
-    document.body.appendChild(dot);
+    var flyer = image && image.currentSrc ? document.createElement("img") : document.createElement("span");
+    flyer.className = image && image.currentSrc ? "fly-cart fly-cart--image" : "fly-cart";
+    if (flyer.tagName === "IMG") {
+      flyer.src = image.currentSrc || image.src;
+      flyer.alt = "";
+    }
+    flyer.style.left = from.left + from.width / 2 + "px";
+    flyer.style.top = from.top + from.height / 2 + "px";
+    document.body.appendChild(flyer);
     requestAnimationFrame(function () {
-      dot.style.transform = "translate(" + (to.left - from.left) + "px, " + (to.top - from.top) + "px) scale(0.3)";
-      dot.style.opacity = "0.2";
+      flyer.style.transform = "translate(" + (to.left - from.left) + "px, " + (to.top - from.top) + "px) scale(0.3)";
+      flyer.style.opacity = "0.2";
     });
-    window.setTimeout(function () { dot.remove(); }, 650);
+    window.setTimeout(function () { flyer.remove(); }, 650);
   }
 
   async function addToCart(productId, quantity, extra) {
