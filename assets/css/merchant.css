@@ -184,9 +184,17 @@
 html[data-sticky-atc-visible] body {
   padding-bottom: calc(var(--sticky-atc-h, 64px) + 16px);
 }
+html[data-sticky-atc-visible] .cookie-bar,
+html[data-sticky-atc-visible] .compare-bar {
+  bottom: calc(var(--sticky-atc-h, 64px) + 12px);
+}
 @media (max-width: 991px) {
   html[data-sticky-atc-visible] body {
     padding-bottom: calc(var(--sticky-atc-h, 56px) + var(--bottom-nav-h, 64px) + 16px);
+  }
+  html[data-sticky-atc-visible] .cookie-bar,
+  html[data-sticky-atc-visible] .compare-bar {
+    bottom: calc(var(--bottom-nav-h, 64px) + var(--sticky-atc-h, 56px) + 12px);
   }
   .sticky-atc.is-visible {
     inset-inline: 8px;

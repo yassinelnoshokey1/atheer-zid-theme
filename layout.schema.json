@@ -14,18 +14,6 @@
       },
       "settings": [
         {
-          "id": "group_help",
-          "type": "paragraph",
-          "label": {
-            "ar": "نوع المتجر والألوان الأساسية. اترك الافتراضي إن لم تحتج تغييراً.",
-            "en": "Store type and main colors. Leave the defaults unless you need a change."
-          },
-          "info": {
-            "ar": "نوع المتجر والألوان الأساسية. اترك الافتراضي إن لم تحتج تغييراً.",
-            "en": "Store type and main colors. Leave the defaults unless you need a change."
-          }
-        },
-        {
           "id": "store_type",
           "type": "select",
           "label": {
@@ -278,18 +266,6 @@
         "en": "Fonts"
       },
       "settings": [
-        {
-          "id": "group_help",
-          "type": "paragraph",
-          "label": {
-            "ar": "خطوط النص والعناوين. الافتراضي مناسب لمعظم المتاجر.",
-            "en": "Body and heading fonts. The defaults suit most stores."
-          },
-          "info": {
-            "ar": "خطوط النص والعناوين. الافتراضي مناسب لمعظم المتاجر.",
-            "en": "Body and heading fonts. The defaults suit most stores."
-          }
-        },
         {
           "id": "body",
           "type": "select",
@@ -574,18 +550,6 @@
       },
       "settings": [
         {
-          "id": "group_help",
-          "type": "paragraph",
-          "label": {
-            "ar": "شكل بطاقة المنتج وخيارات البحث.",
-            "en": "Product card layout and search options."
-          },
-          "info": {
-            "ar": "شكل بطاقة المنتج وخيارات البحث.",
-            "en": "Product card layout and search options."
-          }
-        },
-        {
           "id": "columns_desktop",
           "type": "select",
           "label": {
@@ -859,18 +823,6 @@
         "en": "Product page"
       },
       "settings": [
-        {
-          "id": "group_help",
-          "type": "paragraph",
-          "label": {
-            "ar": "أدوات صفحة المنتج: الشراء، المخزون، التوصيل، والمقاسات.",
-            "en": "Product page tools: purchase, stock, delivery, and sizes."
-          },
-          "info": {
-            "ar": "أدوات صفحة المنتج: الشراء، المخزون، التوصيل، والمقاسات.",
-            "en": "Product page tools: purchase, stock, delivery, and sizes."
-          }
-        },
         {
           "id": "sticky_atc",
           "type": "checkbox",
@@ -1358,18 +1310,6 @@
       },
       "settings": [
         {
-          "id": "group_help",
-          "type": "paragraph",
-          "label": {
-            "ar": "الشحن المجاني والسلة وأيقونات الدفع.",
-            "en": "Free shipping, cart, and payment icons."
-          },
-          "info": {
-            "ar": "الشحن المجاني والسلة وأيقونات الدفع.",
-            "en": "Free shipping, cart, and payment icons."
-          }
-        },
-        {
           "id": "free_shipping_threshold",
           "type": "number",
           "label": {
@@ -1487,18 +1427,6 @@
         "en": "Sales tools"
       },
       "settings": [
-        {
-          "id": "group_help",
-          "type": "paragraph",
-          "label": {
-            "ar": "التقسيط والهدية والعروض والعجلة. القوائم الفارغة تستخدم القيم الافتراضية.",
-            "en": "Installments, gifts, offers, and the wheel. Empty lists use the defaults."
-          },
-          "info": {
-            "ar": "التقسيط والهدية والعروض والعجلة. القوائم الفارغة تستخدم القيم الافتراضية.",
-            "en": "Installments, gifts, offers, and the wheel. Empty lists use the defaults."
-          }
-        },
         {
           "id": "installments_enabled",
           "type": "checkbox",
@@ -1813,18 +1741,6 @@
       },
       "settings": [
         {
-          "id": "group_help",
-          "type": "paragraph",
-          "label": {
-            "ar": "واتساب وتيليجرام. اكتب الرقم مع رمز الدولة.",
-            "en": "WhatsApp and Telegram. Enter the number with the country code."
-          },
-          "info": {
-            "ar": "واتساب وتيليجرام. اكتب الرقم مع رمز الدولة.",
-            "en": "WhatsApp and Telegram. Enter the number with the country code."
-          }
-        },
-        {
           "id": "whatsapp_enabled",
           "type": "checkbox",
           "label": {
@@ -1968,18 +1884,6 @@
         "en": "Advanced"
       },
       "settings": [
-        {
-          "id": "group_help",
-          "type": "paragraph",
-          "label": {
-            "ar": "ألوان تفصيلية وحركة وأدوات المتجر. غيّرها فقط عند الحاجة.",
-            "en": "Detailed colors, motion, and store tools. Change these only when needed."
-          },
-          "info": {
-            "ar": "ألوان تفصيلية وحركة وأدوات المتجر. غيّرها فقط عند الحاجة.",
-            "en": "Detailed colors, motion, and store tools. Change these only when needed."
-          }
-        },
         {
           "id": "primary_hover",
           "type": "color",
