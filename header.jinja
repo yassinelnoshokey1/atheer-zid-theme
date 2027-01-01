@@ -13,7 +13,8 @@
 
 {% include "components/announcement-bar.jinja" %}
 {% set shipping_placement = safeget(settings, "cart_shipping_where", safeget(settings, "commerce_shipping_placement", "both")) %}
-{% if shipping_placement != "off" and shipping_placement != "cart" and safeget(settings, "commerce_header_shipping", true) %}
+{% set header_cart_count = cart.products_count if cart is defined and cart and cart.products_count else 0 %}
+{% if shipping_placement != "off" and shipping_placement != "cart" and safeget(settings, "commerce_header_shipping", true) and not (session.template == 'cart_page' and header_cart_count < 1) %}
   <div class="ship-bar ship-bar--slim" data-header-shipping>
     {% set shipping_show_progress = safeget(settings, "cart_shipping_progress", safeget(settings, "commerce_header_shipping_progress", safeget(settings, "commerce_cart_shipping_progress", false))) %}
     {% include "components/free-shipping.jinja" %}

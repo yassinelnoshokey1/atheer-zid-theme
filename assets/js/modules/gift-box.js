@@ -24,7 +24,7 @@ export function initGiftBox() {
       grid.innerHTML = products.map((product) => {
         const img = product.main_image && product.main_image.image ? (product.main_image.image.thumbnail || product.main_image.image.medium || "") : "";
         const price = product.sale_price || product.price || 0;
-        return `<button type="button" class="gift-box__item" data-gift-id="${product.id}" data-gift-price="${price}"><img src="${img}" alt="" width="120" height="150" loading="lazy"><span>${product.name || ""}</span><em>${product.formatted_sale_price || product.formatted_price || ""}</em></button>`;
+        return `<button type="button" class="gift-box__item" data-gift-id="${product.id}" data-gift-price="${price}" aria-pressed="false"><img src="${img}" alt="" width="240" height="240" loading="lazy"><span>${product.name || ""}</span><em>${product.formatted_sale_price || product.formatted_price || ""}</em></button>`;
       }).join("");
     })
     .catch(() => { grid.innerHTML = ""; });
