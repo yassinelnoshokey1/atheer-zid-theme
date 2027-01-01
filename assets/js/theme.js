@@ -2950,22 +2950,28 @@
   }
 
   function layoutScentFinder() {
-    $all(".scent-finder fieldset").forEach(function (fieldset) {
-      if (fieldset.querySelector(".scent-finder__choices")) return;
+    $all(".scent-finder fieldset").forEach(function (fieldset, index) {
       var legend = fieldset.querySelector("legend");
-      if (legend && !fieldset.querySelector(".scent-finder__prompt")) {
-        var prompt = document.createElement("div");
-        prompt.className = "scent-finder__prompt";
-        prompt.textContent = legend.textContent.trim();
-        legend.classList.add("visually-hidden");
-        fieldset.appendChild(prompt);
+      if (legend) {
+        legend.classList.remove("visually-hidden");
+        legend.removeAttribute("hidden");
       }
+      var prompt = fieldset.querySelector(".scent-finder__prompt");
+      if (prompt) prompt.remove();
+      var options = fieldset.querySelector(".finder-options, .scent-finder__choices");
+      if (legend && options && legend.nextElementSibling !== options) {
+        fieldset.insertBefore(legend, options);
+      }
+      if (legend && !legend.getAttribute("data-step")) {
+        legend.setAttribute("data-step", String(index + 1));
+      }
+      if (fieldset.querySelector(".scent-finder__choices")) return;
       var wrap = document.createElement("div");
       wrap.className = "scent-finder__choices";
       $all(":scope > label, :scope > .choice", fieldset).forEach(function (choice) {
         wrap.appendChild(choice);
       });
-      fieldset.appendChild(wrap);
+      if (wrap.children.length) fieldset.appendChild(wrap);
     });
   }
 

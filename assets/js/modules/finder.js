@@ -43,24 +43,51 @@ function priceOf(product) {
 }
 
 function textOf(product) {
-  return [product.name, product.short_description, product.description]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
+  const bits = [product.name, product.short_description, product.description];
+  (product.options || []).forEach((option) => {
+    bits.push(option.name);
+    (option.choices || option.values || []).forEach((choice) => {
+      bits.push(typeof choice === "string" ? choice : choice.name || choice.value || "");
+    });
+  });
+  (product.variants || []).forEach((variant) => {
+    bits.push(variant.name);
+    (variant.attributes || []).forEach((attr) => bits.push(attr.value || attr.name || ""));
+  });
+  (product.attributes || []).forEach((attr) => bits.push(attr.value || attr.name || ""));
+  return bits.filter(Boolean).join(" ").toLowerCase();
+}
+
+function keywordsOf(query) {
+  const raw = String(query || "")
+    .toLowerCase()
+    .trim();
+  if (!raw) return [];
+  const parts = /[|,]/.test(raw) ? raw.split(/[|,]+/) : raw.split(/\s+/);
+  const words = parts.map((part) => part.trim()).filter(Boolean);
+  if (words.includes("أبيض") || words.includes("عاجي") || raw.includes("أوف وايت")) {
+    ["أبيض", "ناصع", "أوف وايت", "عاجي"].forEach((word) => {
+      if (!words.includes(word)) words.push(word);
+    });
+  }
+  return words;
+}
+
+function queryMatches(product, query) {
+  const words = keywordsOf(query);
+  if (!words.length) return true;
+  const haystack = textOf(product);
+  return words.some((word) => {
+    if (!haystack.includes(word)) return false;
+    if (word === "فاتح" && haystack.includes("رمادي")) return false;
+    return true;
+  });
 }
 
 function scoreProduct(product, filters) {
-  let score = 0;
-  (filters.queries || []).forEach((query) => {
-    const words = String(query || "")
-      .toLowerCase()
-      .split(/[\s,|]+/)
-      .filter(Boolean);
-    if (!words.length) return;
-    const hit = words.some((word) => textOf(product).includes(word));
-    if (hit) score += 3;
-    else if (filters.strictQuery) score -= 4;
-  });
+  const queries = filters.queries || [];
+  if (queries.length && !queries.every((query) => queryMatches(product, query))) return -1;
+  let score = queries.length ? 3 : 0;
   if (filters.priceMin != null || filters.priceMax != null) {
     const price = priceOf(product);
     if (price != null) {
@@ -257,10 +284,12 @@ export function initProductFinder() {
       const params = { page_size: "24" };
       if (filters.categories.length === 1) params.categories = filters.categories[0];
       if (filters.brands.length === 1) params.brand_id = filters.brands[0];
-      if (filters.queries.length === 1 && !/\s/.test(filters.queries[0])) params.q = filters.queries[0];
       if (filters.priceMin != null) params.price_min = String(filters.priceMin);
       if (filters.priceMax != null) params.price_max = String(filters.priceMax);
       let products = await fetchProducts(params);
+      if (!products.length && filters.categories.length === 1) {
+        products = await fetchProducts({ page_size: "48", categories: filters.categories[0] });
+      }
       if (filters.categories.length > 1) {
         const groups = await Promise.all(filters.categories.map((id) => fetchProducts({ page_size: "24", categories: id })));
         const seen = new Set();
@@ -272,7 +301,7 @@ export function initProductFinder() {
       }
       return products
         .map((product) => ({ product, score: scoreProduct(product, filters) }))
-        .filter((row) => ((filters.queries || []).length ? row.score >= 3 : row.score >= 0))
+        .filter((row) => row.score >= 0)
         .sort((a, b) => b.score - a.score)
         .map((row) => row.product);
     }
@@ -286,7 +315,9 @@ export function initProductFinder() {
       let relaxed = false;
       let drop = 1;
       while (!products.length && drop < visibleQuestions().length) {
-        filters = collect(drop);
+        const next = collect(drop);
+        if ((filters.queries || []).length && (next.queries || []).length < (filters.queries || []).length) break;
+        filters = next;
         products = await load(filters);
         relaxed = true;
         drop += 1;

@@ -29,7 +29,20 @@
   {% endif %}
   <div data-brand-filter></div>
   <details class="filter-group" open>
-    <summary>{{ _("Price") }}{% if session.currency %} ({{ session.currency.symbol or session.currency.code or session.currency }}){% endif %}</summary>
+    {% set currency_label = "" %}
+    {% if session.currency %}
+      {% if session.currency.symbol %}
+        {% set currency_label = session.currency.symbol %}
+      {% elif session.currency.code %}
+        {% set currency_label = session.currency.code %}
+      {% elif session.currency is string %}
+        {% set currency_label = session.currency %}
+      {% endif %}
+    {% endif %}
+    {% if not currency_label and store.settings.general.currency %}
+      {% set currency_label = store.settings.general.currency.symbol or store.settings.general.currency.code or "" %}
+    {% endif %}
+    <summary>{{ _("Price") }}{% if currency_label %} ({{ currency_label }}){% endif %}</summary>
     <label class="filter-option">{{ _("Minimum") }}
       <input type="number" name="price_min" min="0" value="{{ session.query_params.get('price_min', '') }}" inputmode="numeric">
     </label>

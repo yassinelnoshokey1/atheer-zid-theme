@@ -1,11 +1,15 @@
 /* Atheer design tokens. Light is the default; dark remaps the same names. */
 :root {
-  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
-  --motion-fast: 180ms;
-  --motion-base: 280ms;
-  --motion-slow: 520ms;
-  --motion-reveal: 640ms;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --dur-fast: 200ms;
+  --dur: 280ms;
+  --dur-slow: 350ms;
+  --motion-ease: var(--ease);
+  --motion-ease-soft: var(--ease);
+  --motion-fast: var(--dur-fast);
+  --motion-base: var(--dur);
+  --motion-slow: var(--dur-slow);
+  --motion-reveal: var(--dur-slow);
   --motion-distance: 16px;
   --atheer-secondary-ink: #7a5a2e;
   --atheer-overlay: rgba(28, 16, 20, 0.62);

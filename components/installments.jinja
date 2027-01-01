@@ -5,8 +5,8 @@
     <p class="installments__text" data-installments-text></p>
     <div class="installments__logos" aria-hidden="true">
       {% set providers = safeget(settings, "sales_installments_providers", safeget(settings, "growth_installments_providers", "tabby,tamara")) %}
-      {% if "tabby" in providers %}<span class="pay-logo">tabby</span>{% endif %}
-      {% if "tamara" in providers %}<span class="pay-logo">tamara</span>{% endif %}
+      {% if "tabby" in providers %}<span class="pay-logo" data-pay-logo="tabby" hidden></span>{% endif %}
+      {% if "tamara" in providers %}<span class="pay-logo" data-pay-logo="tamara" hidden></span>{% endif %}
     </div>
     <button class="btn btn-ghost" type="button" data-installments-info>{{ _("Installment details") }}</button>
   </div>

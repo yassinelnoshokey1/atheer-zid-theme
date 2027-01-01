@@ -110,9 +110,12 @@ export function initChrome() {
   const anchor = document.querySelector("#product-form [data-add-to-cart], .pdp-actions [data-add-to-cart]");
   if (sticky && anchor && "IntersectionObserver" in window) {
     const syncSticky = (away) => {
-      const show = away && window.scrollY > 80;
+      const show = !!away;
       sticky.classList.toggle("is-visible", show);
       document.documentElement.toggleAttribute("data-sticky-atc-visible", show);
+      if (show) {
+        document.documentElement.style.setProperty("--sticky-atc-h", Math.ceil(sticky.getBoundingClientRect().height) + "px");
+      }
       scheduleFloatOffsets();
     };
     const observer = new IntersectionObserver(

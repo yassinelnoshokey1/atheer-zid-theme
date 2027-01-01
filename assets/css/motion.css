@@ -6,6 +6,44 @@ html {
 .btn,
 .icon-btn,
 .product-card,
+.product-media img,
+.drawer,
+.modal,
+.overlay,
+.finder-option,
+.pill {
+  transition-property: transform, opacity;
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-1px);
+}
+
+.product-card:hover .product-media img,
+.product-card:focus-within .product-media img {
+  transform: scale(1.03);
+}
+
+.product-media img {
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+[data-reveal] {
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease);
+}
+
+[data-reveal].is-visible {
+  transition-delay: calc(var(--reveal-order, 0) * 40ms);
+}
+
+.btn,
+.icon-btn,
+.product-card,
 .circle-item,
 .promo-banner-card,
 .mega-panel,
@@ -93,7 +131,7 @@ html {
     transform: scale(1);
   }
   40% {
-    transform: scale(1.18);
+    transform: scale(1.03);
   }
   100% {
     transform: scale(1);
@@ -108,7 +146,7 @@ html {
     transform: scale(1);
   }
   45% {
-    transform: scale(1.25);
+    transform: scale(1.03);
   }
   100% {
     transform: scale(1);

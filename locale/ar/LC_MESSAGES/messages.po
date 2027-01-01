@@ -332,8 +332,8 @@ msgstr "التفاصيل"
 msgid "Discover authentic perfumes crafted for every mood and occasion."
 msgstr "اكتشف عطوراً أصلية لكل مزاج ومناسبة."
 
-msgid "Discover fragrances and add your favorites."
-msgstr "اكتشف العطور وأضف ما يعجبك."
+msgid "Discover our products"
+msgstr "اكتشف منتجاتنا"
 
 msgid "Discover the story"
 msgstr "اكتشف القصة"
@@ -697,6 +697,9 @@ msgstr "للعمل"
 
 msgid "Only a few left"
 msgstr "تبقى عدد قليل"
+
+msgid "Only the available quantity can be added"
+msgstr "يمكن إضافة الكمية المتوفرة فقط"
 
 msgid "Open map"
 msgstr "فتح الخريطة"

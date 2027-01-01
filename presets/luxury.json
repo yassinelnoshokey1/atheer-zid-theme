@@ -317,19 +317,19 @@
                 "id": "light",
                 "label": "أبيض أو فاتح",
                 "map_type": "search",
-                "keyword": "أبيض فاتح عاجي"
+                "keyword": "أبيض|ناصع|أوف وايت|عاجي"
               },
               {
                 "id": "warm",
                 "label": "بيج أو بني",
                 "map_type": "search",
-                "keyword": "بيج بني"
+                "keyword": "بيج|بني"
               },
               {
                 "id": "deep",
                 "label": "رمادي أو كحلي أو زيتي",
                 "map_type": "search",
-                "keyword": "رمادي كحلي زيتي"
+                "keyword": "رمادي|فحمي|كحلي|زيتي"
               }
             ]
           },

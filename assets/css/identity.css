@@ -311,10 +311,11 @@ html[data-theme="dark"] .theme-toggle__sun {
 .scent-finder fieldset {
   border: 0;
   padding: 0;
-  margin: 0;
+  margin: 0 0 16px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
 }
 .scent-finder label.choice {
   border: 1px solid var(--atheer-border);

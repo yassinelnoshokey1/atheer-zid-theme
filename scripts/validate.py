@@ -183,8 +183,6 @@ def validate_required() -> None:
         "templates/blogs.jinja",
         "templates/blog.jinja",
         "components/payment-icons.jinja",
-        "components/payment-svg.jinja",
-        "components/payment-sprite.jinja",
         "components/checkout-href.jinja",
         "components/vat-note.jinja",
         "templates/faqs.jinja",
@@ -245,8 +243,6 @@ def validate_required() -> None:
         fail("layout.jinja must include a favicon and an early theme-mode script")
     if "css/tokens.css" not in layout or "css/components.css" not in layout or "css/sections.css" not in layout:
         fail("layout.jinja must load the split Atheer stylesheets")
-    if "components/payment-sprite.jinja" not in layout:
-        fail("layout.jinja must include the payment icon sprite")
     checkout = (ROOT / "components/checkout-href.jinja").read_text(encoding="utf-8")
     if "redirect_to=/checkout" not in checkout or "/locales/" not in checkout:
         fail("checkout-href.jinja must use the official locale checkout URL")

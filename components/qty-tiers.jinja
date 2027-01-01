@@ -1,5 +1,32 @@
 {% if safeget(settings, "sales_tiers_enabled", safeget(settings, "growth_tiers_enabled", true)) %}
-  {% set tiers = safeget(settings, "advanced_tiers", safeget(settings, "growth_advanced_tiers", [])) %}
+  {% set rules = safeget(settings, "advanced_tier_rules", []) %}
+  {% set global_tiers = safeget(settings, "advanced_tiers", safeget(settings, "growth_advanced_tiers", [])) %}
+  {% set matched = namespace(items=[], restricted=false) %}
+  {% if rules %}
+    {% set matched.restricted = true %}
+    {% set product_tags = [] %}
+    {% for tag in product.keywords or product.tags or [] %}
+      {% set product_tags = product_tags + [tag.name or tag.slug or tag] %}
+    {% endfor %}
+    {% set product_cats = [] %}
+    {% for cat in product.categories or [] %}
+      {% set product_cats = product_cats + [cat.name or "", cat.slug or "", cat.id | string] %}
+    {% endfor %}
+    {% for rule in rules %}
+      {% set hit = false %}
+      {% set needle = (rule.match or rule.product or rule.tag or rule.category or "") | string | trim %}
+      {% if needle %}
+        {% if needle == (product.id | string) or needle == product.slug or needle in product_tags or needle in product_cats %}
+          {% set hit = true %}
+        {% endif %}
+      {% endif %}
+      {% if hit %}
+        {% set matched.items = matched.items + [rule] %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% set tiers = matched.items if matched.restricted else global_tiers %}
+  {% if not matched.restricted or tiers %}
   <section class="qty-tiers" data-qty-tiers>
     <h2>{{ _("Buy more, save more") }}</h2>
     <div class="qty-tiers__grid">
@@ -16,4 +43,5 @@
       {% endif %}
     </div>
   </section>
+  {% endif %}
 {% endif %}

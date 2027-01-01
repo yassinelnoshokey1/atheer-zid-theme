@@ -398,42 +398,94 @@ function pickSegment(segments) {
   return segments[segments.length - 1];
 }
 
+function defaultWheelSegments() {
+  const en = lang() === "en";
+  return [
+    { label: en ? "10% off" : "خصم 10%", code: "ATHEER10", weight: 3 },
+    { label: en ? "Free shipping" : "شحن مجاني", code: "SHIPFREE", weight: 2 },
+    { label: en ? "Try again" : "حاول مرة أخرى", code: "", weight: 2 },
+    { label: en ? "5% off" : "خصم 5%", code: "ATHEER5", weight: 3 },
+  ];
+}
+
+function renderWheel(disk, segments) {
+  if (!disk || !segments.length) return false;
+  const slice = 360 / segments.length;
+  const paths = segments.map((item, index) => {
+    const start = (index * slice - 90) * Math.PI / 180;
+    const end = ((index + 1) * slice - 90) * Math.PI / 180;
+    const x1 = 50 + 48 * Math.cos(start);
+    const y1 = 50 + 48 * Math.sin(start);
+    const x2 = 50 + 48 * Math.cos(end);
+    const y2 = 50 + 48 * Math.sin(end);
+    const large = slice > 180 ? 1 : 0;
+    const mid = (index + 0.5) * slice - 90;
+    const lx = 50 + 28 * Math.cos(mid * Math.PI / 180);
+    const ly = 50 + 28 * Math.sin(mid * Math.PI / 180);
+    const fill = index % 2 ? "var(--atheer-primary)" : "var(--atheer-secondary)";
+    const ink = index % 2 ? "var(--atheer-primary-fg, #fff)" : "#1C1917";
+    const label = String(item.label || item.code || "").slice(0, 16);
+    return `<path d="M50 50 L${x1} ${y1} A48 48 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"></path><text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="6" fill="${ink}">${label.replace(/[<>&]/g, "")}</text>`;
+  }).join("");
+  disk.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-hidden="true">${paths}</svg>`;
+  return !!disk.querySelector("svg path");
+}
+
+function whenReady(task) {
+  const run = () => {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(task).catch(task);
+    else task();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
+  else run();
+}
+
 function initWheel() {
   const growth = cfg();
-  if (!growth.wheelEnabled) return;
-  if (localStorage.getItem("atheer_wheel_done") || readCookie("atheer_wheel_done")) return;
+  if (!growth.wheelEnabled && !growth.wheelPreview) return;
+  const preview = !!growth.wheelPreview || /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
+  if (!preview && (localStorage.getItem("atheer_wheel_done") || readCookie("atheer_wheel_done"))) return;
   const popup = document.querySelector("[data-wheel]");
   if (!popup) return;
   document.querySelector("#promo-popup")?.setAttribute("hidden", "");
-  const segments = growth.wheelSegments || [];
-  if (!segments.length) return;
+  const segments = (growth.wheelSegments && growth.wheelSegments.length) ? growth.wheelSegments : defaultWheelSegments();
   const wheel = popup.querySelector("[data-wheel-disk]");
-  if (wheel) {
-    const slice = 360 / segments.length;
-    wheel.style.background = "conic-gradient(" + segments.map((item, index) => "var(--atheer-secondary) " + index * slice + "deg " + (index + 0.5) * slice + "deg, var(--atheer-primary) " + (index + 0.5) * slice + "deg " + (index + 1) * slice + "deg").join(",") + ")";
-  }
   let opened = false;
   const open = () => {
     if (opened || document.querySelector("[data-layer]:not([hidden])")) return;
+    if (!renderWheel(wheel, segments)) return;
     opened = true;
     popup.hidden = false;
     popup.querySelector("[data-wheel-spin]")?.focus();
   };
-  const trigger = growth.wheelTrigger || "delay";
-  if (trigger === "scroll") {
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > window.innerHeight) open();
-    }, { passive: true });
-  } else if (trigger === "exit") {
-    document.addEventListener("mouseout", (event) => {
-      if (!event.relatedTarget && event.clientY < 8) open();
-    });
-  } else {
-    window.setTimeout(open, Math.max(1, Number(growth.wheelDelay) || 4) * 1000);
-  }
+  const arm = () => {
+    if (!renderWheel(wheel, segments)) return;
+    const trigger = preview ? "delay" : (growth.wheelTrigger || "delay");
+    const delay = preview ? 400 : Math.max(1, Number(growth.wheelDelay) || 4) * 1000;
+    if (trigger === "scroll") {
+      const onScroll = () => {
+        if (window.scrollY > Math.min(240, window.innerHeight * 0.4)) {
+          open();
+          window.removeEventListener("scroll", onScroll);
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.setTimeout(open, Math.max(delay, 8000));
+    } else if (trigger === "exit") {
+      document.addEventListener("mouseout", (event) => {
+        if (!event.relatedTarget && event.clientY < 8) open();
+      });
+      window.setTimeout(open, Math.max(delay, 12000));
+    } else {
+      window.setTimeout(open, delay);
+    }
+  };
+  whenReady(arm);
   const finish = (segment) => {
-    localStorage.setItem("atheer_wheel_done", "1");
-    document.cookie = "atheer_wheel_done=1; path=/; max-age=31536000; SameSite=Lax";
+    if (!preview) {
+      localStorage.setItem("atheer_wheel_done", "1");
+      document.cookie = "atheer_wheel_done=1; path=/; max-age=31536000; SameSite=Lax";
+    }
     const result = popup.querySelector("[data-wheel-result]");
     if (result) {
       result.hidden = false;

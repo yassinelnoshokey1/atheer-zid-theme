@@ -23,6 +23,187 @@
 .payment-sprite {
   display: none;
 }
+#cart-drawer.drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+#cart-drawer .drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#cart-drawer .cart-drawer-items {
+  display: grid;
+  gap: 10px;
+  min-height: 96px;
+}
+#cart-drawer .drawer-footer {
+  flex: 0 0 auto;
+  position: sticky;
+  bottom: 0;
+  max-height: 42dvh;
+  overflow: auto;
+}
+.gift-options__toggle,
+.gift-cart__option,
+.gift-cart .gift-options__toggle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.gift-options__toggle input[type="checkbox"],
+.gift-cart input[type="checkbox"],
+.gift-cart__option input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  flex: 0 0 20px;
+  margin: 0;
+  border: 1.5px solid var(--atheer-border);
+  border-radius: 6px;
+  background: var(--atheer-card);
+  display: inline-grid;
+  place-items: center;
+}
+.gift-options__toggle input[type="checkbox"]:checked,
+.gift-cart input[type="checkbox"]:checked,
+.gift-cart__option input[type="checkbox"]:checked {
+  background: var(--atheer-primary);
+  border-color: var(--atheer-primary);
+}
+.gift-options__toggle input[type="checkbox"]:checked::after,
+.gift-cart input[type="checkbox"]:checked::after,
+.gift-cart__option input[type="checkbox"]:checked::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid var(--atheer-primary-fg, #fff);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.pay-logo {
+  background: transparent;
+  padding: 0;
+  min-height: 0;
+}
+.payment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.payment-icons img,
+.pay-logo img {
+  display: block;
+  height: 28px;
+  width: auto;
+  max-width: 64px;
+  object-fit: contain;
+  border: 0;
+  background: transparent;
+}
+.pay-row:has(.payment-icons[hidden]),
+.pay-row:has(.payment-icons:empty) {
+  display: none;
+}
+.wheel-disk svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.brands-marquee__track {
+  justify-content: center;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.scent-finder form,
+.finder form {
+  counter-reset: finder-step;
+}
+.scent-finder fieldset,
+.scent-finder fieldset.finder-question,
+.finder-question {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0 0 6px;
+  border: 0;
+  grid-template-columns: none;
+  counter-increment: finder-step;
+}
+.scent-finder legend,
+.finder-question legend,
+.scent-finder legend.visually-hidden,
+.finder-question legend.visually-hidden {
+  position: static;
+  clip: auto;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  float: none;
+  display: block;
+  order: -1;
+  max-width: 100%;
+  margin: 0 0 2px;
+  padding: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-align: start;
+  color: var(--atheer-text);
+  white-space: normal;
+}
+.scent-finder__prompt {
+  display: none;
+}
+.scent-finder legend::before,
+.finder-question legend::before {
+  content: counter(finder-step) ". ";
+}
+.finder-options {
+  order: 0;
+  width: 100%;
+}
+.finder-question[hidden] {
+  display: none !important;
+}
+html[data-sticky-atc-visible] body {
+  padding-bottom: calc(var(--sticky-atc-h, 76px) + 12px);
+}
+@media (max-width: 991px) {
+  html[data-sticky-atc-visible] body {
+    padding-bottom: calc(var(--sticky-atc-h, 76px) + var(--bottom-nav-h, 64px) + 12px);
+  }
+  .sticky-atc.is-visible {
+    bottom: calc(var(--bottom-nav-h, 64px) + 8px);
+  }
+}
+.price-row,
+.product-card .price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.price-row__values {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
 .vat-note {
   margin: 6px 0 0;
   color: var(--atheer-muted);

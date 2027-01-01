@@ -104,7 +104,7 @@
     {% else %}
       <div class="empty-state">
         <h2>{{ _("Your cart is empty") }}</h2>
-        <p>{{ _("Discover fragrances and add your favorites.") }}</p>
+        <p>{{ safeget(settings, "cart_empty_text", "") or _("Discover our products") }}</p>
         <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("Shop now") }}</a>
       </div>
       {% if safeget(settings, "cart_empty_recs", safeget(settings, "commerce_empty_cart_recs", true)) %}

@@ -1379,6 +1379,19 @@
           }
         },
         {
+          "id": "empty_text",
+          "type": "text",
+          "label": {
+            "ar": "نص السلة الفارغة",
+            "en": "Empty cart text"
+          },
+          "info": {
+            "ar": "يظهر تحت عنوان السلة الفارغة. مثال: اكتشف منتجاتنا.",
+            "en": "Shown under the empty-cart title. Example: Discover our products."
+          },
+          "default": "اكتشف منتجاتنا"
+        },
+        {
           "id": "empty_recs",
           "type": "checkbox",
           "label": {
@@ -1561,6 +1574,19 @@
               }
             }
           ]
+        },
+        {
+          "id": "wheel_preview",
+          "type": "checkbox",
+          "label": {
+            "ar": "معاينة عجلة الكوبون",
+            "en": "Preview the coupon wheel"
+          },
+          "info": {
+            "ar": "يعرض العجلة فوراً في المتجر حتى لو سبق للزائر أن أدارها. أوقفه بعد المعاينة.",
+            "en": "Shows the wheel immediately, even if this visitor already spun. Turn it off after preview."
+          },
+          "default": false
         },
         {
           "id": "wheel_enabled",
@@ -2392,6 +2418,59 @@
             "ar": "صورة صغيرة بجانب خيار التغليف في السلة.",
             "en": "Small image beside the wrap option in the cart."
           }
+        },
+        {
+          "id": "tier_rules",
+          "type": "list",
+          "label": {
+            "ar": "خصم الكمية حسب المنتج",
+            "en": "Quantity discount by product"
+          },
+          "info": {
+            "ar": "كل صف يخص منتجاً أو وسماً أو تصنيفاً. اكتب معرّف المنتج أو اسم الوسم أو اسم التصنيف في خانة المطابقة. إذا وُجدت صفوف تظهر الشرائح فقط على المنتجات المطابقة.",
+            "en": "Each row targets a product, tag, or category. Enter a product id, tag, or category in Match. When rows exist, tiers show only on matching products."
+          },
+          "max_items": 12,
+          "settings": [
+            {
+              "id": "match",
+              "type": "text",
+              "label": {
+                "ar": "المطابقة",
+                "en": "Match"
+              },
+              "info": {
+                "ar": "معرّف المنتج أو رابطه المختصر، أو الوسم، أو اسم التصنيف.",
+                "en": "Product id or slug, tag, or category name."
+              }
+            },
+            {
+              "id": "quantity",
+              "type": "number",
+              "label": {
+                "ar": "الكمية",
+                "en": "Quantity"
+              },
+              "default": 2,
+              "info": {
+                "ar": "الكمية التي يضبطها الزر.",
+                "en": "Quantity the button sets."
+              }
+            },
+            {
+              "id": "discount",
+              "type": "number",
+              "label": {
+                "ar": "نسبة الخصم",
+                "en": "Discount percent"
+              },
+              "default": 10,
+              "info": {
+                "ar": "النسبة المعروضة على البطاقة.",
+                "en": "Percent shown on the card."
+              }
+            }
+          ]
         },
         {
           "id": "tiers",

@@ -332,8 +332,8 @@ msgstr "Details"
 msgid "Discover authentic perfumes crafted for every mood and occasion."
 msgstr "Discover authentic perfumes crafted for every mood and occasion."
 
-msgid "Discover fragrances and add your favorites."
-msgstr "Discover fragrances and add your favorites."
+msgid "Discover our products"
+msgstr "Discover our products"
 
 msgid "Discover the story"
 msgstr "Discover the story"
@@ -697,6 +697,9 @@ msgstr "Office"
 
 msgid "Only a few left"
 msgstr "Only a few left"
+
+msgid "Only the available quantity can be added"
+msgstr "Only the available quantity can be added"
 
 msgid "Open map"
 msgstr "Open map"

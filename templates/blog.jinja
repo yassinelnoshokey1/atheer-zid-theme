@@ -18,7 +18,16 @@
       {% if blog.cover and blog.cover.image %}
         <img src="{{ image_url(blog.cover.image.large or blog.cover.image.full_size, w=1200, q=82, f='auto') }}" alt="{{ blog.cover.alt_text or blog.title }}" width="1200" height="560" fetchpriority="high" style="border-radius:var(--radius);margin:16px 0">
       {% endif %}
-      <div class="prose">{{ blog.content | safe }}</div>
+      {% set blog_body = blog.content or "" %}
+      {% set title_heading = "<h1>" ~ blog.title ~ "</h1>" %}
+      {% if blog_body | striptags | trim == blog.title %}
+        {% set blog_body = "" %}
+      {% elif title_heading in blog_body %}
+        {% set blog_body = blog_body | replace(title_heading, "", 1) %}
+      {% elif blog_body | trim | replace("<p>" ~ blog.title ~ "</p>", "", 1) != blog_body | trim %}
+        {% set blog_body = blog_body | replace("<p>" ~ blog.title ~ "</p>", "", 1) %}
+      {% endif %}
+      <div class="prose" data-blog-body data-blog-title="{{ blog.title }}">{{ blog_body | safe }}</div>
       <div class="pill-row" style="margin-top:20px">
         {% for tag in blog.tags or [] %}
           <a class="pill" href="/blogs?tags={{ tag.slug }}">{{ tag.name }}</a>

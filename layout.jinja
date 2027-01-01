@@ -150,7 +150,7 @@
         var titles = Array.prototype.slice.call(document.querySelectorAll("title"));
         var goodTitle = "";
         titles.forEach(function (node) {
-          if (!goodTitle && !bad(node.textContent)) goodTitle = node.textContent.replace(/\s+/g, " ").trim();
+          if (!bad(node.textContent)) goodTitle = node.textContent.replace(/\s+/g, " ").trim();
         });
         if (goodTitle) {
           document.title = goodTitle;
@@ -201,7 +201,6 @@
     {% if safeget(settings, "advanced_mobile_nav", safeget(settings, "experience_mobile_nav", true)) %}
       {% include "components/mobile-nav.jinja" %}
     {% endif %}
-    {% include "components/payment-sprite.jinja" %}
     {% include "components/overlays.jinja" %}
     {% include "vitrin:shared/region_settings_dialog.jinja" %}
     <div id="atheer-overlay" class="overlay" hidden></div>
@@ -228,7 +227,8 @@
         wheelTrigger: {{ safeget(settings, "advanced_wheel_trigger", safeget(settings, "growth_advanced_wheel_trigger", "delay")) | tojson }},
         wheelDelay: {{ safeget(settings, "advanced_wheel_delay", safeget(settings, "growth_advanced_wheel_delay", 4)) | tojson }},
         wheelCapture: {{ 'true' if safeget(settings, "advanced_wheel_capture", safeget(settings, "growth_advanced_wheel_capture", false)) else 'false' }},
-        wheelSegments: {{ safeget(settings, "advanced_wheel_segments", safeget(settings, "growth_advanced_wheel_segments", [])) | tojson }}
+        wheelSegments: {{ safeget(settings, "advanced_wheel_segments", safeget(settings, "growth_advanced_wheel_segments", [])) | tojson }},
+        wheelPreview: {{ 'true' if safeget(settings, "sales_wheel_preview", false) else 'false' }}
       };
       window.AtheerConfig = {
         profileUrl: "{{ url_for('profile') }}",
@@ -270,6 +270,7 @@
           options: "{{ _('Options') }}",
           inStock: "{{ _('In stock') }}",
           outOfStock: "{{ _('Out of stock') }}",
+          qtyClamped: "{{ _('Only the available quantity can be added') }}",
           crossOriginRefused: "{{ _('This action was refused because it did not come from this store.') }}"
         }
       };

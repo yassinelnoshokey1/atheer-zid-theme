@@ -1,41 +1,25 @@
-{% set override = safeget(settings, "cart_payment_override", safeget(settings, "commerce_payment_override", "")) | lower %}
 {% set methods = methods if methods is defined and methods else safeget(store, "settings.checkout.payment_methods", []) %}
-{% set shown = namespace(items=[], exposed=false) %}
+{% set shown = namespace(items=[]) %}
 {% for method in methods or [] %}
-  {% set shown.exposed = true %}
   {% set enabled = true %}
   {% if method.enabled is defined and method.enabled == false %}
     {% set enabled = false %}
   {% endif %}
   {% if enabled %}
-    {% set blob = ((method.code or '') ~ ' ' ~ (method.type or '') ~ ' ' ~ (method.name or method.title or '') ~ ' ' ~ ((method.icons or []) | join(' '))) | lower %}
-    {% set brands = [] %}
-    {% if 'mada' in blob or 'مدى' in blob %}{% set brands = brands + ['mada'] %}{% endif %}
-    {% if 'visa' in blob or 'فيزا' in blob %}{% set brands = brands + ['visa'] %}{% endif %}
-    {% if 'master' in blob or 'ماستر' in blob %}{% set brands = brands + ['mastercard'] %}{% endif %}
-    {% if 'apple' in blob %}{% set brands = brands + ['apple_pay'] %}{% endif %}
-    {% if 'stc' in blob %}{% set brands = brands + ['stc_pay'] %}{% endif %}
-    {% if 'tabby' in blob %}{% set brands = brands + ['tabby'] %}{% endif %}
-    {% if 'tamara' in blob %}{% set brands = brands + ['tamara'] %}{% endif %}
-    {% if 'bank' in blob or 'transfer' in blob or 'تحويل' in blob %}{% set brands = brands + ['bank'] %}{% endif %}
-    {% if 'cod' in blob or 'cash' in blob or 'استلام' in blob %}{% set brands = brands + ['cod'] %}{% endif %}
-    {% if 'amex' in blob or 'american' in blob or 'أمريكان' in blob %}{% set brands = brands + ['amex'] %}{% endif %}
-    {% if 'paypal' in blob %}{% set brands = brands + ['paypal'] %}{% endif %}
-    {% if not brands %}{% set brands = ['other'] %}{% endif %}
-    {% for brand in brands %}
-      {% if (not override or brand in override) and brand not in shown.items %}
-        {% set shown.items = shown.items + [brand] %}
+    {% set icons = method.icons if method.icons else ([method.icon] if method.icon else []) %}
+    {% for icon in icons %}
+      {% if icon and icon is string and icon not in shown.items %}
+        {% set shown.items = shown.items + [icon] %}
       {% endif %}
     {% endfor %}
   {% endif %}
 {% endfor %}
-{% if override and not shown.exposed %}
-  {% for brand in override.replace(' ', '').split(',') %}
-    {% if brand and brand not in shown.items %}{% set shown.items = shown.items + [brand] %}{% endif %}
-  {% endfor %}
+{% if shown.items %}
+  <span class="payment-icons" data-payment-icons>
+    {% for icon in shown.items %}
+      <img src="{{ icon }}" alt="{{ _('Payment methods') }}" width="48" height="28" loading="lazy" decoding="async">
+    {% endfor %}
+  </span>
+{% else %}
+  <span class="payment-icons" data-payment-icons hidden></span>
 {% endif %}
-<span class="payment-icons" data-payment-icons data-override="{{ override }}">
-  {% for brand in shown.items %}
-    {% include "components/payment-svg.jinja" %}
-  {% endfor %}
-</span>
