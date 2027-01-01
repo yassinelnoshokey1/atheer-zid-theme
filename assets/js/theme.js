@@ -213,10 +213,22 @@
     var index = 0;
     var timer;
     function show(i) {
-      index = (i + slides.length) % slides.length;
+      var next = (i + slides.length) % slides.length;
+      if (next === index && slides[index].classList.contains("is-active")) return;
+      var outgoing = slides[index];
+      index = next;
+      slides.forEach(function (s) {
+        s.classList.remove("is-leaving");
+      });
+      if (outgoing && outgoing !== slides[index]) outgoing.classList.add("is-leaving");
       slides.forEach(function (s, n) {
         s.classList.toggle("is-active", n === index);
       });
+      window.setTimeout(function () {
+        slides.forEach(function (s) {
+          s.classList.remove("is-leaving");
+        });
+      }, 480);
       dots.forEach(function (d, n) {
         d.setAttribute("aria-current", n === index ? "true" : "false");
       });
