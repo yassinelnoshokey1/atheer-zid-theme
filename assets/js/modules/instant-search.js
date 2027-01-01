@@ -39,7 +39,14 @@ export function initInstantSearch() {
     try {
       const response = await fetch("/api/v1/categories", { headers: { Accept: "application/json" }, credentials: "same-origin" });
       const payload = await response.json();
-      categories = Array.isArray(payload) ? payload : payload.results || payload.categories || [];
+      const list = Array.isArray(payload) ? payload : payload.results || payload.categories || [];
+      const picked = ((window.AtheerConfig && window.AtheerConfig.suggestCategories) || []).map((item) => String(item.id));
+      categories = list.filter((item) => {
+        if (picked.length) return picked.indexOf(String(item.id)) !== -1;
+        if (item.is_published === false || item.published === false || item.is_visible === false || item.hidden === true) return false;
+        const visibility = String(item.visibility || item.status || "").toLowerCase();
+        return visibility !== "hidden" && visibility !== "unpublished" && visibility !== "draft";
+      });
     } catch (err) {
       categories = [];
     }

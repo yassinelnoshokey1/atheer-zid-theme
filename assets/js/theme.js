@@ -118,6 +118,11 @@
     var focusable = layer.querySelector("button, a, input");
     if (focusable) focusable.focus();
     if (id === "cart-drawer") {
+      var toastEl = $("#atheer-toast");
+      if (toastEl) {
+        toastEl.classList.remove("is-visible");
+        toastEl.hidden = true;
+      }
       document.body.classList.add("cart-drawer-open");
       var footer = layer.querySelector(".drawer-footer");
       if (footer) document.body.style.setProperty("--cart-footer-h", footer.offsetHeight + "px");
@@ -800,11 +805,6 @@
         window.zidTracking.sendGaCartDetailViewedEvent({ cart: cart });
       }
       await renderCartItems(cart, $("[data-cart-drawer-items]"));
-      var recs = $("#cart-drawer [data-cart-recs]");
-      if (recs) {
-        recs.hidden = false;
-        if (window.atheerFillCartRecs) window.atheerFillCartRecs();
-      }
       if (drawerItems) {
         drawerItems.removeAttribute("data-cart-pending");
         drawerItems.removeAttribute("aria-busy");
@@ -821,6 +821,7 @@
         amount.textContent = last ? last.value_string : "";
         total.appendChild(amount);
       }
+      if (window.atheerFillCartUpsell) window.atheerFillCartUpsell();
     } catch (err) {
       /* SDK handles errors */
     }
@@ -981,9 +982,11 @@
       return false;
     }
     var skipDrawer = !!(extra && extra.skipDrawer);
+    var skipToast = !!(extra && extra.skipToast);
     var scope = extra && extra.scope;
     var payloadExtra = Object.assign({}, extra || {});
     delete payloadExtra.skipDrawer;
+    delete payloadExtra.skipToast;
     delete payloadExtra.scope;
     delete payloadExtra.variantChosen;
     delete payloadExtra.preferInStock;
@@ -1027,7 +1030,7 @@
       await window.zid.cart.addProduct(payload, { showErrorNotification: true });
       await window.zid.cart.get();
       await refreshCartCount();
-      toast(i18n.addedToCart || "Added to cart");
+      if (skipDrawer && !skipToast) toast(i18n.addedToCart || "Added to cart");
       $all("[data-add-to-cart]").forEach(function (btn) {
         if (btn.getAttribute("data-add-to-cart") === String(productId) || btn.getAttribute("data-add-to-cart") === String(resolved.id)) {
           btn.classList.add("is-added");

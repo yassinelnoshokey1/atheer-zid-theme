@@ -34,7 +34,7 @@
     {% endwith %}
 
     <div class="pdp">
-      <div>
+      <div class="{% if safeget(settings, 'product_sticky_gallery', true) %}pdp-gallery--sticky{% endif %}">
         <div class="gallery-main{% if safeget(settings, 'product_sticky_gallery', true) %} gallery-main--sticky{% endif %}" data-gallery data-gallery-zoom="{{ '1' if safeget(settings, 'product_gallery_zoom', true) else '0' }}">
           {% if selected.formatted_sale_price or product.formatted_sale_price %}
             <span class="sale-badge">{{ _("Sale") }}{% if product.discount_percentage %} {{ product.discount_percentage }}%{% endif %}</span>

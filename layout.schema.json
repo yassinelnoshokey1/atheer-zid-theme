@@ -925,7 +925,7 @@
           "id": "suggest_categories",
           "type": "list",
           "label": { "ar": "تصنيفات مقترحة", "en": "Suggested categories" },
-          "max_items": 6,
+          "max_items": 12,
           "info": { "ar": "تظهر في صفحة 404 ولا نتائج. التصنيفات التنظيمية لا تحمل علامة خاصة، فاختر التصنيفات هنا. إن تُركت فارغة تُعرض التصنيفات المنشورة فقط", "en": "Shown on 404 and no-results pages. Organizational categories have no flag, so pick the categories here. Leave empty to use published categories only" },
           "settings": [
             {

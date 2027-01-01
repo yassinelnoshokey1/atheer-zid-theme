@@ -169,10 +169,7 @@ async function fillProductRail(list, limit) {
 }
 
 function fillDrawerRecs() {
-  document.querySelectorAll("#cart-drawer [data-cart-recs]").forEach((section) => {
-    section.hidden = false;
-    fillProductRail(section.querySelector("[data-cart-recs-list]"), 6);
-  });
+  if (window.atheerFillCartUpsell) window.atheerFillCartUpsell();
 }
 
 function initCartRecs() {

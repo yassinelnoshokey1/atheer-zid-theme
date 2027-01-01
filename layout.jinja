@@ -161,6 +161,14 @@
       .hero-title{font-family:"IBM Plex Sans Arabic","Atheer Fallback",sans-serif;min-height:2.5em;line-height:1.25}
       .trust-item{min-height:82px}
       .trust-item>[aria-hidden]{width:28px;height:28px;flex:0 0 28px}
+      .trust-strip{display:grid;grid-template-columns:1fr;gap:12px}
+      @media (min-width:768px){.trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media (min-width:1100px){.trust-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+      .shoppable-look__stage img{width:100%;aspect-ratio:3/2;height:auto}
+      .shoppable-reels__row{min-height:320px}
+      .lookbook-stage{min-height:420px}
+      .brand-story__stats{min-height:72px}
+      .rating-badge{display:inline-block;min-width:3.2em;min-height:1.2em}
       .price-row{min-height:32px}
       .sale-badge,.stock-badge{min-height:26px}
       .chat-stack__btn{width:44px;height:44px}
@@ -293,6 +301,7 @@
         upsellCount: {{ safeget(settings, 'cart_upsell_count', 3) }},
         upsellCategory: {{ (safeget(settings, 'cart_upsell_category', none).id if safeget(settings, 'cart_upsell_category', none) and safeget(settings, 'cart_upsell_category', none).id is defined else '') | tojson }},
         freeShippingThreshold: {{ safeget(settings, 'cart_free_shipping_threshold', 300) }},
+        suggestCategories: [{% for row in safeget(settings, 'cards_suggest_categories', []) %}{% set cat = row.category if row.category is defined and row.category else row %}{% if cat and cat.id %}{"id": {{ cat.id | tojson }}, "name": {{ (cat.name or "") | tojson }}}{% if not loop.last %},{% endif %}{% endif %}{% endfor %}],
         checkoutUrl: "{{ checkout_url() }}",
         country: "{{ checkout_country() }}",
         productsUrl: "{{ url_for('list_products') }}",

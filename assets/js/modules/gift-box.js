@@ -13,12 +13,18 @@ export function initGiftBox() {
     countNode.textContent = String(selected.size);
     let total = 0;
     selected.forEach((item) => { total += Number(item.price) || 0; });
+    const currency = (window.AtheerConfig && window.AtheerConfig.currency) || {};
+    const label = currency.symbol || currency.code || "";
+    const money = (amount) => {
+      const text = Number(amount).toFixed(2);
+      return label ? text + " " + label : text;
+    };
     const full = selected.size === size;
     if (full && discount > 0 && total) {
       const next = total * (1 - discount / 100);
-      totalNode.innerHTML = "<s>" + total.toFixed(2) + "</s> <span>" + next.toFixed(2) + "</span>";
+      totalNode.innerHTML = "<s>" + money(total) + "</s> <span>" + money(next) + "</span>";
     } else {
-      totalNode.textContent = total ? total.toFixed(2) : "";
+      totalNode.textContent = total ? money(total) : "";
     }
     addBtn.disabled = selected.size !== size;
   };
@@ -50,7 +56,7 @@ export function initGiftBox() {
     if (!window.atheerAddToCart || addBtn.disabled) return;
     addBtn.disabled = true;
     for (const id of selected.keys()) {
-      await window.atheerAddToCart(id, 1, { variantChosen: true, preferInStock: true, skipDrawer: true });
+      await window.atheerAddToCart(id, 1, { variantChosen: true, preferInStock: true, skipDrawer: true, skipToast: true });
     }
     if (window.zid && window.zid.cart && window.zid.cart.get) {
       try { await window.zid.cart.get(); } catch (err) { /* drawer refresh retries */ }
