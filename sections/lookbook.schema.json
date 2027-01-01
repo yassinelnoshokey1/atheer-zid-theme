@@ -1,8 +1,8 @@
 {
   "template": "sections/lookbook.jinja",
   "name": {
-    "ar": "قطع تليق بإطلالتك",
-    "en": "Pieces that suit your look"
+    "ar": "إطلالة قديمة",
+    "en": "Legacy lookbook"
   },
   "icon": "shirt-line",
   "settings": [

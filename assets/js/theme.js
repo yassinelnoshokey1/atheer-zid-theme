@@ -75,6 +75,7 @@
     var overlay = $("#atheer-overlay");
     if (overlay) overlay.classList.remove("is-open");
     document.body.style.overflow = "";
+    document.body.classList.remove("cart-drawer-open");
     if (openLayer) {
       var trigger = document.querySelector('[aria-controls="' + openLayer + '"]');
       if (trigger) trigger.setAttribute("aria-expanded", "false");
@@ -116,7 +117,12 @@
     });
     var focusable = layer.querySelector("button, a, input");
     if (focusable) focusable.focus();
-    if (id === "cart-drawer") refreshCartDrawer();
+    if (id === "cart-drawer") {
+      document.body.classList.add("cart-drawer-open");
+      var footer = layer.querySelector(".drawer-footer");
+      if (footer) document.body.style.setProperty("--cart-footer-h", footer.offsetHeight + "px");
+      refreshCartDrawer();
+    }
   }
 
   window.atheerCloseLayers = closeLayers;
@@ -722,9 +728,21 @@
     var count = cart.products_count || (cart.products && cart.products.length) || 0;
     var subtotal = cartSubtotal(cart);
     boxes.forEach(function (box) {
-      box.hidden = false;
+      var shipBar = box.closest("[data-header-shipping]");
       box.setAttribute("data-cart-count", String(count));
       var msg = box.querySelector("[data-free-shipping-message]");
+      if (count < 1) {
+        box.hidden = true;
+        if (shipBar) shipBar.hidden = true;
+        if (msg) {
+          msg.hidden = true;
+          msg.textContent = "";
+        }
+        return;
+      }
+      box.hidden = false;
+      if (shipBar) shipBar.hidden = false;
+      if (msg) msg.hidden = false;
       var track = box.querySelector("[data-free-shipping-track]") || box.querySelector(".progress-bar");
       var bar = box.querySelector("[data-free-shipping-bar]");
       var showProgress = box.getAttribute("data-show-progress") === "1";
@@ -771,7 +789,8 @@
   async function refreshCartDrawer() {
     if (!sdkReady()) return;
     var drawerItems = $("[data-cart-drawer-items]");
-    if (drawerItems && !drawerItems.querySelector("[data-cart-item]")) {
+    if (drawerItems && drawerItems.getAttribute("data-cart-pending") === "1") {
+      drawerItems.setAttribute("aria-busy", "true");
       drawerItems.innerHTML = '<div class="skeleton-block" aria-hidden="true"></div><div class="skeleton-block" aria-hidden="true"></div>';
     }
     try {
@@ -784,6 +803,10 @@
       if (recs) {
         recs.hidden = false;
         if (window.atheerFillCartRecs) window.atheerFillCartRecs();
+      }
+      if (drawerItems) {
+        drawerItems.removeAttribute("data-cart-pending");
+        drawerItems.removeAttribute("aria-busy");
       }
       renderShipping(cart);
       updateCartBadge(cart.products_count || 0);

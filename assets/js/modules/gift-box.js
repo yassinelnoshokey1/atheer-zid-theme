@@ -2,6 +2,7 @@ export function initGiftBox() {
   const root = document.querySelector("[data-gift-box]");
   if (!root) return;
   const size = Number(root.getAttribute("data-box-size") || 3);
+  const discount = Math.max(0, Number(root.getAttribute("data-box-discount") || 0));
   const category = root.getAttribute("data-category-id") || "";
   const grid = root.querySelector("[data-gift-grid]");
   const countNode = root.querySelector("[data-gift-count]");
@@ -12,7 +13,13 @@ export function initGiftBox() {
     countNode.textContent = String(selected.size);
     let total = 0;
     selected.forEach((item) => { total += Number(item.price) || 0; });
-    totalNode.textContent = total ? total.toFixed(2) : "";
+    const full = selected.size === size;
+    if (full && discount > 0 && total) {
+      const next = total * (1 - discount / 100);
+      totalNode.innerHTML = "<s>" + total.toFixed(2) + "</s> <span>" + next.toFixed(2) + "</span>";
+    } else {
+      totalNode.textContent = total ? total.toFixed(2) : "";
+    }
     addBtn.disabled = selected.size !== size;
   };
   const params = new URLSearchParams({ page_size: "24" });
@@ -24,7 +31,8 @@ export function initGiftBox() {
       grid.innerHTML = products.map((product) => {
         const img = product.main_image && product.main_image.image ? (product.main_image.image.thumbnail || product.main_image.image.medium || "") : "";
         const price = product.sale_price || product.price || 0;
-        return `<button type="button" class="gift-box__item" data-gift-id="${product.id}" data-gift-price="${price}" aria-pressed="false"><img src="${img}" alt="" width="240" height="240" loading="lazy"><span>${product.name || ""}</span><em>${product.formatted_sale_price || product.formatted_price || ""}</em></button>`;
+        const safe = (value) => String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+        return `<button type="button" class="gift-box__item" data-gift-id="${safe(product.id)}" data-gift-price="${safe(price)}" aria-pressed="false"><img src="${safe(img)}" alt="" width="240" height="240" loading="lazy"><span>${safe(product.name || "")}</span><em>${safe(product.formatted_sale_price || product.formatted_price || "")}</em></button>`;
       }).join("");
     })
     .catch(() => { grid.innerHTML = ""; });
@@ -39,10 +47,16 @@ export function initGiftBox() {
     paint();
   });
   addBtn.addEventListener("click", async () => {
-    if (!window.atheerAddToCart) return;
+    if (!window.atheerAddToCart || addBtn.disabled) return;
+    addBtn.disabled = true;
     for (const id of selected.keys()) {
       await window.atheerAddToCart(id, 1, { variantChosen: true, preferInStock: true, skipDrawer: true });
     }
+    if (window.zid && window.zid.cart && window.zid.cart.get) {
+      try { await window.zid.cart.get(); } catch (err) { /* drawer refresh retries */ }
+    }
+    if (window.atheerOpenLayer) window.atheerOpenLayer("cart-drawer");
+    paint();
   });
   paint();
 }

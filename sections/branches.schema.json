@@ -1,8 +1,8 @@
 {
   "template": "sections/branches.jinja",
   "name": {
-    "ar": "فروع المتجر",
-    "en": "Store branches"
+    "ar": "فروع قديمة",
+    "en": "Legacy branches"
   },
   "icon": "map-pin-line",
   "settings": [
