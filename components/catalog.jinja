@@ -19,6 +19,7 @@
 
   {% include "vitrin:products/bundle_progress.jinja" %}
 
+  <h2 class="visually-hidden">{{ listing_title }}</h2>
   <div class="toolbar">
     <button class="btn btn-outline mobile-only" type="button" data-open-layer="filter-drawer" aria-controls="filter-drawer" aria-expanded="false">{{ _("Filters") }}</button>
     <p>{{ products.count if products is defined else 0 }} {{ _("products") }}</p>
