@@ -51,6 +51,10 @@
           "label": {
             "ar": "الاسم",
             "en": "Name"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: الاسم",
+            "en": "Text shown to shoppers: Name"
           }
         },
         {
@@ -72,6 +76,10 @@
           "label": {
             "ar": "الرابط",
             "en": "Link"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: الرابط",
+            "en": "Text shown to shoppers: Link"
           }
         }
       ]

@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "لماذا أثير"
+      "default": "لماذا أثير",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "items",
@@ -84,7 +92,11 @@
                 "en": "Care"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "اختر القيمة المناسبة لـ الأيقونة",
+            "en": "Choose the option that fits Icon"
+          }
         },
         {
           "id": "image",
@@ -104,6 +116,10 @@
           "label": {
             "ar": "العنوان",
             "en": "Title"
+          },
+          "info": {
+            "ar": "العنوان الظاهر لهذا العنصر",
+            "en": "Heading shown for this item"
           }
         },
         {
@@ -112,6 +128,10 @@
           "label": {
             "ar": "النص",
             "en": "Text"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: النص",
+            "en": "Text shown to shoppers: Text"
           }
         }
       ],
@@ -131,7 +151,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -144,7 +168,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

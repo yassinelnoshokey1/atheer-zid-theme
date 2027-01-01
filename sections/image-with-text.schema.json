@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "image",
@@ -69,7 +73,11 @@
             "en": "Bottom"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "اختر القيمة المناسبة لـ نقطة التركيز",
+        "en": "Choose the option that fits Focal point"
+      }
     },
     {
       "id": "image_side",
@@ -94,7 +102,11 @@
             "en": "End"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "اختر القيمة المناسبة لـ موضع الصورة",
+        "en": "Choose the option that fits Image side"
+      }
     },
     {
       "id": "eyebrow",
@@ -103,7 +115,11 @@
         "ar": "سطر تمهيدي",
         "en": "Eyebrow"
       },
-      "default": "قصة العطر"
+      "default": "قصة العطر",
+      "info": {
+        "ar": "النص الظاهر للعميل: سطر تمهيدي",
+        "en": "Text shown to shoppers: Eyebrow"
+      }
     },
     {
       "id": "title",
@@ -112,7 +128,11 @@
         "ar": "العنوان",
         "en": "Heading"
       },
-      "default": "عطر يُصنع على مهل"
+      "default": "عطر يُصنع على مهل",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "text",
@@ -121,7 +141,11 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "<p>نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة.</p>"
+      "default": "<p>نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة.</p>",
+      "info": {
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
+      }
     },
     {
       "id": "button_text",
@@ -130,7 +154,11 @@
         "ar": "نص الزر الأول",
         "en": "First button text"
       },
-      "default": "اكتشف القصة"
+      "default": "اكتشف القصة",
+      "info": {
+        "ar": "النص الظاهر للعميل: نص الزر الأول",
+        "en": "Text shown to shoppers: First button text"
+      }
     },
     {
       "id": "button_url",
@@ -138,6 +166,10 @@
       "label": {
         "ar": "رابط الزر الأول",
         "en": "First button URL"
+      },
+      "info": {
+        "ar": "الرابط المستخدم في: رابط الزر الأول",
+        "en": "Link used for: First button URL"
       }
     },
     {
@@ -147,7 +179,11 @@
         "ar": "نص الزر الثاني",
         "en": "Second button text"
       },
-      "default": "تسوق الآن"
+      "default": "تسوق الآن",
+      "info": {
+        "ar": "النص الظاهر للعميل: نص الزر الثاني",
+        "en": "Text shown to shoppers: Second button text"
+      }
     },
     {
       "id": "button_url_2",
@@ -155,6 +191,10 @@
       "label": {
         "ar": "رابط الزر الثاني",
         "en": "Second button URL"
+      },
+      "info": {
+        "ar": "الرابط المستخدم في: رابط الزر الثاني",
+        "en": "Link used for: Second button URL"
       }
     },
     {
@@ -163,6 +203,10 @@
       "label": {
         "ar": "رابط فيديو اختياري",
         "en": "Optional video URL"
+      },
+      "info": {
+        "ar": "النص الظاهر للعميل: رابط فيديو اختياري",
+        "en": "Text shown to shoppers: Optional video URL"
       }
     },
     {
@@ -176,7 +220,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -189,7 +237,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

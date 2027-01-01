@@ -19,6 +19,10 @@
           "label": {
             "ar": "النص",
             "en": "Text"
+          },
+          "info": {
+            "ar": "وصف قصير للمتجر يظهر في التذييل",
+            "en": "Short store description shown in the footer"
           }
         }
       ]
@@ -37,6 +41,10 @@
           "label": {
             "ar": "رقم السجل التجاري",
             "en": "Commercial registration number"
+          },
+          "info": {
+            "ar": "رقم السجل التجاري الظاهر في التذييل",
+            "en": "Commercial registration number shown in the footer"
           }
         },
         {
@@ -75,6 +83,10 @@
               "label": {
                 "ar": "إخفاء",
                 "en": "Hide"
+              },
+              "info": {
+                "ar": "يخفي هذا العمود من التذييل",
+                "en": "Hides this column from the footer"
               }
             },
             {
@@ -83,6 +95,10 @@
               "label": {
                 "ar": "العنوان",
                 "en": "Title"
+              },
+              "info": {
+                "ar": "العنوان الظاهر لهذا العنصر",
+                "en": "Heading shown for this item"
               }
             },
             {
@@ -99,6 +115,10 @@
                   "label": {
                     "ar": "العنوان",
                     "en": "Title"
+                  },
+                  "info": {
+                    "ar": "العنوان الظاهر لهذا العنصر",
+                    "en": "Heading shown for this item"
                   }
                 },
                 {
@@ -107,6 +127,10 @@
                   "label": {
                     "ar": "الرابط",
                     "en": "URL"
+                  },
+                  "info": {
+                    "ar": "الرابط الذي يفتح عند الضغط",
+                    "en": "Link opened when the shopper taps this item"
                   }
                 }
               ],

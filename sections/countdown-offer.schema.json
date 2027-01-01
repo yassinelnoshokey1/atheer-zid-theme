@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "eyebrow",
@@ -22,7 +26,11 @@
         "ar": "سطر تمهيدي",
         "en": "Eyebrow"
       },
-      "default": "لفترة محدودة"
+      "default": "لفترة محدودة",
+      "info": {
+        "ar": "النص الظاهر للعميل: سطر تمهيدي",
+        "en": "Text shown to shoppers: Eyebrow"
+      }
     },
     {
       "id": "title",
@@ -31,7 +39,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "عرض لفترة محدودة"
+      "default": "عرض لفترة محدودة",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "text",
@@ -40,7 +52,11 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "تشكيلة عطرية مختارة متاحة حتى انتهاء العرض."
+      "default": "تشكيلة عطرية مختارة متاحة حتى انتهاء العرض.",
+      "info": {
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
+      }
     },
     {
       "id": "ends_at",
@@ -62,7 +78,11 @@
         "ar": "نص الزر",
         "en": "Button text"
       },
-      "default": "تسوق العرض"
+      "default": "تسوق العرض",
+      "info": {
+        "ar": "النص الظاهر للعميل: نص الزر",
+        "en": "Text shown to shoppers: Button text"
+      }
     },
     {
       "id": "button_url",
@@ -70,6 +90,10 @@
       "label": {
         "ar": "رابط الزر",
         "en": "Button URL"
+      },
+      "info": {
+        "ar": "الرابط المستخدم في: رابط الزر",
+        "en": "Link used for: Button URL"
       }
     },
     {
@@ -102,6 +126,10 @@
       "label": {
         "ar": "منتجات العرض",
         "en": "Offer products"
+      },
+      "info": {
+        "ar": "ما يراه العميل في منتجات العرض",
+        "en": "What shoppers see for Offer products"
       }
     },
     {
@@ -111,7 +139,11 @@
         "ar": "عرض التقييم",
         "en": "Show rating"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "يعرض تقييم المنتج على البطاقة",
+        "en": "Shows the product rating on the card"
+      }
     },
     {
       "id": "show_sale_badge",
@@ -120,7 +152,11 @@
         "ar": "عرض شارة التخفيض",
         "en": "Show sale badge"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "يعرض شارة التخفيض على البطاقة",
+        "en": "Shows the sale badge on the card"
+      }
     },
     {
       "id": "show_quick_add",
@@ -129,7 +165,11 @@
         "ar": "عرض الإضافة السريعة للسلة",
         "en": "Show quick add to cart"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "يعرض زر الإضافة السريعة على البطاقة",
+        "en": "Shows the quick-add button on the card"
+      }
     },
     {
       "id": "background",
@@ -138,7 +178,11 @@
         "ar": "خلفية البطاقة",
         "en": "Card background"
       },
-      "default": "#3B1323"
+      "default": "#3B1323",
+      "info": {
+        "ar": "اللون المستخدم في: خلفية البطاقة",
+        "en": "Color used for: Card background"
+      }
     },
     {
       "id": "text_color",
@@ -147,7 +191,11 @@
         "ar": "لون النص",
         "en": "Text color"
       },
-      "default": "#FFFFFF"
+      "default": "#FFFFFF",
+      "info": {
+        "ar": "اللون المستخدم في: لون النص",
+        "en": "Color used for: Text color"
+      }
     },
     {
       "id": "padding_top",
@@ -160,7 +208,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -173,7 +225,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

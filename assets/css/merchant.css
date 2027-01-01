@@ -1,3 +1,11 @@
+.pay-row--cart {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+}
+.summary-row strong bdi {
+  unicode-bidi: isolate;
+}
 .pay-row .payment-icons {
   display: flex;
   flex-wrap: wrap;
@@ -111,6 +119,13 @@
   border: 1px solid #eadfd6;
   border-radius: 8px;
   background: #fffaf6;
+}
+html[data-footer-tone="dark"] .site-footer .payment-icons img,
+html[data-footer-tone="dark"] .site-footer .footer-bottom img,
+.site-footer.footer--dark .payment-icons img,
+.site-footer.footer--dark .footer-bottom img {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
 }
 .pay-row:has(.payment-icons[hidden]),
 .pay-row:has(.payment-icons:empty) {
@@ -545,7 +560,7 @@ html[data-season="founding"] .hero {
 .wheel-popup {
   position: fixed;
   inset: 0;
-  z-index: 140;
+  z-index: 180;
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -734,6 +749,14 @@ html[data-theme="dark"] .wheel-card {
   }
   .wheel-launcher {
     bottom: 24px;
+  }
+}
+@media (max-width: 991px) {
+  .wheel-popup {
+    padding-bottom: calc(var(--bottom-nav-h, 64px) + env(safe-area-inset-bottom) + 12px);
+  }
+  .wheel-popup .modal-card {
+    max-height: calc(100dvh - var(--bottom-nav-h, 64px) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px);
   }
 }
 @media (max-width: 380px) {

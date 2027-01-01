@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "من إنستغرام"
+      "default": "من إنستغرام",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "handle",
@@ -31,7 +39,11 @@
         "ar": "اسم الحساب",
         "en": "Handle"
       },
-      "default": "@atheer"
+      "default": "@atheer",
+      "info": {
+        "ar": "النص الظاهر للعميل: اسم الحساب",
+        "en": "Text shown to shoppers: Handle"
+      }
     },
     {
       "id": "profile_url",
@@ -39,6 +51,10 @@
       "label": {
         "ar": "رابط الحساب",
         "en": "Profile URL"
+      },
+      "info": {
+        "ar": "الرابط المستخدم في: رابط الحساب",
+        "en": "Link used for: Profile URL"
       }
     },
     {
@@ -68,6 +84,10 @@
           "label": {
             "ar": "الرابط",
             "en": "Link"
+          },
+          "info": {
+            "ar": "الرابط الذي يفتح عند الضغط",
+            "en": "Link opened when the shopper taps this item"
           }
         },
         {
@@ -76,6 +96,10 @@
           "label": {
             "ar": "النص البديل",
             "en": "Alt text"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: النص البديل",
+            "en": "Text shown to shoppers: Alt text"
           }
         }
       ],
@@ -95,7 +119,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -108,7 +136,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

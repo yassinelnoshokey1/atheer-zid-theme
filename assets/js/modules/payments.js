@@ -138,7 +138,12 @@ async function syncCartTotals() {
         .join("");
       [...mount.querySelectorAll(".summary-row")].forEach((row, index) => {
         row.querySelector("span").textContent = totals[index].title || "";
-        row.querySelector("strong").textContent = totals[index].value_string || "";
+        const strong = row.querySelector("strong");
+        strong.innerHTML = "";
+        const amount = document.createElement("bdi");
+        amount.dir = "ltr";
+        amount.textContent = totals[index].value_string || "";
+        strong.appendChild(amount);
       });
     }
     const shipping = cart.shipping_method;
@@ -154,7 +159,13 @@ async function syncCartTotals() {
     }
     const sticky = document.querySelector(".sticky-checkout strong");
     const last = totals[totals.length - 1];
-    if (sticky && last?.value_string) sticky.textContent = last.value_string;
+    if (sticky && last?.value_string) {
+      sticky.textContent = "";
+      const amount = document.createElement("bdi");
+      amount.dir = "ltr";
+      amount.textContent = last.value_string;
+      sticky.appendChild(amount);
+    }
   } catch (err) {
     /* cart page already rendered Zid totals */
   }

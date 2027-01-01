@@ -711,7 +711,11 @@
       if (total) {
         var totals = cart.totals || [];
         var last = totals[totals.length - 1];
-        total.textContent = last ? last.value_string : "";
+        total.textContent = "";
+        var amount = document.createElement("bdi");
+        amount.dir = "ltr";
+        amount.textContent = last ? last.value_string : "";
+        total.appendChild(amount);
       }
     } catch (err) {
       /* SDK handles errors */

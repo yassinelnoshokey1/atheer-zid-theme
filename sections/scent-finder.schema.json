@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "اعثر على المنتج المناسب"
+      "default": "اعثر على المنتج المناسب",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "text",
@@ -31,7 +39,11 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "أجب عن أسئلة قصيرة وسنعرض منتجات مطابقة من المتجر."
+      "default": "أجب عن أسئلة قصيرة وسنعرض منتجات مطابقة من المتجر.",
+      "info": {
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
+      }
     },
     {
       "id": "questions",
@@ -48,6 +60,10 @@
           "label": {
             "ar": "معرّف السؤال",
             "en": "Question id"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: معرّف السؤال",
+            "en": "Text shown to shoppers: Question id"
           }
         },
         {
@@ -56,6 +72,10 @@
           "label": {
             "ar": "عنوان السؤال",
             "en": "Question title"
+          },
+          "info": {
+            "ar": "العنوان الظاهر لهذا العنصر",
+            "en": "Heading shown for this item"
           }
         },
         {
@@ -64,6 +84,10 @@
           "label": {
             "ar": "أيقونة",
             "en": "Icon"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: أيقونة",
+            "en": "Text shown to shoppers: Icon"
           }
         },
         {
@@ -101,7 +125,11 @@
                 "en": "Multi select"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "اختر القيمة المناسبة لـ نوع الاختيار",
+            "en": "Choose the option that fits Selection type"
+          }
         },
         {
           "id": "skippable",
@@ -110,7 +138,11 @@
             "ar": "يمكن تخطي السؤال",
             "en": "Question can be skipped"
           },
-          "default": false
+          "default": false,
+          "info": {
+            "ar": "فعّل هذا الخيار لإظهار يمكن تخطي السؤال",
+            "en": "Turn on to show Question can be skipped"
+          }
         },
         {
           "id": "show_if_question",
@@ -118,6 +150,10 @@
           "label": {
             "ar": "يظهر إذا أجيب عن السؤال",
             "en": "Show if question"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: يظهر إذا أجيب عن السؤال",
+            "en": "Text shown to shoppers: Show if question"
           }
         },
         {
@@ -147,6 +183,10 @@
               "label": {
                 "ar": "معرّف الإجابة",
                 "en": "Answer id"
+              },
+              "info": {
+                "ar": "النص الظاهر للعميل: معرّف الإجابة",
+                "en": "Text shown to shoppers: Answer id"
               }
             },
             {
@@ -155,6 +195,10 @@
               "label": {
                 "ar": "النص",
                 "en": "Label"
+              },
+              "info": {
+                "ar": "النص الظاهر للعميل: النص",
+                "en": "Text shown to shoppers: Label"
               }
             },
             {
@@ -163,6 +207,10 @@
               "label": {
                 "ar": "أيقونة",
                 "en": "Icon"
+              },
+              "info": {
+                "ar": "النص الظاهر للعميل: أيقونة",
+                "en": "Text shown to shoppers: Icon"
               }
             },
             {
@@ -214,7 +262,11 @@
                     "en": "Price range"
                   }
                 }
-              ]
+              ],
+              "info": {
+                "ar": "اختر القيمة المناسبة لـ الربط",
+                "en": "Choose the option that fits Mapping"
+              }
             },
             {
               "id": "category_id",
@@ -222,6 +274,10 @@
               "label": {
                 "ar": "معرّف التصنيف",
                 "en": "Category id"
+              },
+              "info": {
+                "ar": "النص الظاهر للعميل: معرّف التصنيف",
+                "en": "Text shown to shoppers: Category id"
               }
             },
             {
@@ -230,6 +286,10 @@
               "label": {
                 "ar": "معرّف الماركة",
                 "en": "Brand id"
+              },
+              "info": {
+                "ar": "النص الظاهر للعميل: معرّف الماركة",
+                "en": "Text shown to shoppers: Brand id"
               }
             },
             {
@@ -238,6 +298,10 @@
               "label": {
                 "ar": "كلمة البحث",
                 "en": "Search keyword"
+              },
+              "info": {
+                "ar": "النص الظاهر للعميل: كلمة البحث",
+                "en": "Text shown to shoppers: Search keyword"
               }
             },
             {
@@ -246,6 +310,10 @@
               "label": {
                 "ar": "أقل سعر",
                 "en": "Minimum price"
+              },
+              "info": {
+                "ar": "النص الظاهر للعميل: أقل سعر",
+                "en": "Text shown to shoppers: Minimum price"
               }
             },
             {
@@ -254,6 +322,10 @@
               "label": {
                 "ar": "أعلى سعر",
                 "en": "Maximum price"
+              },
+              "info": {
+                "ar": "النص الظاهر للعميل: أعلى سعر",
+                "en": "Text shown to shoppers: Maximum price"
               }
             }
           ],
@@ -433,7 +505,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 44
+      "default": 44,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -446,7 +522,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 44
+      "default": 44,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

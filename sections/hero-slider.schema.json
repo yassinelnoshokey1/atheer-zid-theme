@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "slides",
@@ -78,7 +82,11 @@
                 "en": "Bottom"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "اختر القيمة المناسبة لـ نقطة التركيز",
+            "en": "Choose the option that fits Focal point"
+          }
         },
         {
           "id": "heading",
@@ -87,7 +95,11 @@
             "ar": "العنوان",
             "en": "Heading"
           },
-          "default": "عطور تحكي حضورك"
+          "default": "عطور تحكي حضورك",
+          "info": {
+            "ar": "خط العناوين العربية",
+            "en": "Arabic font used for headings"
+          }
         },
         {
           "id": "text",
@@ -95,6 +107,10 @@
           "label": {
             "ar": "النص",
             "en": "Text"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: النص",
+            "en": "Text shown to shoppers: Text"
           }
         },
         {
@@ -104,7 +120,11 @@
             "ar": "نص الزر",
             "en": "Button text"
           },
-          "default": "تسوق الآن"
+          "default": "تسوق الآن",
+          "info": {
+            "ar": "النص الظاهر للعميل: نص الزر",
+            "en": "Text shown to shoppers: Button text"
+          }
         },
         {
           "id": "button_url",
@@ -112,6 +132,10 @@
           "label": {
             "ar": "رابط الزر",
             "en": "Button URL"
+          },
+          "info": {
+            "ar": "الرابط المستخدم في: رابط الزر",
+            "en": "Link used for: Button URL"
           }
         }
       ],
@@ -131,7 +155,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -144,7 +172,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

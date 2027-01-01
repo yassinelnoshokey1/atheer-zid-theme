@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "قبل وبعد"
+      "default": "قبل وبعد",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "text",
@@ -31,7 +39,11 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "اسحب للمقارنة بين الصورتين."
+      "default": "اسحب للمقارنة بين الصورتين.",
+      "info": {
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
+      }
     },
     {
       "id": "before_image",
@@ -64,7 +76,11 @@
         "ar": "تسمية قبل",
         "en": "Before label"
       },
-      "default": "قبل"
+      "default": "قبل",
+      "info": {
+        "ar": "النص الظاهر للعميل: تسمية قبل",
+        "en": "Text shown to shoppers: Before label"
+      }
     },
     {
       "id": "before_treatment",
@@ -89,7 +105,11 @@
             "en": "Use the before image"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "اختر القيمة المناسبة لـ معالجة صورة قبل",
+        "en": "Choose the option that fits Before image treatment"
+      }
     },
     {
       "id": "layout",
@@ -114,7 +134,11 @@
             "en": "Text beside the image"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "اختر القيمة المناسبة لـ تخطيط القسم",
+        "en": "Choose the option that fits Section layout"
+      }
     },
     {
       "id": "after_label",
@@ -123,7 +147,11 @@
         "ar": "تسمية بعد",
         "en": "After label"
       },
-      "default": "بعد"
+      "default": "بعد",
+      "info": {
+        "ar": "النص الظاهر للعميل: تسمية بعد",
+        "en": "Text shown to shoppers: After label"
+      }
     },
     {
       "id": "padding_top",
@@ -136,7 +164,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -149,7 +181,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

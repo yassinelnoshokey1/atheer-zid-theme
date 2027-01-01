@@ -267,7 +267,7 @@ msgid "Contact the store for boutique details."
 msgstr "تواصل مع المتجر لمعرفة تفاصيل البوتيك."
 
 msgid "Copied"
-msgstr "تم النسخ"
+msgstr "تم النسخ ✓"
 
 msgid "Copy"
 msgstr "نسخ"

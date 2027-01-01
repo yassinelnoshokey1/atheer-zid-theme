@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "أحدث المنتجات"
+      "default": "أحدث المنتجات",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "products",
@@ -30,6 +38,10 @@
       "label": {
         "ar": "المنتجات",
         "en": "Products"
+      },
+      "info": {
+        "ar": "ما يراه العميل في المنتجات",
+        "en": "What shoppers see for Products"
       }
     },
     {
@@ -39,7 +51,11 @@
         "ar": "عرض زر المزيد",
         "en": "Show more button"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "فعّل هذا الخيار لإظهار عرض زر المزيد",
+        "en": "Turn on to show Show more button"
+      }
     },
     {
       "id": "more_text",
@@ -48,7 +64,11 @@
         "ar": "نص زر المزيد",
         "en": "More button text"
       },
-      "default": "عرض الكل"
+      "default": "عرض الكل",
+      "info": {
+        "ar": "النص الظاهر للعميل: نص زر المزيد",
+        "en": "Text shown to shoppers: More button text"
+      }
     },
     {
       "id": "show_rating",
@@ -57,7 +77,11 @@
         "ar": "عرض التقييم",
         "en": "Show rating"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "يعرض تقييم المنتج على البطاقة",
+        "en": "Shows the product rating on the card"
+      }
     },
     {
       "id": "show_sale_badge",
@@ -66,7 +90,11 @@
         "ar": "عرض شارة التخفيض",
         "en": "Show sale badge"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "يعرض شارة التخفيض على البطاقة",
+        "en": "Shows the sale badge on the card"
+      }
     },
     {
       "id": "show_quick_add",
@@ -75,7 +103,11 @@
         "ar": "عرض الإضافة السريعة للسلة",
         "en": "Show quick add to cart"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "يعرض زر الإضافة السريعة على البطاقة",
+        "en": "Shows the quick-add button on the card"
+      }
     },
     {
       "id": "padding_top",
@@ -88,7 +120,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -101,7 +137,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

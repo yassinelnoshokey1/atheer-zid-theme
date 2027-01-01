@@ -473,14 +473,21 @@ function renderWheel(disk, segments) {
     const y2 = cy + radius * Math.sin(end);
     const large = slice > 180 ? 1 : 0;
     const mid = index * slice + slice / 2;
-    const fill = item.color || (index % 2 ? "var(--atheer-primary)" : "var(--atheer-secondary)");
-    const ink = index % 2 ? "var(--atheer-primary-fg, #FAF7F5)" : "#3B1323";
+    const fill = item.color || (index % 2 ? "#3B1323" : "#C4A574");
+    const ink = index % 2 ? "#FAF7F5" : "#3B1323";
     const label = escapeWheel(item.label || item.code || "");
-    const size = label.length > 14 ? 7 : label.length > 10 ? 8.5 : 10;
-    const flip = mid > 90 && mid < 270 ? 180 : 0;
-    return `<path d="M${cx} ${cy} L${x1} ${y1} A${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"></path>` +
-      `<g transform="rotate(${mid} ${cx} ${cy})"><text x="${cx}" y="46" text-anchor="middle" dominant-baseline="middle" font-size="${size}" font-weight="700" fill="${ink}" transform="rotate(${flip} ${cx} 46)">${label}</text></g>`;
-  }).join("");
+    const size = label.length > 14 ? 10 : label.length > 9 ? 12 : 14;
+    const rad = (mid - 90) * Math.PI / 180;
+    const lx = cx + 56 * Math.cos(rad);
+    const ly = cy + 56 * Math.sin(rad);
+    const textRot = mid > 90 && mid < 270 ? mid + 90 : mid - 90;
+    return {
+      path: `<path d="M${cx} ${cy} L${x1} ${y1} A${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"></path>`,
+      label: `<text x="${lx}" y="${ly}" transform="rotate(${textRot} ${lx} ${ly})" text-anchor="middle" dominant-baseline="middle" font-size="${size}" font-weight="700" fill="${ink}">${label}</text>`,
+    };
+  });
+  const slices = paths.map((item) => item.path).join("");
+  const labels = paths.map((item) => item.label).join("");
   const dots = Array.from({ length: 24 }, (_, index) => {
     const angle = (index / 24) * Math.PI * 2 - Math.PI / 2;
     const x = cx + 90 * Math.cos(angle);
@@ -502,8 +509,9 @@ function renderWheel(disk, segments) {
     </defs>
     <circle cx="100" cy="100" r="96" fill="url(#wheel-rim)"></circle>
     <circle cx="100" cy="100" r="86" fill="#3B1323"></circle>
-    ${paths}
+    ${slices}
     <circle cx="100" cy="100" r="78" fill="url(#wheel-shade)"></circle>
+    ${labels}
     ${dots}
     <circle cx="100" cy="100" r="22" fill="none" stroke="#C4A574" stroke-width="3"></circle>
   </svg>`;
@@ -511,12 +519,40 @@ function renderWheel(disk, segments) {
 }
 
 function whenReady(task) {
-  const run = () => {
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(task).catch(task);
-    else task();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", task, { once: true });
+  else task();
+}
+
+function whenVisibleDelay(delay, task) {
+  let remaining = delay;
+  let started = 0;
+  let timer = 0;
+  const pause = () => {
+    if (!timer) return;
+    remaining -= Date.now() - started;
+    window.clearTimeout(timer);
+    timer = 0;
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
-  else run();
+  const resume = () => {
+    if (timer || document.visibilityState !== "visible") return;
+    started = Date.now();
+    timer = window.setTimeout(task, Math.max(0, remaining));
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") resume();
+    else pause();
+  });
+  resume();
+}
+
+function landingRotation(index, count, current) {
+  const slice = 360 / count;
+  const center = index * slice + slice / 2;
+  const jitter = (Math.random() - 0.5) * slice * 0.36;
+  const desired = ((360 - center + jitter) % 360 + 360) % 360;
+  const currentMod = ((current % 360) + 360) % 360;
+  const delta = (desired - currentMod + 360) % 360;
+  return current + 360 * 6 + delta;
 }
 
 function catalogListing() {
@@ -640,7 +676,11 @@ function initWheel() {
   const arm = () => {
     if (!renderWheel(wheel, segments)) return;
     const trigger = preview ? "delay" : (growth.wheelTrigger || "delay");
-    const delay = preview ? 400 : Math.max(1, Number(growth.wheelDelay) || 4) * 1000;
+    const delay = preview ? 0 : Math.max(1, Number(growth.wheelDelay) || 4) * 1000;
+    if (preview) {
+      open();
+      return;
+    }
     if (trigger === "scroll") {
       const listingBlocked = catalogListing() && growth.wheelOnListing !== true;
       if (listingBlocked || sessionStorage.getItem("atheer_scroll_popup") === "1") return;
@@ -658,9 +698,9 @@ function initWheel() {
       document.addEventListener("mouseout", (event) => {
         if (!event.relatedTarget && event.clientY < 8) open();
       });
-      window.setTimeout(open, Math.max(delay, 12000));
+      whenVisibleDelay(Math.max(delay, 12000), open);
     } else {
-      window.setTimeout(open, delay);
+      whenVisibleDelay(delay, open);
     }
   };
   whenReady(arm);
@@ -677,14 +717,23 @@ function initWheel() {
     if (play) play.hidden = true;
     if (result) result.hidden = false;
     const won = !!(segment.code && String(segment.code).trim());
-    if (title) title.textContent = won ? (result.getAttribute("data-wheel-win") || "") : (result.getAttribute("data-wheel-lose") || "");
+    const prize = segment.label || segment.code || "";
+    if (title) {
+      title.textContent = won
+        ? (en ? "Congratulations! You won " + prize : "مبروك! ربحت " + prize)
+        : (result.getAttribute("data-wheel-lose") || "");
+    }
     if (codeBox) codeBox.hidden = !won;
+    const copyBtn = popup.querySelector("[data-wheel-copy]");
+    if (copyBtn) copyBtn.hidden = !won;
     if (shop) shop.hidden = !won;
     if (expiry) expiry.hidden = !won;
     const codeNode = popup.querySelector("[data-wheel-code]");
     if (codeNode) codeNode.textContent = won ? segment.code : "";
+    const live = document.getElementById("atheer-live");
+    if (live && title) live.textContent = title.textContent;
     if (won) launchConfetti(popup);
-    popup.querySelector("[data-wheel-copy]")?.focus();
+    (won ? copyBtn : popup.querySelector("[data-wheel-close]"))?.focus();
   };
   popup.querySelector("[data-wheel-spin]")?.addEventListener("click", () => {
     if (spun) return;
@@ -695,10 +744,9 @@ function initWheel() {
     }
     const segment = pickSegment(segments);
     const index = Math.max(0, segments.indexOf(segment));
-    const slice = 360 / segments.length;
-    const center = index * slice + slice / 2;
-    const jitter = (Math.random() - 0.5) * slice * 0.56;
-    const target = 360 * 6 + ((360 - center) % 360) + jitter;
+    const current = Number(wheel?.dataset.rotation || 0);
+    const target = landingRotation(index, segments.length, current);
+    if (wheel) wheel.dataset.rotation = String(target);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const spinBtn = popup.querySelector("[data-wheel-spin]");
     if (spinBtn) spinBtn.disabled = true;
@@ -723,8 +771,19 @@ function initWheel() {
     const code = popup.querySelector("[data-wheel-code]")?.textContent || "";
     const button = popup.querySelector("[data-wheel-copy]");
     try {
+      if (!code) return;
       await navigator.clipboard.writeText(code);
-      if (button) button.textContent = popup.querySelector("[data-wheel-result]")?.getAttribute("data-wheel-copied") || button.textContent;
+      const copied = popup.querySelector("[data-wheel-result]")?.getAttribute("data-wheel-copied") || "";
+      if (button) {
+        const original = button.getAttribute("data-label") || button.textContent;
+        button.setAttribute("data-label", original);
+        button.textContent = copied;
+        window.setTimeout(() => {
+          button.textContent = button.getAttribute("data-label") || original;
+        }, 2000);
+      }
+      const live = document.getElementById("atheer-live");
+      if (live) live.textContent = copied;
     } catch (err) {
       /* copy support varies */
     }

@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "eyebrow",
@@ -22,7 +26,11 @@
         "ar": "سطر تمهيدي",
         "en": "Eyebrow"
       },
-      "default": "أثير"
+      "default": "أثير",
+      "info": {
+        "ar": "النص الظاهر للعميل: سطر تمهيدي",
+        "en": "Text shown to shoppers: Eyebrow"
+      }
     },
     {
       "id": "title",
@@ -31,7 +39,11 @@
         "ar": "العنوان",
         "en": "Heading"
       },
-      "default": "عطر يرافق حضورك"
+      "default": "عطر يرافق حضورك",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "text",
@@ -40,7 +52,11 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "<p>نصنع تجربة عطرية هادئة، من اختيار الزيت حتى وصول الزجاجة إليك.</p>"
+      "default": "<p>نصنع تجربة عطرية هادئة، من اختيار الزيت حتى وصول الزجاجة إليك.</p>",
+      "info": {
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
+      }
     },
     {
       "id": "signature",
@@ -61,7 +77,11 @@
         "ar": "نص الزر",
         "en": "Button text"
       },
-      "default": "اقرأ القصة"
+      "default": "اقرأ القصة",
+      "info": {
+        "ar": "النص الظاهر للعميل: نص الزر",
+        "en": "Text shown to shoppers: Button text"
+      }
     },
     {
       "id": "button_url",
@@ -69,6 +89,10 @@
       "label": {
         "ar": "رابط الزر",
         "en": "Button URL"
+      },
+      "info": {
+        "ar": "الرابط المستخدم في: رابط الزر",
+        "en": "Link used for: Button URL"
       }
     },
     {
@@ -82,7 +106,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -95,7 +123,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

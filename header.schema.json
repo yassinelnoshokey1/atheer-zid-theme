@@ -73,7 +73,11 @@
           "max": 80,
           "step": 2,
           "unit": "px",
-          "default": 56
+          "default": 56,
+          "info": {
+            "ar": "ارتفاع الشعار على سطح المكتب بالبكسل",
+            "en": "Desktop logo height in pixels"
+          }
         },
         {
           "id": "height_mobile",
@@ -86,7 +90,11 @@
           "max": 56,
           "step": 2,
           "unit": "px",
-          "default": 40
+          "default": 40,
+          "info": {
+            "ar": "ارتفاع الشعار على الجوال بالبكسل",
+            "en": "Mobile logo height in pixels"
+          }
         }
       ]
     },
@@ -105,7 +113,11 @@
             "ar": "إخفاء البحث",
             "en": "Hide search"
           },
-          "default": false
+          "default": false,
+          "info": {
+            "ar": "يخفي أيقونة البحث من الترويسة",
+            "en": "Hides the search icon in the header"
+          }
         },
         {
           "id": "hide_language",
@@ -114,7 +126,11 @@
             "ar": "إخفاء اللغة والعملة",
             "en": "Hide language and currency"
           },
-          "default": false
+          "default": false,
+          "info": {
+            "ar": "يخفي مبدّل اللغة والعملة",
+            "en": "Hides the language and currency switcher"
+          }
         },
         {
           "id": "sticky",
@@ -123,7 +139,11 @@
             "ar": "تثبيت الرأس عند التمرير",
             "en": "Stick header on scroll"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "يبقي الترويسة ظاهرة أثناء التمرير",
+            "en": "Keeps the header visible while scrolling"
+          }
         },
         {
           "id": "background",
@@ -189,7 +209,11 @@
                 "en": "Direct links"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "شكل قائمة التصنيفات: عادية أو ضخمة",
+            "en": "Category menu style: standard or mega"
+          }
         },
         {
           "id": "columns",
@@ -224,7 +248,11 @@
                 "en": "4 columns"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "عدد أعمدة القائمة الضخمة",
+            "en": "Number of columns in the mega menu"
+          }
         },
         {
           "id": "show_images",
@@ -246,7 +274,11 @@
             "ar": "فتح القائمة عند التحويم",
             "en": "Open menu on hover"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "يفتح القائمة عند مرور المؤشر",
+            "en": "Opens the menu when the pointer hovers"
+          }
         },
         {
           "id": "banners",
@@ -278,6 +310,10 @@
               "label": {
                 "ar": "العنوان",
                 "en": "Title"
+              },
+              "info": {
+                "ar": "العنوان الظاهر لهذا العنصر",
+                "en": "Heading shown for this item"
               }
             },
             {
@@ -286,6 +322,10 @@
               "label": {
                 "ar": "الرابط",
                 "en": "URL"
+              },
+              "info": {
+                "ar": "الرابط الذي يفتح عند الضغط",
+                "en": "Link opened when the shopper taps this item"
               }
             },
             {
@@ -328,6 +368,10 @@
               "label": {
                 "ar": "اسم عنصر القائمة",
                 "en": "Menu item label"
+              },
+              "info": {
+                "ar": "النص الظاهر في القائمة",
+                "en": "Text shown in the menu"
               }
             },
             {
@@ -336,6 +380,10 @@
               "label": {
                 "ar": "التصنيف",
                 "en": "Category"
+              },
+              "info": {
+                "ar": "التصنيف المرتبط بهذا العنصر",
+                "en": "Category linked to this item"
               }
             },
             {
@@ -357,6 +405,10 @@
               "label": {
                 "ar": "عنوان العمود الأول",
                 "en": "First column title"
+              },
+              "info": {
+                "ar": "عنوان العمود الأول في القائمة الضخمة",
+                "en": "Heading of the first mega-menu column"
               }
             },
             {
@@ -377,6 +429,10 @@
               "label": {
                 "ar": "عنوان العمود الثاني",
                 "en": "Second column title"
+              },
+              "info": {
+                "ar": "عنوان العمود الثاني في القائمة الضخمة",
+                "en": "Heading of the second mega-menu column"
               }
             },
             {
@@ -397,6 +453,10 @@
               "label": {
                 "ar": "عنوان العمود الثالث",
                 "en": "Third column title"
+              },
+              "info": {
+                "ar": "عنوان العمود الثالث في القائمة الضخمة",
+                "en": "Heading of the third mega-menu column"
               }
             },
             {
@@ -429,6 +489,10 @@
               "label": {
                 "ar": "رابط الصورة الترويجية",
                 "en": "Promo link"
+              },
+              "info": {
+                "ar": "رابط بطاقة العرض في القائمة",
+                "en": "Link of the promo card in the menu"
               }
             },
             {
@@ -437,6 +501,10 @@
               "label": {
                 "ar": "عنوان الصورة الترويجية",
                 "en": "Promo title"
+              },
+              "info": {
+                "ar": "عنوان بطاقة العرض في القائمة",
+                "en": "Heading of the promo card in the menu"
               }
             },
             {
@@ -471,7 +539,11 @@
             "ar": "إظهار الشريط",
             "en": "Show announcement bar"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "يعرض شريط الإعلان أعلى المتجر",
+            "en": "Shows the announcement bar at the top"
+          }
         },
         {
           "id": "page_display",
@@ -496,7 +568,11 @@
                 "en": "Home page only"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "الصفحات التي يظهر فيها شريط الإعلان",
+            "en": "Pages where the announcement bar appears"
+          }
         },
         {
           "id": "behavior",
@@ -528,7 +604,11 @@
                 "en": "Static message"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "هل يتحرك الشريط أو يبقى ثابتاً",
+            "en": "Whether the bar scrolls or stays still"
+          }
         },
         {
           "id": "speed",
@@ -544,6 +624,10 @@
           "default": 28,
           "visible_if": {
             "behavior": "marquee"
+          },
+          "info": {
+            "ar": "سرعة تمرير رسائل شريط الإعلان",
+            "en": "Scroll speed of announcement messages"
           }
         },
         {
@@ -560,6 +644,10 @@
           "default": 5,
           "visible_if": {
             "behavior": "slider"
+          },
+          "info": {
+            "ar": "ثواني بقاء كل رسالة قبل التالية",
+            "en": "Seconds each message stays before the next"
           }
         },
         {
@@ -569,7 +657,11 @@
             "ar": "إيقاف الحركة عند التحويم",
             "en": "Pause motion on hover"
           },
-          "default": true
+          "default": true,
+          "info": {
+            "ar": "يوقف حركة الشريط عند مرور المؤشر",
+            "en": "Pauses bar motion while the pointer hovers"
+          }
         },
         {
           "id": "background",
@@ -606,7 +698,11 @@
           "max": 56,
           "step": 2,
           "unit": "px",
-          "default": 40
+          "default": 40,
+          "info": {
+            "ar": "الرقم المستخدم في: ارتفاع الشريط",
+            "en": "Number used for: Bar height"
+          }
         },
         {
           "id": "fonts_size",
@@ -619,7 +715,11 @@
           "max": 18,
           "step": 1,
           "unit": "px",
-          "default": 14
+          "default": 14,
+          "info": {
+            "ar": "حجم خط شريط الإعلان بالبكسل",
+            "en": "Announcement bar font size in pixels"
+          }
         },
         {
           "id": "texts",
@@ -637,7 +737,11 @@
                 "ar": "النص",
                 "en": "Text"
               },
-              "default": "شحن مجاني للطلبات المؤهلة"
+              "default": "شحن مجاني للطلبات المؤهلة",
+              "info": {
+                "ar": "النص الظاهر للعميل: النص",
+                "en": "Text shown to shoppers: Text"
+              }
             },
             {
               "id": "url",
@@ -645,6 +749,10 @@
               "label": {
                 "ar": "الرابط",
                 "en": "Link"
+              },
+              "info": {
+                "ar": "الرابط الذي يفتح عند الضغط",
+                "en": "Link opened when the shopper taps this item"
               }
             },
             {
@@ -665,6 +773,10 @@
               "label": {
                 "ar": "لون الرسالة",
                 "en": "Message color"
+              },
+              "info": {
+                "ar": "اللون المستخدم في: لون الرسالة",
+                "en": "Color used for: Message color"
               }
             }
           ],
@@ -679,6 +791,10 @@
           "label": {
             "ar": "رابط احتياطي لكل الرسائل",
             "en": "Fallback link for all messages"
+          },
+          "info": {
+            "ar": "الرابط الذي يفتح عند الضغط",
+            "en": "Link opened when the shopper taps this item"
           }
         },
         {

@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "قارن المزايا"
+      "default": "قارن المزايا",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "top_label",
@@ -31,7 +39,11 @@
         "ar": "عنوان الميزة الأولى",
         "en": "First feature title"
       },
-      "default": "المقدمة"
+      "default": "المقدمة",
+      "info": {
+        "ar": "النص الظاهر للعميل: عنوان الميزة الأولى",
+        "en": "Text shown to shoppers: First feature title"
+      }
     },
     {
       "id": "top",
@@ -40,7 +52,11 @@
         "ar": "الميزة الأولى",
         "en": "First feature"
       },
-      "default": "الانطباع الأول."
+      "default": "الانطباع الأول.",
+      "info": {
+        "ar": "النص الظاهر للعميل: الميزة الأولى",
+        "en": "Text shown to shoppers: First feature"
+      }
     },
     {
       "id": "heart_label",
@@ -49,7 +65,11 @@
         "ar": "عنوان الميزة الثانية",
         "en": "Second feature title"
       },
-      "default": "القلب"
+      "default": "القلب",
+      "info": {
+        "ar": "النص الظاهر للعميل: عنوان الميزة الثانية",
+        "en": "Text shown to shoppers: Second feature title"
+      }
     },
     {
       "id": "heart",
@@ -58,7 +78,11 @@
         "ar": "الميزة الثانية",
         "en": "Second feature"
       },
-      "default": "ما يميز المنتج أثناء الاستخدام."
+      "default": "ما يميز المنتج أثناء الاستخدام.",
+      "info": {
+        "ar": "النص الظاهر للعميل: الميزة الثانية",
+        "en": "Text shown to shoppers: Second feature"
+      }
     },
     {
       "id": "base_label",
@@ -67,7 +91,11 @@
         "ar": "عنوان الميزة الثالثة",
         "en": "Third feature title"
       },
-      "default": "القاعدة"
+      "default": "القاعدة",
+      "info": {
+        "ar": "النص الظاهر للعميل: عنوان الميزة الثالثة",
+        "en": "Text shown to shoppers: Third feature title"
+      }
     },
     {
       "id": "base",
@@ -76,7 +104,11 @@
         "ar": "الميزة الثالثة",
         "en": "Third feature"
       },
-      "default": "ما يبقى بعد التجربة."
+      "default": "ما يبقى بعد التجربة.",
+      "info": {
+        "ar": "النص الظاهر للعميل: الميزة الثالثة",
+        "en": "Text shown to shoppers: Third feature"
+      }
     },
     {
       "id": "padding_top",
@@ -89,7 +121,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -102,7 +138,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

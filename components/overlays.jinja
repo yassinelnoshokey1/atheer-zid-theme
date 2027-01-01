@@ -34,7 +34,7 @@
     {% endif %}
     <div class="summary-row"><span>{{ _("Total") }}</span><strong data-cart-drawer-total></strong></div>
     {% include "components/vat-note.jinja" %}
-    <div class="pay-row" aria-label="{{ _('Payment methods') }}">
+    <div class="pay-row pay-row--cart" aria-label="{{ _('Payment methods') }}">
       {% include "components/payment-icons.jinja" %}
     </div>
     {% include "components/checkout-href.jinja" %}

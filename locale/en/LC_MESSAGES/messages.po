@@ -267,7 +267,7 @@ msgid "Contact the store for boutique details."
 msgstr "Contact the store for boutique details."
 
 msgid "Copied"
-msgstr "Copied"
+msgstr "Copied ✓"
 
 msgid "Copy"
 msgstr "Copy"

@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "انضم إلى نشرة أثير"
+      "default": "انضم إلى نشرة أثير",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "text",
@@ -31,7 +39,11 @@
         "ar": "النص",
         "en": "Text"
       },
-      "default": "كن أول من يعرف بالإصدارات الجديدة والعروض الخاصة."
+      "default": "كن أول من يعرف بالإصدارات الجديدة والعروض الخاصة.",
+      "info": {
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
+      }
     },
     {
       "id": "image",
@@ -64,7 +76,11 @@
         "ar": "النص داخل الحقل",
         "en": "Input placeholder"
       },
-      "default": "بريدك الإلكتروني"
+      "default": "بريدك الإلكتروني",
+      "info": {
+        "ar": "النص الظاهر للعميل: النص داخل الحقل",
+        "en": "Text shown to shoppers: Input placeholder"
+      }
     },
     {
       "id": "button_text",
@@ -73,7 +89,11 @@
         "ar": "نص الزر",
         "en": "Button text"
       },
-      "default": "اشترك"
+      "default": "اشترك",
+      "info": {
+        "ar": "النص الظاهر للعميل: نص الزر",
+        "en": "Text shown to shoppers: Button text"
+      }
     },
     {
       "id": "consent",
@@ -82,7 +102,11 @@
         "ar": "نص الموافقة",
         "en": "Consent text"
       },
-      "default": "أوافق على استلام رسائل تسويقية ويمكنني إلغاء الاشتراك في أي وقت."
+      "default": "أوافق على استلام رسائل تسويقية ويمكنني إلغاء الاشتراك في أي وقت.",
+      "info": {
+        "ar": "النص الظاهر في: نص الموافقة",
+        "en": "Text shown for: Consent text"
+      }
     },
     {
       "id": "subscribe_url",
@@ -103,7 +127,11 @@
         "ar": "اسم حقل البريد في النموذج",
         "en": "Email field name"
       },
-      "default": "EMAIL"
+      "default": "EMAIL",
+      "info": {
+        "ar": "النص الظاهر للعميل: اسم حقل البريد في النموذج",
+        "en": "Text shown to shoppers: Email field name"
+      }
     },
     {
       "id": "fallback_email",
@@ -111,6 +139,10 @@
       "label": {
         "ar": "بريد احتياطي",
         "en": "Fallback email"
+      },
+      "info": {
+        "ar": "النص الظاهر للعميل: بريد احتياطي",
+        "en": "Text shown to shoppers: Fallback email"
       }
     },
     {
@@ -136,7 +168,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -149,7 +185,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

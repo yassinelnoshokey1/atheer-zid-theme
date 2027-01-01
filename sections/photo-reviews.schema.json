@@ -92,6 +92,10 @@
           "label": {
             "ar": "الاسم",
             "en": "Name"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: الاسم",
+            "en": "Text shown to shoppers: Name"
           }
         },
         {
@@ -100,6 +104,10 @@
           "label": {
             "ar": "النص",
             "en": "Text"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: النص",
+            "en": "Text shown to shoppers: Text"
           }
         },
         {

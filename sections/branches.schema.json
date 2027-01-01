@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "title",
@@ -22,7 +26,11 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "زوروا بوتيكاتنا"
+      "default": "زوروا بوتيكاتنا",
+      "info": {
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
+      }
     },
     {
       "id": "map_embed_url",
@@ -51,6 +59,10 @@
           "label": {
             "ar": "اسم الفرع",
             "en": "Branch name"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: اسم الفرع",
+            "en": "Text shown to shoppers: Branch name"
           }
         },
         {
@@ -59,6 +71,10 @@
           "label": {
             "ar": "المدينة",
             "en": "City"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: المدينة",
+            "en": "Text shown to shoppers: City"
           }
         },
         {
@@ -67,6 +83,10 @@
           "label": {
             "ar": "العنوان",
             "en": "Address"
+          },
+          "info": {
+            "ar": "النص الظاهر في: العنوان",
+            "en": "Text shown for: Address"
           }
         },
         {
@@ -75,6 +95,10 @@
           "label": {
             "ar": "ساعات العمل",
             "en": "Opening hours"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: ساعات العمل",
+            "en": "Text shown to shoppers: Opening hours"
           }
         },
         {
@@ -83,6 +107,10 @@
           "label": {
             "ar": "الهاتف",
             "en": "Phone"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: الهاتف",
+            "en": "Text shown to shoppers: Phone"
           }
         },
         {
@@ -91,6 +119,10 @@
           "label": {
             "ar": "رابط الخريطة",
             "en": "Map URL"
+          },
+          "info": {
+            "ar": "الرابط المستخدم في: رابط الخريطة",
+            "en": "Link used for: Map URL"
           }
         },
         {
@@ -99,6 +131,10 @@
           "label": {
             "ar": "رابط تضمين خريطة الفرع",
             "en": "Branch map embed URL"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: رابط تضمين خريطة الفرع",
+            "en": "Text shown to shoppers: Branch map embed URL"
           }
         },
         {
@@ -142,7 +178,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -155,7 +195,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }

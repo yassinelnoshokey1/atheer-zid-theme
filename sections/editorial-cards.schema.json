@@ -13,7 +13,11 @@
         "ar": "إخفاء القسم",
         "en": "Hide section"
       },
-      "default": false
+      "default": false,
+      "info": {
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
+      }
     },
     {
       "id": "items",
@@ -30,6 +34,10 @@
           "label": {
             "ar": "العنوان",
             "en": "Title"
+          },
+          "info": {
+            "ar": "العنوان الظاهر لهذا العنصر",
+            "en": "Heading shown for this item"
           }
         },
         {
@@ -38,6 +46,10 @@
           "label": {
             "ar": "النص",
             "en": "Text"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: النص",
+            "en": "Text shown to shoppers: Text"
           }
         },
         {
@@ -70,6 +82,10 @@
           "label": {
             "ar": "الرابط",
             "en": "URL"
+          },
+          "info": {
+            "ar": "الرابط الذي يفتح عند الضغط",
+            "en": "Link opened when the shopper taps this item"
           }
         },
         {
@@ -78,6 +94,10 @@
           "label": {
             "ar": "نص الزر",
             "en": "Button text"
+          },
+          "info": {
+            "ar": "النص الظاهر للعميل: نص الزر",
+            "en": "Text shown to shoppers: Button text"
           }
         },
         {
@@ -110,7 +130,11 @@
                 "en": "Overlay"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "اختر القيمة المناسبة لـ تخطيط البطاقة",
+            "en": "Choose the option that fits Card layout"
+          }
         },
         {
           "id": "text_x",
@@ -149,7 +173,11 @@
                 "en": "End"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "اختر القيمة المناسبة لـ موضع النص أفقياً",
+            "en": "Choose the option that fits Text position"
+          }
         },
         {
           "id": "text_y",
@@ -188,7 +216,11 @@
                 "en": "Bottom"
               }
             }
-          ]
+          ],
+          "info": {
+            "ar": "اختر القيمة المناسبة لـ موضع النص رأسياً",
+            "en": "Choose the option that fits Text vertical position"
+          }
         }
       ],
       "info": {
@@ -255,7 +287,11 @@
             "en": "End"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "اختر القيمة المناسبة لـ موضع النص أفقياً",
+        "en": "Choose the option that fits Text position"
+      }
     },
     {
       "id": "text_y",
@@ -287,7 +323,11 @@
             "en": "Bottom"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "اختر القيمة المناسبة لـ موضع النص رأسياً",
+        "en": "Choose the option that fits Text vertical position"
+      }
     },
     {
       "id": "text_panel",
@@ -296,7 +336,11 @@
         "ar": "لوحة خلف النص",
         "en": "Text background panel"
       },
-      "default": true
+      "default": true,
+      "info": {
+        "ar": "فعّل هذا الخيار لإظهار لوحة خلف النص",
+        "en": "Turn on to show Text background panel"
+      }
     },
     {
       "id": "text_panel_style",
@@ -321,7 +365,11 @@
             "en": "Solid"
           }
         }
-      ]
+      ],
+      "info": {
+        "ar": "اختر القيمة المناسبة لـ نمط لوحة النص",
+        "en": "Choose the option that fits Text panel style"
+      }
     },
     {
       "id": "overlay_strength",
@@ -334,7 +382,11 @@
       "max": 90,
       "step": 2,
       "unit": "%",
-      "default": 46
+      "default": 46,
+      "info": {
+        "ar": "الرقم المستخدم في: قوة التعتيم",
+        "en": "Number used for: Overlay strength"
+      }
     },
     {
       "id": "padding_top",
@@ -347,7 +399,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
+      }
     },
     {
       "id": "padding_bottom",
@@ -360,7 +416,11 @@
       "max": 96,
       "step": 4,
       "unit": "px",
-      "default": 36
+      "default": 36,
+      "info": {
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
+      }
     }
   ]
 }
