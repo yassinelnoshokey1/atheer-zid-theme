@@ -751,7 +751,7 @@ html[data-season="founding"] .hero {
   position: fixed;
   inset-inline-end: 16px;
   bottom: calc(var(--bottom-nav-h, 64px) + 16px);
-  z-index: 50;
+  z-index: 64;
   display: grid;
   place-items: center;
   width: 48px;

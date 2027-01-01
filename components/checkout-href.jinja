@@ -1,17 +1,21 @@
-{% set checkout_lang = (session.lang | default('ar')) | lower %}
-{% set checkout_country = 'sa' %}
-{% if session.country is defined and session.country %}
-  {% if session.country.code is defined and session.country.code %}
-    {% set checkout_country = session.country.code %}
-  {% else %}
-    {% set checkout_country = session.country %}
-  {% endif %}
-{% elif store.settings.general.country is defined and store.settings.general.country %}
-  {% if store.settings.general.country.code is defined and store.settings.general.country.code %}
-    {% set checkout_country = store.settings.general.country.code %}
-  {% else %}
-    {% set checkout_country = store.settings.general.country %}
-  {% endif %}
-{% endif %}
-{% set checkout_country = (checkout_country | string | lower) %}
-{% set checkout_href = '/locales/' ~ checkout_lang ~ '-' ~ checkout_country ~ '?redirect_to=/checkout' %}
+{% macro checkout_country() -%}
+  {%- set checkout_country = 'sa' -%}
+  {%- if session.country is defined and session.country -%}
+    {%- if session.country.code is defined and session.country.code -%}
+      {%- set checkout_country = session.country.code -%}
+    {%- else -%}
+      {%- set checkout_country = session.country -%}
+    {%- endif -%}
+  {%- elif store.settings.general.country is defined and store.settings.general.country -%}
+    {%- if store.settings.general.country.code is defined and store.settings.general.country.code -%}
+      {%- set checkout_country = store.settings.general.country.code -%}
+    {%- else -%}
+      {%- set checkout_country = store.settings.general.country -%}
+    {%- endif -%}
+  {%- endif -%}
+  {{- checkout_country | string | lower -}}
+{%- endmacro %}
+{% macro checkout_url() -%}
+  {%- set checkout_lang = (session.lang | default('ar')) | lower -%}
+  {{- '/locales/' ~ checkout_lang ~ '-' ~ checkout_country() ~ '?redirect_to=/checkout' -}}
+{%- endmacro %}

@@ -387,9 +387,26 @@
   }
 
   function checkoutHref() {
+    var configured = window.AtheerConfig && window.AtheerConfig.checkoutUrl;
+    if (configured) return configured;
     var lang = (cfg.lang || document.documentElement.lang || "ar").toLowerCase();
     var country = String(cfg.country || window.customer_country_code || "sa").toLowerCase();
+    if (!country) return "/checkout";
     return "/locales/" + lang + "-" + country + "?redirect_to=/checkout";
+  }
+
+  function guardCheckoutLinks() {
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("a[data-checkout-link], a.btn");
+      if (!link) return;
+      var label = (link.textContent || "").replace(/\s+/g, " ").trim();
+      var checkoutLabel = link.hasAttribute("data-checkout-link") || label === "إتمام الطلب" || label === "Checkout";
+      if (!checkoutLabel) return;
+      var href = (link.getAttribute("href") || "").trim();
+      if (href && href !== "#") return;
+      event.preventDefault();
+      window.location.href = (window.AtheerConfig && window.AtheerConfig.checkoutUrl) || "/checkout";
+    });
   }
 
   function isCrossOriginRefusal(err) {
@@ -3496,6 +3513,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     watchImageSizes();
+    guardCheckoutLinks();
     alignProductCards();
     balanceSectionGrids();
     ensureMobileWhatsAppNav();

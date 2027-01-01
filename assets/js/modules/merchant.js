@@ -619,9 +619,23 @@ function wheelDone() {
   return localStorage.getItem("atheer_wheel_done") === "1" || !!readCookie("atheer_wheel_done");
 }
 
+function wheelClosed() {
+  if (sessionStorage.getItem("atheer_wheel_closed") === "1") return true;
+  return !!readCookie("atheer_wheel_closed");
+}
+
+function wheelSuppressed() {
+  return wheelDone() || wheelClosed();
+}
+
 function markWheelDone() {
   localStorage.setItem("atheer_wheel_done", "1");
   document.cookie = "atheer_wheel_done=1; path=/; max-age=31536000; SameSite=Lax";
+}
+
+function markWheelClosed() {
+  sessionStorage.setItem("atheer_wheel_closed", "1");
+  document.cookie = "atheer_wheel_closed=1; path=/; max-age=86400; SameSite=Lax";
 }
 
 function launchConfetti(popup) {
@@ -675,7 +689,7 @@ function initWheel() {
   initWheel.started = true;
   if (inPreviewFrame() && !previewQuery) return;
   if (!growth.wheelEnabled && !preview) return;
-  if (!preview && wheelDone()) return;
+  if (!preview && wheelSuppressed()) return;
   const popup = document.querySelector("[data-wheel]");
   if (!popup) {
     initWheel.started = false;
@@ -690,16 +704,17 @@ function initWheel() {
   let spun = false;
   let lastFocus = null;
   const showLauncher = () => {
-    if (!launcher || preview || spun || wheelDone() || growth.wheelLauncher === false || growth.wheelLauncher === "false") return;
+    if (!launcher || preview || spun || wheelSuppressed() || growth.wheelLauncher === false || growth.wheelLauncher === "false") return;
     launcher.hidden = false;
   };
-  const close = () => {
+  const close = (remember) => {
     popup.hidden = true;
     popup.classList.remove("is-open", "is-spinning");
     document.body.style.overflow = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus = null;
-    if (!spun) showLauncher();
+    if (!spun && remember !== false) markWheelClosed();
+    if (!spun && !wheelClosed()) showLauncher();
   };
   const open = () => {
     if (!popup.hidden && popup.classList.contains("is-open")) return;
@@ -716,7 +731,7 @@ function initWheel() {
     });
     window.setTimeout(() => {
       if (preview) return;
-      if (!popup.hidden && !wheelPanelReady(popup)) close();
+      if (!popup.hidden && !wheelPanelReady(popup)) close(false);
     }, 300);
   };
   initWheel.reopen = () => {
@@ -724,6 +739,8 @@ function initWheel() {
     if (popup.hidden || !popup.classList.contains("is-open") || !wheelPanelReady(popup)) open();
   };
   const arm = () => {
+    if (arm.started) return;
+    arm.started = true;
     if (!renderWheel(wheel, segments)) return;
     const trigger = preview ? "delay" : (growth.wheelTrigger || "delay");
     const delay = preview ? 0 : Math.max(1, Number(growth.wheelDelay) || 4) * 1000;
@@ -731,7 +748,9 @@ function initWheel() {
       open();
       return;
     }
-    if (trigger === "scroll") {
+    showLauncher();
+    const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    const armScroll = () => {
       const listingBlocked = catalogListing() && growth.wheelOnListing !== true;
       if (listingBlocked || sessionStorage.getItem("atheer_scroll_popup") === "1") return;
       const percent = Math.min(90, Math.max(5, Number(growth.wheelScroll) || 40)) / 100;
@@ -744,16 +763,23 @@ function initWheel() {
         }
       };
       window.addEventListener("scroll", onScroll, { passive: true });
-    } else if (trigger === "exit") {
+    };
+    if (trigger === "scroll") {
+      armScroll();
+    } else if (trigger === "exit" && !touch) {
       document.addEventListener("mouseout", (event) => {
         if (!event.relatedTarget && event.clientY < 8) open();
       });
       whenVisibleDelay(Math.max(delay, 12000), open);
+    } else if (trigger === "exit") {
+      armScroll();
+      whenVisibleDelay(delay, open);
     } else {
       whenVisibleDelay(delay, open);
     }
   };
   whenReady(arm);
+  window.setTimeout(arm, 0);
   if (preview) {
     window.addEventListener("load", () => initWheel.reopen && initWheel.reopen(), { once: true });
     window.setTimeout(() => initWheel.reopen && initWheel.reopen(), 600);
