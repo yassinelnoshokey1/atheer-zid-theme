@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "ماذا يقول عملاؤنا",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -53,8 +53,8 @@
           "step": 1,
           "default": 5,
           "info": {
-            "ar": "التقييم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Rating. Leave the default unless you need a change."
+            "ar": "الرقم المستخدم في: التقييم",
+            "en": "Number used for: Rating"
           }
         },
         {
@@ -65,8 +65,8 @@
             "en": "Text"
           },
           "info": {
-            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: النص",
+            "en": "Text shown to shoppers: Text"
           }
         },
         {
@@ -77,14 +77,14 @@
             "en": "Name"
           },
           "info": {
-            "ar": "الاسم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Name. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: الاسم",
+            "en": "Text shown to shoppers: Name"
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر الآراء. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Testimonials. The list can stay empty."
+        "ar": "أضف عناصر الآراء. يمكن ترك القائمة فارغة",
+        "en": "Add items for Testimonials. The list can stay empty"
       }
     },
     {
@@ -100,8 +100,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -117,8 +117,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

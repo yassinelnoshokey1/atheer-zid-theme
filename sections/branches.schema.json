@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "زوروا بوتيكاتنا",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -40,8 +40,8 @@
         "en": "Map embed URL"
       },
       "info": {
-        "ar": "الصق رابط https لتضمين الخريطة، مثل رابط تضمين خرائط Google.",
-        "en": "Paste an https embed URL, such as a Google Maps embed link."
+        "ar": "الصق رابط https لتضمين الخريطة، مثل رابط تضمين خرائط Google",
+        "en": "Paste an https embed URL, such as a Google Maps embed link"
       }
     },
     {
@@ -61,8 +61,8 @@
             "en": "Branch name"
           },
           "info": {
-            "ar": "اسم الفرع. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Branch name. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: اسم الفرع",
+            "en": "Text shown to shoppers: Branch name"
           }
         },
         {
@@ -73,8 +73,8 @@
             "en": "City"
           },
           "info": {
-            "ar": "المدينة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "City. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: المدينة",
+            "en": "Text shown to shoppers: City"
           }
         },
         {
@@ -85,8 +85,8 @@
             "en": "Address"
           },
           "info": {
-            "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Address. Leave the default unless you need a change."
+            "ar": "النص الظاهر في: العنوان",
+            "en": "Text shown for: Address"
           }
         },
         {
@@ -97,8 +97,8 @@
             "en": "Opening hours"
           },
           "info": {
-            "ar": "ساعات العمل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Opening hours. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: ساعات العمل",
+            "en": "Text shown to shoppers: Opening hours"
           }
         },
         {
@@ -109,8 +109,8 @@
             "en": "Phone"
           },
           "info": {
-            "ar": "الهاتف. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Phone. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: الهاتف",
+            "en": "Text shown to shoppers: Phone"
           }
         },
         {
@@ -121,8 +121,8 @@
             "en": "Map URL"
           },
           "info": {
-            "ar": "رابط الخريطة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Map URL. Leave the default unless you need a change."
+            "ar": "الرابط المستخدم في: رابط الخريطة",
+            "en": "Link used for: Map URL"
           }
         },
         {
@@ -133,8 +133,8 @@
             "en": "Branch map embed URL"
           },
           "info": {
-            "ar": "رابط تضمين خريطة الفرع. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Branch map embed URL. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: رابط تضمين خريطة الفرع",
+            "en": "Text shown to shoppers: Branch map embed URL"
           }
         },
         {
@@ -145,8 +145,8 @@
             "en": "Image"
           },
           "info": {
-            "ar": "مقاس مقترح 840 × 480.",
-            "en": "Suggested size 840 × 480."
+            "ar": "مقاس مقترح 840 × 480",
+            "en": "Suggested size 840 × 480"
           }
         },
         {
@@ -157,14 +157,14 @@
             "en": "Mobile image"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists"
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر الفروع. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Branches. The list can stay empty."
+        "ar": "أضف عناصر الفروع. يمكن ترك القائمة فارغة",
+        "en": "Add items for Branches. The list can stay empty"
       }
     },
     {
@@ -180,8 +180,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -197,8 +197,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -36,8 +36,8 @@
             "en": "Title"
           },
           "info": {
-            "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Title. Leave the default unless you need a change."
+            "ar": "العنوان الظاهر لهذا العنصر",
+            "en": "Heading shown for this item"
           }
         },
         {
@@ -48,8 +48,8 @@
             "en": "Text"
           },
           "info": {
-            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: النص",
+            "en": "Text shown to shoppers: Text"
           }
         },
         {
@@ -60,8 +60,8 @@
             "en": "Image"
           },
           "info": {
-            "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -72,8 +72,8 @@
             "en": "Mobile image"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -84,8 +84,8 @@
             "en": "URL"
           },
           "info": {
-            "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "URL. Leave the default unless you need a change."
+            "ar": "الرابط الذي يفتح عند الضغط",
+            "en": "Link opened when the shopper taps this item"
           }
         },
         {
@@ -96,8 +96,8 @@
             "en": "Button text"
           },
           "info": {
-            "ar": "نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Button text. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: نص الزر",
+            "en": "Text shown to shoppers: Button text"
           }
         },
         {
@@ -132,8 +132,8 @@
             }
           ],
           "info": {
-            "ar": "تخطيط البطاقة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Card layout. Leave the default unless you need a change."
+            "ar": "اختر القيمة المناسبة لـ تخطيط البطاقة",
+            "en": "Choose the option that fits Card layout"
           }
         },
         {
@@ -175,8 +175,8 @@
             }
           ],
           "info": {
-            "ar": "موضع النص أفقياً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text position. Leave the default unless you need a change."
+            "ar": "اختر القيمة المناسبة لـ موضع النص أفقياً",
+            "en": "Choose the option that fits Text position"
           }
         },
         {
@@ -218,14 +218,14 @@
             }
           ],
           "info": {
-            "ar": "موضع النص رأسياً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text vertical position. Leave the default unless you need a change."
+            "ar": "اختر القيمة المناسبة لـ موضع النص رأسياً",
+            "en": "Choose the option that fits Text vertical position"
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر البطاقات. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Cards. The list can stay empty."
+        "ar": "أضف عناصر البطاقات. يمكن ترك القائمة فارغة",
+        "en": "Add items for Cards. The list can stay empty"
       }
     },
     {
@@ -236,8 +236,8 @@
         "en": "Card layout"
       },
       "info": {
-        "ar": "التعليق أسفل الصورة يفصل النص عن المنتج. النص فوق الصورة يبقي التخطيط السابق.",
-        "en": "Caption below image keeps the text off the product. Overlay keeps the previous layout."
+        "ar": "التعليق أسفل الصورة يفصل النص عن المنتج. النص فوق الصورة يبقي التخطيط السابق",
+        "en": "Caption below image keeps the text off the product. Overlay keeps the previous layout"
       },
       "default": "caption_below",
       "options": [
@@ -289,8 +289,8 @@
         }
       ],
       "info": {
-        "ar": "موضع النص أفقياً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text position. Leave the default unless you need a change."
+        "ar": "اختر القيمة المناسبة لـ موضع النص أفقياً",
+        "en": "Choose the option that fits Text position"
       }
     },
     {
@@ -325,8 +325,8 @@
         }
       ],
       "info": {
-        "ar": "موضع النص رأسياً. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text vertical position. Leave the default unless you need a change."
+        "ar": "اختر القيمة المناسبة لـ موضع النص رأسياً",
+        "en": "Choose the option that fits Text vertical position"
       }
     },
     {
@@ -338,8 +338,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: لوحة خلف النص. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Text background panel. The default suits most stores."
+        "ar": "فعّل هذا الخيار لإظهار لوحة خلف النص",
+        "en": "Turn on to show Text background panel"
       }
     },
     {
@@ -367,8 +367,8 @@
         }
       ],
       "info": {
-        "ar": "نمط لوحة النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text panel style. Leave the default unless you need a change."
+        "ar": "اختر القيمة المناسبة لـ نمط لوحة النص",
+        "en": "Choose the option that fits Text panel style"
       }
     },
     {
@@ -384,8 +384,8 @@
       "unit": "%",
       "default": 46,
       "info": {
-        "ar": "قوة التعتيم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Overlay strength. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: قوة التعتيم",
+        "en": "Number used for: Overlay strength"
       }
     },
     {
@@ -401,8 +401,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -418,8 +418,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

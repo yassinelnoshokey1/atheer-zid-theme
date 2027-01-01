@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "تسوق حسب التشكيلة",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -49,8 +49,8 @@
             "en": "Tab title"
           },
           "info": {
-            "ar": "عنوان التبويب. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Tab title. Leave the default unless you need a change."
+            "ar": "العنوان الظاهر لهذا العنصر",
+            "en": "Heading shown for this item"
           }
         },
         {
@@ -99,8 +99,8 @@
             }
           ],
           "info": {
-            "ar": "مصدر المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Product source. Leave the default unless you need a change."
+            "ar": "اختر القيمة المناسبة لـ مصدر المنتجات",
+            "en": "Choose the option that fits Product source"
           }
         },
         {
@@ -111,8 +111,8 @@
             "en": "Category products"
           },
           "info": {
-            "ar": "منتجات التصنيف. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Category products. Leave the default unless you need a change."
+            "ar": "التصنيف المرتبط بهذا العنصر",
+            "en": "Category linked to this item"
           }
         },
         {
@@ -123,14 +123,14 @@
             "en": "Selected products"
           },
           "info": {
-            "ar": "منتجات مختارة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Selected products. Leave the default unless you need a change."
+            "ar": "ما يراه العميل في منتجات مختارة",
+            "en": "What shoppers see for Selected products"
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر التبويبات. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Tabs. The list can stay empty."
+        "ar": "أضف عناصر التبويبات. يمكن ترك القائمة فارغة",
+        "en": "Add items for Tabs. The list can stay empty"
       }
     },
     {
@@ -142,8 +142,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض التقييم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show rating. The default suits most stores."
+        "ar": "يعرض تقييم المنتج على البطاقة",
+        "en": "Shows the product rating on the card"
       }
     },
     {
@@ -155,8 +155,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض شارة التخفيض. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show sale badge. The default suits most stores."
+        "ar": "يعرض شارة التخفيض على البطاقة",
+        "en": "Shows the sale badge on the card"
       }
     },
     {
@@ -168,8 +168,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض الإضافة السريعة للسلة. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show quick add to cart. The default suits most stores."
+        "ar": "يعرض زر الإضافة السريعة على البطاقة",
+        "en": "Shows the quick-add button on the card"
       }
     },
     {
@@ -185,8 +185,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -202,8 +202,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

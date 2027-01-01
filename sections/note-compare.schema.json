@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "قارن المزايا",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -41,8 +41,8 @@
       },
       "default": "المقدمة",
       "info": {
-        "ar": "عنوان الميزة الأولى. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "First feature title. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: عنوان الميزة الأولى",
+        "en": "Text shown to shoppers: First feature title"
       }
     },
     {
@@ -54,8 +54,8 @@
       },
       "default": "الانطباع الأول.",
       "info": {
-        "ar": "الميزة الأولى. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "First feature. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: الميزة الأولى",
+        "en": "Text shown to shoppers: First feature"
       }
     },
     {
@@ -67,8 +67,8 @@
       },
       "default": "القلب",
       "info": {
-        "ar": "عنوان الميزة الثانية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Second feature title. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: عنوان الميزة الثانية",
+        "en": "Text shown to shoppers: Second feature title"
       }
     },
     {
@@ -80,8 +80,8 @@
       },
       "default": "ما يميز المنتج أثناء الاستخدام.",
       "info": {
-        "ar": "الميزة الثانية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Second feature. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: الميزة الثانية",
+        "en": "Text shown to shoppers: Second feature"
       }
     },
     {
@@ -93,8 +93,8 @@
       },
       "default": "القاعدة",
       "info": {
-        "ar": "عنوان الميزة الثالثة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Third feature title. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: عنوان الميزة الثالثة",
+        "en": "Text shown to shoppers: Third feature title"
       }
     },
     {
@@ -106,8 +106,8 @@
       },
       "default": "ما يبقى بعد التجربة.",
       "info": {
-        "ar": "الميزة الثالثة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Third feature. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: الميزة الثالثة",
+        "en": "Text shown to shoppers: Third feature"
       }
     },
     {
@@ -123,8 +123,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -140,8 +140,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

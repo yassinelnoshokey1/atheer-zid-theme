@@ -74,9 +74,6 @@ msgstr "Add more to unlock free shipping"
 msgid "Add or edit your delivery addresses."
 msgstr "Add or edit your delivery addresses."
 
-msgid "Add selected products"
-msgstr "Add selected products"
-
 msgid "Add to cart"
 msgstr "Add to cart"
 
@@ -270,7 +267,7 @@ msgid "Contact the store for boutique details."
 msgstr "Contact the store for boutique details."
 
 msgid "Copied"
-msgstr "Copied"
+msgstr "Copied ✓"
 
 msgid "Copy"
 msgstr "Copy"
@@ -436,6 +433,15 @@ msgstr "Free shipping on qualifying orders"
 
 msgid "Frequently asked questions"
 msgstr "Frequently asked questions"
+
+msgid "This product"
+msgstr "This product"
+
+msgid "Add selected to cart"
+msgstr "Add selected to cart"
+
+msgid "Choose an option"
+msgstr "Choose an option"
 
 msgid "Frequently bought together"
 msgstr "Frequently bought together"
@@ -1430,9 +1436,6 @@ msgstr "Expected"
 msgid "Gift cards and top-up"
 msgstr "Gift cards and top-up"
 
-msgid "Installment details"
-msgstr "Installment details"
-
 msgid "Mobile"
 msgstr "Mobile"
 
@@ -1456,6 +1459,24 @@ msgstr "Spin"
 
 msgid "Spin for a coupon"
 msgstr "Spin for a coupon"
+
+msgid "Spin once for a chance at a store coupon."
+msgstr "Spin once for a chance at a store coupon."
+
+msgid "This code is valid for a limited time."
+msgstr "This code is valid for a limited time."
+
+msgid "Apply and shop"
+msgstr "Apply and shop"
+
+msgid "Open the coupon wheel"
+msgstr "Open the coupon wheel"
+
+msgid "Your coupon is ready"
+msgstr "Your coupon is ready"
+
+msgid "Better luck next time"
+msgstr "Better luck next time"
 
 msgid "Store gift card"
 msgstr "Store gift card"

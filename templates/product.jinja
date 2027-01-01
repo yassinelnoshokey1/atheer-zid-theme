@@ -340,18 +340,7 @@
       </section>
     {% endif %}
 
-    {% if safeget(settings, "product_cross_sell", safeget(settings, "commerce_cross_sell", true)) and product.related_products and product.related_products | length > 1 %}
-      <section class="section fbt">
-        <div class="section-head"><h2>{{ _("Frequently bought together") }}</h2></div>
-        {% for related in product.related_products[1:4] %}
-          <label class="choice">
-            <input type="checkbox" data-fbt-item value="{{ related.id }}" checked>
-            <span>{{ related.name }} — {{ related.formatted_sale_price or related.formatted_price }}</span>
-          </label>
-        {% endfor %}
-        <button class="btn btn-primary" type="button" data-fbt-add>{{ _("Add selected products") }}</button>
-      </section>
-    {% endif %}
+    {% include "components/fbt.jinja" %}
 
     {% if product.related_products and product.related_products | length > 0 %}
       <section class="section">

@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "الدار في أرقام",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -49,8 +49,8 @@
             "en": "Value"
           },
           "info": {
-            "ar": "الرقم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Value. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: الرقم",
+            "en": "Text shown to shoppers: Value"
           }
         },
         {
@@ -61,14 +61,14 @@
             "en": "Label"
           },
           "info": {
-            "ar": "الوصف. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Label. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: الوصف",
+            "en": "Text shown to shoppers: Label"
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر الأرقام. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Figures. The list can stay empty."
+        "ar": "أضف عناصر الأرقام. يمكن ترك القائمة فارغة",
+        "en": "Add items for Figures. The list can stay empty"
       }
     },
     {
@@ -84,8 +84,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -101,8 +101,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

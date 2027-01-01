@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "لماذا أثير",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -94,8 +94,8 @@
             }
           ],
           "info": {
-            "ar": "الأيقونة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Icon. Leave the default unless you need a change."
+            "ar": "اختر القيمة المناسبة لـ الأيقونة",
+            "en": "Choose the option that fits Icon"
           }
         },
         {
@@ -106,8 +106,8 @@
             "en": "Image instead of icon"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة بدل الأيقونة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Image instead of icon. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة بدل الأيقونة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Image instead of icon. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -118,8 +118,8 @@
             "en": "Title"
           },
           "info": {
-            "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Title. Leave the default unless you need a change."
+            "ar": "العنوان الظاهر لهذا العنصر",
+            "en": "Heading shown for this item"
           }
         },
         {
@@ -130,14 +130,14 @@
             "en": "Text"
           },
           "info": {
-            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: النص",
+            "en": "Text shown to shoppers: Text"
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر المزايا. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Features. The list can stay empty."
+        "ar": "أضف عناصر المزايا. يمكن ترك القائمة فارغة",
+        "en": "Add items for Features. The list can stay empty"
       }
     },
     {
@@ -153,8 +153,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -170,8 +170,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

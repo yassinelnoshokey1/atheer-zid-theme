@@ -1,13 +1,23 @@
 {% if safeget(settings, "sales_installments_enabled", safeget(settings, "growth_installments_enabled", true)) %}
-  {% set installment_count = safeget(settings, "sales_installments_count", safeget(settings, "growth_installments_count", 4)) %}
-  {% set installment_price = price if price is defined else none %}
-  <div class="installments" data-installments data-count="{{ installment_count }}" data-min="{{ safeget(settings, 'advanced_installments_min', safeget(settings, 'growth_advanced_installments_min', 100)) }}" data-max="{{ safeget(settings, 'advanced_installments_max', safeget(settings, 'growth_advanced_installments_max', 5000)) }}" data-price="{{ installment_price or '' }}">
-    <p class="installments__text" data-installments-text></p>
-    <div class="installments__logos" aria-hidden="true">
-      {% set providers = safeget(settings, "sales_installments_providers", safeget(settings, "growth_installments_providers", "tabby,tamara")) %}
-      {% if "tabby" in providers %}<span class="pay-logo" data-pay-logo="tabby" hidden></span>{% endif %}
-      {% if "tamara" in providers %}<span class="pay-logo" data-pay-logo="tamara" hidden></span>{% endif %}
+  {% set bnpl = namespace(found=false) %}
+  {% for method in safeget(store, "settings.checkout.payment_methods", []) or [] %}
+    {% set enabled = true %}
+    {% if method.enabled is defined and method.enabled == false %}
+      {% set enabled = false %}
+    {% endif %}
+    {% set blob = ((method.code or '') ~ ' ' ~ (method.name or '') ~ ' ' ~ (method.type or '') ~ ' ' ~ (method.title or '')) | lower %}
+    {% if enabled and ('tabby' in blob or 'tamara' in blob or 'mispay' in blob or 'madfu' in blob or 'emkan' in blob or 'bnpl' in blob or 'installment' in blob or 'تقسيط' in blob) %}
+      {% set bnpl.found = true %}
+    {% endif %}
+  {% endfor %}
+  {% if safeget(store, "settings.products.tabby_widget_enabled", false) or safeget(store, "settings.products.tamara_widget_enabled", false) %}
+    {% set bnpl.found = true %}
+  {% endif %}
+  {% if bnpl.found %}
+    {% set installment_price = price if price is defined else none %}
+    <div class="installments" data-installments data-count="4" data-min="{{ safeget(settings, 'advanced_installments_min', safeget(settings, 'growth_advanced_installments_min', 0)) }}" data-max="{{ safeget(settings, 'advanced_installments_max', safeget(settings, 'growth_advanced_installments_max', 0)) }}" data-price="{{ installment_price or '' }}" hidden>
+      <p class="installments__text" data-installments-text></p>
+      <div class="installments__logos" data-installments-logos></div>
     </div>
-    <button class="btn btn-ghost" type="button" data-installments-info>{{ _("Installment details") }}</button>
-  </div>
+  {% endif %}
 {% endif %}

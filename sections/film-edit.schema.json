@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "فيلم وقوارير",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -40,8 +40,8 @@
         "en": "Video URL"
       },
       "info": {
-        "ar": "رابط الفيديو. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Video URL. Leave the default unless you need a change."
+        "ar": "الرابط المستخدم في: رابط الفيديو",
+        "en": "Link used for: Video URL"
       }
     },
     {
@@ -52,8 +52,8 @@
         "en": "Fallback image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة بديلة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Fallback image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة بديلة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Fallback image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -64,8 +64,8 @@
         "en": "Products"
       },
       "info": {
-        "ar": "المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Products. Leave the default unless you need a change."
+        "ar": "ما يراه العميل في المنتجات",
+        "en": "What shoppers see for Products"
       }
     },
     {
@@ -100,8 +100,8 @@
         }
       ],
       "info": {
-        "ar": "نسبة الفيديو. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Video aspect. Leave the default unless you need a change."
+        "ar": "اختر القيمة المناسبة لـ نسبة الفيديو",
+        "en": "Choose the option that fits Video aspect"
       }
     },
     {
@@ -116,8 +116,8 @@
       "step": 1,
       "default": 4,
       "info": {
-        "ar": "عدد المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Products count. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: عدد المنتجات",
+        "en": "Number used for: Products count"
       }
     },
     {
@@ -133,8 +133,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -150,8 +150,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

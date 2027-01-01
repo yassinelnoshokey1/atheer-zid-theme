@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -27,8 +27,8 @@
         "en": "Image"
       },
       "info": {
-        "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -39,8 +39,8 @@
         "en": "Mobile image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -75,8 +75,8 @@
         }
       ],
       "info": {
-        "ar": "نقطة التركيز. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Focal point. Leave the default unless you need a change."
+        "ar": "اختر القيمة المناسبة لـ نقطة التركيز",
+        "en": "Choose the option that fits Focal point"
       }
     },
     {
@@ -104,8 +104,8 @@
         }
       ],
       "info": {
-        "ar": "موضع الصورة. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Image side. Leave the default unless you need a change."
+        "ar": "اختر القيمة المناسبة لـ موضع الصورة",
+        "en": "Choose the option that fits Image side"
       }
     },
     {
@@ -117,8 +117,8 @@
       },
       "default": "قصة العطر",
       "info": {
-        "ar": "سطر تمهيدي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Eyebrow. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: سطر تمهيدي",
+        "en": "Text shown to shoppers: Eyebrow"
       }
     },
     {
@@ -130,8 +130,8 @@
       },
       "default": "عطر يُصنع على مهل",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Heading. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -143,8 +143,8 @@
       },
       "default": "<p>نختار الزيوت بعناية ونمزجها لتبقى على البشرة بهدوء وأناقة.</p>",
       "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
       }
     },
     {
@@ -156,8 +156,8 @@
       },
       "default": "اكتشف القصة",
       "info": {
-        "ar": "نص الزر الأول. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "First button text. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: نص الزر الأول",
+        "en": "Text shown to shoppers: First button text"
       }
     },
     {
@@ -168,8 +168,8 @@
         "en": "First button URL"
       },
       "info": {
-        "ar": "رابط الزر الأول. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "First button URL. Leave the default unless you need a change."
+        "ar": "الرابط المستخدم في: رابط الزر الأول",
+        "en": "Link used for: First button URL"
       }
     },
     {
@@ -181,8 +181,8 @@
       },
       "default": "تسوق الآن",
       "info": {
-        "ar": "نص الزر الثاني. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Second button text. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: نص الزر الثاني",
+        "en": "Text shown to shoppers: Second button text"
       }
     },
     {
@@ -193,8 +193,8 @@
         "en": "Second button URL"
       },
       "info": {
-        "ar": "رابط الزر الثاني. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Second button URL. Leave the default unless you need a change."
+        "ar": "الرابط المستخدم في: رابط الزر الثاني",
+        "en": "Link used for: Second button URL"
       }
     },
     {
@@ -205,8 +205,8 @@
         "en": "Optional video URL"
       },
       "info": {
-        "ar": "رابط فيديو اختياري. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Optional video URL. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: رابط فيديو اختياري",
+        "en": "Text shown to shoppers: Optional video URL"
       }
     },
     {
@@ -222,8 +222,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -239,8 +239,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

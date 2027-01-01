@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "قبل وبعد",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -41,8 +41,8 @@
       },
       "default": "اسحب للمقارنة بين الصورتين.",
       "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
       }
     },
     {
@@ -53,8 +53,8 @@
         "en": "Before image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة قبل. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Before image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة قبل. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Before image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -65,8 +65,8 @@
         "en": "After image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة بعد. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for After image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة بعد. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for After image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -78,8 +78,8 @@
       },
       "default": "قبل",
       "info": {
-        "ar": "تسمية قبل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Before label. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: تسمية قبل",
+        "en": "Text shown to shoppers: Before label"
       }
     },
     {
@@ -95,7 +95,7 @@
           "value": "filter",
           "label": {
             "ar": "نسخة معالجة من صورة بعد",
-            "en": "Filtered copy of the after image"
+            "en": "Filtered copy of the after"
           }
         },
         {
@@ -107,8 +107,8 @@
         }
       ],
       "info": {
-        "ar": "معالجة صورة قبل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Before image treatment. Leave the default unless you need a change."
+        "ar": "اختر القيمة المناسبة لـ معالجة صورة قبل",
+        "en": "Choose the option that fits Before image treatment"
       }
     },
     {
@@ -136,8 +136,8 @@
         }
       ],
       "info": {
-        "ar": "تخطيط القسم. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Section layout. Leave the default unless you need a change."
+        "ar": "اختر القيمة المناسبة لـ تخطيط القسم",
+        "en": "Choose the option that fits Section layout"
       }
     },
     {
@@ -149,8 +149,8 @@
       },
       "default": "بعد",
       "info": {
-        "ar": "تسمية بعد. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "After label. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: تسمية بعد",
+        "en": "Text shown to shoppers: After label"
       }
     },
     {
@@ -166,8 +166,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -183,8 +183,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

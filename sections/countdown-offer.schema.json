@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "لفترة محدودة",
       "info": {
-        "ar": "سطر تمهيدي. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Eyebrow. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: سطر تمهيدي",
+        "en": "Text shown to shoppers: Eyebrow"
       }
     },
     {
@@ -41,8 +41,8 @@
       },
       "default": "عرض لفترة محدودة",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -54,8 +54,8 @@
       },
       "default": "تشكيلة عطرية مختارة متاحة حتى انتهاء العرض.",
       "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
       }
     },
     {
@@ -80,8 +80,8 @@
       },
       "default": "تسوق العرض",
       "info": {
-        "ar": "نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Button text. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: نص الزر",
+        "en": "Text shown to shoppers: Button text"
       }
     },
     {
@@ -92,8 +92,8 @@
         "en": "Button URL"
       },
       "info": {
-        "ar": "رابط الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Button URL. Leave the default unless you need a change."
+        "ar": "الرابط المستخدم في: رابط الزر",
+        "en": "Link used for: Button URL"
       }
     },
     {
@@ -104,8 +104,8 @@
         "en": "Image"
       },
       "info": {
-        "ar": "مقاس مقترح 840 × 640.",
-        "en": "Suggested size 840 × 640."
+        "ar": "مقاس مقترح 840 × 640",
+        "en": "Suggested size 840 × 640"
       }
     },
     {
@@ -116,8 +116,8 @@
         "en": "Mobile image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -128,8 +128,8 @@
         "en": "Offer products"
       },
       "info": {
-        "ar": "منتجات العرض. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Offer products. Leave the default unless you need a change."
+        "ar": "ما يراه العميل في منتجات العرض",
+        "en": "What shoppers see for Offer products"
       }
     },
     {
@@ -141,8 +141,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض التقييم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show rating. The default suits most stores."
+        "ar": "يعرض تقييم المنتج على البطاقة",
+        "en": "Shows the product rating on the card"
       }
     },
     {
@@ -154,8 +154,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض شارة التخفيض. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show sale badge. The default suits most stores."
+        "ar": "يعرض شارة التخفيض على البطاقة",
+        "en": "Shows the sale badge on the card"
       }
     },
     {
@@ -167,8 +167,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض الإضافة السريعة للسلة. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show quick add to cart. The default suits most stores."
+        "ar": "يعرض زر الإضافة السريعة على البطاقة",
+        "en": "Shows the quick-add button on the card"
       }
     },
     {
@@ -180,8 +180,8 @@
       },
       "default": "#3B1323",
       "info": {
-        "ar": "لون خلفية البطاقة. يظهر بعد تفعيل الألوان المخصصة.",
-        "en": "Color for Card background. Used after custom colors are turned on."
+        "ar": "اللون المستخدم في: خلفية البطاقة",
+        "en": "Color used for: Card background"
       }
     },
     {
@@ -193,8 +193,8 @@
       },
       "default": "#FFFFFF",
       "info": {
-        "ar": "لون لون النص. يظهر بعد تفعيل الألوان المخصصة.",
-        "en": "Color for Text color. Used after custom colors are turned on."
+        "ar": "اللون المستخدم في: لون النص",
+        "en": "Color used for: Text color"
       }
     },
     {
@@ -210,8 +210,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -227,8 +227,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

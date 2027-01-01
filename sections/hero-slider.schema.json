@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -36,8 +36,8 @@
             "en": "Desktop image"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة سطح المكتب. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Desktop image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة سطح المكتب. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Desktop image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -48,8 +48,8 @@
             "en": "Mobile image"
           },
           "info": {
-            "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ صورة الجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Mobile image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -84,8 +84,8 @@
             }
           ],
           "info": {
-            "ar": "نقطة التركيز. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Focal point. Leave the default unless you need a change."
+            "ar": "اختر القيمة المناسبة لـ نقطة التركيز",
+            "en": "Choose the option that fits Focal point"
           }
         },
         {
@@ -97,8 +97,8 @@
           },
           "default": "عطور تحكي حضورك",
           "info": {
-            "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Heading. Leave the default unless you need a change."
+            "ar": "خط العناوين العربية",
+            "en": "Arabic font used for headings"
           }
         },
         {
@@ -109,8 +109,8 @@
             "en": "Text"
           },
           "info": {
-            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: النص",
+            "en": "Text shown to shoppers: Text"
           }
         },
         {
@@ -122,8 +122,8 @@
           },
           "default": "تسوق الآن",
           "info": {
-            "ar": "نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Button text. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: نص الزر",
+            "en": "Text shown to shoppers: Button text"
           }
         },
         {
@@ -134,14 +134,14 @@
             "en": "Button URL"
           },
           "info": {
-            "ar": "رابط الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Button URL. Leave the default unless you need a change."
+            "ar": "الرابط المستخدم في: رابط الزر",
+            "en": "Link used for: Button URL"
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر الشرائح. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Slides. The list can stay empty."
+        "ar": "أضف عناصر الشرائح. يمكن ترك القائمة فارغة",
+        "en": "Add items for Slides. The list can stay empty"
       }
     },
     {
@@ -157,8 +157,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -174,8 +174,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

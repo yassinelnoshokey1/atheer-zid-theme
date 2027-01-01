@@ -21,8 +21,8 @@
             "en": "Text"
           },
           "info": {
-            "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Text. Leave the default unless you need a change."
+            "ar": "وصف قصير للمتجر يظهر في التذييل",
+            "en": "Short store description shown in the footer"
           }
         }
       ]
@@ -43,8 +43,8 @@
             "en": "Commercial registration number"
           },
           "info": {
-            "ar": "رقم السجل التجاري. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Commercial registration number. Leave the default unless you need a change."
+            "ar": "رقم السجل التجاري الظاهر في التذييل",
+            "en": "Commercial registration number shown in the footer"
           }
         },
         {
@@ -55,8 +55,8 @@
             "en": "Saudi Business Center number"
           },
           "info": {
-            "ar": "يظهر كشارة في تذييل المتجر.",
-            "en": "Shown as a badge in the store footer."
+            "ar": "يظهر كشارة في تذييل المتجر",
+            "en": "Shown as a badge in the store footer"
           }
         }
       ]
@@ -85,8 +85,8 @@
                 "en": "Hide"
               },
               "info": {
-                "ar": "فعّل أو أوقف: إخفاء. الافتراضي مناسب لمعظم المتاجر.",
-                "en": "Turn this on or off: Hide. The default suits most stores."
+                "ar": "يخفي هذا العمود من التذييل",
+                "en": "Hides this column from the footer"
               }
             },
             {
@@ -97,8 +97,8 @@
                 "en": "Title"
               },
               "info": {
-                "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                "en": "Title. Leave the default unless you need a change."
+                "ar": "العنوان الظاهر لهذا العنصر",
+                "en": "Heading shown for this item"
               }
             },
             {
@@ -117,8 +117,8 @@
                     "en": "Title"
                   },
                   "info": {
-                    "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                    "en": "Title. Leave the default unless you need a change."
+                    "ar": "العنوان الظاهر لهذا العنصر",
+                    "en": "Heading shown for this item"
                   }
                 },
                 {
@@ -129,20 +129,20 @@
                     "en": "URL"
                   },
                   "info": {
-                    "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-                    "en": "URL. Leave the default unless you need a change."
+                    "ar": "الرابط الذي يفتح عند الضغط",
+                    "en": "Link opened when the shopper taps this item"
                   }
                 }
               ],
               "info": {
-                "ar": "أضف عناصر الروابط. يمكن ترك القائمة فارغة.",
-                "en": "Add items for Links. The list can stay empty."
+                "ar": "أضف عناصر الروابط. يمكن ترك القائمة فارغة",
+                "en": "Add items for Links. The list can stay empty"
               }
             }
           ],
           "info": {
-            "ar": "أضف عناصر المجموعات. يمكن ترك القائمة فارغة.",
-            "en": "Add items for Groups. The list can stay empty."
+            "ar": "أضف عناصر المجموعات. يمكن ترك القائمة فارغة",
+            "en": "Add items for Groups. The list can stay empty"
           }
         }
       ]

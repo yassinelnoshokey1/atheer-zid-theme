@@ -60,6 +60,14 @@
         var flagged = /theme[-_]?editor|vitrin[-_]?preview|partners\.zid|editor\.zid|[?&](preview|theme_editor|vitrin_preview)=/i.test(haystack);
         window.AtheerPreview = framed || flagged;
         if (window.AtheerPreview) document.documentElement.setAttribute("data-atheer-preview", "1");
+        var footerBg = "{{ theme_footer_bg }}";
+        var hex = String(footerBg || "").replace("#", "");
+        if (hex.length === 3) hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+        var fr = parseInt(hex.slice(0, 2), 16);
+        var fg = parseInt(hex.slice(2, 4), 16);
+        var fb = parseInt(hex.slice(4, 6), 16);
+        var lum = (0.2126 * fr + 0.7152 * fg + 0.0722 * fb) / 255;
+        if (hex.length === 6 && isFinite(lum)) document.documentElement.setAttribute("data-footer-tone", lum < 0.62 ? "dark" : "light");
       })();
     </script>
     <script>
@@ -244,7 +252,11 @@
         wheelDelay: {{ safeget(settings, "advanced_wheel_delay", safeget(settings, "growth_advanced_wheel_delay", 4)) | tojson }},
         wheelCapture: {{ 'true' if safeget(settings, "advanced_wheel_capture", safeget(settings, "growth_advanced_wheel_capture", false)) else 'false' }},
         wheelSegments: {{ safeget(settings, "advanced_wheel_segments", safeget(settings, "growth_advanced_wheel_segments", [])) | tojson }},
-        wheelPreview: {{ 'true' if safeget(settings, "sales_wheel_preview", false) else 'false' }}
+        wheelPreview: {{ 'true' if safeget(settings, "sales_wheel_preview", false) else 'false' }},
+        wheelSubtitle: {{ safeget(settings, "advanced_wheel_subtitle", "") | tojson }},
+        wheelExpiry: {{ safeget(settings, "advanced_wheel_expiry", "") | tojson }},
+        wheelScroll: {{ safeget(settings, "advanced_wheel_scroll", 40) | tojson }},
+        wheelLauncher: {{ 'true' if safeget(settings, "advanced_wheel_launcher", true) else 'false' }}
       };
       window.AtheerConfig = {
         profileUrl: "{{ url_for('profile') }}",

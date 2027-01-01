@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "أحدث المنتجات",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -40,8 +40,8 @@
         "en": "Products"
       },
       "info": {
-        "ar": "المنتجات. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Products. Leave the default unless you need a change."
+        "ar": "ما يراه العميل في المنتجات",
+        "en": "What shoppers see for Products"
       }
     },
     {
@@ -53,8 +53,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض زر المزيد. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show more button. The default suits most stores."
+        "ar": "فعّل هذا الخيار لإظهار عرض زر المزيد",
+        "en": "Turn on to show Show more button"
       }
     },
     {
@@ -66,8 +66,8 @@
       },
       "default": "عرض الكل",
       "info": {
-        "ar": "نص زر المزيد. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "More button text. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: نص زر المزيد",
+        "en": "Text shown to shoppers: More button text"
       }
     },
     {
@@ -79,8 +79,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض التقييم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show rating. The default suits most stores."
+        "ar": "يعرض تقييم المنتج على البطاقة",
+        "en": "Shows the product rating on the card"
       }
     },
     {
@@ -92,8 +92,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض شارة التخفيض. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show sale badge. The default suits most stores."
+        "ar": "يعرض شارة التخفيض على البطاقة",
+        "en": "Shows the sale badge on the card"
       }
     },
     {
@@ -105,8 +105,8 @@
       },
       "default": true,
       "info": {
-        "ar": "فعّل أو أوقف: عرض الإضافة السريعة للسلة. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Show quick add to cart. The default suits most stores."
+        "ar": "يعرض زر الإضافة السريعة على البطاقة",
+        "en": "Shows the quick-add button on the card"
       }
     },
     {
@@ -122,8 +122,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -139,8 +139,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

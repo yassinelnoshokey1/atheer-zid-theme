@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -27,8 +27,8 @@
         "en": "Video file"
       },
       "info": {
-        "ar": "mp4 بحد أقصى 10MB",
-        "en": "mp4, max 10MB"
+        "ar": "ما يراه العميل في ملف الفيديو",
+        "en": "What shoppers see for Video file"
       }
     },
     {
@@ -39,8 +39,8 @@
         "en": "MP4 or YouTube URL"
       },
       "info": {
-        "ar": "رابط MP4 أو يوتيوب. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "MP4 or YouTube URL. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: رابط MP4 أو يوتيوب",
+        "en": "Text shown to shoppers: MP4 or YouTube URL"
       }
     },
     {
@@ -51,8 +51,8 @@
         "en": "Poster image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة الغلاف. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Poster image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة الغلاف. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Poster image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -63,8 +63,8 @@
         "en": "Mobile poster image"
       },
       "info": {
-        "ar": "ارفع صورة لـ صورة الغلاف للجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-        "en": "Upload an image for Mobile poster image. Leave empty to use the store image when one exists."
+        "ar": "ارفع صورة لـ صورة الغلاف للجوال. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+        "en": "Upload an image for Mobile poster image. Leave empty to use the store image when one exists"
       }
     },
     {
@@ -76,8 +76,8 @@
       },
       "default": "شاهد حضور العطر",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Heading. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -89,8 +89,8 @@
       },
       "default": "لقطة قصيرة من عالم أثير قبل أن تختار عطرك.",
       "info": {
-        "ar": "النص. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Text. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: النص",
+        "en": "Text shown to shoppers: Text"
       }
     },
     {
@@ -102,8 +102,8 @@
       },
       "default": "تسوق الآن",
       "info": {
-        "ar": "نص الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Button text. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: نص الزر",
+        "en": "Text shown to shoppers: Button text"
       }
     },
     {
@@ -114,8 +114,8 @@
         "en": "Button URL"
       },
       "info": {
-        "ar": "رابط الزر. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Button URL. Leave the default unless you need a change."
+        "ar": "الرابط المستخدم في: رابط الزر",
+        "en": "Link used for: Button URL"
       }
     },
     {
@@ -131,8 +131,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -148,8 +148,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]

@@ -14,8 +14,8 @@
         "en": "Hide section"
       },
       "info": {
-        "ar": "يخفي معرض تقييمات العملاء في الصفحة الرئيسية.",
-        "en": "Hides the customer review gallery on the homepage."
+        "ar": "يخفي معرض تقييمات العملاء في الصفحة الرئيسية",
+        "en": "Hides the customer review gallery on the homepage"
       },
       "default": false
     },
@@ -27,8 +27,8 @@
         "en": "Title"
       },
       "info": {
-        "ar": "يظهر فوق صور التقييمات.",
-        "en": "Shown above the review photos."
+        "ar": "يظهر فوق صور التقييمات",
+        "en": "Shown above the review photos"
       },
       "default": "صور عملائنا"
     },
@@ -40,8 +40,8 @@
         "en": "Layout"
       },
       "info": {
-        "ar": "الشريط يمرّر أفقياً، والشبكة تعرض الصور بارتفاعات مختلفة.",
-        "en": "Rail scrolls sideways. Masonry shows photos at different heights."
+        "ar": "الشريط يمرّر أفقياً، والشبكة تعرض الصور بارتفاعات مختلفة",
+        "en": "Rail scrolls sideways. Masonry shows photos at different heights"
       },
       "default": "rail",
       "options": [
@@ -69,8 +69,8 @@
         "en": "Fallback reviews"
       },
       "info": {
-        "ar": "تظهر إذا لم يرجع المتجر تقييمات حقيقية. مثال: صورة واسم ونص قصير.",
-        "en": "Shown when the store has no live reviews yet. Example: a photo, a name, and a short note."
+        "ar": "تظهر إذا لم يرجع المتجر تقييمات حقيقية. مثال: صورة واسم ونص قصير",
+        "en": "Shown when the store has no live reviews yet. Example: a photo, a name, and a short note"
       },
       "max_items": 8,
       "settings": [
@@ -82,8 +82,8 @@
             "en": "Photo"
           },
           "info": {
-            "ar": "صورة التقييم داخل البطاقة.",
-            "en": "The photo shown on the review card."
+            "ar": "صورة التقييم داخل البطاقة",
+            "en": "The photo shown on the review card"
           }
         },
         {
@@ -94,8 +94,8 @@
             "en": "Name"
           },
           "info": {
-            "ar": "اسم صاحب الرأي.",
-            "en": "The reviewer name."
+            "ar": "النص الظاهر للعميل: الاسم",
+            "en": "Text shown to shoppers: Name"
           }
         },
         {
@@ -106,8 +106,8 @@
             "en": "Text"
           },
           "info": {
-            "ar": "نص الرأي القصير.",
-            "en": "The short review text."
+            "ar": "النص الظاهر للعميل: النص",
+            "en": "Text shown to shoppers: Text"
           }
         },
         {
@@ -118,8 +118,8 @@
             "en": "Rating"
           },
           "info": {
-            "ar": "عدد النجوم من 1 إلى 5.",
-            "en": "Star rating from 1 to 5."
+            "ar": "عدد النجوم من 1 إلى 5",
+            "en": "Star rating from 1 to 5"
           },
           "min": 1,
           "max": 5,

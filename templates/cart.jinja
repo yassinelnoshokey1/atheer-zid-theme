@@ -76,12 +76,12 @@
           {% endif %}
           <div data-cart-totals>
             {% for total in cart.totals or [] %}
-              <div class="summary-row"><span>{{ total.title }}</span><strong>{{ total.value_string }}</strong></div>
+              <div class="summary-row"><span>{{ total.title }}</span><strong><bdi dir="ltr">{{ total.value_string }}</bdi></strong></div>
             {% endfor %}
           </div>
           {% include "components/vat-note.jinja" %}
           <p class="commerce-note" data-shipping-estimate hidden></p>
-          <div class="pay-row" aria-label="{{ _('Payment methods') }}">
+          <div class="pay-row pay-row--cart" aria-label="{{ _('Payment methods') }}">
             {% include "components/payment-icons.jinja" %}
           </div>
           {% include "vitrin:shared/bank_discounts.jinja" %}
@@ -97,7 +97,7 @@
         </aside>
       </div>
       <div class="sticky-checkout mobile-only">
-        <strong>{{ (cart.totals[-1].value_string if cart.totals else '') }}</strong>
+        <strong><bdi dir="ltr">{{ (cart.totals[-1].value_string if cart.totals else '') }}</bdi></strong>
         {% include "components/checkout-href.jinja" %}
         <a class="btn btn-primary" href="{{ checkout_href }}">{{ _("Checkout") }}</a>
       </div>

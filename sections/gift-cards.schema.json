@@ -14,8 +14,8 @@
         "en": "Hide section"
       },
       "info": {
-        "ar": "يخفي شبكة بطاقات الهدايا في الصفحة الرئيسية.",
-        "en": "Hides the gift-card grid on the homepage."
+        "ar": "يخفي شبكة بطاقات الهدايا في الصفحة الرئيسية",
+        "en": "Hides the gift-card grid on the homepage"
       },
       "default": false
     },
@@ -27,8 +27,8 @@
         "en": "Title"
       },
       "info": {
-        "ar": "يظهر فوق بطاقات الشحن.",
-        "en": "Shown above the top-up cards."
+        "ar": "يظهر فوق بطاقات الشحن",
+        "en": "Shown above the top-up cards"
       },
       "default": "بطاقات الهدايا والشحن"
     },
@@ -40,8 +40,8 @@
         "en": "Cards"
       },
       "info": {
-        "ar": "كل بطاقة لها فئات مفصولة بفاصلة، مثل 50,100,200.",
-        "en": "Each card has comma-separated amounts, such as 50,100,200."
+        "ar": "كل بطاقة لها فئات مفصولة بفاصلة، مثل 50,100,200",
+        "en": "Each card has comma-separated amounts, such as 50,100,200"
       },
       "max_items": 8,
       "settings": [
@@ -53,8 +53,8 @@
             "en": "Name"
           },
           "info": {
-            "ar": "اسم البطاقة أو اللعبة.",
-            "en": "Card or game name."
+            "ar": "النص الظاهر للعميل: الاسم",
+            "en": "Text shown to shoppers: Name"
           }
         },
         {
@@ -65,8 +65,8 @@
             "en": "Amounts"
           },
           "info": {
-            "ar": "أرقام مفصولة بفاصلة تظهر كأزرار.",
-            "en": "Comma-separated numbers shown as chips."
+            "ar": "أرقام مفصولة بفاصلة تظهر كأزرار",
+            "en": "Comma-separated numbers shown as chips"
           },
           "default": "50,100,200"
         },
@@ -78,8 +78,8 @@
             "en": "Link"
           },
           "info": {
-            "ar": "رابط منتج البطاقة.",
-            "en": "Link to the gift-card product."
+            "ar": "النص الظاهر للعميل: الرابط",
+            "en": "Text shown to shoppers: Link"
           }
         }
       ]

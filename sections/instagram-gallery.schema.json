@@ -15,8 +15,8 @@
       },
       "default": false,
       "info": {
-        "ar": "فعّل أو أوقف: إخفاء القسم. الافتراضي مناسب لمعظم المتاجر.",
-        "en": "Turn this on or off: Hide section. The default suits most stores."
+        "ar": "يخفي هذا العمود من التذييل",
+        "en": "Hides this column from the footer"
       }
     },
     {
@@ -28,8 +28,8 @@
       },
       "default": "من إنستغرام",
       "info": {
-        "ar": "العنوان. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Title. Leave the default unless you need a change."
+        "ar": "العنوان الظاهر لهذا العنصر",
+        "en": "Heading shown for this item"
       }
     },
     {
@@ -41,8 +41,8 @@
       },
       "default": "@atheer",
       "info": {
-        "ar": "اسم الحساب. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Handle. Leave the default unless you need a change."
+        "ar": "النص الظاهر للعميل: اسم الحساب",
+        "en": "Text shown to shoppers: Handle"
       }
     },
     {
@@ -53,8 +53,8 @@
         "en": "Profile URL"
       },
       "info": {
-        "ar": "رابط الحساب. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Profile URL. Leave the default unless you need a change."
+        "ar": "الرابط المستخدم في: رابط الحساب",
+        "en": "Link used for: Profile URL"
       }
     },
     {
@@ -74,8 +74,8 @@
             "en": "Image"
           },
           "info": {
-            "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت.",
-            "en": "Upload an image for Image. Leave empty to use the store image when one exists."
+            "ar": "ارفع صورة لـ الصورة. اتركه فارغاً لاستخدام صورة المتجر إن وجدت",
+            "en": "Upload an image for Image. Leave empty to use the store image when one exists"
           }
         },
         {
@@ -86,8 +86,8 @@
             "en": "Link"
           },
           "info": {
-            "ar": "الرابط. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Link. Leave the default unless you need a change."
+            "ar": "الرابط الذي يفتح عند الضغط",
+            "en": "Link opened when the shopper taps this item"
           }
         },
         {
@@ -98,14 +98,14 @@
             "en": "Alt text"
           },
           "info": {
-            "ar": "النص البديل. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-            "en": "Alt text. Leave the default unless you need a change."
+            "ar": "النص الظاهر للعميل: النص البديل",
+            "en": "Text shown to shoppers: Alt text"
           }
         }
       ],
       "info": {
-        "ar": "أضف عناصر الصور. يمكن ترك القائمة فارغة.",
-        "en": "Add items for Images. The list can stay empty."
+        "ar": "أضف عناصر الصور. يمكن ترك القائمة فارغة",
+        "en": "Add items for Images. The list can stay empty"
       }
     },
     {
@@ -121,8 +121,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة العلوية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Top spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة العلوية",
+        "en": "Number used for: Top spacing"
       }
     },
     {
@@ -138,8 +138,8 @@
       "unit": "px",
       "default": 36,
       "info": {
-        "ar": "المسافة السفلية. اترك القيمة الافتراضية إن لم تحتج تغييراً.",
-        "en": "Bottom spacing. Leave the default unless you need a change."
+        "ar": "الرقم المستخدم في: المسافة السفلية",
+        "en": "Number used for: Bottom spacing"
       }
     }
   ]
