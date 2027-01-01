@@ -46,7 +46,7 @@
         },
         {
           "id": "text",
-          "type": "text",
+          "type": "textarea",
           "label": { "ar": "وصف قصير", "en": "Short text" },
           "info": { "ar": "سطر قصير تحت الاسم", "en": "Short line under the name" }
         },

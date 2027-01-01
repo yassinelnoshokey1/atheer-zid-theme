@@ -9,7 +9,7 @@
   {% if session.query_params.get('order') %}
     <input type="hidden" name="order" value="{{ session.query_params.get('order') }}">
   {% endif %}
-  <h2>{{ _("Filters") }}</h2>
+  <h2 class="filters-panel__title">{{ _("Filters") }}</h2>
   {% if filters and filters.attributes %}
     {% for attribute in filters.attributes %}
       {% if attribute.is_enabled and attribute.data | length > 0 %}

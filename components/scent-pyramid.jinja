@@ -31,10 +31,10 @@
 <section class="section scent-pyramid" data-scent-pyramid>
   <div class="container">
     <div class="section-head"><h2>{{ _("Scent pyramid") }}</h2></div>
-    <div class="scent-pyramid__grid">
-      <article class="scent-pyramid__tier"><h3>{{ _("Top notes") }}</h3><p>{{ pyramid.top }}</p></article>
-      <article class="scent-pyramid__tier"><h3>{{ _("Heart notes") }}</h3><p>{{ pyramid.heart }}</p></article>
-      <article class="scent-pyramid__tier"><h3>{{ _("Base notes") }}</h3><p>{{ pyramid.base }}</p></article>
+    <div class="scent-pyramid__stack">
+      <article class="scent-pyramid__tier scent-pyramid__tier--top"><p class="scent-pyramid__label">{{ _("Top notes") }}</p><p>{{ pyramid.top }}</p></article>
+      <article class="scent-pyramid__tier scent-pyramid__tier--heart"><p class="scent-pyramid__label">{{ _("Heart notes") }}</p><p>{{ pyramid.heart }}</p></article>
+      <article class="scent-pyramid__tier scent-pyramid__tier--base"><p class="scent-pyramid__label">{{ _("Base notes") }}</p><p>{{ pyramid.base }}</p></article>
     </div>
   </div>
 </section>

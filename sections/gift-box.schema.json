@@ -39,7 +39,7 @@
     },
     {
       "id": "discount_text",
-      "type": "text",
+      "type": "textarea",
       "label": { "ar": "نص خصم الباقة", "en": "Bundle discount text" },
       "info": { "ar": "نص توضيحي فقط. الخصم الفعلي يجب أن يأتي من عرض في زد", "en": "Display text only. The real discount must come from a Zid offer" }
     },

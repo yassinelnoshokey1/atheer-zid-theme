@@ -985,7 +985,10 @@
           }, 700);
         }
       });
-      if (!skipDrawer) openLayerById("cart-drawer");
+      if (!skipDrawer) {
+        await refreshCartDrawer();
+        openLayerById("cart-drawer");
+      }
       return true;
     } catch (err) {
       var message = cartErrorText(err);

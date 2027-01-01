@@ -6,6 +6,14 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+function categoryMatches(name, query) {
+  const words = String(name || "").replace(/[\u064B-\u065F]/g, "").split(/\s+/).filter(Boolean);
+  return words.some((word) => {
+    const bare = word.replace(/^ال/, "");
+    return word === query || bare === query || word.startsWith(query) || bare.startsWith(query);
+  });
+}
+
 function productImage(product) {
   if (product.main_image && product.main_image.image) {
     return product.main_image.image.thumbnail || product.main_image.image.medium || "";
@@ -69,7 +77,8 @@ export function initInstantSearch() {
         });
         const payload = await response.json();
         const products = ((payload && payload.results) || []).slice(0, limit);
-        const cats = (await loadCategories()).filter((item) => String(item.name || "").includes(query)).slice(0, 4);
+        const needle = query.replace(/[\u064B-\u065F]/g, "").trim();
+        const cats = (await loadCategories()).filter((item) => categoryMatches(item.name || "", needle)).slice(0, 4);
         const productHtml = products.map((product, index) => {
           const href = product.html_url || "/products/" + encodeURIComponent(product.slug || "");
           const price = product.formatted_sale_price || product.formatted_price || "";
