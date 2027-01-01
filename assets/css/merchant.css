@@ -629,10 +629,14 @@ html[data-season="founding"] .hero {
   height: 100%;
 }
 .wheel-disk path.is-winner {
-  filter: drop-shadow(0 0 5px #f6e7c1);
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(1.035);
+  filter: brightness(1.18) drop-shadow(0 0 6px #f6e7c1);
+  stroke: #f3e2b8;
+  stroke-width: 3;
+  animation: wheel-winner 900ms ease-in-out 2;
+}
+@keyframes wheel-winner {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.35; }
 }
 .wheel-result__prize {
   margin: 0;
@@ -817,6 +821,10 @@ html[data-theme="dark"] .wheel-card {
   }
 }
 @media (max-width: 380px) {
+  .wheel-hub {
+    width: 42px;
+    height: 42px;
+  }
   .wheel-stage {
     width: min(210px, 62vw);
   }

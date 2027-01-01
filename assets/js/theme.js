@@ -1510,6 +1510,7 @@
   function revealNodes(nodes) {
     (nodes || $all("[data-reveal]")).forEach(function (el) {
       el.classList.add("is-visible");
+      el.classList.remove("is-reveal-wait");
     });
   }
 
@@ -1521,24 +1522,27 @@
       el.setAttribute("data-reveal", "");
       el.classList.add("is-visible");
     });
+    document.documentElement.classList.remove("js-reveal");
     if (
       reduceMotion() ||
       document.documentElement.getAttribute("data-motion") === "off" ||
       !("IntersectionObserver" in window) ||
       inThemeEditor()
     ) {
-      document.documentElement.classList.remove("js-reveal");
       return;
     }
-    document.documentElement.classList.add("js-reveal");
     nodes.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) return;
       el.classList.remove("is-visible");
+      el.classList.add("is-reveal-wait");
     });
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting || entry.intersectionRatio > 0) {
             entry.target.classList.add("is-visible");
+            entry.target.classList.remove("is-reveal-wait");
             observer.unobserve(entry.target);
           }
         });

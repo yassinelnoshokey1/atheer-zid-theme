@@ -588,6 +588,8 @@ button {
 .hero {
   position: relative;
   overflow: hidden;
+  aspect-ratio: 768 / 640;
+  min-height: 420px;
   border-end-start-radius: 28px;
   border-end-end-radius: 28px;
   background: var(--media-bg);
@@ -828,7 +830,11 @@ html[dir="ltr"] .hero-slide::before {
 
 .product-media {
   position: relative;
+  flex: 0 0 auto;
+  width: 100%;
   aspect-ratio: 4 / 5;
+  height: auto;
+  min-height: 0;
   background: var(--media-bg);
   overflow: hidden;
 }
@@ -842,6 +848,7 @@ html[dir="ltr"] .hero-slide::before {
 .product-media img {
   width: 100%;
   height: 100%;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center;
   background: transparent;
@@ -2068,12 +2075,10 @@ html[dir="rtl"] .drawer-end.is-open {
   display: none;
 }
 
-html.js-reveal [data-reveal] {
+[data-reveal].is-reveal-wait {
   opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s ease;
+  transform: none;
+  transition: opacity 0.45s ease;
 }
 html.js-reveal [data-reveal].is-visible {
   opacity: 1;
@@ -2159,6 +2164,7 @@ html.js-reveal .blog-card[data-reveal].is-visible:focus-visible {
   display: flex;
   width: max-content;
   animation: announce-marquee var(--ab-speed, 28s) linear infinite;
+  will-change: transform;
 }
 .announce--pause:hover .announce-track,
 .announce--pause:focus-within .announce-track {
@@ -2175,6 +2181,7 @@ html.js-reveal .blog-card[data-reveal].is-visible:focus-visible {
   align-items: center;
   gap: 8px;
   white-space: nowrap;
+  animation: none;
 }
 .announce-item img {
   width: 26px;

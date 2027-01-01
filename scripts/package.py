@@ -7,6 +7,28 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def packaged_bytes(path: Path) -> bytes:
+    raw = path.read_bytes()
+    if path.suffix not in {".css", ".js"}:
+        return raw
+    import shutil
+    import subprocess
+    import tempfile
+
+    tool = shutil.which("esbuild") or shutil.which("npx")
+    if not tool:
+        return raw
+    command = [tool]
+    if Path(tool).name == "npx":
+        command += ["--yes", "esbuild"]
+    command += [str(path), "--minify", "--legal-comments=none"]
+    try:
+        result = subprocess.run(command, check=True, capture_output=True)
+    except (OSError, subprocess.CalledProcessError):
+        return raw
+    return result.stdout or raw
 INCLUDE = [
     "theme.json",
     "layout.jinja",
@@ -49,7 +71,7 @@ def main() -> int:
                 return 1
             for file in sorted(path.rglob("*")):
                 if file.is_file():
-                    archive.write(file, file.relative_to(ROOT).as_posix())
+                    archive.writestr(file.relative_to(ROOT).as_posix(), packaged_bytes(file))
     print(dest)
     return 0
 

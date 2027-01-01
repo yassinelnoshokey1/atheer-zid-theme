@@ -99,8 +99,7 @@
     {% if font_body == "IBM+Plex+Sans+Arabic" %}
       <link rel="preload" as="font" type="font/woff2" href="{{ 'fonts/ibm-plex-sans-arabic-400-arabic.woff2' | asset_url }}" crossorigin>
     {% endif %}
-    <link rel="stylesheet" href="{{ font_href }}" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="{{ font_href }}"></noscript>
+    <link rel="stylesheet" href="{{ font_href }}">
     <style>
       :root {
         --atheer-primary: {{ theme_primary }};
@@ -150,38 +149,23 @@
     </style>
     <style id="atheer-critical">
       @font-face{font-family:"IBM Plex Sans Arabic";src:url("{{ 'fonts/ibm-plex-sans-arabic-400-arabic.woff2' | asset_url }}") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
-      @font-face{font-family:"Atheer Fallback";src:local("Arial"),local("Tahoma");size-adjust:102%;ascent-override:92%;descent-override:24%}
-      html,body{margin:0;background:{{ theme_surface }};color:{{ theme_text }};font-family:"IBM Plex Sans Arabic","Atheer Fallback",sans-serif;font-size:{{ font_size }}px}
-      .announce{min-height:var(--ab-h,40px);display:flex;align-items:center;justify-content:center;background:{{ theme_announce_bg }};color:{{ theme_announce_fg }};overflow:hidden}
-      .site-header{min-height:80px;background:{{ theme_header_bg }};color:{{ theme_header_fg }}}
-      .header-row,.header-brand{min-height:80px;display:flex;align-items:center}
-      .hero{position:relative;overflow:hidden;min-height:420px;background:#efe8e2}
-      .hero-slide{display:grid;min-height:420px;position:relative}
-      .hero-slide:not(.is-active){position:absolute;inset:0;opacity:0;pointer-events:none}
-      img{max-width:100%;height:auto}
-      .hero-slide img.hero-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
-      .hero-copy{position:relative;z-index:1;padding:28px 20px}
-      .product-card,.fbt-card__media,.gallery-main{aspect-ratio:4/5;background:#efe8e2}
-      .fbt-card__media,.gallery-main{aspect-ratio:1/1}
+      @font-face{font-family:"Atheer Fallback";src:local("Arial"),local("Tahoma");size-adjust:108%;ascent-override:96%;descent-override:28%;line-gap-override:0%}
+      .announce{min-height:40px}
+      .site-header,.header-row,.header-brand{min-height:80px}
+      .hero,.hero-slide{min-height:420px}
+      .hero,.gallery-main{aspect-ratio:768/640}
+      .gallery-main{aspect-ratio:1/1}
+      body{font-family:"IBM Plex Sans Arabic","Atheer Fallback",sans-serif}
+      .product-media{aspect-ratio:4/5;flex:0 0 auto}
     </style>
-    <link rel="stylesheet" href="{{ 'css/tokens.css' | asset_url }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ 'css/base.css' | asset_url }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ 'css/components.css' | asset_url }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ 'css/sections.css' | asset_url }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ 'css/identity.css' | asset_url }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ 'css/motion.css' | asset_url }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ 'css/styles.css' | asset_url }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ 'css/merchant.css' | asset_url }}" media="print" onload="this.media='all'">
-    <noscript>
-      <link rel="stylesheet" href="{{ 'css/tokens.css' | asset_url }}">
-      <link rel="stylesheet" href="{{ 'css/base.css' | asset_url }}">
-      <link rel="stylesheet" href="{{ 'css/components.css' | asset_url }}">
-      <link rel="stylesheet" href="{{ 'css/sections.css' | asset_url }}">
-      <link rel="stylesheet" href="{{ 'css/identity.css' | asset_url }}">
-      <link rel="stylesheet" href="{{ 'css/motion.css' | asset_url }}">
-      <link rel="stylesheet" href="{{ 'css/styles.css' | asset_url }}">
-      <link rel="stylesheet" href="{{ 'css/merchant.css' | asset_url }}">
-    </noscript>
+    <link rel="stylesheet" href="{{ 'css/tokens.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/base.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/components.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/sections.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/identity.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/motion.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/styles.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/merchant.css' | asset_url }}">
     {% if user_custom_css %}
       <link rel="stylesheet" href="{{ user_custom_css }}">
     {% endif %}
