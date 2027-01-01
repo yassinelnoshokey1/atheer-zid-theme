@@ -7,9 +7,11 @@
         {% if slide.image %}
           <picture>
             {% if slide.image_mobile %}
-              <source media="(max-width: 767px)" srcset="{{ image_url(slide.image_mobile, w=960, q=82, f='auto') }}">
+              <source media="(max-width: 767px)" srcset="{{ image_url(slide.image_mobile, w=480, q=78, f='auto') }} 480w, {{ image_url(slide.image_mobile, w=780, q=80, f='auto') }} 780w" sizes="100vw">
+            {% else %}
+              <source media="(max-width: 767px)" srcset="{{ image_url(slide.image, w=480, q=78, f='auto') }} 480w, {{ image_url(slide.image, w=780, q=80, f='auto') }} 780w" sizes="100vw">
             {% endif %}
-            <img class="hero-bg" src="{{ image_url(slide.image, w=1440, q=82, f='auto') }}" alt="{{ slide.heading or store.name }}" width="1440" height="640" data-focal="{{ slide.focal_point or 'top' }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            <img class="hero-bg" src="{{ image_url(slide.image, w=1440, q=82, f='auto') }}" srcset="{{ image_url(slide.image, w=780, q=80, f='auto') }} 780w, {{ image_url(slide.image, w=1440, q=82, f='auto') }} 1440w" sizes="100vw" alt="{{ slide.heading or store.name }}" width="1440" height="640" data-focal="{{ slide.focal_point or 'top' }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
           </picture>
         {% else %}
           <picture>
