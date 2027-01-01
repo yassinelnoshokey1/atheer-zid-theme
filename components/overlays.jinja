@@ -20,7 +20,6 @@
     {% include "components/samples-strip.jinja" %}
     {% if safeget(settings, "cart_drawer_upsell", true) %}
       <div class="cart-upsell" data-cart-upsell hidden>
-        <p data-upsell-remaining></p>
         <div class="cart-upsell__list" data-upsell-list></div>
       </div>
     {% endif %}

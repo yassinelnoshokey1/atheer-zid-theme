@@ -5,6 +5,9 @@
 {% include "components/product-source.jinja" %}
 {% set selected_list = product_pick_state.products %}
 {% set selected_ids = product_pick_state.ids %}
+{% if settings.products and settings.products.count is defined and not selected_ids %}
+  {% set selected_list = [] %}
+{% endif %}
 {% set category_list = settings.category.results if settings.category and settings.category.results else [] %}
 {% set product_list = selected_list if selected_list else category_list %}
 {% set use_looks = looks and looks | length > 0 %}
@@ -40,6 +43,9 @@
           {% include "components/product-source.jinja" %}
           {% set look_products = product_pick_state.products %}
           {% set look_ids = product_pick_state.ids %}
+          {% if look.products and look.products.count is defined and not look_ids %}
+            {% set look_products = [] %}
+          {% endif %}
           <article class="lookbook-card lookbook-look{% if loop.first %} is-active{% endif %}" data-lookbook-card data-index="{{ loop.index0 }}">
             <div class="lookbook-media lookbook-look-media">
               {% if look.image or look.image_mobile %}

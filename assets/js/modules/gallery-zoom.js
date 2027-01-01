@@ -6,21 +6,6 @@ export function initGalleryZoom() {
   if (!gallery || !image) return;
   let lastTap = 0;
   let scale = 1;
-  const lightbox = document.createElement("div");
-  lightbox.className = "gallery-lightbox";
-  lightbox.hidden = true;
-  lightbox.innerHTML = `<button type="button" data-gallery-close aria-label="Close">×</button><img alt="">`;
-  document.body.appendChild(lightbox);
-  const close = () => { lightbox.hidden = true; };
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox || event.target.closest("[data-gallery-close]")) close();
-  });
-  const open = () => {
-    lightbox.querySelector("img").src = image.currentSrc || image.src;
-    lightbox.querySelector("img").alt = image.alt || "";
-    lightbox.hidden = false;
-  };
-  image.addEventListener("click", open);
   image.addEventListener("dblclick", (event) => {
     event.preventDefault();
     scale = scale > 1 ? 1 : 2;

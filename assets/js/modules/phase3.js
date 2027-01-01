@@ -21,11 +21,27 @@ export function initPhase3() {
     if (created && Date.now() - created <= days * 86400000) badge.hidden = false;
   });
 
+  const hydrateProduct = async (node) => {
+    const ref = node.getAttribute("data-product-ref") || node.getAttribute("data-product-id");
+    if (!ref || node.getAttribute("data-product-name")) return;
+    try {
+      const product = await fetch("/api/v1/products/" + encodeURIComponent(ref), { headers: { Accept: "application/json" }, credentials: "same-origin" }).then((r) => r.json());
+      if (!product || !product.id) return;
+      node.setAttribute("data-product-id", product.id);
+      node.setAttribute("data-product-name", product.name || "");
+      node.setAttribute("data-product-price", product.formatted_sale_price || product.formatted_price || "");
+      node.setAttribute("data-product-url", product.html_url || ("/products/" + encodeURIComponent(product.slug || product.id)));
+      if (node.getAttribute("aria-label") === "" || node.hasAttribute("data-hotspot")) node.setAttribute("aria-label", product.name || "");
+    } catch (err) { /* hotspot stays unlabeled until the product loads */ }
+  };
+  document.querySelectorAll("[data-hotspot][data-product-ref], [data-reel][data-product-ref]").forEach((node) => { hydrateProduct(node); });
+
   document.querySelectorAll("[data-shoppable-look]").forEach((root) => {
     const card = root.querySelector("[data-hotspot-card]");
-    root.addEventListener("click", (event) => {
+    root.addEventListener("click", async (event) => {
       const spot = event.target.closest("[data-hotspot]");
       if (!spot || !card) return;
+      await hydrateProduct(spot);
       card.hidden = false;
       card.querySelector("[data-hotspot-name]").textContent = spot.getAttribute("data-product-name") || "";
       card.querySelector("[data-hotspot-price]").textContent = spot.getAttribute("data-product-price") || "";
@@ -58,7 +74,8 @@ export function initPhase3() {
     reels.forEach((reel) => observer.observe(reel));
   }
   reels.forEach((reel) => {
-    reel.addEventListener("click", () => {
+    reel.addEventListener("click", async () => {
+      await hydrateProduct(reel);
       let viewer = document.querySelector("[data-reel-viewer]");
       if (!viewer) {
         viewer = document.createElement("div");

@@ -67,7 +67,15 @@
           {% endif %}
           <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("View all products") }}</a>
           <div class="product-grid" data-suggest-products></div>
-          <div class="pill-row" data-suggest-categories style="justify-content:center;margin-top:16px">
+          {% set suggest_rows = safeget(settings, "cards_suggest_categories", []) %}
+          {% set suggest_picked = namespace(text="") %}
+          {% for row in suggest_rows %}
+            {% set cat = row.category if row.category else row %}
+            {% if cat and cat.name %}
+              {% set suggest_picked.text = suggest_picked.text + cat.name + "::" + (cat.url or "") + "|" %}
+            {% endif %}
+          {% endfor %}
+          <div class="pill-row" data-suggest-categories data-suggest-picked="{{ suggest_picked.text }}" style="justify-content:center;margin-top:16px">
             <a class="pill" href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a>
             <a class="pill" href="/brands">{{ _("Brands") }}</a>
             <a class="pill" href="{{ url_for('list_products') }}">{{ _("All products") }}</a>

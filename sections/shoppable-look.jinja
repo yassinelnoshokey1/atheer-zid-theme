@@ -8,9 +8,12 @@
         <img src="{{ image_url(settings.image, w=1200, q=76, f='auto') }}" alt="{{ safeget(settings, 'title', _('Shoppable look')) }}" width="1200" height="800" loading="lazy">
       {% endif %}
       {% for spot in spots %}
-        {% set picked = spot.product.results[0] if spot.product and spot.product.results else none %}
-        {% if picked %}
-          <button class="shoppable-look__hotspot" type="button" style="inset-inline-start: {{ spot.x or 50 }}%; top: {{ spot.y or 50 }}%;" data-hotspot data-product-id="{{ picked.id }}" data-product-name="{{ picked.name }}" data-product-price="{{ picked.formatted_sale_price or picked.formatted_price }}" data-product-url="{{ url_for('product_details', slug=picked.slug) if picked.slug else '#' }}" aria-label="{{ picked.name }}">+</button>
+        {% set product_pick = spot.product %}
+        {% set picked_state = namespace(product=none, ref="") %}
+        {% include "components/picked-product.jinja" %}
+        {% set picked = picked_state.product %}
+        {% if picked or picked_state.ref %}
+          <button class="shoppable-look__hotspot" type="button" style="inset-inline-start: {{ spot.x or 50 }}%; top: {{ spot.y or 50 }}%;" data-hotspot data-product-id="{{ picked.id if picked else '' }}" data-product-ref="{{ picked_state.ref }}" data-product-name="{{ picked.name if picked else '' }}" data-product-price="{{ (picked.formatted_sale_price or picked.formatted_price) if picked else '' }}" data-product-url="{{ url_for('product_details', slug=picked.slug) if picked and picked.slug else '#' }}" aria-label="{{ picked.name if picked else _('Shop this piece') }}">+</button>
         {% endif %}
       {% endfor %}
     </div>

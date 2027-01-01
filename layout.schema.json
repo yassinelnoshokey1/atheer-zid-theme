@@ -920,6 +920,21 @@
           "label": { "ar": "حد الكمية المحدودة", "en": "Limited stock limit" },
           "default": 5,
           "info": { "ar": "تظهر الشارة عند هذا المخزون أو أقل", "en": "Badge shows at this stock or below" }
+        },
+        {
+          "id": "suggest_categories",
+          "type": "list",
+          "label": { "ar": "تصنيفات مقترحة", "en": "Suggested categories" },
+          "max_items": 6,
+          "info": { "ar": "تظهر في صفحة 404 ولا نتائج. التصنيفات التنظيمية لا تحمل علامة خاصة، فاختر التصنيفات هنا. إن تُركت فارغة تُعرض التصنيفات المنشورة فقط", "en": "Shown on 404 and no-results pages. Organizational categories have no flag, so pick the categories here. Leave empty to use published categories only" },
+          "settings": [
+            {
+              "id": "category",
+              "type": "category",
+              "label": { "ar": "التصنيف", "en": "Category" },
+              "info": { "ar": "تصنيف يظهر ضمن الاقتراحات", "en": "Category shown in the suggestions" }
+            }
+          ]
         }
       ]
     },
