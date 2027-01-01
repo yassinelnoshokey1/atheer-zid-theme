@@ -701,7 +701,7 @@ html[dir="ltr"] .hero-slide::before {
     width: 100%;
     height: 280px;
     object-fit: cover;
-    object-position: center;
+    object-position: center top;
   }
   .hero-copy {
     max-width: none;

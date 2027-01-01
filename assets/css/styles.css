@@ -2645,6 +2645,7 @@ html[data-theme="dark"] {
   .story-card img,
   .stagger-looks img,
   .image-with-text-media img,
+  .hero-slide img.hero-bg,
   .hero-bg,
   .lookbook-media img,
   .banner-media img {
@@ -2653,17 +2654,17 @@ html[data-theme="dark"] {
   }
   [data-focal="center"] img,
   img[data-focal="center"],
-  .hero-bg[data-focal="center"] {
+  .hero-slide img.hero-bg[data-focal="center"] {
     object-position: center center;
   }
   [data-focal="bottom"] img,
   img[data-focal="bottom"],
-  .hero-bg[data-focal="bottom"] {
+  .hero-slide img.hero-bg[data-focal="bottom"] {
     object-position: center bottom;
   }
   [data-focal="top"] img,
   img[data-focal="top"],
-  .hero-bg[data-focal="top"] {
+  .hero-slide img.hero-bg[data-focal="top"] {
     object-position: center top;
   }
   .pill-row {
@@ -2685,7 +2686,8 @@ html[data-theme="dark"] {
   }
   .shop-by-need .pill-row,
   .section .pill-row {
-    justify-content: center;
+    justify-content: flex-start;
+    padding-inline: 16px;
   }
 }
 

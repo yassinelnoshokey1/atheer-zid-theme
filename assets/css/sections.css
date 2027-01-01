@@ -179,7 +179,7 @@ html[data-theme="dark"] .hero-copy .btn {
     width: 100%;
     height: 280px;
     object-fit: cover;
-    object-position: center;
+    object-position: center top;
   }
   .hero-copy {
     max-width: none;
