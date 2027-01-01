@@ -458,8 +458,23 @@ function escapeWheel(value) {
   return String(value || "").replace(/[<>&"]/g, "");
 }
 
-function wheelLabelLines(label) {
+function shortWheelLabel(label) {
   const text = String(label || "").trim();
+  if (text.length <= 14) return text;
+  const words = text.split(/\s+/);
+  if (words.length > 1) {
+    let short = words[0];
+    for (let i = 1; i < words.length; i += 1) {
+      if ((short + " " + words[i]).length > 14) break;
+      short += " " + words[i];
+    }
+    if (short.length >= 4) return short;
+  }
+  return text.slice(0, 13) + "…";
+}
+
+function wheelLabelLines(label) {
+  const text = shortWheelLabel(label);
   if (text.length <= 11 || !/\s/.test(text)) return [text];
   const words = text.split(/\s+/);
   const cut = Math.ceil(words.length / 2);
@@ -485,11 +500,11 @@ function renderWheel(disk, segments) {
     const mid = index * slice + slice / 2;
     const fill = item.color || (index % 2 ? "#3B1323" : "#C4A574");
     const ink = index % 2 ? "#FAF7F5" : "#3B1323";
-    const label = escapeWheel(item.label || item.code || "");
+    const label = escapeWheel(shortWheelLabel(item.label || item.code || ""));
     const lines = wheelLabelLines(label);
     const longest = Math.max(...lines.map((line) => line.length), 1);
-    let size = 11;
-    while (size > 7 && longest * size * 0.66 > arcWidth) size -= 0.5;
+    let size = 15;
+    while (size > 13 && longest * size * 0.62 > arcWidth) size -= 0.5;
     const rad = (mid - 90) * Math.PI / 180;
     const lx = cx + textRadius * Math.cos(rad);
     const ly = cy + textRadius * Math.sin(rad);
@@ -503,7 +518,7 @@ function renderWheel(disk, segments) {
     const clipId = "wheel-seg-" + index;
     return {
       clip: `<clipPath id="${clipId}"><path d="M${cx} ${cy} L${x1} ${y1} A${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z"></path></clipPath>`,
-      path: `<path d="M${cx} ${cy} L${x1} ${y1} A${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"></path>`,
+      path: `<path data-wheel-seg="${index}" d="M${cx} ${cy} L${x1} ${y1} A${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}"></path>`,
       label: `<g clip-path="url(#${clipId})"><text x="${lx}" y="${ly}" transform="rotate(${textRot} ${lx} ${ly})" text-anchor="middle" dominant-baseline="middle" font-size="${size}" font-weight="700" fill="${ink}">${tspans}</text></g>`,
     };
   });
@@ -759,6 +774,15 @@ function initWheel() {
     if (result) result.hidden = false;
     const won = !!(segment.code && String(segment.code).trim());
     const prize = segment.label || segment.code || "";
+    const prizeNode = popup.querySelector("[data-wheel-prize]");
+    if (prizeNode) {
+      prizeNode.hidden = !prize;
+      prizeNode.textContent = prize;
+    }
+    const winner = Math.max(0, segments.indexOf(segment));
+    popup.querySelectorAll("[data-wheel-seg]").forEach((node) => {
+      node.classList.toggle("is-winner", Number(node.getAttribute("data-wheel-seg")) === winner);
+    });
     if (title) {
       title.textContent = won
         ? (en ? "Congratulations! You won " + prize : "مبروك! ربحت " + prize)

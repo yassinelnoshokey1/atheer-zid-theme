@@ -628,6 +628,18 @@ html[data-season="founding"] .hero {
   width: 100%;
   height: 100%;
 }
+.wheel-disk path.is-winner {
+  filter: drop-shadow(0 0 5px #f6e7c1);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.035);
+}
+.wheel-result__prize {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
 .wheel-pointer {
   position: absolute;
   top: -6px;

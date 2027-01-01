@@ -166,8 +166,8 @@
           "id": "hotspot_x_2",
           "type": "number",
           "label": {
-            "ar": "موضع النقطة الثانية أفقياً %",
-            "en": "Second hotspot horizontal %"
+            "ar": "موضع النقطة الثانية",
+            "en": "Second hotspot"
           },
           "info": {
             "ar": "الرقم المستخدم في: موضع النقطة الثانية أفقياً %",
@@ -178,7 +178,7 @@
           "id": "hotspot_y_2",
           "type": "number",
           "label": {
-            "ar": "موضع النقطة الثانية رأسياً %",
+            "ar": "موضع النقطة الثانية",
             "en": "Second hotspot vertical %"
           },
           "info": {

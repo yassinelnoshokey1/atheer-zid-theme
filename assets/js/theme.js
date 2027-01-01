@@ -205,7 +205,10 @@
       else play();
     });
     show(0);
-    play();
+    var start = function () { play(); };
+    if (document.readyState === "complete") window.setTimeout(start, 1200);
+    else window.addEventListener("load", function () { window.setTimeout(start, 1200); }, { once: true });
+    root.addEventListener("pointerdown", start, { once: true });
   }
 
   /* FAQ */
@@ -1681,7 +1684,7 @@
     more.hidden = true;
     var label = nav.getAttribute("data-more-label") || "More";
     more.innerHTML =
-      '<a href="#" aria-haspopup="true" aria-expanded="false" data-nav-toggle>' +
+      '<a href="/categories" aria-haspopup="true" aria-expanded="false" data-nav-toggle>' +
       escapeHtml(label) +
       '<span class="nav-caret" aria-hidden="true"></span></a><div class="dropdown-panel" data-nav-panel><ul class="dropdown-list" data-nav-more-list></ul></div>';
     list.appendChild(more);
@@ -2222,7 +2225,7 @@
               var name = escapeHtml(cat.name || "");
               var img = cat.cover_image || cat.image || "";
               var media = img
-                ? '<img src="' + escapeHtml(img) + '" alt="' + name + '" width="84" height="84" loading="lazy">'
+                ? '<img src="' + escapeHtml(img) + '" alt="" width="84" height="84" loading="lazy">'
                 : '<div class="circle-fallback" aria-hidden="true">' +
                   escapeHtml((cat.name || "A").slice(0, 1)) +
                   "</div>";
@@ -2330,13 +2333,13 @@
       : '<span class="price">' + escapeHtml(product.formatted_price || "") + "</span>";
     var thumbs =
       images.length > 1
-        ? '<div class="product-spotlight-thumbs" role="list">' +
+        ? '<div class="product-spotlight-thumbs">' +
           images
             .map(function (src, index) {
               return (
                 '<button class="product-spotlight-thumb' +
                 (index === 0 ? " is-active" : "") +
-                '" type="button" role="listitem" data-spotlight-thumb="' +
+                '" type="button" data-spotlight-thumb="' +
                 escapeHtml(src) +
                 '" aria-label="' +
                 escapeHtml((mount.getAttribute("data-label-image") || "") + " " + (index + 1)) +
@@ -3287,7 +3290,7 @@
                   );
                 })
                 .join("") +
-              '<li class="nav-item has-children nav-more" data-nav-more hidden><a href="#" aria-haspopup="true" aria-expanded="false" data-nav-toggle>' +
+              '<li class="nav-item has-children nav-more" data-nav-more hidden><a href="/categories" aria-haspopup="true" aria-expanded="false" data-nav-toggle>' +
               escapeHtml(moreLabel) +
               '<span class="nav-caret" aria-hidden="true"></span></a><div class="dropdown-panel" data-nav-panel><ul class="dropdown-list" data-nav-more-list></ul></div></li>';
             initMainNav();
