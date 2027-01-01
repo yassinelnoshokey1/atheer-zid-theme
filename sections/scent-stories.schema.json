@@ -42,6 +42,17 @@
           }
         },
         {
+          "id": "focal_point",
+          "type": "select",
+          "label": { "ar": "نقطة التركيز", "en": "Focal point" },
+          "default": "top",
+          "options": [
+            { "value": "top", "label": { "ar": "أعلى", "en": "Top" } },
+            { "value": "center", "label": { "ar": "وسط", "en": "Center" } },
+            { "value": "bottom", "label": { "ar": "أسفل", "en": "Bottom" } }
+          ]
+        },
+        {
           "id": "title",
           "type": "text",
           "label": {

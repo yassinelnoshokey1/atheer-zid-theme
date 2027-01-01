@@ -12,7 +12,7 @@
                 {% if safeget(settings, "image_mobile", none) %}
                   <source media="(max-width: 767px)" srcset="{{ image_url(settings.image_mobile, w=800, q=80, f='auto') }}">
                 {% endif %}
-                <img src="{{ image_url(settings.image or settings.image_mobile, w=900, q=80, f='auto') }}" alt="{{ safeget(settings, 'title', '') }}" width="640" height="480" loading="lazy">
+                <img src="{{ image_url(settings.image or settings.image_mobile, w=900, q=80, f='auto') }}" alt="{{ safeget(settings, 'title', '') }}" width="640" height="480" loading="lazy" data-focal="{{ safeget(settings, 'focal_point', 'top') }}">
               </picture>
             {% endif %}
             <button class="btn btn-primary video-play" type="button" data-video-play>{{ _("Play video") }}</button>
@@ -22,7 +22,7 @@
             {% if safeget(settings, "image_mobile", none) %}
               <source media="(max-width: 767px)" srcset="{{ image_url(settings.image_mobile, w=800, q=80, f='auto') }}">
             {% endif %}
-            <img src="{{ image_url(settings.image or settings.image_mobile, w=900, q=80, f='auto') }}" alt="{{ safeget(settings, 'title', '') }}" width="640" height="480" loading="lazy">
+            <img src="{{ image_url(settings.image or settings.image_mobile, w=900, q=80, f='auto') }}" alt="{{ safeget(settings, 'title', '') }}" width="640" height="480" loading="lazy" data-focal="{{ safeget(settings, 'focal_point', 'top') }}">
           </picture>
         {% else %}
           <picture>

@@ -8,7 +8,7 @@
       {% if items %}
         {% for item in items %}
           <article>
-            {% if item.image %}<img src="{{ image_url(item.image, w=640, q=78, f='auto') }}" alt="{{ item.title or '' }}" width="320" height="280" loading="lazy">{% endif %}
+            {% if item.image %}<img src="{{ image_url(item.image, w=640, q=78, f='auto') }}" alt="{{ item.title or '' }}" width="320" height="280" loading="lazy" data-focal="{{ item.focal_point or 'top' }}">{% endif %}
             <h3>{{ item.title }}</h3>
           </article>
         {% endfor %}

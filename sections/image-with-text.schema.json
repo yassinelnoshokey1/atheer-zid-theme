@@ -6,6 +6,7 @@
     { "id": "hide", "type": "checkbox", "label": { "ar": "إخفاء القسم", "en": "Hide section" }, "default": false },
     { "id": "image", "type": "image", "label": { "ar": "الصورة", "en": "Image" } },
     { "id": "image_mobile", "type": "image", "label": { "ar": "صورة الجوال", "en": "Mobile image" } },
+    { "id": "focal_point", "type": "select", "label": { "ar": "نقطة التركيز", "en": "Focal point" }, "default": "top", "options": [ { "value": "top", "label": { "ar": "أعلى", "en": "Top" } }, { "value": "center", "label": { "ar": "وسط", "en": "Center" } }, { "value": "bottom", "label": { "ar": "أسفل", "en": "Bottom" } } ] },
     {
       "id": "image_side",
       "type": "select",
