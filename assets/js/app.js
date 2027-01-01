@@ -285,13 +285,19 @@ async function boot() {
   initSearchOverlay();
   initProductFinder();
   initInnerPages();
-  initMerchant();
   initPayments();
-  initJournalRail();
-  initMegaBuilder();
-  initImageTabs();
-  initGiftOptions();
-  initCommerce();
+  const preview = /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
+  const later = () => {
+    initMerchant();
+    initJournalRail();
+    initMegaBuilder();
+    initImageTabs();
+    initGiftOptions();
+    initCommerce();
+  };
+  if (preview) later();
+  else if ("requestIdleCallback" in window) window.requestIdleCallback(later, { timeout: 1800 });
+  else window.setTimeout(later, 1);
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

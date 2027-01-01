@@ -622,6 +622,7 @@ button {
   object-position: center;
   position: absolute;
   inset: 0;
+  aspect-ratio: 768 / 640;
 }
 
 .hero-slide::before {

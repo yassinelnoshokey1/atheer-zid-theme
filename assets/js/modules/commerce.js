@@ -442,18 +442,29 @@ function compareModalOpen() {
   return !!(modal && !modal.hidden && modal.classList.contains("is-open"));
 }
 
+function cleanFbtTotal(node) {
+  if (!node) return;
+  node.querySelectorAll("bdi").forEach((bdi) => {
+    [...bdi.childNodes].forEach((child) => {
+      if (child.nodeType === 3) child.textContent = child.textContent.replace(/[\u200e\u200f]/g, "").replace(/\.\s*$/, "");
+    });
+  });
+}
+
 function fbtMoney(amount) {
   const currency = window.AtheerConfig?.currency?.symbol || window.AtheerConfig?.currency?.code || "";
   const value = Number(amount) || 0;
+  let formatted = "";
   try {
-    return new Intl.NumberFormat(document.documentElement.lang === "en" ? "en" : "ar", {
+    formatted = new Intl.NumberFormat(document.documentElement.lang === "en" ? "en" : "ar", {
       style: currency && currency.length === 3 ? "currency" : "decimal",
       currency: currency && currency.length === 3 ? currency : undefined,
       maximumFractionDigits: 2,
     }).format(value) + (currency && currency.length !== 3 ? " " + currency : "");
   } catch (err) {
-    return value.toFixed(2) + (currency ? " " + currency : "");
+    formatted = value.toFixed(2) + (currency ? " " + currency : "");
   }
+  return formatted.replace(/[\u200e\u200f\u202a-\u202e]/g, "").replace(/\.\s*$/, "").trim();
 }
 
 function syncFbt() {
@@ -484,6 +495,8 @@ function syncFbt() {
     const amount = document.createElement("bdi");
     amount.textContent = fbtMoney(total);
     totalNode.appendChild(amount);
+    window.setTimeout(() => cleanFbtTotal(totalNode), 50);
+    window.setTimeout(() => cleanFbtTotal(totalNode), 400);
   }
   if (saveNode) {
     const saved = compare - total;

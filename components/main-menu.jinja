@@ -128,7 +128,7 @@
       <li class="nav-item"><a href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a></li>
     {% endif %}
     <li class="nav-item has-children nav-more" data-nav-more hidden>
-      <a href="#" aria-haspopup="true" aria-expanded="false" data-nav-toggle>
+      <a href="{{ url_for('list_categories') }}" aria-haspopup="true" aria-expanded="false" data-nav-toggle>
         {{ _("More") }}
         <span class="nav-caret" aria-hidden="true"></span>
       </a>

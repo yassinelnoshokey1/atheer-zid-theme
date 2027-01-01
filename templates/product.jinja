@@ -11,6 +11,11 @@
   {% set main_img = gallery[0].image.large or gallery[0].image.full_size %}
 {% endif %}
 {% block title %}{{ product.name }} – {{ store.name }}{% endblock %}
+{% block head %}
+  {% if main_img %}
+    <link rel="preload" as="image" href="{{ image_url(main_img, w=768, q=78, f='auto') }}" imagesrcset="{{ image_url(main_img, w=480, q=76, f='auto') }} 480w, {{ image_url(main_img, w=768, q=78, f='auto') }} 768w" imagesizes="(max-width: 767px) 100vw, 640px" fetchpriority="high">
+  {% endif %}
+{% endblock %}
 {% block content %}
   <div class="container section"
        data-recent-product
@@ -35,13 +40,13 @@
             <span class="sale-badge">{{ _("Sale") }}{% if product.discount_percentage %} {{ product.discount_percentage }}%{% endif %}</span>
           {% endif %}
           {% if main_img %}
-            <img id="gallery-main-image" src="{{ image_url(main_img, w=900, q=82, f='auto') }}" srcset="{{ image_url(main_img, w=480, q=78, f='auto') }} 480w, {{ image_url(main_img, w=900, q=82, f='auto') }} 900w" sizes="(max-width: 767px) 100vw, 640px" alt="{{ product.name }}" width="640" height="800" fetchpriority="high">
+            <img id="gallery-main-image" src="{{ image_url(main_img, w=768, q=78, f='auto') }}" srcset="{{ image_url(main_img, w=480, q=76, f='auto') }} 480w, {{ image_url(main_img, w=768, q=78, f='auto') }} 768w, {{ image_url(main_img, w=900, q=82, f='auto') }} 900w" sizes="(max-width: 767px) 100vw, 640px" alt="{{ product.name }}" width="640" height="800" fetchpriority="high" loading="eager" decoding="async">
           {% else %}
             <img id="gallery-main-image" src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ product.name }}" width="640" height="800">
           {% endif %}
         </div>
         {% if gallery and gallery | length > 1 %}
-          <div class="thumbs" role="list">
+          <div class="thumbs">
             {% for media in gallery %}
               {% if media.image %}
                 <button type="button" data-gallery-thumb="{{ image_url(media.image.large or media.image.full_size, w=900, q=82, f='auto') }}" {% if loop.first %}aria-current="true"{% endif %} aria-label="{{ _('View image') }} {{ loop.index }}">

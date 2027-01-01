@@ -644,7 +644,7 @@
           "id": "show_quick_add",
           "type": "checkbox",
           "label": {
-            "ar": "عرض زر الإضافة السريعة للسلة",
+            "ar": "عرض زر الإضافة السريعة",
             "en": "Show quick add to cart"
           },
           "default": true,
@@ -751,8 +751,8 @@
           "id": "show_specs",
           "type": "checkbox",
           "label": {
-            "ar": "شرائح المواصفات من خصائص",
-            "en": "Spec chips from product"
+            "ar": "شرائح المواصفات",
+            "en": "Product spec chips"
           },
           "default": true,
           "info": {
@@ -866,8 +866,8 @@
           "id": "low_stock",
           "type": "checkbox",
           "label": {
-            "ar": "تنبيه المخزون المنخفض من",
-            "en": "Low-stock note from the real"
+            "ar": "تنبيه المخزون المنخفض",
+            "en": "Low-stock note"
           },
           "default": true,
           "info": {
@@ -1075,8 +1075,8 @@
           "id": "notify_back",
           "type": "checkbox",
           "label": {
-            "ar": "أبلغني عند التوفر عبر واتساب",
-            "en": "Back-in-stock notify via"
+            "ar": "تنبيه عودة المخزون",
+            "en": "Back-in-stock alert"
           },
           "default": true,
           "info": {
@@ -1167,7 +1167,7 @@
           "type": "checkbox",
           "label": {
             "ar": "صف أيقونات الدفع في صفحة",
-            "en": "Payment icons on the product"
+            "en": "Payment icons"
           },
           "info": {
             "ar": "يعرض وسائل الدفع المفعّلة في المتجر تحت زر الشراء. الأيقونات نفسها تظهر في السلة والتذييل",
@@ -1381,8 +1381,8 @@
           "id": "shipping_where",
           "type": "select",
           "label": {
-            "ar": "أين يظهر شريط الشحن المجاني",
-            "en": "Where the free-shipping bar"
+            "ar": "أين يظهر شريط الشحن",
+            "en": "Where the free-shipping"
           },
           "info": {
             "ar": "اختر الرأس أو السلة أو الاثنين. اختر الإخفاء إذا كان الشحن يظهر في مكان آخر",
@@ -1425,7 +1425,7 @@
           "type": "checkbox",
           "label": {
             "ar": "إظهار تقدّم الشحن المجاني",
-            "en": "Show free-shipping progress"
+            "en": "Show free-shipping"
           },
           "default": false,
           "info": {
@@ -1812,8 +1812,8 @@
           "id": "whatsapp_number",
           "type": "text",
           "label": {
-            "ar": "رقم واتساب مع رمز الدولة",
-            "en": "WhatsApp number with country"
+            "ar": "رقم واتساب",
+            "en": "WhatsApp number"
           },
           "info": {
             "ar": "رقم واتساب مع رمز الدولة. اترك القيمة الافتراضية إن لم تحتج تغييراً",
@@ -1838,7 +1838,7 @@
           "type": "select",
           "label": {
             "ar": "مكان واتساب على الجوال",
-            "en": "WhatsApp placement on mobile"
+            "en": "WhatsApp placement"
           },
           "info": {
             "ar": "الافتراضي يضع واتساب في شريط التنقل السفلي ويخفي الزر العائم حتى لا يغطي المنتجات",
@@ -1909,7 +1909,7 @@
           "type": "text",
           "label": {
             "ar": "اسم مستخدم تيليجرام بدون @",
-            "en": "Telegram username without @"
+            "en": "Telegram username"
           },
           "info": {
             "ar": "اسم مستخدم تيليجرام بدون علامة @",
@@ -1996,7 +1996,7 @@
           "type": "color",
           "label": {
             "ar": "خلفية شريط الإعلان",
-            "en": "Announcement bar background"
+            "en": "Announcement bar"
           },
           "default": "#3B1323",
           "info": {
@@ -2233,7 +2233,7 @@
           "type": "checkbox",
           "label": {
             "ar": "زر العودة للأعلى مع حلقة",
-            "en": "Back to top with a progress"
+            "en": "Back to top"
           },
           "default": true,
           "info": {
@@ -2454,7 +2454,7 @@
           "type": "number",
           "label": {
             "ar": "حد أحرف رسالة الهدية",
-            "en": "Gift message character limit"
+            "en": "Gift message character"
           },
           "info": {
             "ar": "أقصى عدد أحرف لرسالة الهدية في السلة",
@@ -2479,7 +2479,7 @@
           "type": "list",
           "label": {
             "ar": "خصم الكمية حسب المنتج",
-            "en": "Quantity discount by product"
+            "en": "Quantity discount by"
           },
           "info": {
             "ar": "كل صف يخص منتجاً أو وسماً أو تصنيفاً. اكتب معرّف المنتج أو اسم الوسم أو اسم التصنيف في خانة المطابقة. إذا وُجدت صفوف تظهر الشرائح فقط على المنتجات المطابقة",
@@ -2890,7 +2890,7 @@
           "id": "gift_options",
           "type": "checkbox",
           "label": {
-            "ar": "خيارات التغليف ورسالة الهدية",
+            "ar": "خيارات التغليف ورسالة",
             "en": "Gift wrap and gift message"
           },
           "info": {

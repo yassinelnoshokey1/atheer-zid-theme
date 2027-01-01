@@ -1,18 +1,27 @@
 {% if not safeget(settings, "hide", false) %}
 {% set slides = safeget(settings, "slides", []) %}
+{% if slides and slides|length and slides[0].image %}
+  {% set hero_preload = slides[0].image_mobile or slides[0].image %}
+  <link rel="preload" as="image" href="{{ image_url(hero_preload, w=768, q=78, f='auto') }}" imagesrcset="{{ image_url(hero_preload, w=480, q=76, f='auto') }} 480w, {{ image_url(hero_preload, w=768, q=78, f='auto') }} 768w" imagesizes="100vw" fetchpriority="high">
+{% endif %}
 <section class="hero" data-hero section-id="{{ sectionId }}" aria-roledescription="carousel" aria-label="{{ _('Featured banners') }}">
   {% if slides and slides | length > 0 %}
     {% for slide in slides %}
       <div class="hero-slide {% if loop.first %}is-active{% endif %}" data-hero-slide>
         {% if slide.image %}
+          {% set hero_src = slide.image_mobile or slide.image %}
+          {% if loop.first %}
+            <img class="hero-bg" src="{{ image_url(hero_src, w=768, q=78, f='auto') }}" srcset="{{ image_url(hero_src, w=480, q=76, f='auto') }} 480w, {{ image_url(hero_src, w=768, q=78, f='auto') }} 768w, {{ image_url(slide.image, w=1440, q=80, f='auto') }} 1440w" sizes="100vw" alt="{{ slide.heading or store.name }}" width="768" height="640" data-focal="{{ slide.focal_point or 'top' }}" fetchpriority="high" loading="eager" decoding="async">
+          {% else %}
           <picture>
             {% if slide.image_mobile %}
-              <source media="(max-width: 767px)" srcset="{{ image_url(slide.image_mobile, w=480, q=78, f='auto') }} 480w, {{ image_url(slide.image_mobile, w=780, q=80, f='auto') }} 780w" sizes="100vw">
+              <source media="(max-width: 767px)" srcset="{{ image_url(slide.image_mobile, w=480, q=78, f='auto') }} 480w, {{ image_url(slide.image_mobile, w=768, q=80, f='auto') }} 768w" sizes="100vw">
             {% else %}
-              <source media="(max-width: 767px)" srcset="{{ image_url(slide.image, w=480, q=78, f='auto') }} 480w, {{ image_url(slide.image, w=780, q=80, f='auto') }} 780w" sizes="100vw">
+              <source media="(max-width: 767px)" srcset="{{ image_url(slide.image, w=480, q=78, f='auto') }} 480w, {{ image_url(slide.image, w=768, q=80, f='auto') }} 768w" sizes="100vw">
             {% endif %}
-            <img class="hero-bg" src="{{ image_url(slide.image, w=1440, q=82, f='auto') }}" srcset="{{ image_url(slide.image, w=780, q=80, f='auto') }} 780w, {{ image_url(slide.image, w=1440, q=82, f='auto') }} 1440w" sizes="100vw" alt="{{ slide.heading or store.name }}" width="1440" height="640" data-focal="{{ slide.focal_point or 'top' }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            <img class="hero-bg" src="{{ image_url(slide.image, w=1440, q=82, f='auto') }}" srcset="{{ image_url(slide.image, w=768, q=80, f='auto') }} 768w, {{ image_url(slide.image, w=1440, q=82, f='auto') }} 1440w" sizes="100vw" alt="{{ slide.heading or store.name }}" width="1440" height="640" data-focal="{{ slide.focal_point or 'top' }}" loading="lazy" decoding="async">
           </picture>
+          {% endif %}
         {% else %}
           <picture>
             <source media="(max-width: 767px)" srcset="{{ 'images/hero-mobile.svg' | asset_url }}">

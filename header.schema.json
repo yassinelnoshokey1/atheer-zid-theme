@@ -66,7 +66,7 @@
           "id": "height",
           "type": "range",
           "label": {
-            "ar": "ارتفاع الشعار على سطح المكتب",
+            "ar": "ارتفاع الشعار",
             "en": "Desktop logo height"
           },
           "min": 32,
@@ -415,7 +415,7 @@
               "id": "column_one_links",
               "type": "textarea",
               "label": {
-                "ar": "روابط العمود الأول، كل سطر:",
+                "ar": "روابط العمود الأول",
                 "en": "First column links, each"
               },
               "info": {
@@ -439,7 +439,7 @@
               "id": "column_two_links",
               "type": "textarea",
               "label": {
-                "ar": "روابط العمود الثاني، كل سطر:",
+                "ar": "روابط العمود الثاني",
                 "en": "Second column links, each"
               },
               "info": {
@@ -463,7 +463,7 @@
               "id": "column_three_links",
               "type": "textarea",
               "label": {
-                "ar": "روابط العمود الثالث، كل سطر:",
+                "ar": "روابط العمود الثالث",
                 "en": "Third column links, each"
               },
               "info": {
@@ -511,7 +511,7 @@
               "id": "show_global_banners",
               "type": "checkbox",
               "label": {
-                "ar": "إظهار بانرات القائمة العامة",
+                "ar": "إظهار بانرات القائمة",
                 "en": "Show global banners"
               },
               "default": false,
