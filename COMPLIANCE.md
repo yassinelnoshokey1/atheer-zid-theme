@@ -16,6 +16,10 @@ Source: [Developer updates: 25–29 December 2026](https://changelog.partner.zid
 
 6. **Digital products.** The orders page shows download links and `downloadables[].expires_at` in the active language. Digital codes appear when the order is paid.
 
+7. **Sales tools.** Installments are display only and do not call Tabby or Tamara. Gift messages use `zid.cart.addGiftCard`. A paid wrap adds the merchant gift-wrap product through `zid.cart.addProduct`. Back-in-stock alerts post to the same-origin `/api/v1/products/<id>/stock-alerts` path. Review photos are read from the same-origin product reviews path.
+
+8. **Payments.** Footer, product, and cart icons follow the store enabled payment methods from store settings and the same-origin `/api/v1/shipping-and-payment` read. A merchant override can narrow that list. Checkout links use `/locales/<language>-<country>?redirect_to=/checkout`. The theme does not add checkout scripts. Empty Apple Pay, Tabby, and Tamara widgets are hidden. Cart totals, coupons, and shipping estimates come from the Zid cart. When VAT is active, product and cart prices follow Zid formatted amounts and show whether the price includes VAT.
+
 ## العربية
 
 1. **طلبات الكتابة من نفس نطاق المتجر.** إضافة السلة وتحديثها وحذفها، والمفضلة، والكوبونات، والملف الشخصي، وأسئلة المنتج، واشتراك النشرة للعميل المسجّل تمر عبر حزمة زد الرسمية لواجهة المتجر. قراءات الكتالوج تستخدم مسارات `/api/v1/...` على نفس النطاق. حفظ المقارنة يبقى في `localStorage` لهذا المتجر. رابط اشتراك النشرة يُرسل فقط إذا كان على نطاق المتجر، ويُرفض أي نطاق آخر. عند الاستجابة `403` أو `Cross-origin request refused` تظهر رسالة تنبيه. سكربتات الثيم لا تستدعي مضيفاً ثابتاً لواجهة زد، ولا تُرسل طلبات كتابة من إطار بنطاق آخر.
@@ -29,3 +33,7 @@ Source: [Developer updates: 25–29 December 2026](https://changelog.partner.zid
 5. **عروض الباقات.** وضع الباقة يُعامل على أنه `standard` أو `set_price` / `setprice`. عروض السعر الثابت تعرض سعر الباقة والتوفير. صفحات القوائم تبقي مكوّن تقدّم الباقة الرسمي.
 
 6. **المنتجات الرقمية.** صفحة الطلبات تعرض روابط التنزيل و`downloadables[].expires_at` بلغة الصفحة. تظهر الأكواد الرقمية بعد دفع الطلب.
+
+7. **أدوات المبيعات.** التقسيط للعرض فقط ولا يتصل بتابي أو تمارا. رسالة الهدية تستخدم `zid.cart.addGiftCard`. التغليف المدفوع يضيف منتج التغليف عبر `zid.cart.addProduct`. تنبيه عودة المخزون يُرسل إلى مسار المتجر `/api/v1/products/<id>/stock-alerts`. صور التقييمات تُقرأ من مسار تقييمات المنتج على نطاق المتجر.
+
+8. **المدفوعات.** أيقونات التذييل وصفحة المنتج والسلة تتبع وسائل الدفع المفعّلة من إعدادات المتجر ومن قراءة `/api/v1/shipping-and-payment` على نطاق المتجر. يمكن للتاجر تضييق القائمة. روابط إتمام الطلب تستخدم `/locales/<language>-<country>?redirect_to=/checkout`. الثيم لا يضيف سكربتات دفع. ودجات Apple Pay وتابي وتمارا الفارغة تُخفى. إجماليات السلة والكوبونات وتقدير الشحن تأتي من سلة زد. عند تفعيل الضريبة تتبع أسعار المنتج والسلة مبالغ زد المنسّقة وتوضح إن كان السعر شاملاً الضريبة.

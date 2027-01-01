@@ -74,6 +74,12 @@
             <span class="price">{{ selected.formatted_price or product.formatted_price }}</span>
           {% endif %}
         </div>
+        {% include "components/vat-note.jinja" %}
+        {% with price=selected.formatted_sale_price or product.formatted_sale_price or selected.formatted_price or product.formatted_price %}
+          {% include "components/installments.jinja" %}
+        {% endwith %}
+        {% include "components/qty-tiers.jinja" %}
+        {% include "components/preorder-notify.jinja" %}
         {% if product.short_description %}<div class="prose">{{ product.short_description | safe }}</div>{% endif %}
         {% if safeget(settings, "product_card_show_notes", true) %}
           {% include "components/fragrance-notes.jinja" %}
@@ -170,8 +176,8 @@
           <p><a class="btn btn-outline" href="{{ url_for('cart_page') }}">{{ _("Send as a gift") }}</a></p>
         {% endif %}
         {% include "vitrin:shared/bank_discounts.jinja" %}
-        {% include "vitrin:products/payment_widgets.jinja" %}
-        {% include "vitrin:checkout/apple-pay-quick-checkout.jinja" %}
+        <div data-payment-widgets>{% include "vitrin:products/payment_widgets.jinja" %}</div>
+        <div data-express-pay>{% include "vitrin:checkout/apple-pay-quick-checkout.jinja" %}</div>
 
         <ul class="trust-mini">
           <li>{{ safeget(settings, "commerce_trust_one", _("Authentic products")) }}</li>
@@ -181,7 +187,6 @@
         </ul>
         {% if safeget(settings, "commerce_payment_icons", true) %}
           <div class="pay-row" aria-label="{{ _('Payment methods') }}">
-            {% set methods = safeget(store, "settings.checkout.payment_methods", []) %}
             {% include "components/payment-icons.jinja" %}
           </div>
         {% endif %}

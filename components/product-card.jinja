@@ -19,7 +19,7 @@
 {% set show_swatches = safeget(settings, "product_card_show_swatches", true) %}
 {% set show_specs = safeget(settings, "product_card_show_specs", true) %}
 {% set show_quick = safeget(settings, "commerce_show_quick_view", true) %}
-<article class="product-card product-card--atelier" data-product-card="{{ product.id }}" data-testid="product-card">
+<article class="product-card product-card--atelier" data-product-card="{{ product.id }}" data-keywords="{{ product.keywords or product.name }}" data-testid="product-card">
   <div class="product-media">
     <a href="{{ product_url }}" aria-label="{{ product.name }}">
       {% if img %}

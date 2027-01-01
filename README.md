@@ -1,6 +1,6 @@
 # Atheer (أثير) — Zid Vitrin Theme
 
-**Version 1.0.21** · Arabic-first storefront theme for Zid · Apache License 2.0
+**Version 1.0.22** · Arabic-first storefront theme for Zid · Apache License 2.0
 
 This repository is the source of truth for the Atheer theme.
 
@@ -22,7 +22,8 @@ Merchants change colors, type, homepage sections, header, and footer from the Th
 - Arabic-first RTL storefront with English localization and LTR when the active language is left-to-right
 - Theme Editor control of colors, radii, fonts, store style, product cards, commerce tools, and motion
 - Six store style presets: Luxury/Perfume, Fashion/Thobes, Electronics, Gaming, Beauty, and Minimal
-- 41 homepage section types, each with bilingual labels and its own schema
+- 45 homepage section types, each with bilingual labels and its own schema
+- Sales tools: installments, cart gift wrap, quantity tiers, pre-order alerts, seasonal mode, and a coupon wheel
 - Product cards with ratings, sale badges, quick add, swatches, spec chips, compare, countdown, and platform tags
 - Header with desktop, mobile, and dark-mode logos, search, sticky behavior, mega/dropdown/simple menus, and an announcement bar
 - Official Zid language and currency switcher in the header and mobile menu
@@ -80,6 +81,10 @@ Add, remove, and reorder these homepage modules in the Theme Editor. Each sectio
 | 39 | `sections/stagger-looks.jinja` | Staggered looks | إطلالات متدرجة |
 | 40 | `sections/image-tabs.jinja` | Looks by hour | إطلالات حسب الساعة |
 | 41 | `sections/atelier-contact.jinja` | House contact | تواصل مع الدار |
+| 42 | `sections/recently-viewed.jinja` | Recently viewed | شوهد مؤخراً |
+| 43 | `sections/photo-reviews.jinja` | Photo reviews | صور تقييمات العملاء |
+| 44 | `sections/platform-selector.jinja` | Platform selector | اختيار المنصة |
+| 45 | `sections/gift-cards.jinja` | Gift cards and top-up | بطاقات الهدايا والشحن |
 
 A Partner Dashboard ZIP install does not apply `templates/home.json`. Until the merchant saves homepage sections, `templates/home.jinja` renders the starter homepage in `components/home-fallback.jinja`. Upload `presets/default.json` in the Partner Dashboard if the Theme Editor should open with those starter sections already listed.
 
@@ -117,7 +122,7 @@ Source strings live in templates as `_("English phrase")`. Arabic and English ca
 
 `layout.jinja` sets `<html lang>` and `dir` from `session.lang` and `session.locale.language.direction`, so Arabic renders RTL and English or other LTR languages render LTR. CSS uses logical properties such as `margin-inline`, `padding-inline`, and `inset-inline`.
 
-Prices always come from Zid formatted fields (`formatted_price`, `formatted_sale_price`, cart `value_string`) and the active `session.currency`. The header globe and the mobile language/currency row open Zid’s official Region & Language dialog. The control shows the active language and currency and hides when the store has only one language and one currency or country.
+Prices always come from Zid formatted fields (`formatted_price`, `formatted_sale_price`, cart `value_string`) and the active `session.currency`. When the store has VAT active, the product page and cart say whether that price includes VAT. Payment icons in the footer, product page, cart, and cart drawer follow the store enabled methods, with an optional merchant override list. Checkout stays on `/locales/<language>-<country>?redirect_to=/checkout`. Search uses `templates/products.jinja` with the `q` query. Account login and registration stay on Zid SSO. The header globe and the mobile language/currency row open Zid’s official Region & Language dialog. The control shows the active language and currency and hides when the store has only one language and one currency or country.
 
 ### How to build the upload ZIP
 
@@ -146,8 +151,8 @@ vitrin preview <store-id> --build
 Manual ZIP, if you are not using the CLI: zip the theme files so `theme.json`, `layout.jinja`, `header.jinja`, `footer.jinja`, `sections/`, `templates/`, `components/`, `assets/`, `locale/`, and `presets/` sit at the **root of the archive**. Do not wrap them in an extra folder, and do not include `.git`.
 
 ```bash
-python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.21.zip
-zip -r atheer-zid-theme-1.0.21.zip \
+python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.22.zip
+zip -r atheer-zid-theme-1.0.22.zip \
   theme.json layout.jinja layout.json layout.schema.json \
   header.jinja header.json header.schema.json \
   footer.jinja footer.json footer.schema.json \
@@ -208,7 +213,8 @@ This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 - واجهة عربية أولاً مع دعم الإنجليزية واتجاه من اليسار إلى اليمين عندما تكون اللغة النشطة كذلك
 - تحكم كامل من محرر الثيم في الألوان والانحناءات والخطوط وأسلوب المتجر وبطاقة المنتج وأدوات التجارة والحركة
 - ستة أساليب جاهزة: فاخر/عطور، أزياء/أثواب، إلكترونيات، ألعاب، تجميل، وبسيط
-- 41 نوع قسم للصفحة الرئيسية، ولكل قسم تسميات ثنائية اللغة ومخطط خاص
+- 45 نوع قسم للصفحة الرئيسية، ولكل قسم تسميات ثنائية اللغة ومخطط خاص
+- أدوات مبيعات: التقسيط، وتغليف الهدية في السلة، وخصم الكمية، وتنبيه الطلب المسبق، ووضع الموسم، وعجلة الكوبون
 - بطاقة منتج مع التقييم وشارة التخفيض والإضافة السريعة وعينات الألوان وشرائح المواصفات والمقارنة والعدّاد وشارات المنصة
 - رأس الصفحة مع شعار سطح المكتب والجوال والوضع الداكن، والبحث، والتثبيت، والقائمة الضخمة أو المنسدلة أو البسيطة، وشريط الإعلانات
 - مبدّل اللغة والعملة الرسمي من زد في الرأس وقائمة الجوال
@@ -266,6 +272,10 @@ This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 | 39 | `sections/stagger-looks.jinja` | إطلالات متدرجة | Staggered looks |
 | 40 | `sections/image-tabs.jinja` | إطلالات حسب الساعة | Looks by hour |
 | 41 | `sections/atelier-contact.jinja` | تواصل مع الدار | House contact |
+| 42 | `sections/recently-viewed.jinja` | شوهد مؤخراً | Recently viewed |
+| 43 | `sections/photo-reviews.jinja` | صور تقييمات العملاء | Photo reviews |
+| 44 | `sections/platform-selector.jinja` | اختيار المنصة | Platform selector |
+| 45 | `sections/gift-cards.jinja` | بطاقات الهدايا والشحن | Gift cards and top-up |
 
 رفع ملف ZIP من لوحة الشريك لا يطبّق `templates/home.json`. إلى أن يحفظ التاجر أقسام الصفحة الرئيسية، يعرض `templates/home.jinja` الصفحة الافتتاحية من `components/home-fallback.jinja`. ارفع `presets/default.json` من لوحة الشريك إذا أردت أن يفتح محرر الثيم وهذه الأقسام ظاهرة مسبقاً.
 
@@ -303,7 +313,7 @@ This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 
 `layout.jinja` يضبط `<html lang>` و`dir` من `session.lang` و`session.locale.language.direction`، فتظهر العربية من اليمين إلى اليسار، وتظهر الإنجليزية أو أي لغة أخرى من اليسار إلى اليمين. CSS يستخدم خصائص منطقية مثل `margin-inline` و`padding-inline` و`inset-inline`.
 
-الأسعار تأتي دائماً من حقول زد المنسّقة (`formatted_price` و`formatted_sale_price` و`value_string` في السلة) ومن `session.currency` النشطة. كرة اللغة في الرأس وصف اللغة والعملة في قائمة الجوال يفتحان نافذة المنطقة واللغة الرسمية في زد. يظهر الزر اللغة والعملة الحاليتين، ويختفي عندما يكون للمتجر لغة واحدة وعملة أو دولة واحدة فقط.
+الأسعار تأتي دائماً من حقول زد المنسّقة (`formatted_price` و`formatted_sale_price` و`value_string` في السلة) ومن `session.currency` النشطة. عند تفعيل الضريبة توضح صفحة المنتج والسلة إن كان السعر شاملاً الضريبة. أيقونات الدفع في التذييل وصفحة المنتج والسلة ودرج السلة تتبع وسائل المتجر المفعّلة، مع قائمة تخصيص اختيارية للتاجر. إتمام الطلب يبقى على `/locales/<language>-<country>?redirect_to=/checkout`. البحث يستخدم `templates/products.jinja` مع معامل `q`. تسجيل الدخول والتسجيل يبقيان على دخول زد الرسمي. كرة اللغة في الرأس وصف اللغة والعملة في قائمة الجوال يفتحان نافذة المنطقة واللغة الرسمية في زد. يظهر الزر اللغة والعملة الحاليتين، ويختفي عندما يكون للمتجر لغة واحدة وعملة أو دولة واحدة فقط.
 
 ### تجهيز ملف ZIP للرفع
 
@@ -332,8 +342,8 @@ vitrin preview <store-id> --build
 إن لم تستخدم الأداة: اضغط ملفات الثيم بحيث تكون `theme.json` و`layout.jinja` و`header.jinja` و`footer.jinja` و`sections/` و`templates/` و`components/` و`assets/` و`locale/` و`presets/` في **جذر الأرشيف**. لا تضعها داخل مجلد إضافي، ولا تضمّن `.git`.
 
 ```bash
-python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.21.zip
-zip -r atheer-zid-theme-1.0.21.zip \
+python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.22.zip
+zip -r atheer-zid-theme-1.0.22.zip \
   theme.json layout.jinja layout.json layout.schema.json \
   header.jinja header.json header.schema.json \
   footer.jinja footer.json footer.schema.json \

@@ -51,7 +51,11 @@
           {% endif %}
         </div>
 
+        {% include "components/gift-cart.jinja" %}
         <aside class="summary-card">
+          {% with price=(cart.totals[-1].value_string if cart.totals else cart.cart_total) %}
+            {% include "components/installments.jinja" %}
+          {% endwith %}
           {% include "vitrin:cart/customer_wallet_progress.jinja" %}
           {% set coupon_form_enabled = store.settings.checkout.is_coupon_form_enabled != false %}
           {% if coupon_form_enabled %}
@@ -70,9 +74,16 @@
               {% endif %}
             </div>
           {% endif %}
-          {% for total in cart.totals or [] %}
-            <div class="summary-row"><span>{{ total.title }}</span><strong>{{ total.value_string }}</strong></div>
-          {% endfor %}
+          <div data-cart-totals>
+            {% for total in cart.totals or [] %}
+              <div class="summary-row"><span>{{ total.title }}</span><strong>{{ total.value_string }}</strong></div>
+            {% endfor %}
+          </div>
+          {% include "components/vat-note.jinja" %}
+          <p class="commerce-note" data-shipping-estimate hidden></p>
+          <div class="pay-row" aria-label="{{ _('Payment methods') }}">
+            {% include "components/payment-icons.jinja" %}
+          </div>
           {% include "vitrin:shared/bank_discounts.jinja" %}
           <div data-payment-widgets>{% include "vitrin:cart/payment_widgets.jinja" %}</div>
           {% if store.settings.general.availability.closed_now %}
@@ -81,7 +92,7 @@
             {% include "components/checkout-href.jinja" %}
             <a class="btn btn-primary btn-block" href="{{ checkout_href }}">{{ _("Checkout") }}</a>
           {% endif %}
-          {% include "vitrin:checkout/apple-pay-quick-checkout.jinja" %}
+          <div data-express-pay>{% include "vitrin:checkout/apple-pay-quick-checkout.jinja" %}</div>
           <p class="product-brand">{{ _("Review the store return policy before completing your order.") }}</p>
         </aside>
       </div>

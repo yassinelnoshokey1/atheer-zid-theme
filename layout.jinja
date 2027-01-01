@@ -131,6 +131,7 @@
     <link rel="stylesheet" href="{{ 'css/identity.css' | asset_url }}">
     <link rel="stylesheet" href="{{ 'css/motion.css' | asset_url }}">
     <link rel="stylesheet" href="{{ 'css/styles.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'css/merchant.css' | asset_url }}">
     {% if user_custom_css %}
       <link rel="stylesheet" href="{{ user_custom_css }}">
     {% endif %}
@@ -200,6 +201,7 @@
     {% if safeget(settings, "experience_mobile_nav", true) %}
       {% include "components/mobile-nav.jinja" %}
     {% endif %}
+    {% include "components/payment-sprite.jinja" %}
     {% include "components/overlays.jinja" %}
     {% include "vitrin:shared/region_settings_dialog.jinja" %}
     <div id="atheer-overlay" class="overlay" hidden></div>
@@ -216,13 +218,25 @@
     {% endif %}
     {% include "components/checkout-href.jinja" %}
     <script>
+      window.AtheerGrowth = {
+        season: {{ safeget(settings, "growth_season", "off") | tojson }},
+        seasonStart: {{ safeget(settings, "growth_advanced_season_start", "") | tojson }},
+        seasonEnd: {{ safeget(settings, "growth_advanced_season_end", "") | tojson }},
+        seasonDate: {{ safeget(settings, "growth_advanced_season_date", "") | tojson }},
+        seasonAnnounce: {{ (safeget(settings, "growth_advanced_season_announce_en", "") if session.lang == "en" else safeget(settings, "growth_advanced_season_announce", "")) | tojson }},
+        wheelEnabled: {{ 'true' if safeget(settings, "growth_wheel_enabled", false) else 'false' }},
+        wheelTrigger: {{ safeget(settings, "growth_advanced_wheel_trigger", "delay") | tojson }},
+        wheelDelay: {{ safeget(settings, "growth_advanced_wheel_delay", 4) | tojson }},
+        wheelCapture: {{ 'true' if safeget(settings, "growth_advanced_wheel_capture", false) else 'false' }},
+        wheelSegments: {{ safeget(settings, "growth_advanced_wheel_segments", []) | tojson }}
+      };
       window.AtheerConfig = {
         profileUrl: "{{ url_for('profile') }}",
         cartUrl: "{{ url_for('cart_page') }}",
         checkoutUrl: "{{ checkout_href }}",
         country: "{{ checkout_country }}",
         productsUrl: "{{ url_for('list_products') }}",
-        promoEnabled: {{ 'true' if safeget(settings, "promo_popup_enabled", true) else 'false' }},
+        promoEnabled: {{ 'true' if safeget(settings, "promo_popup_enabled", true) and not safeget(settings, "growth_wheel_enabled", false) else 'false' }},
         promoDelay: {{ safeget(settings, "promo_popup_delay", 2) }},
         compareEnabled: {{ 'true' if safeget(settings, "commerce_compare", true) and safeget(settings, "product_card_show_compare", true) else 'false' }},
         lang: "{{ session.lang | default('ar') }}",

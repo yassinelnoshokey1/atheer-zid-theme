@@ -1087,7 +1087,24 @@
             "ar": "صف أيقونات الدفع في صفحة المنتج",
             "en": "Payment icons on the product page"
           },
+          "info": {
+            "ar": "يعرض وسائل الدفع المفعّلة في المتجر تحت زر الشراء. الأيقونات نفسها تظهر في السلة والتذييل.",
+            "en": "Shows the store enabled payment methods under the buy button. The same icons appear in the cart and footer."
+          },
           "default": true
+        },
+        {
+          "id": "payment_override",
+          "type": "text",
+          "label": {
+            "ar": "تخصيص أيقونات الدفع",
+            "en": "Payment icon override"
+          },
+          "info": {
+            "ar": "اتركه فارغاً لعرض وسائل المتجر فقط. أو اكتب قائمة مثل mada,visa,mastercard,apple_pay,stc_pay,tabby,tamara,bank,cod. تظهر الوسيلة فقط إذا كانت مفعّلة في زد.",
+            "en": "Leave empty to show only the store methods. Or enter a list such as mada,visa,mastercard,apple_pay,stc_pay,tabby,tamara,bank,cod. A method appears only when Zid has it enabled."
+          },
+          "default": ""
         },
         {
           "id": "size_guide",
@@ -1761,6 +1778,243 @@
             "en": "Closed banner text"
           },
           "default": "المتجر مغلق لاستقبال طلبات جديدة الآن."
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "icon": "gift-line",
+      "name": {
+        "ar": "أدوات زيادة المبيعات",
+        "en": "Sales tools"
+      },
+      "settings": [
+        {
+          "id": "installments_enabled",
+          "type": "checkbox",
+          "label": { "ar": "إظهار التقسيط", "en": "Show installments" },
+          "info": { "ar": "يعرض قسّطها على دفعات تحت السعر في صفحة المنتج وفي السلة. مثال: 4 دفعات.", "en": "Shows the installment line under the product price and in the cart. Example: 4 payments." },
+          "default": true
+        },
+        {
+          "id": "installments_count",
+          "type": "number",
+          "label": { "ar": "عدد الدفعات", "en": "Number of payments" },
+          "info": { "ar": "يقسم السعر الحالي على هذا العدد. الافتراضي 4.", "en": "Divides the current price by this number. Default is 4." },
+          "default": 4
+        },
+        {
+          "id": "installments_providers",
+          "type": "text",
+          "label": { "ar": "شعارات التقسيط", "en": "Installment logos" },
+          "info": { "ar": "اكتب tabby أو tamara أو الاثنين مفصولين بفاصلة. لا يتصل الثيم بمزود التقسيط.", "en": "Enter tabby, tamara, or both separated by a comma. The theme does not call the provider." },
+          "default": "tabby,tamara"
+        },
+        {
+          "id": "gift_enabled",
+          "type": "checkbox",
+          "label": { "ar": "تغليف الهدية في السلة", "en": "Gift wrap in the cart" },
+          "info": { "ar": "يظهر خيار التغليف ورسالة الهدية في صفحة السلة ودرج السلة.", "en": "Shows gift wrap and a gift message on the cart page and in the cart drawer." },
+          "default": true
+        },
+        {
+          "id": "gift_label",
+          "type": "text",
+          "label": { "ar": "اسم خيار التغليف", "en": "Wrap option name" },
+          "info": { "ar": "النص بجانب خانة التغليف. مثال: تغليف هدية.", "en": "Text beside the wrap checkbox. Example: Gift wrapping." },
+          "default": "تغليف هدية"
+        },
+        {
+          "id": "tiers_enabled",
+          "type": "checkbox",
+          "label": { "ar": "خصم الكمية", "en": "Quantity discount" },
+          "info": { "ar": "يعرض بطاقات مثل اشترِ 2 ووفر 10% في صفحة المنتج، والضغط يضبط الكمية.", "en": "Shows cards such as buy 2 save 10% on the product page. A tap sets the quantity." },
+          "default": true
+        },
+        {
+          "id": "preorder_enabled",
+          "type": "checkbox",
+          "label": { "ar": "شارة الطلب المسبق", "en": "Pre-order badge" },
+          "info": { "ar": "تظهر شارة الطلب المسبق إذا طابق المنتج الوسم أو التصنيف المحدد في المتقدم.", "en": "Shows a pre-order badge when the product matches the tag or category set under Advanced." },
+          "default": true
+        },
+        {
+          "id": "season",
+          "type": "select",
+          "label": { "ar": "الموسم", "en": "Season" },
+          "info": { "ar": "يضيف زينة الموسم والإعلان والعدّاد. يتوقف وحده بعد تاريخ النهاية.", "en": "Adds seasonal decoration, the announcement, and the countdown. It turns off after the end date." },
+          "default": "off",
+          "options": [
+            { "value": "off", "label": { "ar": "بدون", "en": "Off" } },
+            { "value": "ramadan", "label": { "ar": "رمضان", "en": "Ramadan" } },
+            { "value": "eid-fitr", "label": { "ar": "عيد الفطر", "en": "Eid al-Fitr" } },
+            { "value": "eid-adha", "label": { "ar": "عيد الأضحى", "en": "Eid al-Adha" } },
+            { "value": "national", "label": { "ar": "اليوم الوطني", "en": "Saudi National Day" } },
+            { "value": "founding", "label": { "ar": "يوم التأسيس", "en": "Founding Day" } }
+          ]
+        },
+        {
+          "id": "wheel_enabled",
+          "type": "checkbox",
+          "label": { "ar": "عجلة الكوبون", "en": "Coupon wheel" },
+          "info": { "ar": "تظهر مرة واحدة لكل زائر. عند تشغيلها تتوقف نافذة الترحيب حتى لا تظهر نافذتان.", "en": "Shows once per visitor. Turning it on hides the welcome popup so two popups do not appear." },
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "growth_advanced",
+      "icon": "settings-3-line",
+      "name": {
+        "ar": "متقدم",
+        "en": "Advanced"
+      },
+      "settings": [
+        {
+          "id": "installments_min",
+          "type": "number",
+          "label": { "ar": "أقل مبلغ للتقسيط", "en": "Minimum installment amount" },
+          "info": { "ar": "يخفي التقسيط إذا كان السعر أقل من هذا المبلغ.", "en": "Hides installments when the price is below this amount." },
+          "default": 100
+        },
+        {
+          "id": "installments_max",
+          "type": "number",
+          "label": { "ar": "أعلى مبلغ للتقسيط", "en": "Maximum installment amount" },
+          "info": { "ar": "يخفي التقسيط إذا كان السعر أعلى من هذا المبلغ.", "en": "Hides installments when the price is above this amount." },
+          "default": 5000
+        },
+        {
+          "id": "gift_product",
+          "type": "text",
+          "label": { "ar": "معرّف منتج التغليف", "en": "Gift wrap product id" },
+          "info": { "ar": "إذا كان للتغليف سعر، ضع معرّف منتج التغليف ليُضاف إلى السلة. اتركه فارغاً إذا كان التغليف مجانياً.", "en": "If wrap has a price, enter the gift-wrap product id so it is added to the cart. Leave empty when wrap is free." },
+          "default": ""
+        },
+        {
+          "id": "gift_limit",
+          "type": "number",
+          "label": { "ar": "حد أحرف رسالة الهدية", "en": "Gift message character limit" },
+          "info": { "ar": "أقصى عدد أحرف لرسالة الهدية في السلة.", "en": "Maximum characters for the cart gift message." },
+          "default": 180
+        },
+        {
+          "id": "gift_image",
+          "type": "image",
+          "label": { "ar": "صورة التغليف", "en": "Wrap image" },
+          "info": { "ar": "صورة صغيرة بجانب خيار التغليف في السلة.", "en": "Small image beside the wrap option in the cart." }
+        },
+        {
+          "id": "tiers",
+          "type": "list",
+          "label": { "ar": "شرائح خصم الكمية", "en": "Quantity discount tiers" },
+          "info": { "ar": "مثال: الكمية 2 والخصم 10. تُستخدم إذا لم يعرض زد عرض كمية.", "en": "Example: quantity 2 and discount 10. Used when Zid does not expose a quantity offer." },
+          "max_items": 4,
+          "settings": [
+            { "id": "quantity", "type": "number", "label": { "ar": "الكمية", "en": "Quantity" }, "info": { "ar": "الكمية التي يضبطها الزر.", "en": "Quantity the button sets." }, "default": 2 },
+            { "id": "discount", "type": "number", "label": { "ar": "نسبة الخصم", "en": "Discount percent" }, "info": { "ar": "النسبة المعروضة على البطاقة.", "en": "Percent shown on the card." }, "default": 10 }
+          ]
+        },
+        {
+          "id": "preorder_tag",
+          "type": "text",
+          "label": { "ar": "وسم أو تصنيف الطلب المسبق", "en": "Pre-order tag or category" },
+          "info": { "ar": "إذا وُجد هذا النص في كلمات المنتج أو اسم التصنيف تظهر شارة الطلب المسبق.", "en": "If this text is in the product keywords or category name, the pre-order badge appears." },
+          "default": ""
+        },
+        {
+          "id": "preorder_date",
+          "type": "text",
+          "label": { "ar": "تاريخ التوفر المتوقع", "en": "Expected date" },
+          "info": { "ar": "يظهر تحت شارة الطلب المسبق. مثال: 15 رمضان.", "en": "Shown under the pre-order badge. Example: 15 Ramadan." },
+          "default": ""
+        },
+        {
+          "id": "preorder_label",
+          "type": "text",
+          "label": { "ar": "نص شارة الطلب المسبق", "en": "Pre-order badge text" },
+          "info": { "ar": "النص الظاهر على الشارة.", "en": "Text shown on the badge." },
+          "default": "طلب مسبق"
+        },
+        {
+          "id": "season_start",
+          "type": "text",
+          "label": { "ar": "بداية الموسم", "en": "Season start" },
+          "info": { "ar": "تاريخ بصيغة سنة-شهر-يوم. قبل هذا اليوم لا تظهر الزينة.", "en": "Date as year-month-day. Decoration stays off before this day." },
+          "default": ""
+        },
+        {
+          "id": "season_end",
+          "type": "text",
+          "label": { "ar": "نهاية الموسم", "en": "Season end" },
+          "info": { "ar": "بعد هذا التاريخ يتوقف الموسم تلقائياً.", "en": "The season turns off automatically after this date." },
+          "default": ""
+        },
+        {
+          "id": "season_date",
+          "type": "text",
+          "label": { "ar": "تاريخ العدّاد", "en": "Countdown date" },
+          "info": { "ar": "تاريخ نهاية العدّاد في الواجهة الرئيسية.", "en": "Countdown end date on the homepage hero." },
+          "default": ""
+        },
+        {
+          "id": "season_announce",
+          "type": "text",
+          "label": { "ar": "إعلان الموسم بالعربية", "en": "Season announcement in Arabic" },
+          "info": { "ar": "سطر يظهر أعلى الصفحة أثناء الموسم.", "en": "A line shown at the top of the page during the season." },
+          "default": ""
+        },
+        {
+          "id": "season_announce_en",
+          "type": "text",
+          "label": { "ar": "إعلان الموسم بالإنجليزية", "en": "Season announcement in English" },
+          "info": { "ar": "يظهر عندما تكون لغة المتجر إنجليزية.", "en": "Shown when the store language is English." },
+          "default": ""
+        },
+        {
+          "id": "wheel_trigger",
+          "type": "select",
+          "label": { "ar": "متى تظهر العجلة", "en": "When the wheel appears" },
+          "info": { "ar": "بعد ثوانٍ، أو عند محاولة المغادرة، أو بعد التمرير.", "en": "After a delay, on exit intent, or after scrolling." },
+          "default": "delay",
+          "options": [
+            { "value": "delay", "label": { "ar": "بعد ثوانٍ", "en": "After a delay" } },
+            { "value": "exit", "label": { "ar": "عند المغادرة", "en": "On exit" } },
+            { "value": "scroll", "label": { "ar": "بعد التمرير", "en": "After scroll" } }
+          ]
+        },
+        {
+          "id": "wheel_delay",
+          "type": "number",
+          "label": { "ar": "ثواني الانتظار", "en": "Delay in seconds" },
+          "info": { "ar": "تُستخدم إذا كان الظهور بعد ثوانٍ.", "en": "Used when the trigger is a delay." },
+          "default": 4
+        },
+        {
+          "id": "wheel_capture",
+          "type": "checkbox",
+          "label": { "ar": "طلب البريد أو الجوال قبل الدوران", "en": "Ask for email or phone before the spin" },
+          "info": { "ar": "اختياري. الحقل يظهر داخل نافذة العجلة.", "en": "Optional. The field appears inside the wheel popup." },
+          "default": false
+        },
+        {
+          "id": "wheel_title",
+          "type": "text",
+          "label": { "ar": "عنوان العجلة", "en": "Wheel title" },
+          "info": { "ar": "العنوان أعلى نافذة العجلة.", "en": "Title at the top of the wheel popup." },
+          "default": "أدر واربح كوبوناً"
+        },
+        {
+          "id": "wheel_segments",
+          "type": "list",
+          "label": { "ar": "أقسام العجلة", "en": "Wheel segments" },
+          "info": { "ar": "كل قسم له اسم وكود ووزن احتمال. الوزن الأكبر يظهر أكثر.", "en": "Each segment has a label, a coupon code, and a probability weight. A higher weight wins more often." },
+          "max_items": 8,
+          "settings": [
+            { "id": "label", "type": "text", "label": { "ar": "الاسم", "en": "Label" }, "info": { "ar": "اسم القسم على العجلة.", "en": "Segment name on the wheel." } },
+            { "id": "code", "type": "text", "label": { "ar": "كود الكوبون", "en": "Coupon code" }, "info": { "ar": "الكود الذي يظهر بعد الدوران.", "en": "Code shown after the spin." } },
+            { "id": "weight", "type": "number", "label": { "ar": "الوزن", "en": "Weight" }, "info": { "ar": "احتمال هذا القسم مقارنة بالأقسام الأخرى.", "en": "Chance of this segment compared with the others." }, "default": 1 }
+          ]
         }
       ]
     },

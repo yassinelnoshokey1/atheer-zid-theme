@@ -443,6 +443,31 @@
         "settings": {
           "title": "اكتب إلى الدار"
         }
+      },
+      {
+        "template": "sections/recently-viewed.jinja",
+        "settings": {
+          "title": "شوهد مؤخراً"
+        }
+      },
+      {
+        "template": "sections/photo-reviews.jinja",
+        "settings": {
+          "title": "صور عملائنا",
+          "layout": "rail"
+        }
+      },
+      {
+        "template": "sections/platform-selector.jinja",
+        "settings": {
+          "title": "تسوق حسب المنصة"
+        }
+      },
+      {
+        "template": "sections/gift-cards.jinja",
+        "settings": {
+          "title": "بطاقات الهدايا والشحن"
+        }
       }
     ],
     "en": [
@@ -887,6 +912,31 @@
         "template": "sections/atelier-contact.jinja",
         "settings": {
           "title": "Write to the house"
+        }
+      },
+      {
+        "template": "sections/recently-viewed.jinja",
+        "settings": {
+          "title": "Recently viewed"
+        }
+      },
+      {
+        "template": "sections/photo-reviews.jinja",
+        "settings": {
+          "title": "Customer photos",
+          "layout": "rail"
+        }
+      },
+      {
+        "template": "sections/platform-selector.jinja",
+        "settings": {
+          "title": "Shop by platform"
+        }
+      },
+      {
+        "template": "sections/gift-cards.jinja",
+        "settings": {
+          "title": "Gift cards and top-up"
         }
       }
     ]

@@ -1,0 +1,28 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section gift-cards" section-id="{{ sectionId }}">
+  <div class="container">
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Gift cards and top-up")) }}</h2></div>
+    <div class="gift-card-grid">
+      {% for item in safeget(settings, "cards", []) %}
+        <article class="gift-card-tile">
+          <strong>{{ item.name }}</strong>
+          <div class="pill-row">
+            {% for amount in (item.amounts or "50,100,200").split(",") %}
+              <a class="pill" href="{{ item.link or url_for('list_products') }}">{{ amount | trim }}</a>
+            {% endfor %}
+          </div>
+        </article>
+      {% else %}
+        <article class="gift-card-tile">
+          <strong>{{ _("Store gift card") }}</strong>
+          <div class="pill-row">
+            <a class="pill" href="{{ url_for('list_products') }}">50</a>
+            <a class="pill" href="{{ url_for('list_products') }}">100</a>
+            <a class="pill" href="{{ url_for('list_products') }}">200</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

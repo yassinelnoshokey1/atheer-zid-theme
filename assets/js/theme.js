@@ -1304,6 +1304,7 @@
   function initPromo() {
     var popup = $("#promo-popup");
     if (!popup || cfg.promoEnabled === false) return;
+    if (window.AtheerGrowth && window.AtheerGrowth.wheelEnabled) return;
     if (sessionStorage.getItem("atheer_promo_closed")) return;
     var delay = Math.max(0, Number(cfg.promoDelay || 2)) * 1000;
     setTimeout(function () {

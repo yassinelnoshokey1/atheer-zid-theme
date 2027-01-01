@@ -1,0 +1,11 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section" section-id="{{ sectionId }}" data-recent-section>
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Recently viewed")) }}</h2>
+      <button class="btn btn-ghost" type="button" data-recent-clear>{{ _("Clear") }}</button>
+    </div>
+    <div class="product-grid" data-recent-list></div>
+  </div>
+</section>
+{% endif %}

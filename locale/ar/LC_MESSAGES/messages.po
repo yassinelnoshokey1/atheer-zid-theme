@@ -782,6 +782,9 @@ msgstr "المنتجات السابقة"
 msgid "Price"
 msgstr "السعر"
 
+msgid "Price includes VAT"
+msgstr "السعر شامل ضريبة القيمة المضافة"
+
 msgid "Product collections"
 msgstr "تشكيلات المنتجات"
 
@@ -1072,6 +1075,9 @@ msgstr "استخدم هذا الكود قبل إكمال طلبك."
 
 msgid "Use this code for a discount on your first order."
 msgstr "استخدم هذا الكود للحصول على خصم على طلبك الأول."
+
+msgid "VAT is calculated at checkout"
+msgstr "تُحتسب ضريبة القيمة المضافة عند إتمام الطلب"
 
 msgid "VAT number:"
 msgstr "الرقم الضريبي:"
@@ -1402,3 +1408,51 @@ msgstr "عمّ تبحث؟"
 
 msgid "White or light"
 msgstr "أبيض أو فاتح"
+
+msgid "Buy"
+msgstr "اشترِ"
+
+msgid "Buy more, save more"
+msgstr "اشترِ أكثر ووفر أكثر"
+
+msgid "Customer photos"
+msgstr "صور العملاء"
+
+msgid "Email or phone"
+msgstr "البريد أو الجوال"
+
+msgid "Expected"
+msgstr "متوقع"
+
+msgid "Gift cards and top-up"
+msgstr "بطاقات الهدايا والشحن"
+
+msgid "Installment details"
+msgstr "تفاصيل التقسيط"
+
+msgid "Mobile"
+msgstr "الجوال"
+
+msgid "Notify me"
+msgstr "أعلمني"
+
+msgid "Pre-order"
+msgstr "طلب مسبق"
+
+msgid "Save"
+msgstr "وفر"
+
+msgid "Save gift details"
+msgstr "حفظ تفاصيل الهدية"
+
+msgid "Shop by platform"
+msgstr "تسوق حسب المنصة"
+
+msgid "Spin"
+msgstr "أدر"
+
+msgid "Spin for a coupon"
+msgstr "أدر واربح كوبوناً"
+
+msgid "Store gift card"
+msgstr "بطاقة هدية المتجر"

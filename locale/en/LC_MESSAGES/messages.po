@@ -782,6 +782,9 @@ msgstr "Previous products"
 msgid "Price"
 msgstr "Price"
 
+msgid "Price includes VAT"
+msgstr "Price includes VAT"
+
 msgid "Product collections"
 msgstr "Product collections"
 
@@ -1072,6 +1075,9 @@ msgstr "Use this code before you finish your order."
 
 msgid "Use this code for a discount on your first order."
 msgstr "Use this code for a discount on your first order."
+
+msgid "VAT is calculated at checkout"
+msgstr "VAT is calculated at checkout"
 
 msgid "VAT number:"
 msgstr "VAT number:"
@@ -1402,3 +1408,51 @@ msgstr "What are you looking for?"
 
 msgid "White or light"
 msgstr "White or light"
+
+msgid "Buy"
+msgstr "Buy"
+
+msgid "Buy more, save more"
+msgstr "Buy more, save more"
+
+msgid "Customer photos"
+msgstr "Customer photos"
+
+msgid "Email or phone"
+msgstr "Email or phone"
+
+msgid "Expected"
+msgstr "Expected"
+
+msgid "Gift cards and top-up"
+msgstr "Gift cards and top-up"
+
+msgid "Installment details"
+msgstr "Installment details"
+
+msgid "Mobile"
+msgstr "Mobile"
+
+msgid "Notify me"
+msgstr "Notify me"
+
+msgid "Pre-order"
+msgstr "Pre-order"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Save gift details"
+msgstr "Save gift details"
+
+msgid "Shop by platform"
+msgstr "Shop by platform"
+
+msgid "Spin"
+msgstr "Spin"
+
+msgid "Spin for a coupon"
+msgstr "Spin for a coupon"
+
+msgid "Store gift card"
+msgstr "Store gift card"

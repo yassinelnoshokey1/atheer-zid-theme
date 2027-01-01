@@ -10,6 +10,7 @@
       {% set shipping_show_progress = safeget(settings, "commerce_cart_shipping_progress", false) %}
       {% include "components/free-shipping.jinja" %}
     {% endif %}
+    {% include "components/gift-cart.jinja" %}
     <div data-cart-drawer-items data-placeholder="{{ 'images/placeholder-product.svg' | asset_url }}">
       <div class="empty-state">
         <p>{{ _("Your cart is empty") }}</p>
@@ -32,6 +33,10 @@
       </form>
     {% endif %}
     <div class="summary-row"><span>{{ _("Total") }}</span><strong data-cart-drawer-total></strong></div>
+    {% include "components/vat-note.jinja" %}
+    <div class="pay-row" aria-label="{{ _('Payment methods') }}">
+      {% include "components/payment-icons.jinja" %}
+    </div>
     {% include "components/checkout-href.jinja" %}
     <a class="btn btn-primary btn-block" href="{{ checkout_href }}">{{ _("Checkout") }}</a>
     <a class="btn btn-outline btn-block" href="{{ url_for('cart_page') }}">{{ _("View cart") }}</a>
@@ -243,6 +248,31 @@
       <p>{{ safeget(settings, "promo_popup_exit_text", _("Use this code before you finish your order.")) }}</p>
       {% set exit_code = safeget(settings, "promo_popup_exit_code", "ATHEER10") %}
       <button class="btn btn-primary btn-block" type="button" data-copy="{{ exit_code }}">{{ _("Copy code") }} {{ exit_code }}</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% if safeget(settings, "growth_wheel_enabled", false) %}
+<div class="wheel-popup" data-wheel hidden role="dialog" aria-modal="true" aria-labelledby="wheel-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="wheel-title">{{ safeget(settings, "growth_advanced_wheel_title", _("Spin for a coupon")) }}</h2>
+      <button class="icon-btn" type="button" data-wheel-close aria-label="{{ _('Close') }}">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="wheel-disk" data-wheel-disk aria-hidden="true"></div>
+      {% if safeget(settings, "growth_advanced_wheel_capture", false) %}
+        <label>
+          <span>{{ _("Email or phone") }}</span>
+          <input data-wheel-capture type="text" required>
+        </label>
+      {% endif %}
+      <button class="btn btn-primary btn-block" type="button" data-wheel-spin>{{ _("Spin") }}</button>
+      <p data-wheel-result hidden>
+        <strong data-wheel-code></strong>
+        <button class="btn btn-outline" type="button" data-wheel-copy>{{ _("Copy code") }}</button>
+      </p>
     </div>
   </div>
 </div>

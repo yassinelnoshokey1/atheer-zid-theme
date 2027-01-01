@@ -1,0 +1,19 @@
+{% if safeget(settings, "growth_tiers_enabled", true) %}
+  {% set tiers = safeget(settings, "growth_advanced_tiers", []) %}
+  <section class="qty-tiers" data-qty-tiers>
+    <h2>{{ _("Buy more, save more") }}</h2>
+    <div class="qty-tiers__grid">
+      {% if tiers %}
+        {% for tier in tiers %}
+          <button class="qty-tier" type="button" data-tier-qty="{{ tier.quantity or 2 }}">
+            <strong>{{ _("Buy") }} {{ tier.quantity or 2 }}</strong>
+            <span>{{ _("Save") }} {{ tier.discount or 10 }}%</span>
+          </button>
+        {% endfor %}
+      {% else %}
+        <button class="qty-tier" type="button" data-tier-qty="2"><strong>{{ _("Buy") }} 2</strong><span>{{ _("Save") }} 10%</span></button>
+        <button class="qty-tier" type="button" data-tier-qty="3"><strong>{{ _("Buy") }} 3</strong><span>{{ _("Save") }} 15%</span></button>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}

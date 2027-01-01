@@ -1,0 +1,5 @@
+<div class="payment-sprite" hidden data-pay-sprite>
+  {% for brand in ['mada', 'visa', 'mastercard', 'apple_pay', 'stc_pay', 'tabby', 'tamara', 'bank', 'cod', 'amex', 'paypal'] %}
+    {% include "components/payment-svg.jinja" %}
+  {% endfor %}
+</div>

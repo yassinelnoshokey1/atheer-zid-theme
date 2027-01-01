@@ -1,0 +1,10 @@
+{% set tax = safeget(store, "settings.general.tax_settings", {}) %}
+{% if tax and tax.tax_activate %}
+  <p class="vat-note">
+    {% if tax.is_tax_included_in_product_price %}
+      {{ _("Price includes VAT") }}
+    {% else %}
+      {{ _("VAT is calculated at checkout") }}
+    {% endif %}
+  </p>
+{% endif %}

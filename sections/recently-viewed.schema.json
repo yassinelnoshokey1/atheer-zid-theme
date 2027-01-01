@@ -1,0 +1,21 @@
+{
+  "template": "sections/recently-viewed.jinja",
+  "name": { "ar": "شوهد مؤخراً", "en": "Recently viewed" },
+  "icon": "history-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
+      "info": { "ar": "يخفي صف المنتجات التي شاهدها الزائر في الصفحة الرئيسية.", "en": "Hides the recently viewed row on the homepage." },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": { "ar": "العنوان", "en": "Title" },
+      "info": { "ar": "يظهر فوق المنتجات التي شاهدها الزائر مؤخراً.", "en": "Shown above the products this visitor opened recently." },
+      "default": "شوهد مؤخراً"
+    }
+  ]
+}

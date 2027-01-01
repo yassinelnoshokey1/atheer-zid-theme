@@ -447,6 +447,31 @@
       "settings": {
         "title": "اكتب إلى الدار"
       }
+    },
+    {
+      "path": "sections/recently-viewed.jinja",
+      "settings": {
+        "title": "شوهد مؤخراً"
+      }
+    },
+    {
+      "path": "sections/photo-reviews.jinja",
+      "settings": {
+        "title": "صور عملائنا",
+        "layout": "rail"
+      }
+    },
+    {
+      "path": "sections/platform-selector.jinja",
+      "settings": {
+        "title": "تسوق حسب المنصة"
+      }
+    },
+    {
+      "path": "sections/gift-cards.jinja",
+      "settings": {
+        "title": "بطاقات الهدايا والشحن"
+      }
     }
   ],
   "settings": {

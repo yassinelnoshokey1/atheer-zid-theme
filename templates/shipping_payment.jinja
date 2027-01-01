@@ -50,16 +50,9 @@
 
     <section>
       <h2>{{ _("Payment methods") }}</h2>
-      <div class="pay-row">
-        {% for method in payment_methods or [] %}
-          {% if method.icons %}
-            {% for icon in method.icons %}
-              <img src="{{ image_url(icon, w=96, q=80, f='auto') }}" alt="{{ method.name or _('Payment method') }}" width="64" height="32" loading="lazy">
-            {% endfor %}
-          {% elif method.name %}
-            <span class="pill">{{ method.name }}</span>
-          {% endif %}
-        {% endfor %}
+      <div class="pay-row" aria-label="{{ _('Payment methods') }}">
+        {% set methods = payment_methods or [] %}
+        {% include "components/payment-icons.jinja" %}
       </div>
     </section>
 

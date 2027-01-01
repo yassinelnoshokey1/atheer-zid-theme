@@ -182,6 +182,11 @@ def validate_required() -> None:
         "templates/page.jinja",
         "templates/blogs.jinja",
         "templates/blog.jinja",
+        "components/payment-icons.jinja",
+        "components/payment-svg.jinja",
+        "components/payment-sprite.jinja",
+        "components/checkout-href.jinja",
+        "components/vat-note.jinja",
         "templates/faqs.jinja",
         "templates/reviews.jinja",
         "templates/questions.jinja",
@@ -240,6 +245,17 @@ def validate_required() -> None:
         fail("layout.jinja must include a favicon and an early theme-mode script")
     if "css/tokens.css" not in layout or "css/components.css" not in layout or "css/sections.css" not in layout:
         fail("layout.jinja must load the split Atheer stylesheets")
+    if "components/payment-sprite.jinja" not in layout:
+        fail("layout.jinja must include the payment icon sprite")
+    checkout = (ROOT / "components/checkout-href.jinja").read_text(encoding="utf-8")
+    if "redirect_to=/checkout" not in checkout or "/locales/" not in checkout:
+        fail("checkout-href.jinja must use the official locale checkout URL")
+    for rel in ("footer.jinja", "templates/product.jinja", "templates/cart.jinja"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if "components/payment-icons.jinja" not in text:
+            fail(f"{rel} must render dynamic payment icons")
+        if 'href="/checkout"' in text or "href='/checkout'" in text:
+            fail(f"{rel} must not hardcode /checkout")
     home = (ROOT / "templates/home.jinja").read_text(encoding="utf-8")
     if "{% template_components %}" not in home or "components/home-fallback.jinja" not in home:
         fail("templates/home.jinja must render Theme Editor sections and the starter homepage fallback")

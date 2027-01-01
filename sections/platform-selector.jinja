@@ -1,0 +1,22 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section platform-selector" section-id="{{ sectionId }}">
+  <div class="container">
+    <div class="section-head"><h2>{{ safeget(settings, "title", _("Shop by platform")) }}</h2></div>
+    <div class="platform-grid">
+      {% for item in safeget(settings, "platforms", []) %}
+        <a class="platform-card" href="{{ item.link or '#' }}">
+          <span class="platform-card__icon" aria-hidden="true">{{ item.icon or "🎮" }}</span>
+          <strong>{{ item.name }}</strong>
+        </a>
+      {% else %}
+        <a class="platform-card" href="{{ url_for('list_products') }}?q=PlayStation"><span class="platform-card__icon" aria-hidden="true">PS</span><strong>PlayStation</strong></a>
+        <a class="platform-card" href="{{ url_for('list_products') }}?q=Xbox"><span class="platform-card__icon" aria-hidden="true">XB</span><strong>Xbox</strong></a>
+        <a class="platform-card" href="{{ url_for('list_products') }}?q=Nintendo"><span class="platform-card__icon" aria-hidden="true">NT</span><strong>Nintendo</strong></a>
+        <a class="platform-card" href="{{ url_for('list_products') }}?q=Steam"><span class="platform-card__icon" aria-hidden="true">ST</span><strong>Steam</strong></a>
+        <a class="platform-card" href="{{ url_for('list_products') }}?q=PC"><span class="platform-card__icon" aria-hidden="true">PC</span><strong>PC</strong></a>
+        <a class="platform-card" href="{{ url_for('list_products') }}?q=Mobile"><span class="platform-card__icon" aria-hidden="true">MB</span><strong>{{ _("Mobile") }}</strong></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

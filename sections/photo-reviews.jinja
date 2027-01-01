@@ -1,0 +1,19 @@
+{% if not safeget(settings, "hide", false) %}
+<section class="section photo-reviews" section-id="{{ sectionId }}" data-photo-reviews data-layout="{{ safeget(settings, 'layout', 'rail') }}">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ safeget(settings, "title", _("Customer photos")) }}</h2>
+    </div>
+    <div class="photo-reviews__list" data-photo-reviews-list>
+      {% for item in safeget(settings, "fallback", []) %}
+        <article class="photo-review">
+          {% if item.image %}<img src="{{ image_url(item.image, w=480, q=78, f='auto') }}" alt="{{ item.name or '' }}" width="240" height="240" loading="lazy">{% endif %}
+          <div class="stars" aria-label="{{ item.rating or 5 }} / 5">★★★★★</div>
+          <p>{{ item.text }}</p>
+          <strong>{{ item.name }}</strong>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

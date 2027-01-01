@@ -1,0 +1,33 @@
+{
+  "template": "sections/platform-selector.jinja",
+  "name": { "ar": "اختيار المنصة", "en": "Platform selector" },
+  "icon": "gamepad-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
+      "info": { "ar": "يخفي أزرار المنصات في الصفحة الرئيسية.", "en": "Hides the platform buttons on the homepage." },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": { "ar": "العنوان", "en": "Title" },
+      "info": { "ar": "يظهر فوق بطاقات المنصات.", "en": "Shown above the platform cards." },
+      "default": "تسوق حسب المنصة"
+    },
+    {
+      "id": "platforms",
+      "type": "list",
+      "label": { "ar": "المنصات", "en": "Platforms" },
+      "info": { "ar": "كل بطاقة تفتح تصنيفاً أو بحثاً. اتركها فارغة لعرض المنصات الافتراضية.", "en": "Each card opens a category or search. Leave empty to show the default platforms." },
+      "max_items": 8,
+      "settings": [
+        { "id": "name", "type": "text", "label": { "ar": "الاسم", "en": "Name" }, "info": { "ar": "اسم المنصة على البطاقة.", "en": "Platform name on the card." } },
+        { "id": "icon", "type": "text", "label": { "ar": "الرمز", "en": "Icon" }, "info": { "ar": "حرفان أو رمز قصير، مثل PS.", "en": "Two letters or a short mark, such as PS." } },
+        { "id": "link", "type": "text", "label": { "ar": "الرابط", "en": "Link" }, "info": { "ar": "رابط التصنيف أو البحث.", "en": "Category or search link." } }
+      ]
+    }
+  ]
+}

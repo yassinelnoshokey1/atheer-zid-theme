@@ -1,0 +1,45 @@
+{
+  "template": "sections/photo-reviews.jinja",
+  "name": { "ar": "صور تقييمات العملاء", "en": "Photo reviews" },
+  "icon": "image-line",
+  "settings": [
+    {
+      "id": "hide",
+      "type": "checkbox",
+      "label": { "ar": "إخفاء القسم", "en": "Hide section" },
+      "info": { "ar": "يخفي معرض تقييمات العملاء في الصفحة الرئيسية.", "en": "Hides the customer review gallery on the homepage." },
+      "default": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": { "ar": "العنوان", "en": "Title" },
+      "info": { "ar": "يظهر فوق صور التقييمات.", "en": "Shown above the review photos." },
+      "default": "صور عملائنا"
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": { "ar": "طريقة العرض", "en": "Layout" },
+      "info": { "ar": "الشريط يمرّر أفقياً، والشبكة تعرض الصور بارتفاعات مختلفة.", "en": "Rail scrolls sideways. Masonry shows photos at different heights." },
+      "default": "rail",
+      "options": [
+        { "value": "rail", "label": { "ar": "شريط", "en": "Rail" } },
+        { "value": "masonry", "label": { "ar": "شبكة", "en": "Masonry" } }
+      ]
+    },
+    {
+      "id": "fallback",
+      "type": "list",
+      "label": { "ar": "آراء احتياطية", "en": "Fallback reviews" },
+      "info": { "ar": "تظهر إذا لم يرجع المتجر تقييمات حقيقية. مثال: صورة واسم ونص قصير.", "en": "Shown when the store has no live reviews yet. Example: a photo, a name, and a short note." },
+      "max_items": 8,
+      "settings": [
+        { "id": "image", "type": "image", "label": { "ar": "الصورة", "en": "Photo" }, "info": { "ar": "صورة التقييم داخل البطاقة.", "en": "The photo shown on the review card." } },
+        { "id": "name", "type": "text", "label": { "ar": "الاسم", "en": "Name" }, "info": { "ar": "اسم صاحب الرأي.", "en": "The reviewer name." } },
+        { "id": "text", "type": "textarea", "label": { "ar": "النص", "en": "Text" }, "info": { "ar": "نص الرأي القصير.", "en": "The short review text." } },
+        { "id": "rating", "type": "range", "label": { "ar": "التقييم", "en": "Rating" }, "info": { "ar": "عدد النجوم من 1 إلى 5.", "en": "Star rating from 1 to 5." }, "min": 1, "max": 5, "step": 1, "default": 5 }
+      ]
+    }
+  ]
+}

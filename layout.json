@@ -45,10 +45,38 @@
     "experience_loading_bar": false,
     "commerce_show_quick_view": true,
     "commerce_show_recently_viewed": true,
+    "commerce_payment_icons": true,
+    "commerce_payment_override": "",
     "promo_popup_enabled": true,
     "promo_popup_title": "خصم ترحيبي",
     "promo_popup_text": "استخدم الكود واحصل على خصم على طلبك الأول.",
-    "promo_popup_code": "ATHEER10"
+    "promo_popup_code": "ATHEER10",
+    "growth_installments_enabled": true,
+    "growth_installments_count": 4,
+    "growth_installments_providers": "tabby,tamara",
+    "growth_gift_enabled": true,
+    "growth_gift_label": "تغليف هدية",
+    "growth_tiers_enabled": true,
+    "growth_preorder_enabled": true,
+    "growth_season": "off",
+    "growth_wheel_enabled": false,
+    "growth_advanced_wheel_segments": [
+      {
+        "label": "خصم 10%",
+        "code": "ATHEER10",
+        "weight": 3
+      },
+      {
+        "label": "حظ أوفر",
+        "code": "",
+        "weight": 2
+      },
+      {
+        "label": "شحن مجاني",
+        "code": "FREESHIP",
+        "weight": 1
+      }
+    ]
   },
   "en": {
     "style_preset": "luxury",
@@ -96,9 +124,37 @@
     "experience_loading_bar": false,
     "commerce_show_quick_view": true,
     "commerce_show_recently_viewed": true,
+    "commerce_payment_icons": true,
+    "commerce_payment_override": "",
     "promo_popup_enabled": true,
     "promo_popup_title": "Welcome offer",
     "promo_popup_text": "Use this code for a discount on your first order.",
-    "promo_popup_code": "ATHEER10"
+    "promo_popup_code": "ATHEER10",
+    "growth_installments_enabled": true,
+    "growth_installments_count": 4,
+    "growth_installments_providers": "tabby,tamara",
+    "growth_gift_enabled": true,
+    "growth_gift_label": "Gift wrapping",
+    "growth_tiers_enabled": true,
+    "growth_preorder_enabled": true,
+    "growth_season": "off",
+    "growth_wheel_enabled": false,
+    "growth_advanced_wheel_segments": [
+      {
+        "label": "خصم 10%",
+        "code": "ATHEER10",
+        "weight": 3
+      },
+      {
+        "label": "حظ أوفر",
+        "code": "",
+        "weight": 2
+      },
+      {
+        "label": "شحن مجاني",
+        "code": "FREESHIP",
+        "weight": 1
+      }
+    ]
   }
 }
