@@ -54,6 +54,16 @@
     <meta name="theme-color" content="{{ theme_primary }}">
     <script>
       (function () {
+        var framed = false;
+        try { framed = window.self !== window.top; } catch (err) { framed = true; }
+        var haystack = String(location.href || "") + " " + String(document.referrer || "");
+        var flagged = /theme[-_]?editor|vitrin[-_]?preview|partners\.zid|editor\.zid|[?&](preview|theme_editor|vitrin_preview)=/i.test(haystack);
+        window.AtheerPreview = framed || flagged;
+        if (window.AtheerPreview) document.documentElement.setAttribute("data-atheer-preview", "1");
+      })();
+    </script>
+    <script>
+      (function () {
         var mode = "{{ color_mode }}";
         try {
           var saved = localStorage.getItem("atheer_theme");
@@ -71,9 +81,11 @@
     {% else %}
       <link rel="icon" href="{{ 'images/favicon.svg' | asset_url }}" type="image/svg+xml">
     {% endif %}
-    {% vitrin_head %}
     <title>{% block title %}{{ store.name }}{% endblock %}</title>
-    {% block meta %}{% endblock %}
+    {% block meta %}
+      <meta name="description" content="{{ store.settings.branding.description or store.name }}">
+    {% endblock %}
+    {% vitrin_head %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="{{ font_href }}">
@@ -152,6 +164,10 @@
         titles.forEach(function (node) {
           if (!bad(node.textContent)) goodTitle = node.textContent.replace(/\s+/g, " ").trim();
         });
+        var path = location.pathname || "";
+        if (/\/auth\/login|\/account/.test(path) && (!goodTitle || goodTitle === "إتمام الطلب" || goodTitle === "Checkout")) {
+          goodTitle = (document.documentElement.lang === "en" ? "Sign in" : "تسجيل الدخول") + " | " + (document.querySelector('meta[property="og:site_name"]')?.content || document.title.split("|").pop().trim() || "");
+        }
         if (goodTitle) {
           document.title = goodTitle;
           titles.forEach(function (node) {

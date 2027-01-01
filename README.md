@@ -1,6 +1,6 @@
 # Atheer (أثير) — Zid Vitrin Theme
 
-**Version 1.0.24** · Arabic-first storefront theme for Zid · Apache License 2.0
+**Version 1.0.25** · Arabic-first storefront theme for Zid · Apache License 2.0
 
 This repository is the source of truth for the Atheer theme.
 
@@ -113,6 +113,14 @@ Older saved keys still work. The theme reads the new key first, then the previou
 
 `layout.jinja` injects every token as a CSS custom property such as `--atheer-primary` and `--atheer-font-body`. Changing a Theme Settings value updates the storefront without hardcoded color or font overrides.
 
+### Theme Editor preview and popups
+
+The live store and `*.dev.zid.store` send `X-Frame-Options: SAMEORIGIN` and CSP `frame-ancestors 'self' https://*.zid.sa`. Those headers come from Zid. The theme has no CSP meta tag and no frame-busting script. A preview iframe whose parent is not the store origin or `https://*.zid.sa` is refused by the browser before theme code runs.
+
+Inside a framed preview, or when the Zid preview flag is present, the theme does not open the coupon wheel, welcome popup, exit popup, or age gate. It also does not follow login or checkout links. `/auth/login` redirects to `https://sso.zid.store`, and that host sends `X-Frame-Options: DENY` and `frame-ancestors 'none'`. Checkout can reach the same login redirect. The theme has no `target="_top"` forms. The only `window.top` read is wrapped in `try/catch`.
+
+The coupon wheel dialog uses `.wheel-popup`, not `.modal`. Its card is shown only after the popup receives `is-open`. Welcome, exit, quick view, compare, and size guide already use `.modal` and `is-open`. The installment note used a `.modal-card` inside `.gallery-lightbox` and is now forced visible.
+
 Starter presets live in `presets/`: `default.json` and `luxury.json` keep the perfume and thobe demo. `fashion.json`, `electronics.json`, `gaming.json`, `beauty.json`, and `minimal.json` use the matching style preset.
 
 ### Multi-language and multi-currency
@@ -150,8 +158,8 @@ vitrin preview <store-id> --build
 Manual ZIP, if you are not using the CLI: zip the theme files so `theme.json`, `layout.jinja`, `header.jinja`, `footer.jinja`, `sections/`, `templates/`, `components/`, `assets/`, `locale/`, and `presets/` sit at the **root of the archive**. Do not wrap them in an extra folder, and do not include `.git`.
 
 ```bash
-python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.24.zip
-zip -r atheer-zid-theme-1.0.24.zip \
+python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.25.zip
+zip -r atheer-zid-theme-1.0.25.zip \
   theme.json layout.jinja layout.json layout.schema.json \
   header.jinja header.json header.schema.json \
   footer.jinja footer.json footer.schema.json \
@@ -303,6 +311,14 @@ This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 
 `layout.jinja` يحقن كل رمز كخاصية CSS مثل `--atheer-primary` و`--atheer-font-body`. تغيير قيمة في إعدادات الثيم يحدّث الواجهة دون ألوان أو خطوط ثابتة في القوالب.
 
+### معاينة محرر الثيم والنوافذ المنبثقة
+
+المتجر الحي ونطاق `*.dev.zid.store` يرسلان `X-Frame-Options: SAMEORIGIN` وCSP `frame-ancestors 'self' https://*.zid.sa`. هذه الترويسات من زد. الثيم لا يضع وسم CSP ولا سكربت يمنع الإطار. إذا كان أصل صفحة المحرر خارج نطاق المتجر وخارج `https://*.zid.sa` يرفض المتصفح الإطار قبل تشغيل كود الثيم.
+
+داخل معاينة مؤطرة، أو عند وجود علامة معاينة زد، لا يفتح الثيم عجلة الكوبون ولا نافذة الترحيب ولا نافذة الخروج ولا بوابة العمر. ولا يتبع روابط تسجيل الدخول أو إتمام الطلب. `/auth/login` يحوّل إلى `https://sso.zid.store`، وهذا النطاق يرسل `X-Frame-Options: DENY` و`frame-ancestors 'none'`. إتمام الطلب قد يصل إلى التحويل نفسه. لا توجد نماذج `target="_top"`. قراءة `window.top` الوحيدة داخل `try/catch`.
+
+بطاقة عجلة الكوبون تظهر فقط بعد إضافة `is-open` إلى `.wheel-popup`. نوافذ الترحيب والخروج والعرض السريع والمقارنة ودليل المقاس تستخدم `.modal` و`is-open`. ملاحظة التقسيط كانت تستخدم `.modal-card` داخل `.gallery-lightbox` وأصبحت ظاهرة.
+
 ملفات الأساليب في `presets/`: `default.json` و`luxury.json` يبقيان عرض العطور والأثواب. و`fashion.json` و`electronics.json` و`gaming.json` و`beauty.json` و`minimal.json` تستخدم أسلوب المجال المطابق.
 
 ### دعم تعدد اللغات والعملات
@@ -340,8 +356,8 @@ vitrin preview <store-id> --build
 إن لم تستخدم الأداة: اضغط ملفات الثيم بحيث تكون `theme.json` و`layout.jinja` و`header.jinja` و`footer.jinja` و`sections/` و`templates/` و`components/` و`assets/` و`locale/` و`presets/` في **جذر الأرشيف**. لا تضعها داخل مجلد إضافي، ولا تضمّن `.git`.
 
 ```bash
-python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.24.zip
-zip -r atheer-zid-theme-1.0.24.zip \
+python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.25.zip
+zip -r atheer-zid-theme-1.0.25.zip \
   theme.json layout.jinja layout.json layout.schema.json \
   header.jinja header.json header.schema.json \
   footer.jinja footer.json footer.schema.json \

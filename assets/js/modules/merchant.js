@@ -67,7 +67,7 @@ function initInstallments() {
       dialog.className = "gallery-lightbox";
       dialog.setAttribute("data-installments-modal", "");
       dialog.innerHTML =
-        '<div class="modal-card" role="dialog" aria-modal="true"><button type="button" data-gallery-close aria-label="Close">×</button><p>' +
+        '<div class="modal-card is-open" role="dialog" aria-modal="true"><button type="button" data-gallery-close aria-label="Close">×</button><p>' +
         (lang() === "en"
           ? "The amount is the current price divided by the number of payments. The provider confirms the plan at checkout."
           : "المبلغ هو السعر الحالي مقسوماً على عدد الدفعات. يؤكد مزود التقسيط الخطة عند إتمام الطلب.") +
@@ -440,8 +440,32 @@ function whenReady(task) {
   else run();
 }
 
+function catalogListing() {
+  const path = location.pathname.replace(/\/+$/, "") || "/";
+  return /\/products$/.test(path) || /\/categories(\/|$)/.test(path) || /\/products\/category\//.test(path);
+}
+
+function wheelPanelReady(popup) {
+  const card = popup.querySelector(".modal-card");
+  if (!card || card.hidden) return false;
+  const style = getComputedStyle(card);
+  if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) < 0.05) return false;
+  const rect = card.getBoundingClientRect();
+  return rect.width > 8 && rect.height > 8;
+}
+
+function inPreviewFrame() {
+  if (window.AtheerPreview) return true;
+  try {
+    return window.self !== window.top;
+  } catch (err) {
+    return true;
+  }
+}
+
 function initWheel() {
   const growth = cfg();
+  if (inPreviewFrame()) return;
   if (!growth.wheelEnabled && !growth.wheelPreview) return;
   const preview = !!growth.wheelPreview || /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
   if (!preview && (localStorage.getItem("atheer_wheel_done") || readCookie("atheer_wheel_done"))) return;
@@ -451,26 +475,44 @@ function initWheel() {
   const segments = (growth.wheelSegments && growth.wheelSegments.length) ? growth.wheelSegments : defaultWheelSegments();
   const wheel = popup.querySelector("[data-wheel-disk]");
   let opened = false;
+  let lastFocus = null;
+  const close = () => {
+    popup.hidden = true;
+    popup.classList.remove("is-open");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
+  };
   const open = () => {
     if (opened || document.querySelector("[data-layer]:not([hidden])")) return;
     if (!renderWheel(wheel, segments)) return;
     opened = true;
+    lastFocus = document.activeElement;
     popup.hidden = false;
-    popup.querySelector("[data-wheel-spin]")?.focus();
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      popup.classList.add("is-open");
+      popup.querySelector("[data-wheel-spin]")?.focus();
+    });
+    window.setTimeout(() => {
+      if (!popup.hidden && !wheelPanelReady(popup)) close();
+    }, 300);
   };
   const arm = () => {
     if (!renderWheel(wheel, segments)) return;
     const trigger = preview ? "delay" : (growth.wheelTrigger || "delay");
     const delay = preview ? 400 : Math.max(1, Number(growth.wheelDelay) || 4) * 1000;
     if (trigger === "scroll") {
+      const listingBlocked = catalogListing() && growth.wheelOnListing !== true;
+      if (listingBlocked || sessionStorage.getItem("atheer_scroll_popup") === "1") return;
       const onScroll = () => {
         if (window.scrollY > Math.min(240, window.innerHeight * 0.4)) {
+          sessionStorage.setItem("atheer_scroll_popup", "1");
           open();
           window.removeEventListener("scroll", onScroll);
         }
       };
       window.addEventListener("scroll", onScroll, { passive: true });
-      window.setTimeout(open, Math.max(delay, 8000));
     } else if (trigger === "exit") {
       document.addEventListener("mouseout", (event) => {
         if (!event.relatedTarget && event.clientY < 8) open();
@@ -516,11 +558,12 @@ function initWheel() {
       /* copy support varies */
     }
   });
-  popup.querySelector("[data-wheel-close]")?.addEventListener("click", () => {
-    popup.hidden = true;
+  popup.querySelector("[data-wheel-close]")?.addEventListener("click", close);
+  popup.addEventListener("click", (event) => {
+    if (event.target === popup) close();
   });
-  popup.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") popup.hidden = true;
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !popup.hidden) close();
   });
 }
 

@@ -1239,6 +1239,9 @@ html[dir="rtl"] .progress-bar > span {
 .overlay.is-open {
   opacity: 1;
 }
+.overlay:not(.is-open) {
+  pointer-events: none;
+}
 .overlay[hidden],
 .drawer[hidden],
 .modal[hidden] {
@@ -1471,7 +1474,9 @@ html[dir="rtl"] .drawer-end.is-open {
     display: none;
   }
 }
-.modal.is-open .modal-card {
+.modal.is-open .modal-card,
+.wheel-popup.is-open .modal-card,
+.gallery-lightbox .modal-card {
   transform: none;
   opacity: 1;
 }

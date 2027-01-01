@@ -17,7 +17,7 @@
 {% if shown.items %}
   <span class="payment-icons" data-payment-icons>
     {% for icon in shown.items %}
-      <img src="{{ icon }}" alt="{{ _('Payment methods') }}" width="48" height="28" loading="lazy" decoding="async">
+      <img src="{{ icon }}" alt="{{ _('Payment methods') }}" width="48" height="28" loading="lazy" decoding="async" onerror="this.hidden=true">
     {% endfor %}
   </span>
 {% else %}
