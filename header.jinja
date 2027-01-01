@@ -82,7 +82,7 @@
         </button>
       {% endif %}
       {% if safeget(settings, "product_rating_badge", false) %}
-        <span class="rating-badge" data-rating-badge hidden></span>
+        <span class="rating-badge" data-rating-badge></span>
       {% endif %}
       {% if store.settings.products.wishlist_enabled %}
         <a class="icon-btn" href="{{ url_for('wishlist') }}" aria-label="{{ _('Wishlist') }}">

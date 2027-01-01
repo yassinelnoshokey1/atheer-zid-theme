@@ -1,0 +1,8 @@
+{% macro category_href(cat) -%}
+{%- if cat and cat.url -%}{{ cat.url }}
+{%- elif cat and cat.id and cat.slug -%}{{ url_for('category_details', category_id=cat.id, slug=cat.slug) }}
+{%- elif cat and cat.id -%}/categories/{{ cat.id }}
+{%- elif cat and cat.slug -%}/categories/{{ cat.slug }}
+{%- else -%}{{ url_for('list_categories') }}
+{%- endif -%}
+{%- endmacro %}

@@ -177,7 +177,13 @@ export function initSearchOverlay() {
       .then((response) => response.json())
       .then((payload) => {
         const list = Array.isArray(payload) ? payload : payload.results || payload.categories || [];
-        list.slice(0, 24).forEach((item) => {
+        const picked = ((window.AtheerConfig && window.AtheerConfig.suggestCategories) || []).map((item) => String(item.id));
+        list.filter((item) => {
+          if (picked.length) return picked.indexOf(String(item.id)) !== -1;
+          if (item.is_published === false || item.published === false || item.is_visible === false || item.hidden === true) return false;
+          const visibility = String(item.visibility || item.status || "").toLowerCase();
+          return visibility !== "hidden" && visibility !== "unpublished" && visibility !== "draft";
+        }).slice(0, 24).forEach((item) => {
           const option = document.createElement("option");
           option.value = item.id || "";
           option.textContent = item.name || "";
