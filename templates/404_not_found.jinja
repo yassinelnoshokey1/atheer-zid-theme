@@ -11,7 +11,7 @@
         <input id="not-found-search" type="search" name="q" placeholder="{{ _('Search products or brands') }}">
         <button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
       </form>
-      <div class="pill-row" style="justify-content:center;margin-top:16px">
+      <div class="pill-row" data-suggest-categories style="justify-content:center;margin-top:16px">
         <a class="pill" href="{{ url_for('home') }}">{{ _("Home") }}</a>
         <a class="pill" href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a>
         <a class="pill" href="/brands">{{ _("Brands") }}</a>

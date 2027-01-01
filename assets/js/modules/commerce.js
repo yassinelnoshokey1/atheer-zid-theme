@@ -470,6 +470,9 @@ function fbtMoney(amount) {
 function syncFbt() {
   const root = document.querySelector("[data-fbt]");
   if (!root) return;
+  if (!root.querySelector("[data-fbt-card]") && !root.querySelector(".skeleton-block")) {
+    root.insertAdjacentHTML("afterbegin", '<div class="skeleton-block" aria-hidden="true"></div>');
+  }
   const cards = [...root.querySelectorAll("[data-fbt-card]")];
   let count = 0;
   let total = 0;

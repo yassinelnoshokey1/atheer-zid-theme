@@ -70,6 +70,7 @@ export function initInstantSearch() {
       panel.hidden = false;
       input.setAttribute("aria-expanded", "true");
       panel.setAttribute("aria-busy", "true");
+      panel.innerHTML = `<div class="skeleton-block" aria-hidden="true"></div><div class="skeleton-block" aria-hidden="true"></div>`;
       try {
         const response = await fetch("/api/v1/products/search?q=" + encodeURIComponent(query), {
           headers: { Accept: "application/json" },

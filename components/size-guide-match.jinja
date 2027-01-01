@@ -2,7 +2,21 @@
 {% set size_guide_state.show = false %}
 {% set size_guide_state.chart = none %}
 {% set charts = safeget(settings, "product_size_charts", safeget(settings, "commerce_size_charts", [])) %}
-{% if safeget(settings, "product_size_guide", safeget(settings, "commerce_size_guide", true)) and charts and product is defined and product.categories %}
+{% set guide_rules = safeget(settings, "product_size_guide_categories", []) %}
+{% set guide_allowed = namespace(ok=true) %}
+{% if guide_rules and guide_rules | length > 0 and product is defined and product.categories %}
+  {% set guide_allowed.ok = false %}
+  {% for rule in guide_rules %}
+    {% if rule.enabled != false and rule.category %}
+      {% for category in product.categories %}
+        {% if rule.category.id == category.id or rule.category.name == category.name %}
+          {% set guide_allowed.ok = true %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% if guide_allowed.ok and safeget(settings, "product_size_guide", safeget(settings, "commerce_size_guide", true)) and charts and product is defined and product.categories %}
   {% for chart in charts %}
     {% if chart.category and chart.rows %}
       {% for category in product.categories %}

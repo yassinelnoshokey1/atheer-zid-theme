@@ -1505,3 +1505,6 @@ msgstr "المحدد"
 
 msgid "Add box to cart"
 msgstr "أضف الصندوق للسلة"
+
+msgid "Maroof"
+msgstr "معروف"

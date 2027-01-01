@@ -35,7 +35,7 @@
 
     <div class="pdp">
       <div>
-        <div class="gallery-main" data-gallery>
+        <div class="gallery-main{% if safeget(settings, 'product_sticky_gallery', true) %} gallery-main--sticky{% endif %}" data-gallery data-gallery-zoom="{{ '1' if safeget(settings, 'product_gallery_zoom', true) else '0' }}">
           {% if selected.formatted_sale_price or product.formatted_sale_price %}
             <span class="sale-badge">{{ _("Sale") }}{% if product.discount_percentage %} {{ product.discount_percentage }}%{% endif %}</span>
           {% endif %}
@@ -45,6 +45,18 @@
             <img id="gallery-main-image" src="{{ 'images/placeholder-product.svg' | asset_url }}" alt="{{ product.name }}" width="640" height="800">
           {% endif %}
         </div>
+        {% if safeget(settings, "product_gallery_video", true) and product.videos %}
+          {% for video in product.videos %}
+            {% set video_url = video.url or video.link or video.src or "" %}
+            {% if video_url %}
+              <div class="gallery-video">
+                <video controls preload="none" playsinline width="640" height="360" {% if video.thumbnail %}poster="{{ video.thumbnail }}"{% endif %}>
+                  <source src="{{ video_url }}">
+                </video>
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
         {% if gallery and gallery | length > 1 %}
           <div class="thumbs">
             {% for media in gallery %}
