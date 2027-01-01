@@ -1505,3 +1505,6 @@ msgstr "Selected"
 
 msgid "Add box to cart"
 msgstr "Add box to cart"
+
+msgid "Maroof"
+msgstr "Maroof"

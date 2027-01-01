@@ -58,6 +58,30 @@
             "ar": "يظهر كشارة في تذييل المتجر",
             "en": "Shown as a badge in the store footer"
           }
+        },
+        {
+          "id": "vat_number",
+          "type": "text",
+          "label": { "ar": "الرقم الضريبي", "en": "VAT number" },
+          "info": { "ar": "يتجاوز الرقم الضريبي القادم من زد", "en": "Overrides the VAT number from Zid" }
+        },
+        {
+          "id": "business_center_link",
+          "type": "text",
+          "label": { "ar": "رابط شهادة الأعمال", "en": "Business certificate link" },
+          "info": { "ar": "رابط شهادة منصة الأعمال", "en": "Link to the business platform certificate" }
+        },
+        {
+          "id": "business_center_logo",
+          "type": "image",
+          "label": { "ar": "شعار منصة الأعمال", "en": "Business Center logo" },
+          "info": { "ar": "شعار يظهر بجانب رقم الشهادة", "en": "Logo shown beside the certificate number" }
+        },
+        {
+          "id": "maroof_link",
+          "type": "text",
+          "label": { "ar": "رابط معروف", "en": "Maroof link" },
+          "info": { "ar": "اختياري. يظهر فقط إذا كُتب الرابط", "en": "Optional. Shown only when a link is entered" }
         }
       ]
     },

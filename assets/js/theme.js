@@ -770,6 +770,10 @@
 
   async function refreshCartDrawer() {
     if (!sdkReady()) return;
+    var drawerItems = $("[data-cart-drawer-items]");
+    if (drawerItems && !drawerItems.querySelector("[data-cart-item]")) {
+      drawerItems.innerHTML = '<div class="skeleton-block" aria-hidden="true"></div><div class="skeleton-block" aria-hidden="true"></div>';
+    }
     try {
       var cart = await window.zid.cart.get();
       if (window.zidTracking && window.zidTracking.sendGaCartDetailViewedEvent) {
@@ -924,6 +928,24 @@
     if (parseInt(input.value || "1", 10) > stock) input.value = String(Math.max(1, stock));
   }
 
+  function flyToCart(productId) {
+    var source = document.querySelector("#gallery-main-image, [data-product-card='" + productId + "'] img, [data-quick-add='" + productId + "']");
+    var target = document.querySelector("[data-cart-badge], [data-testid='cart-toggle-mobile'], [data-open-layer='cart-drawer']");
+    if (!source || !target) return;
+    var from = source.getBoundingClientRect();
+    var to = target.getBoundingClientRect();
+    var dot = document.createElement("span");
+    dot.className = "fly-cart";
+    dot.style.left = from.left + from.width / 2 + "px";
+    dot.style.top = from.top + from.height / 2 + "px";
+    document.body.appendChild(dot);
+    requestAnimationFrame(function () {
+      dot.style.transform = "translate(" + (to.left - from.left) + "px, " + (to.top - from.top) + "px) scale(0.3)";
+      dot.style.opacity = "0.2";
+    });
+    window.setTimeout(function () { dot.remove(); }, 650);
+  }
+
   async function addToCart(productId, quantity, extra) {
     if (!sdkReady()) {
       toast(i18n.cartUnavailable || "Cart is unavailable right now");
@@ -985,6 +1007,7 @@
           }, 700);
         }
       });
+      if (!reduceMotion()) flyToCart(productId);
       if (!skipDrawer) {
         await refreshCartDrawer();
         openLayerById("cart-drawer");
@@ -1359,6 +1382,7 @@
   function renderRecent() {
     var mount = $("[data-recent-list]");
     if (!mount) return;
+    if (!mount.children.length) mount.innerHTML = '<div class="skeleton-block" aria-hidden="true"></div>';
     var list = [];
     try {
       list = JSON.parse(localStorage.getItem("atheer_recent") || "[]");

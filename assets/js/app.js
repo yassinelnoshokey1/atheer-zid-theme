@@ -298,6 +298,15 @@ async function boot() {
   if (document.querySelector("[data-gift-box]")) {
     import(versionedModule("./modules/gift-box.js")).then((mod) => mod.initGiftBox());
   }
+  if (config.galleryZoom !== false && document.querySelector("[data-gallery-zoom='1']")) {
+    import(versionedModule("./modules/gallery-zoom.js")).then((mod) => mod.initGalleryZoom());
+  }
+  if (config.drawerUpsell !== false && document.querySelector("[data-cart-upsell]")) {
+    import(versionedModule("./modules/cart-upsell.js")).then((mod) => mod.initCartUpsell());
+  }
+  if (document.querySelector("[data-suggest-categories], [data-suggest-products]")) {
+    import(versionedModule("./modules/suggest.js")).then((mod) => mod.initSuggest());
+  }
   const preview = /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
   const later = async () => {
     if (later.started) return;

@@ -225,6 +225,9 @@ function readRecent() {
 async function hydrateRecent() {
   const mounts = [...document.querySelectorAll("[data-recent-list]")];
   if (!mounts.length) return;
+  mounts.forEach((mount) => {
+    if (!mount.children.length) mount.innerHTML = '<div class="skeleton-block" aria-hidden="true"></div>';
+  });
   const current = document.querySelector("[data-recent-product]")?.getAttribute("data-id");
   const list = readRecent().filter((item) => item.id && item.id !== current).slice(0, 8);
   if (!list.length) {

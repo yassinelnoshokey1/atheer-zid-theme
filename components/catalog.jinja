@@ -66,7 +66,8 @@
             <p>{{ _("Try adjusting filters or browse all products.") }}</p>
           {% endif %}
           <a class="btn btn-primary" href="{{ url_for('list_products') }}">{{ _("View all products") }}</a>
-          <div class="pill-row" style="justify-content:center;margin-top:16px">
+          <div class="product-grid" data-suggest-products></div>
+          <div class="pill-row" data-suggest-categories style="justify-content:center;margin-top:16px">
             <a class="pill" href="{{ url_for('list_categories') }}">{{ _("Categories") }}</a>
             <a class="pill" href="/brands">{{ _("Brands") }}</a>
             <a class="pill" href="{{ url_for('list_products') }}">{{ _("All products") }}</a>

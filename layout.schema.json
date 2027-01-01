@@ -1292,6 +1292,60 @@
           }
         },
         {
+          "id": "sticky_gallery",
+          "type": "checkbox",
+          "label": { "ar": "معرض ثابت على سطح المكتب", "en": "Sticky desktop gallery" },
+          "default": true,
+          "info": { "ar": "يثبت صور المنتج أثناء تمرير التفاصيل", "en": "Keeps product images in view while details scroll" }
+        },
+        {
+          "id": "gallery_zoom",
+          "type": "checkbox",
+          "label": { "ar": "تكبير صور المنتج", "en": "Product image zoom" },
+          "default": true,
+          "info": { "ar": "تكبير باللمس أو النقر المزدوج مع عارض", "en": "Pinch or double-tap zoom with a lightbox" }
+        },
+        {
+          "id": "gallery_video",
+          "type": "checkbox",
+          "label": { "ar": "فيديو في معرض المنتج", "en": "Gallery video" },
+          "default": true,
+          "info": { "ar": "يعرض فيديو المنتج إن وُجد", "en": "Shows the product video when present" }
+        },
+        {
+          "id": "size_guide_text",
+          "type": "richtext",
+          "label": { "ar": "نص دليل المقاسات", "en": "Size guide text" },
+          "info": { "ar": "نص إضافي داخل نافذة دليل المقاسات", "en": "Extra text inside the size-guide modal" }
+        },
+        {
+          "id": "size_guide_image",
+          "type": "image",
+          "label": { "ar": "صورة دليل المقاسات", "en": "Size guide image" },
+          "info": { "ar": "صورة تظهر داخل دليل المقاسات", "en": "Image shown inside the size guide" }
+        },
+        {
+          "id": "size_guide_categories",
+          "type": "list",
+          "label": { "ar": "دليل المقاسات حسب التصنيف", "en": "Size guide by category" },
+          "settings": [
+            {
+              "id": "category",
+              "type": "category",
+              "label": { "ar": "التصنيف", "en": "Category" },
+              "info": { "ar": "التصنيف الذي يظهر له الدليل", "en": "Category that shows the guide" }
+            },
+            {
+              "id": "enabled",
+              "type": "checkbox",
+              "label": { "ar": "إظهار الدليل", "en": "Show guide" },
+              "default": true,
+              "info": { "ar": "أوقف لإخفاء الدليل لهذا التصنيف", "en": "Turn off to hide the guide for this category" }
+            }
+          ],
+          "info": { "ar": "اترك القائمة فارغة لإظهار الدليل لكل التصنيفات", "en": "Leave empty to show the guide for every category" }
+        },
+        {
           "id": "badge_rules",
           "type": "list",
           "label": {
@@ -1525,6 +1579,28 @@
             "ar": "فعّل أو أوقف: اقتراحات المنتجات في درج السلة. الافتراضي مناسب لمعظم المتاجر",
             "en": "Product suggestions in the cart drawer"
           }
+        },
+        {
+          "id": "drawer_upsell",
+          "type": "checkbox",
+          "label": { "ar": "اقتراح لإكمال الشحن", "en": "Free-shipping upsell" },
+          "default": true,
+          "info": { "ar": "يعرض المتبقي للشحن المجاني ومنتجات قريبة من المبلغ", "en": "Shows the remaining free-shipping amount and nearby products" }
+        },
+        {
+          "id": "upsell_category",
+          "type": "category",
+          "label": { "ar": "تصنيف اقتراحات السلة", "en": "Upsell category" },
+          "info": { "ar": "إن تُرك فارغاً تُستخدم الأكثر مبيعاً", "en": "Leave empty to use best sellers" }
+        },
+        {
+          "id": "upsell_count",
+          "type": "range",
+          "label": { "ar": "عدد اقتراحات السلة", "en": "Upsell product count" },
+          "default": 3,
+          "min": 2,
+          "max": 4,
+          "info": { "ar": "من منتجين إلى أربعة", "en": "Between two and four products" }
         },
         {
           "id": "payment_override",

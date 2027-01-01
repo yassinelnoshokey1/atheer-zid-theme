@@ -81,7 +81,12 @@
         "code": "FREESHIP",
         "weight": 1
       }
-    ]
+    ],
+    "product_sticky_gallery": true,
+    "product_gallery_zoom": true,
+    "product_gallery_video": true,
+    "cart_drawer_upsell": true,
+    "cart_upsell_count": 3
   },
   "en": {
     "identity_store_type": "luxury",
@@ -165,6 +170,11 @@
         "code": "FREESHIP",
         "weight": 1
       }
-    ]
+    ],
+    "product_sticky_gallery": true,
+    "product_gallery_zoom": true,
+    "product_gallery_video": true,
+    "cart_drawer_upsell": true,
+    "cart_upsell_count": 3
   }
 }

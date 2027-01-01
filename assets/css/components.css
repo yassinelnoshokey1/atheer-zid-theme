@@ -786,6 +786,10 @@
   .pdp {
     grid-template-columns: 1fr 1fr;
   }
+  .gallery-main--sticky {
+    position: sticky;
+    top: 96px;
+  }
 }
 
 .gallery-main {

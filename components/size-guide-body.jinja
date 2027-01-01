@@ -1,3 +1,9 @@
+{% if safeget(settings, "product_size_guide_image", none) %}
+  <img class="size-guide-image" src="{{ image_url(settings.product_size_guide_image, w=800, q=78, f='auto') }}" alt="" width="640" height="360" loading="lazy">
+{% endif %}
+{% if safeget(settings, "product_size_guide_text", "") %}
+  <div class="size-guide-text">{{ settings.product_size_guide_text | safe }}</div>
+{% endif %}
 {% set size_guide_state = namespace(show=false, chart=none) %}
 {% include "components/size-guide-match.jinja" %}
 {% if size_guide_state.chart and size_guide_state.chart.rows %}

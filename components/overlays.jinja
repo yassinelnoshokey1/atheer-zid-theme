@@ -19,6 +19,12 @@
       {% endif %}
     {% endif %}
     {% include "components/gift-cart.jinja" %}
+    {% if safeget(settings, "cart_drawer_upsell", true) %}
+      <div class="cart-upsell" data-cart-upsell hidden>
+        <p data-upsell-remaining></p>
+        <div class="cart-upsell__list" data-upsell-list></div>
+      </div>
+    {% endif %}
     {% if safeget(settings, "cart_empty_recs", safeget(settings, "commerce_empty_cart_recs", true)) %}
       <details class="cart-recs" data-cart-recs open>
         <summary class="section-head"><h2>{{ _("You may also like") }}</h2></summary>
