@@ -1,6 +1,6 @@
 # Atheer (أثير) — Zid Vitrin Theme
 
-**Version 1.0.20** · Arabic-first storefront theme for Zid · Apache License 2.0
+**Version 1.0.21** · Arabic-first storefront theme for Zid · Apache License 2.0
 
 This repository is the source of truth for the Atheer theme.
 

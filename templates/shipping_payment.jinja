@@ -24,9 +24,23 @@
               </p>
             {% endif %}
             {% if method.cost %}
-              <p>{{ _("Shipping cost") }}: {{ method.cost.amount or method.cost }}</p>
+              <p>{{ _("Shipping cost") }}:
+                {% if method.cost.cost_string or method.cost.amount %}
+                  {{ method.cost.cost_string or method.cost.amount }}
+                {% elif method.cost[0] is defined %}
+                  {% for tier in method.cost %}{{ tier.title }} {{ tier.cost_string or tier.cost }}{% if not loop.last %} · {% endif %}{% endfor %}
+                {% else %}
+                  {{ method.cost }}
+                {% endif %}
+              </p>
             {% endif %}
-            <p>{{ _("Cash on delivery") }}: {% if method.cod_enabled %}{{ _("Available") }}{% if method.cod_fee %} ({{ method.cod_fee }}){% endif %}{% else %}{{ _("Unavailable") }}{% endif %}</p>
+            {% set cod_fee = method.cod_fee %}
+            {% if cod_fee and cod_fee[0] is defined and cod_fee.cod_fee is not defined %}
+              {% set cod_fee = cod_fee[0].cod_fee_string or cod_fee[0].cod_fee %}
+            {% elif cod_fee and cod_fee.cod_fee_string %}
+              {% set cod_fee = cod_fee.cod_fee_string %}
+            {% endif %}
+            <p>{{ _("Cash on delivery") }}: {% if method.cod_enabled %}{{ _("Available") }}{% if cod_fee %} ({{ cod_fee }}){% endif %}{% else %}{{ _("Unavailable") }}{% endif %}</p>
           </article>
         {% endfor %}
       {% else %}

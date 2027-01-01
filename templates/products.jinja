@@ -1,11 +1,17 @@
 {% extends "layout.jinja" %}
 {% block title %}{{ _("All products") }} – {{ store.name }}{% endblock %}
 {% block content %}
+  {% set query = session.query_params.get('q', '') if session.query_params else '' %}
   <div class="container section" style="padding-bottom:0">
     {% with items=[{'href': url_for('home'), 'label': _('Home')}, {'label': _('All products')}] %}
       {% include "components/breadcrumbs.jinja" %}
     {% endwith %}
-    <h1>{{ _("All products") }}</h1>
+    <section class="page-hero">
+      <div class="copy">
+        <h1>{{ _("All products") }}</h1>
+        {% if query %}<p>{{ query }}</p>{% endif %}
+      </div>
+    </section>
   </div>
   {% with listing_title=_("All products"), show_search=true %}
     {% include "components/catalog.jinja" %}

@@ -30,7 +30,7 @@
 
     <div class="pdp">
       <div>
-        <div class="gallery-main">
+        <div class="gallery-main" data-gallery>
           {% if selected.formatted_sale_price or product.formatted_sale_price %}
             <span class="sale-badge">{{ _("Sale") }}{% if product.discount_percentage %} {{ product.discount_percentage }}%{% endif %}</span>
           {% endif %}
@@ -87,7 +87,7 @@
             {% for option in product.options %}
               <div>
                 <strong>{{ option.name }}</strong>
-                <div class="option-pills" role="group" aria-label="{{ option.name }}">
+                <div class="option-pills{% if 'لون' in (option.name or '') or 'color' in ((option.name or '') | lower) %} option-swatches{% else %} option-chips{% endif %}" role="group" aria-label="{{ option.name }}">
                   {% for choice in option.choices or option.values or [] %}
                     <button class="pill" type="button" data-option-choice aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ choice.name or choice.value or choice }}</button>
                   {% endfor %}
@@ -176,6 +176,7 @@
         <ul class="trust-mini">
           <li>{{ safeget(settings, "commerce_trust_one", _("Authentic products")) }}</li>
           <li>{{ safeget(settings, "commerce_trust_two", _("Fast shipping")) }}</li>
+          <li>{{ _("Delivery usually takes 1 to 4 business days depending on the city.") }}</li>
           <li>{{ safeget(settings, "commerce_trust_three", _("Easy returns")) }}</li>
         </ul>
         {% if safeget(settings, "commerce_payment_icons", true) %}

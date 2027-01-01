@@ -27,6 +27,7 @@
       {% endif %}
     {% endfor %}
   {% endif %}
+  <div data-brand-filter></div>
   <details class="filter-group" open>
     <summary>{{ _("Price") }}{% if session.currency %} ({{ session.currency.symbol or session.currency.code or session.currency }}){% endif %}</summary>
     <label class="filter-option">{{ _("Minimum") }}

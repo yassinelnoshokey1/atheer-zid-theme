@@ -107,16 +107,22 @@ export function initChrome() {
   });
 
   const sticky = document.querySelector("[data-sticky-atc]");
-  const anchor = document.querySelector("[data-add-to-cart]");
+  const anchor = document.querySelector("#product-form [data-add-to-cart], .pdp-actions [data-add-to-cart]");
   if (sticky && anchor && "IntersectionObserver" in window) {
+    const syncSticky = (away) => {
+      const show = away && window.scrollY > 80;
+      sticky.classList.toggle("is-visible", show);
+      document.documentElement.toggleAttribute("data-sticky-atc-visible", show);
+      scheduleFloatOffsets();
+    };
     const observer = new IntersectionObserver(
       (entries) => {
-        sticky.classList.toggle("is-visible", !entries[0].isIntersecting);
-        scheduleFloatOffsets();
+        syncSticky(!entries[0].isIntersecting);
       },
       { threshold: 0 },
     );
     observer.observe(anchor);
+    window.addEventListener("scroll", () => syncSticky(!anchor.getBoundingClientRect || anchor.getBoundingClientRect().bottom < 0 || anchor.getBoundingClientRect().top > window.innerHeight), { passive: true });
   }
 
   function visibleBox(selector) {

@@ -2911,3 +2911,199 @@ html[data-theme="dark"] {
     display: none;
   }
 }
+
+/* 1.0.21 inner pages */
+.blog-card img,
+.blog-grid .blog-card img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  background: var(--media-bg, #f6efe8);
+}
+.page-article > img,
+.page-shell img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius, 16px);
+}
+.gallery-main {
+  touch-action: pan-y;
+}
+.gallery-main video,
+.gallery-main [data-gallery-video] {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #1c1014;
+}
+.gallery-zoom {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-start: 12px;
+  z-index: 2;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #1c1014;
+  color: #fff;
+}
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.gallery-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--atheer-border, #e7e0da);
+}
+.gallery-dots button[aria-current="true"] {
+  background: var(--atheer-primary, #3b1323);
+  transform: scale(1.25);
+}
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(28, 16, 20, 0.82);
+}
+.gallery-lightbox[hidden] {
+  display: none;
+}
+.gallery-lightbox img {
+  max-width: min(920px, 100%);
+  max-height: 86vh;
+  object-fit: contain;
+}
+.gallery-lightbox button {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1c1014;
+}
+.option-chips .pill,
+.option-chips [data-option-choice],
+.option-chips [data-qv-option] {
+  min-height: 40px;
+  border-radius: 999px;
+}
+.option-swatches .pill,
+.option-swatches [data-option-choice] {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  text-indent: -999px;
+}
+.option-pills [disabled],
+.option-pills [aria-disabled="true"],
+.option-pills .is-soldout {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.filter-chip {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--atheer-border, #e7e0da);
+  border-radius: 999px;
+  background: var(--atheer-card, #fff);
+  color: var(--atheer-text, #1c1917);
+}
+.filter-chip::after {
+  content: " ×";
+}
+.shipping-card,
+.bank-card,
+.form-card,
+.summary-card,
+.faq-item,
+.review-card {
+  background: var(--atheer-card, #fff);
+  border: 1px solid var(--atheer-border, #e7e0da);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.btn:focus-visible,
+.pill:focus-visible,
+.icon-btn:focus-visible,
+.filter-chip:focus-visible,
+.gallery-zoom:focus-visible,
+.thumbs button:focus-visible,
+.tab-list button:focus-visible,
+.faq-item button:focus-visible {
+  outline: 2px solid var(--atheer-secondary, #c4a574);
+  outline-offset: 2px;
+}
+.btn:active,
+.pill:active,
+.filter-chip:active,
+.thumbs button:active {
+  transform: translateY(1px);
+}
+@media (max-width: 991px) {
+  .sticky-atc {
+    inset-inline: 12px;
+    bottom: calc(var(--bottom-nav-h) + 8px);
+    border-radius: 16px;
+    border: 1px solid var(--atheer-border, #e7e0da);
+    box-shadow: 0 8px 24px rgba(28, 16, 20, 0.12);
+  }
+  html[data-sticky-atc-visible] body {
+    padding-bottom: calc(var(--bottom-nav-h) + 76px);
+  }
+  .cart-layout,
+  .pdp,
+  .page-shell,
+  .container.section {
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .tabs.is-accordion .tab-list {
+    display: grid;
+    gap: 8px;
+  }
+  .tabs.is-accordion .tab-list button {
+    width: 100%;
+    justify-content: space-between;
+    text-align: start;
+  }
+  .gallery-main {
+    border-radius: 16px;
+  }
+  .thumbs {
+    display: none;
+  }
+}
+html[data-theme="dark"] .filter-chip,
+html[data-theme="dark"] .shipping-card,
+html[data-theme="dark"] .form-card,
+html[data-theme="dark"] .summary-card,
+html[data-theme="dark"] .faq-item {
+  background: var(--atheer-card);
+  color: var(--atheer-text);
+  border-color: var(--atheer-border);
+}
