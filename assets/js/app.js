@@ -270,14 +270,13 @@ function initGiftOptions() {
 async function boot() {
   if (boot.started) return;
   boot.started = true;
-  const [{ initThemeMode }, { initChrome }, { initSearchOverlay }, { initCommerce }, { initProductFinder }, { initInnerPages }, { initMerchant }, { initPayments }] = await Promise.all([
+  const template = document.body.getAttribute("data-template") || "";
+  const [{ initThemeMode }, { initChrome }, { initSearchOverlay }, { initProductFinder }, { initInnerPages }, { initPayments }] = await Promise.all([
     import(versionedModule("./modules/theme-mode.js")),
     import(versionedModule("./modules/chrome.js")),
     import(versionedModule("./modules/search.js")),
-    import(versionedModule("./modules/commerce.js")),
     import(versionedModule("./modules/finder.js")),
     import(versionedModule("./modules/inner.js")),
-    import(versionedModule("./modules/merchant.js")),
     import(versionedModule("./modules/payments.js")),
   ]);
   initThemeMode();
@@ -287,7 +286,11 @@ async function boot() {
   initInnerPages();
   initPayments();
   const preview = /(?:\?|&)wheel_preview=1(?:&|$)/.test(location.search);
-  const later = () => {
+  const later = async () => {
+    const [{ initMerchant }, { initCommerce }] = await Promise.all([
+      import(versionedModule("./modules/merchant.js")),
+      import(versionedModule("./modules/commerce.js")),
+    ]);
     initMerchant();
     initJournalRail();
     initMegaBuilder();
@@ -295,9 +298,9 @@ async function boot() {
     initGiftOptions();
     initCommerce();
   };
-  if (preview) later();
-  else if ("requestIdleCallback" in window) window.requestIdleCallback(later, { timeout: 1800 });
-  else window.setTimeout(later, 1);
+  if (preview || template === "product_details") later();
+  else if ("requestIdleCallback" in window) window.requestIdleCallback(() => { later(); }, { timeout: 2200 });
+  else window.setTimeout(() => { later(); }, 1);
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

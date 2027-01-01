@@ -487,7 +487,7 @@ function renderWheel(disk, segments) {
   const cx = 100;
   const cy = 100;
   const radius = 78;
-  const textRadius = 54;
+  const textRadius = 64;
   const arcWidth = Math.max(26, 2 * textRadius * Math.sin((slice * Math.PI) / 360) * 0.7);
   const paths = segments.map((item, index) => {
     const start = (index * slice - 90) * Math.PI / 180;
@@ -508,8 +508,7 @@ function renderWheel(disk, segments) {
     const rad = (mid - 90) * Math.PI / 180;
     const lx = cx + textRadius * Math.cos(rad);
     const ly = cy + textRadius * Math.sin(rad);
-    const leftHalf = mid > 180;
-    const textRot = leftHalf ? mid + 90 : mid - 90;
+    const textRot = 0;
     const lineHeight = size + 1;
     const tspans = lines.map((line, lineIndex) => {
       const dy = lineIndex === 0 ? ((lines.length - 1) * lineHeight) / -2 : lineHeight;
@@ -817,7 +816,7 @@ function initWheel() {
     if (spinBtn) spinBtn.disabled = true;
     if (!reduce && wheel) {
       popup.classList.add("is-spinning");
-      wheel.style.transition = "transform 4.6s cubic-bezier(.12,.72,.08,1)";
+      wheel.style.transition = "transform 4.5s cubic-bezier(.12,.72,.08,1)";
       wheel.style.transform = "rotate(" + target + "deg)";
       const done = () => {
         wheel.removeEventListener("transitionend", done);
@@ -826,7 +825,7 @@ function initWheel() {
       wheel.addEventListener("transitionend", done);
       window.setTimeout(() => {
         if (!spun) finish(segment);
-      }, 5000);
+      }, 4500);
     } else {
       popup.classList.add("is-fading");
       window.setTimeout(() => finish(segment), 280);
