@@ -1,0 +1,214 @@
+(function () {
+  const main = document.getElementById("main");
+  const search = document.getElementById("search");
+  const themeToggle = document.getElementById("theme-toggle");
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function shot(src, alt) {
+    if (!src) return `<div class="placeholder">لا توجد صورة من المتجر التجريبي لهذا القسم بعد.</div>`;
+    return `<figure class="shot"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'الصورة ستظهر هنا بعد رفع لقطة المحرر: ${esc(src)}'}))"><figcaption>${esc(alt)}</figcaption></figure>`;
+  }
+
+  function fields(rows) {
+    if (!rows || !rows.length) return "<p class=\"muted\">لا توجد حقول إضافية في هذا القسم.</p>";
+    return `<ol class="fields">${rows.map((row) => `<li>
+      <h3>${esc(row.label)}</h3>
+      <p>${esc(row.does)}</p>
+      <p><strong>مثال:</strong> ${esc(row.example)}</p>
+      <p class="tip"><strong>نصيحة:</strong> ${esc(row.tip)}</p>
+    </li>`).join("")}</ol>`;
+  }
+
+  function setNav(name) {
+    document.querySelectorAll("[data-nav]").forEach((link) => {
+      link.classList.toggle("is-active", link.getAttribute("data-nav") === name);
+    });
+  }
+
+  function route() {
+    const hash = (location.hash || "#/").replace(/^#/, "");
+    const parts = hash.split("/").filter(Boolean);
+    const query = (search.value || "").trim();
+    if (!parts.length) return renderStart();
+    if (parts[0] === "sections" && parts[1]) return renderSection(parts[1]);
+    if (parts[0] === "sections") return renderSections(query);
+    if (parts[0] === "settings" && parts[1]) return renderSettingsGroup(parts[1]);
+    if (parts[0] === "settings") return renderSettings();
+    if (parts[0] === "features" && parts[1]) return renderFeature(parts[1]);
+    if (parts[0] === "features") return renderFeatures();
+    if (parts[0] === "zid") return renderZid();
+    if (parts[0] === "faq") return renderFaq();
+    if (parts[0] === "support") return renderSupport();
+    renderStart();
+  }
+
+  function renderStart() {
+    setNav("start");
+    const presets = (window.ATHEER_PRESETS || []).map((item) => `<li>${esc(item.name)}</li>`).join("");
+    main.innerHTML = `<section class="hero">
+      <p class="muted">الدليل الرسمي</p>
+      <h1>دليل تخصيص ثيم أثير</h1>
+      <p class="lead">هذا الدليل يشرح إعدادات الثيم بلغة بسيطة. كل حقل فيه اسمه كما يظهر في المحرر، ومعناه، ومثال، ونصيحة.</p>
+      <div class="actions">
+        <a class="btn" href="#/sections">تصفح الأقسام</a>
+        <a class="btn" href="#/settings">إعدادات المحرر</a>
+        <a class="btn" href="https://rz3ia7.zid.store/" target="_blank" rel="noopener">افتح المتجر التجريبي</a>
+      </div>
+    </section>
+    <section class="panel" style="padding:20px">
+      <h2>البداية في أربع خطوات</h2>
+      <ol class="steps">
+        <li>من لوحة زد افتح المتجر الإلكتروني ثم الثيمات، وثبّت ثيم أثير.</li>
+        <li>اضغط تخصيص لفتح محرر الثيم.</li>
+        <li>من الهوية والألوان اختر نوع المتجر: عطور، أزياء، إلكترونيات، ألعاب، تجميل، أو بسيط.</li>
+        <li>من رأس الصفحة ارفع الشعار، ثم احفظ وانشر.</li>
+      </ol>
+      <h3>الأنماط الجاهزة</h3>
+      <ul>${presets}</ul>
+      <p class="muted">اختيار نوع المتجر يضبط الألوان واستدارة البطاقات. يمكنك بعدها تغيير لون واحد دون أن تفقد الباقي.</p>
+    </section>`;
+  }
+
+  function renderSections(query) {
+    setNav("sections");
+    const sections = window.ATHEER_SECTIONS || [];
+    const cats = window.ATHEER_CATEGORIES || [];
+    const filtered = sections.filter((section) => !query || `${section.name} ${section.does} ${section.settings.map((row) => row.label).join(" ")}`.includes(query));
+    const index = cats.map((cat) => {
+      const count = filtered.filter((section) => section.cat === cat.id).length;
+      return `<a href="#/sections" data-jump="${esc(cat.id)}"><span>${esc(cat.name)}</span><span>${count}</span></a>`;
+    }).join("");
+    const groups = cats.map((cat) => {
+      const items = filtered.filter((section) => section.cat === cat.id);
+      if (!items.length) return "";
+      return `<section id="${esc(cat.id)}"><h2>${esc(cat.name)}</h2><div class="grid">${items.map((section) => `<a class="card" href="#/sections/${esc(section.id)}">
+        ${section.image ? `<img src="${esc(section.image)}" alt="${esc(section.name)}" loading="lazy">` : `<div class="placeholder">بدون صورة بعد</div>`}
+        <h3>${esc(section.name)}</h3>
+        <p class="muted">${esc(section.does)}</p>
+      </a>`).join("")}</div></section>`;
+    }).join("");
+    main.innerHTML = `<div class="layout"><aside class="index"><strong>الفهرس</strong>${index}</aside><div>${groups || "<p>لا توجد نتائج.</p>"}</div></div>`;
+  }
+
+  function renderSection(id) {
+    setNav("sections");
+    const section = (window.ATHEER_SECTIONS || []).find((item) => item.id === id);
+    if (!section) {
+      main.innerHTML = "<p>القسم غير موجود.</p>";
+      return;
+    }
+    main.innerHTML = `<p><a href="#/sections">كل الأقسام</a></p>
+      <section class="hero"><h1>${esc(section.name)}</h1><p>${esc(section.does)}</p><p class="muted">أين يظهر: ${esc(section.where)}</p></section>
+      <div class="settings-layout">
+        <div>
+          ${shot(section.image, "شكل القسم في المتجر التجريبي")}
+          ${section.imageMobile ? shot(section.imageMobile, "شكل القسم على الجوال") : ""}
+          ${shot(section.editor, "لوحة إعدادات القسم في محرر زد")}
+        </div>
+        <div>
+          <h2>إعدادات القسم</h2>
+          <p class="muted">الأسماء هنا هي نفسها الظاهرة في محرر الثيم.</p>
+          ${fields(section.settings)}
+        </div>
+      </div>`;
+  }
+
+  function renderSettings() {
+    setNav("settings");
+    const groups = window.ATHEER_SETTINGS || [];
+    main.innerHTML = `<section class="hero"><h1>إعدادات المحرر</h1><p class="lead">هذه إعدادات الثيم العامة، ورأس الصفحة، والتذييل. افتح المجموعة لترى كل حقل.</p></section>
+      <div class="grid">${groups.map((group) => `<a class="card" href="#/settings/${esc(group.id)}"><h3>${esc(group.name)}</h3><p class="muted">${group.settings.length} إعداد</p></a>`).join("")}</div>`;
+  }
+
+  function renderSettingsGroup(id) {
+    setNav("settings");
+    const group = (window.ATHEER_SETTINGS || []).find((item) => item.id === id);
+    if (!group) {
+      main.innerHTML = "<p>المجموعة غير موجودة.</p>";
+      return;
+    }
+    main.innerHTML = `<p><a href="#/settings">كل الإعدادات</a></p>
+      <section class="hero"><h1>${esc(group.name)}</h1><p class="lead">الصورة من محرر زد، وبجانبها شرح كل حقل.</p></section>
+      <div class="settings-layout">
+        ${shot(group.editor, "لوحة " + group.name)}
+        <div>${fields(group.settings)}</div>
+      </div>`;
+  }
+
+  function renderFeatures() {
+    setNav("features");
+    main.innerHTML = `<section class="hero"><h1>أدوات البيع</h1><p class="lead">كل أداة لها خطوات تشغيل من محرر الثيم.</p></section>
+      <div class="grid">${(window.ATHEER_FEATURES || []).map((feature) => `<a class="card" href="#/features/${esc(feature.id)}"><h3>${esc(feature.name)}</h3><p class="muted">${esc(feature.summary)}</p></a>`).join("")}</div>`;
+  }
+
+  function renderFeature(id) {
+    setNav("features");
+    const feature = (window.ATHEER_FEATURES || []).find((item) => item.id === id);
+    if (!feature) {
+      main.innerHTML = "<p>الأداة غير موجودة.</p>";
+      return;
+    }
+    main.innerHTML = `<p><a href="#/features">كل الأدوات</a></p>
+      <section class="hero"><h1>${esc(feature.name)}</h1><p>${esc(feature.summary)}</p></section>
+      <div class="settings-layout">
+        ${shot(feature.editor, "مكان إعداد " + feature.name)}
+        <div><h2>طريقة التشغيل</h2><ol class="steps">${feature.steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></div>
+      </div>`;
+  }
+
+  function renderZid() {
+    setNav("zid");
+    main.innerHTML = `<section class="hero"><h1>ما يأتي تلقائياً من زد</h1><p class="lead">هذه البيانات لا تُكتب داخل الثيم. عدّلها من لوحة زد، والثيم يعرضها.</p></section>
+      <section class="panel" style="padding:20px"><ul>
+        <li>وسائل الدفع المفعّلة، وأيقوناتها في صفحة المنتج والسلة.</li>
+        <li>الرقم الضريبي يظهر فقط إذا كان ظاهراً في إعدادات الضريبة، مع رابط الشهادة إن وُجد.</li>
+        <li>رابط المركز السعودي للأعمال من بيانات التواصل في زد.</li>
+        <li>الهاتف والبريد والعنوان من إعدادات المتجر.</li>
+        <li>نص من نحن من صفحات المتجر أو إعداد التذييل.</li>
+        <li>تقييمات المنتجات المعتمدة.</li>
+        <li>التصنيفات والمنتجات والأسعار والمخزون.</li>
+      </ul></section>`;
+  }
+
+  function renderFaq() {
+    setNav("faq");
+    main.innerHTML = `<section class="hero"><h1>أسئلة شائعة</h1></section>
+      <section class="panel" style="padding:20px">
+        <h2>غيّرت الإعداد ولم يظهر</h2><p>احفظ ثم انشر. بعدها حدّث صفحة المتجر.</p>
+        <h2>القسم لا يظهر</h2><p>تأكد أنه غير مخفي، وأنه مضاف للصفحة الرئيسية من المحرر.</p>
+        <h2>الصور مقصوصة</h2><p>ارفع صورة للجوال في الحقل المخصص إن وجد، ولا تعتمد على قص صورة سطح المكتب.</p>
+        <h2>العجلة لا تظهر</h2><p>فعّل عجلة الكوبون من أدوات زيادة المبيعات، وتأكد أنك لم تغلقها سابقاً في نفس المتصفح.</p>
+        <h2>الشحن المجاني لا يظهر</h2><p>ضع حداً للشحن، أو فعّل قاعدة الشحن في زد، وتأكد أن مكان الشريط ليس مخفياً.</p>
+      </section>`;
+  }
+
+  function renderSupport() {
+    setNav("support");
+    main.innerHTML = `<section class="hero"><h1>الدعم</h1><p class="lead">إذا احتجت مساعدة في التخصيص، راسلنا.</p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/966560980121" target="_blank" rel="noopener">واتساب 966560980121</a>
+        <a class="btn" href="mailto:yassinhelnoshokey2020@gmail.com">yassinhelnoshokey2020@gmail.com</a>
+      </div></section>`;
+  }
+
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    themeToggle.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+    themeToggle.textContent = next === "dark" ? "الوضع الفاتح" : "الوضع الداكن";
+    try { localStorage.setItem("atheer-docs-theme", next); } catch (e) {}
+  });
+  search.addEventListener("input", () => {
+    if (!location.hash.startsWith("#/sections") || location.hash.split("/").length > 2) location.hash = "#/sections";
+    else route();
+  });
+  window.addEventListener("hashchange", route);
+  route();
+})();
