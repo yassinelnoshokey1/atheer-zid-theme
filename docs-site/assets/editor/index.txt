@@ -1,0 +1,103 @@
+# خريطة صور محرر الثيم. ضع الملف بنفس الاسم داخل هذا المجلد.
+add-section.png | نافذة إضافة قسم في محرر الثيم
+layout-identity.png | لوحة الهوية والألوان
+layout-fonts.png | لوحة الخطوط
+layout-cards.png | لوحة بطاقات المنتجات
+layout-product.png | لوحة صفحة المنتج
+layout-cart.png | لوحة السلة والشحن
+layout-sales.png | لوحة أدوات زيادة المبيعات
+layout-contact.png | لوحة التواصل
+layout-advanced.png | لوحة متقدم
+layout-commerce.png | لوحة خيارات محفوظة سابقاً
+layout-product_card.png | لوحة عدّاد بطاقة المنتج
+header-logo.png | لوحة الشعار
+header-header.png | لوحة خيارات الرأس
+header-menu.png | لوحة القائمة الرئيسية
+header-announcement_bar.png | لوحة شريط الإعلانات
+footer-about_us.png | لوحة عن المتجر
+footer-legal.png | لوحة البيانات النظامية
+footer-link_groups.png | لوحة مجموعات الروابط
+section-atelier-contact.png | إعدادات قسم تواصل مع الدار
+section-atelier-products.png | إعدادات قسم منتجات على أرض هادئة
+section-authenticity.png | إعدادات قسم بانر الأصالة
+section-banner-edit.png | إعدادات قسم بانر مع منتجات
+section-before-after.png | إعدادات قسم قبل وبعد
+section-branches.png | إعدادات قسم فروع قديمة
+section-brand-story.png | إعدادات قسم قصة البراند
+section-brands-grid.png | إعدادات قسم شبكة الماركات
+section-brands-marquee.png | إعدادات قسم أسماء الدار
+section-bundles.png | إعدادات قسم الباقات
+section-categories-strip.png | إعدادات قسم شريط التصنيفات
+section-countdown-offer.png | إعدادات قسم عرض بعدّاد
+section-editorial-cards.png | إعدادات قسم بطاقات تحريرية
+section-faq.png | إعدادات قسم الأسئلة الشائعة
+section-features-icons.png | إعدادات قسم لماذا نحن
+section-film-edit.png | إعدادات قسم فيلم مع منتجات
+section-fragrance-families.png | إعدادات قسم التشكيلات والبطاقات
+section-gift-banner.png | إعدادات قسم بانر الهدايا
+section-gift-box.png | إعدادات قسم صمّم صندوق هديتك
+section-gift-cards.png | إعدادات قسم بطاقات الهدايا والشحن
+section-hero-slider.png | إعدادات قسم سلايدر الواجهة
+section-house-links.png | إعدادات قسم روابط الدار
+section-image-tabs.png | إعدادات قسم إطلالات حسب الساعة
+section-image-with-text.png | إعدادات قسم صورة مع نص
+section-instagram-gallery.png | إعدادات قسم معرض إنستغرام
+section-journal-rail.png | إعدادات قسم من المجلة
+section-lookbook.png | إعدادات قسم إطلالة قديمة
+section-newsletter.png | إعدادات قسم النشرة البريدية
+section-note-compare.png | إعدادات قسم مقارنة المزايا
+section-photo-reviews.png | إعدادات قسم صور تقييمات العملاء
+section-platform-selector.png | إعدادات قسم اختيار المنصة
+section-product-spotlight.png | إعدادات قسم منتج مميز
+section-products-grid.png | إعدادات قسم شبكة المنتجات
+section-products-tabs.png | إعدادات قسم منتجات بتبويبات
+section-promo-banners-grid.png | إعدادات قسم شبكة البانرات
+section-recently-viewed.png | إعدادات قسم شوهد مؤخراً
+section-rich-text.png | إعدادات قسم قصة العلامة
+section-scent-finder.png | إعدادات قسم باحث المنتج
+section-scent-pyramid.png | إعدادات قسم هرم النوتات العطرية
+section-scent-stories.png | إعدادات قسم حكايات التشكيلة
+section-shop-by-need.png | إعدادات قسم تسوق حسب الاحتياج
+section-shoppable-look.png | إعدادات قسم صورة قابلة للتسوق
+section-shoppable-reels.png | إعدادات قسم ريلز قابلة للتسوق
+section-stagger-looks.png | إعدادات قسم إطلالات متدرجة
+section-stats-atelier.png | إعدادات قسم أرقام الدار
+section-store-locator.png | إعدادات قسم فروعنا
+section-store-rating.png | إعدادات قسم تقييم المتجر
+section-testimonials.png | إعدادات قسم آراء العملاء
+section-trust-payments.png | إعدادات قسم الثقة والدفع
+section-trust-strip.png | إعدادات قسم شريط الثقة
+section-video-banner.png | إعدادات قسم بانر فيديو
+section-watch-live.png | إعدادات قسم شاهده مباشرة
+section-branches-list.png | عنصر قائمة داخل قسم فروع قديمة
+section-brand-story-list.png | عنصر قائمة داخل قسم قصة البراند
+section-brands-grid-list.png | عنصر قائمة داخل قسم شبكة الماركات
+section-brands-marquee-list.png | عنصر قائمة داخل قسم أسماء الدار
+section-categories-strip-list.png | عنصر قائمة داخل قسم شريط التصنيفات
+section-editorial-cards-list.png | عنصر قائمة داخل قسم بطاقات تحريرية
+section-faq-list.png | عنصر قائمة داخل قسم الأسئلة الشائعة
+section-features-icons-list.png | عنصر قائمة داخل قسم لماذا نحن
+section-fragrance-families-list.png | عنصر قائمة داخل قسم التشكيلات والبطاقات
+section-gift-cards-list.png | عنصر قائمة داخل قسم بطاقات الهدايا والشحن
+section-hero-slider-list.png | عنصر قائمة داخل قسم سلايدر الواجهة
+section-house-links-list.png | عنصر قائمة داخل قسم روابط الدار
+section-image-tabs-list.png | عنصر قائمة داخل قسم إطلالات حسب الساعة
+section-instagram-gallery-list.png | عنصر قائمة داخل قسم معرض إنستغرام
+section-lookbook-list.png | عنصر قائمة داخل قسم إطلالة قديمة
+section-photo-reviews-list.png | عنصر قائمة داخل قسم صور تقييمات العملاء
+section-platform-selector-list.png | عنصر قائمة داخل قسم اختيار المنصة
+section-products-tabs-list.png | عنصر قائمة داخل قسم منتجات بتبويبات
+section-promo-banners-grid-list.png | عنصر قائمة داخل قسم شبكة البانرات
+section-scent-finder-list.png | عنصر قائمة داخل قسم باحث المنتج
+section-scent-pyramid-list.png | عنصر قائمة داخل قسم هرم النوتات العطرية
+section-scent-stories-list.png | عنصر قائمة داخل قسم حكايات التشكيلة
+section-shop-by-need-list.png | عنصر قائمة داخل قسم تسوق حسب الاحتياج
+section-shoppable-look-list.png | عنصر قائمة داخل قسم صورة قابلة للتسوق
+section-shoppable-reels-list.png | عنصر قائمة داخل قسم ريلز قابلة للتسوق
+section-stagger-looks-list.png | عنصر قائمة داخل قسم إطلالات متدرجة
+section-stats-atelier-list.png | عنصر قائمة داخل قسم أرقام الدار
+section-store-locator-list.png | عنصر قائمة داخل قسم فروعنا
+section-testimonials-list.png | عنصر قائمة داخل قسم آراء العملاء
+section-trust-payments-list.png | عنصر قائمة داخل قسم الثقة والدفع
+section-trust-strip-list.png | عنصر قائمة داخل قسم شريط الثقة
+section-watch-live-list.png | عنصر قائمة داخل قسم شاهده مباشرة

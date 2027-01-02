@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل ثيم أثير</title>
+  <meta name="description" content="الدليل الرسمي لتخصيص ثيم أثير: الأقسام، الإعدادات، وأدوات البيع بخطوات بسيطة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("atheer-docs-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">تخطي إلى المحتوى</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#/">
+        <span class="brand__mark" aria-hidden="true">أ</span>
+        <span>دليل أثير</span>
+      </a>
+      <nav class="tabs" aria-label="صفحات الدليل">
+        <a href="#/" data-nav="start">البداية</a>
+        <a href="#/sections" data-nav="sections">الأقسام</a>
+        <a href="#/settings" data-nav="settings">الإعدادات</a>
+        <a href="#/features" data-nav="features">أدوات البيع</a>
+        <a href="#/zid" data-nav="zid">من زد</a>
+        <a href="#/faq" data-nav="faq">أسئلة</a>
+        <a href="#/support" data-nav="support">الدعم</a>
+      </nav>
+      <label class="search">
+        <span class="visually-hidden">بحث</span>
+        <input id="search" type="search" placeholder="ابحث عن قسم أو إعداد" autocomplete="off">
+      </label>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">الوضع الداكن</button>
+    </div>
+  </header>
+  <main id="main" class="main"></main>
+  <footer class="footer">
+    <p>الدليل الرسمي لتخصيص ثيم أثير.</p>
+    <p>
+      <a href="https://rz3ia7.zid.store/" target="_blank" rel="noopener">المتجر التجريبي</a>
+      ·
+      <a href="https://dashboard.zid.sa/" target="_blank" rel="noopener">لوحة زد</a>
+      ·
+      <a href="https://wa.me/966560980121" target="_blank" rel="noopener">واتساب</a>
+    </p>
+  </footer>
+  <script src="assets/js/sections-data.js"></script>
+  <script src="assets/js/features-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
