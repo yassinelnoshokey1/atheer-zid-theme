@@ -1,4 +1,5 @@
 {% from "components/price-keep.jinja" import price_keep with context %}
+{% from "components/needs-choice.jinja" import needs_choice with context %}
 {% set fbt_on = safeget(settings, "product_cross_sell", safeget(settings, "commerce_cross_sell", true)) %}
 {% set fbt_max = safeget(settings, "product_fbt_max", 4) | int %}
 {% if fbt_max < 2 %}{% set fbt_max = 2 %}{% endif %}
@@ -57,7 +58,7 @@
           </p>
           {% if selected.in_stock == false %}
             <p class="fbt-card__stock">{{ _("Sold out") }}</p>
-          {% elif not (product.has_options or product.has_fields or product.product_class == 'dynamic_bundle') %}
+          {% elif not needs_choice(product) %}
             <button class="btn btn-outline fbt-card__add" type="button" data-fbt-one="{{ selected.id or product.id }}">{{ _("Add to cart") }}</button>
           {% endif %}
         </article>
@@ -74,7 +75,7 @@
           {% endif %}
           {% set rel_price = related.sale_price or related.price or 0 %}
           <span class="fbt-plus" aria-hidden="true">+</span>
-          <article class="fbt-card" data-fbt-card data-id="{{ related.id }}" data-price="{{ rel_price }}" data-compare="{{ related.price if related.sale_price else '' }}" data-stock="{{ '0' if related.in_stock == false else '1' }}" data-has-options="{{ '1' if related.has_options or related.has_fields or (related.variants and related.variants | length > 1) else '0' }}">
+          <article class="fbt-card" data-fbt-card data-id="{{ related.id }}" data-price="{{ rel_price }}" data-compare="{{ related.price if related.sale_price else '' }}" data-stock="{{ '0' if related.in_stock == false else '1' }}" data-has-options="{{ '1' if needs_choice(related) else '0' }}">
             <label class="fbt-check">
               <input type="checkbox" data-fbt-item value="{{ related.id }}" checked {% if related.in_stock == false %}disabled{% endif %}>
               <span class="visually-hidden">{{ related.name }}</span>
@@ -89,7 +90,7 @@
             <h3 class="fbt-card__name"><a href="{{ url_for('product_details', slug=related.slug) }}">{{ related.name }}</a></h3>
             <p class="fbt-card__variant" data-fbt-variant-label></p>
             <select class="fbt-card__select" data-fbt-variant hidden aria-label="{{ _('Choose an option') }}"></select>
-            {% if not (related.has_options or related.has_fields or (related.variants and related.variants | length > 1)) and related.in_stock != false %}
+            {% if not needs_choice(related) and related.in_stock != false %}
               <button class="btn btn-outline fbt-card__add" type="button" data-fbt-one="{{ related.id }}">{{ _("Add to cart") }}</button>
             {% endif %}
             <p class="fbt-card__price">

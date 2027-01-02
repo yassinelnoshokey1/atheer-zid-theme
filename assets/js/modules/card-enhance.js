@@ -24,10 +24,15 @@ export function initCardEnhance() {
       const response = await fetch("/api/v1/products/" + encodeURIComponent(id), { headers: { Accept: "application/json" }, credentials: "same-origin" });
       const product = await response.json();
       const variants = product.variants || product.results || [];
+      const needsChoice = !!(product.has_options || product.has_fields || product.product_class === "dynamic_bundle" || product.structure === "parent" || (product.options && product.options.length) || variants.length > 1 || (product.custom_option_fields && product.custom_option_fields.length) || (product.custom_user_input_fields && product.custom_user_input_fields.length) || (product.custom_input_fields && product.custom_input_fields.length));
       sheet.querySelector("#variant-sheet-title").textContent = product.name || "";
       const box = sheet.querySelector("[data-variant-options]");
       const confirm = sheet.querySelector("[data-variant-confirm]");
       confirm.textContent = document.documentElement.lang === "en" ? "Add to cart" : "أضف إلى السلة";
+      if (!needsChoice) {
+        if (window.atheerAddToCart) await window.atheerAddToCart(product.id, 1);
+        return;
+      }
       if (!variants.length) {
         box.innerHTML = "";
         confirm.onclick = async () => {

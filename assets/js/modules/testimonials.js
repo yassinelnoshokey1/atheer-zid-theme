@@ -66,7 +66,30 @@ function bindCarousel(root) {
     list.forEach((slide, index) => slide.setAttribute("aria-label", (index + 1) + (lang === "en" ? " of " : " من ") + list.length));
     if (!dots) return;
     dots.hidden = list.length < 2;
-    dots.innerHTML = list.map((_, index) => `<button type="button" data-dot="${index}" aria-label="${index + 1}"></button>`).join("");
+    dots.innerHTML = list.map((_, index) => `<button type="button" data-dot="${index}" aria-label="${index + 1}"${index === 0 ? ' class="is-active" aria-current="true"' : ""}></button>`).join("");
+  };
+  const syncDots = () => {
+    if (!dots || dots.hidden) return;
+    const list = slides();
+    if (!list.length) return;
+    const origin = track.getBoundingClientRect();
+    const rtl = document.documentElement.dir === "rtl";
+    let active = 0;
+    let best = Infinity;
+    list.forEach((slide, index) => {
+      const box = slide.getBoundingClientRect();
+      const distance = rtl ? Math.abs(box.right - origin.right) : Math.abs(box.left - origin.left);
+      if (distance < best) {
+        best = distance;
+        active = index;
+      }
+    });
+    dots.querySelectorAll("[data-dot]").forEach((button) => {
+      const on = Number(button.getAttribute("data-dot")) === active;
+      button.classList.toggle("is-active", on);
+      if (on) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
   };
   const go = (dir) => {
     const amount = track.clientWidth * (document.documentElement.dir === "rtl" ? -dir : dir);
@@ -96,7 +119,9 @@ function bindCarousel(root) {
   root.addEventListener("focusin", stop);
   root.addEventListener("focusout", start);
   track.addEventListener("touchstart", stop, { passive: true });
+  track.addEventListener("scroll", syncDots, { passive: true });
   paint();
+  syncDots();
   start();
 }
 
