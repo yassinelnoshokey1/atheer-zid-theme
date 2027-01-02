@@ -119,7 +119,8 @@
                         {% endif %}
                       </div>
                     </div>
-                    {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+                    {% from "components/needs-choice.jinja" import needs_choice with context %}
+                    {% if needs_choice(product) %}
                       <button class="btn btn-outline" type="button" data-quick-view="{{ product.id }}">{{ _("Choose options") }}</button>
                     {% elif product.in_stock != false %}
                       <button class="btn btn-primary" type="button" data-add-to-cart="{{ product.id }}">{{ _("Add to cart") }}</button>
@@ -211,7 +212,8 @@
               {% endif %}
             </p>
             <div class="lookbook-actions">
-              {% if product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+              {% from "components/needs-choice.jinja" import needs_choice with context %}
+              {% if needs_choice(product) %}
                 <button class="btn btn-primary" type="button" data-quick-view="{{ product.id }}">{{ _("Choose options") }}</button>
               {% elif product.in_stock != false %}
                 <button class="btn btn-primary" type="button" data-add-to-cart="{{ product.id }}">{{ _("Add to cart") }}</button>

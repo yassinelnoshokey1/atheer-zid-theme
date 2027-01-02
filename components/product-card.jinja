@@ -1,4 +1,5 @@
 {% from "components/price-keep.jinja" import price_keep with context %}
+{% from "components/needs-choice.jinja" import needs_choice with context %}
 {% set selected = product.selected_product if product.selected_product is defined else product %}
 {% set img = none %}
 {% set hover_img = none %}
@@ -83,7 +84,7 @@
     </div>
     {% if product.in_stock == false %}
       <a class="btn btn-ghost btn-block product-card__cta" href="{{ product_url }}">{{ _("Sold out") }}</a>
-    {% elif product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
+    {% elif needs_choice(product) %}
       {% if safeget(settings, "cards_quick_add", true) %}
         <button class="btn btn-primary btn-block product-card__cta" type="button" data-quick-add="{{ product.id }}">{{ _("Choose options") }}</button>
       {% else %}

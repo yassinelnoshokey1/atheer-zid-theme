@@ -568,10 +568,11 @@ async function hydrateFbtCard(card) {
     if (!response.ok) return;
     const product = await response.json();
     const variants = product.variants || product.variants_list || [];
+    const needsChoice = !!(product.has_options || product.has_fields || product.product_class === "dynamic_bundle" || product.structure === "parent" || (product.options && product.options.length) || variants.length > 1 || (product.custom_option_fields && product.custom_option_fields.length) || (product.custom_user_input_fields && product.custom_user_input_fields.length));
     const select = card.querySelector("[data-fbt-variant]");
     const label = card.querySelector("[data-fbt-variant-label]");
     const addOne = card.querySelector("[data-fbt-one]");
-    if (select && variants.length > 1) {
+    if (select && needsChoice && variants.length > 1) {
       card.setAttribute("data-has-options", "1");
       if (addOne) addOne.hidden = true;
       const available = variants.filter((item) => item.in_stock !== false && item.quantity !== 0);
@@ -591,7 +592,8 @@ async function hydrateFbtCard(card) {
       if (label && product.attributes && product.attributes[0]) {
         label.textContent = product.attributes[0].value || product.attributes[0].name || "";
       }
-      if (!addOne && card.getAttribute("data-stock") !== "0") {
+      if (needsChoice && addOne) addOne.hidden = true;
+      if (!needsChoice && !addOne && card.getAttribute("data-stock") !== "0") {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "btn btn-outline fbt-card__add";

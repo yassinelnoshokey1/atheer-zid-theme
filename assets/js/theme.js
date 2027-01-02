@@ -931,6 +931,17 @@
     });
   }
 
+  function productNeedsChoice(product) {
+    if (!product) return false;
+    if (product.has_options || product.has_fields || product.product_class === "dynamic_bundle" || product.structure === "parent") return true;
+    if (product.options && product.options.length) return true;
+    if (product.variants && product.variants.length > 1) return true;
+    if (product.custom_option_fields && product.custom_option_fields.length) return true;
+    if (product.custom_user_input_fields && product.custom_user_input_fields.length) return true;
+    if (product.custom_input_fields && product.custom_input_fields.length) return true;
+    return false;
+  }
+
   function inStockVariants(product) {
     return ((product && product.variants) || []).filter(function (variant) {
       return variant && variant.in_stock !== false && variantStock(variant) > 0;
@@ -1000,8 +1011,10 @@
       if (parent) product = parent;
       variants = product.variants || [];
     }
-    if (!variants.length) {
-      return { id: product.id || productId, stock: variantStock(product), product: product, variant: product };
+    if (!variants.length || product.structure === "standalone" || !productNeedsChoice(product)) {
+      var simpleId = product.structure === "standalone" || !variants.length ? (product.id || productId) : (variants[0].id || product.id || productId);
+      var simpleStock = variants.length === 1 ? variantStock(variants[0]) : variantStock(product);
+      return { id: simpleId, stock: simpleStock, product: product, variant: variants[0] || product };
     }
     var selected = selectedOptionValues(scope);
     var variant = matchVariant(product, selected);
