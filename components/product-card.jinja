@@ -1,3 +1,4 @@
+{% from "components/price-keep.jinja" import price_keep with context %}
 {% set selected = product.selected_product if product.selected_product is defined else product %}
 {% set img = none %}
 {% set hover_img = none %}
@@ -61,10 +62,10 @@
     <div class="price-row">
       <div class="price-row__values">
         {% if product.formatted_sale_price %}
-          <span class="price">{{ product.formatted_sale_price }}</span>
-          <span class="price-old">{{ product.formatted_price }}</span>
+          <span class="price">{{ price_keep(product.formatted_sale_price) }}</span>
+          <span class="price-old">{{ price_keep(product.formatted_price) }}</span>
         {% else %}
-          <span class="price">{{ product.formatted_price }}</span>
+          <span class="price">{{ price_keep(product.formatted_price) }}</span>
         {% endif %}
       </div>
       <div class="product-card__tools">
@@ -80,12 +81,14 @@
         {% endif %}
       </div>
     </div>
-    {% if safeget(settings, "cards_quick_add", true) and (product.has_options or product.has_fields or product.product_class == 'dynamic_bundle') %}
-      <button class="btn btn-primary btn-block product-card__cta" type="button" data-quick-add="{{ product.id }}">{{ _("Quick add") }}</button>
+    {% if product.in_stock == false %}
+      <a class="btn btn-ghost btn-block product-card__cta" href="{{ product_url }}">{{ _("Sold out") }}</a>
     {% elif product.has_options or product.has_fields or product.product_class == 'dynamic_bundle' %}
-      <button class="btn btn-outline btn-block product-card__cta" type="button" data-quick-view="{{ product.id }}" data-testid="quick-view">{{ _("Quick view") }}</button>
-    {% elif product.in_stock == false %}
-      <a class="btn btn-ghost btn-block product-card__cta" href="{{ product_url }}">{{ _("View product") }}</a>
+      {% if safeget(settings, "cards_quick_add", true) %}
+        <button class="btn btn-primary btn-block product-card__cta" type="button" data-quick-add="{{ product.id }}">{{ _("Choose options") }}</button>
+      {% else %}
+        <button class="btn btn-outline btn-block product-card__cta" type="button" data-quick-view="{{ product.id }}" data-testid="quick-view">{{ _("Choose options") }}</button>
+      {% endif %}
     {% else %}
       <button class="btn btn-primary btn-block product-card__cta" type="button" data-add-to-cart="{{ product.id }}" data-testid="add-to-cart">{{ _("Add to cart") }}</button>
     {% endif %}

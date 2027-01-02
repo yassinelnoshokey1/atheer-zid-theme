@@ -22,9 +22,9 @@ export function initGiftBox() {
     const full = selected.size === size;
     if (full && discount > 0 && total) {
       const next = total * (1 - discount / 100);
-      totalNode.innerHTML = "<s>" + money(total) + "</s> <span>" + money(next) + "</span>";
+      totalNode.innerHTML = '<s><span class="price-keep"><bdi>' + money(total) + '</bdi></span></s> <span class="price-keep"><bdi>' + money(next) + "</bdi></span>";
     } else {
-      totalNode.textContent = total ? money(total) : "";
+      totalNode.innerHTML = total ? '<span class="price-keep"><bdi>' + money(total) + "</bdi></span>" : "";
     }
     addBtn.disabled = selected.size !== size;
   };
@@ -38,7 +38,7 @@ export function initGiftBox() {
         const img = product.main_image && product.main_image.image ? (product.main_image.image.thumbnail || product.main_image.image.medium || "") : "";
         const price = product.sale_price || product.price || 0;
         const safe = (value) => String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-        return `<button type="button" class="gift-box__item" data-gift-id="${safe(product.id)}" data-gift-price="${safe(price)}" aria-pressed="false"><img src="${safe(img)}" alt="" width="240" height="240" loading="lazy"><span>${safe(product.name || "")}</span><em>${safe(product.formatted_sale_price || product.formatted_price || "")}</em></button>`;
+        return `<button type="button" class="gift-box__item" data-gift-id="${safe(product.id)}" data-gift-price="${safe(price)}" aria-pressed="false"><img src="${safe(img)}" alt="" width="240" height="240" loading="lazy"><span>${safe(product.name || "")}</span><em><span class="price-keep"><bdi>${safe(product.formatted_sale_price || product.formatted_price || "")}</bdi></span></em></button>`;
       }).join("");
     })
     .catch(() => { grid.innerHTML = ""; });

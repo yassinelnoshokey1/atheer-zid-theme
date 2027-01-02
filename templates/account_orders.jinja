@@ -18,11 +18,11 @@
         <article class="review-card order-card" id="order-{{ order.id or order.code }}">
           <strong>{{ _("Order") }} #{{ order.id or order.code }}</strong>
           <p>{{ order.created_at or order.date }} · {{ order.order_status or order.status }}</p>
-          <p class="price">{{ order.order_total_string }}</p>
+          <p class="price">{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(order.order_total_string) }}</p>
           {% if order_lines %}
             <ul class="order-lines">
               {% for line in order_lines %}
-                <li>{{ line.name or line.product_name }} × {{ line.quantity or 1 }}{% if line.formatted_price or line.price_string %} — {{ line.formatted_price or line.price_string }}{% endif %}</li>
+                <li>{{ line.name or line.product_name }} × {{ line.quantity or 1 }}{% if line.formatted_price or line.price_string %} — {% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(line.formatted_price or line.price_string) }}{% endif %}</li>
               {% endfor %}
             </ul>
           {% endif %}

@@ -44,7 +44,7 @@ export function initPhase3() {
       await hydrateProduct(spot);
       card.hidden = false;
       card.querySelector("[data-hotspot-name]").textContent = spot.getAttribute("data-product-name") || "";
-      card.querySelector("[data-hotspot-price]").textContent = spot.getAttribute("data-product-price") || "";
+      card.querySelector("[data-hotspot-price]").innerHTML = window.atheerPriceHtml ? window.atheerPriceHtml(spot.getAttribute("data-product-price") || "") : (spot.getAttribute("data-product-price") || "");
       card.querySelector("[data-hotspot-link]").href = spot.getAttribute("data-product-url") || "#";
       card.querySelector("[data-hotspot-add]").setAttribute("data-add-to-cart", spot.getAttribute("data-product-id") || "");
     });
@@ -94,7 +94,7 @@ export function initPhase3() {
       video.src = reel.getAttribute("data-video") || "";
       video.poster = reel.getAttribute("data-poster") || "";
       viewer.querySelector("[data-reel-name]").textContent = reel.getAttribute("data-product-name") || "";
-      viewer.querySelector("[data-reel-price]").textContent = reel.getAttribute("data-product-price") || "";
+      viewer.querySelector("[data-reel-price]").innerHTML = window.atheerPriceHtml ? window.atheerPriceHtml(reel.getAttribute("data-product-price") || "") : (reel.getAttribute("data-product-price") || "");
       viewer.querySelector("[data-reel-link]").href = reel.getAttribute("data-product-url") || "#";
       const add = viewer.querySelector("[data-reel-add]");
       add.textContent = document.documentElement.lang === "en" ? "Add to cart" : "أضف إلى السلة";

@@ -86,6 +86,7 @@ function renderInstallments() {
         lang() === "en"
           ? "Split into " + count + " payments of " + part
           : "قسّطها على " + count + " دفعات بـ " + part;
+      if (window.atheerWrapPrices) window.atheerWrapPrices(text);
     }
   });
 }

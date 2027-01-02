@@ -1,3 +1,4 @@
+{% from "components/price-keep.jinja" import price_keep with context %}
 {% set fbt_on = safeget(settings, "product_cross_sell", safeget(settings, "commerce_cross_sell", true)) %}
 {% set fbt_max = safeget(settings, "product_fbt_max", 4) | int %}
 {% if fbt_max < 2 %}{% set fbt_max = 2 %}{% endif %}
@@ -27,6 +28,13 @@
   <section class="section fbt" data-fbt data-fbt-source="{{ fbt_source }}" data-fbt-max="{{ fbt_max }}" data-fbt-product="{{ product.id }}" data-fbt-category="{{ product.categories[0].id if product.categories else '' }}" {% if fbt_source != "category" and fbt_items.list | length < 1 %}hidden{% endif %}>
     <div class="section-head"><h2>{{ fbt_title }}</h2></div>
     <div class="fbt-layout">
+      <aside class="fbt-summary">
+        <p class="fbt-summary__count" data-fbt-count></p>
+        <p class="fbt-summary__total" data-fbt-total></p>
+        <p class="fbt-summary__save" data-fbt-save hidden></p>
+        <button class="btn btn-primary btn-block" type="button" data-fbt-add>{{ _("Add selected to cart") }}</button>
+        <p class="fbt-summary__status" data-fbt-status hidden role="status"></p>
+      </aside>
       <div class="fbt-track" data-fbt-track>
         <article class="fbt-card is-current" data-fbt-card data-id="{{ selected.id or product.id }}" data-price="{{ current_price }}" data-compare="{{ current_compare or '' }}" data-stock="{{ '0' if selected.in_stock == false else '1' }}">
           <label class="fbt-check">
@@ -44,10 +52,14 @@
           <h3 class="fbt-card__name">{{ product.name }}</h3>
           <p class="fbt-card__variant">{% if selected.name and selected.name != product.name %}{{ selected.name }}{% elif product.attributes and product.attributes | length %}{{ product.attributes[0].value if product.attributes[0].value is defined else product.attributes[0].name }}{% endif %}</p>
           <p class="fbt-card__price">
-            <strong><bdi>{{ selected.formatted_sale_price or selected.formatted_price or product.formatted_sale_price or product.formatted_price }}</bdi></strong>
-            {% if selected.formatted_sale_price or product.formatted_sale_price %}<s><bdi>{{ selected.formatted_price or product.formatted_price }}</bdi></s>{% endif %}
+            <strong>{{ price_keep(selected.formatted_sale_price or selected.formatted_price or product.formatted_sale_price or product.formatted_price) }}</strong>
+            {% if selected.formatted_sale_price or product.formatted_sale_price %}<s>{{ price_keep(selected.formatted_price or product.formatted_price) }}</s>{% endif %}
           </p>
-          {% if selected.in_stock == false %}<p class="fbt-card__stock">{{ _("Out of stock") }}</p>{% endif %}
+          {% if selected.in_stock == false %}
+            <p class="fbt-card__stock">{{ _("Sold out") }}</p>
+          {% elif not (product.has_options or product.has_fields or product.product_class == 'dynamic_bundle') %}
+            <button class="btn btn-outline fbt-card__add" type="button" data-fbt-one="{{ selected.id or product.id }}">{{ _("Add to cart") }}</button>
+          {% endif %}
         </article>
         {% for related in fbt_items.list %}
           {% set rel_img = none %}
@@ -62,7 +74,7 @@
           {% endif %}
           {% set rel_price = related.sale_price or related.price or 0 %}
           <span class="fbt-plus" aria-hidden="true">+</span>
-          <article class="fbt-card" data-fbt-card data-id="{{ related.id }}" data-price="{{ rel_price }}" data-compare="{{ related.price if related.sale_price else '' }}" data-stock="{{ '0' if related.in_stock == false else '1' }}">
+          <article class="fbt-card" data-fbt-card data-id="{{ related.id }}" data-price="{{ rel_price }}" data-compare="{{ related.price if related.sale_price else '' }}" data-stock="{{ '0' if related.in_stock == false else '1' }}" data-has-options="{{ '1' if related.has_options or related.has_fields or (related.variants and related.variants | length > 1) else '0' }}">
             <label class="fbt-check">
               <input type="checkbox" data-fbt-item value="{{ related.id }}" checked {% if related.in_stock == false %}disabled{% endif %}>
               <span class="visually-hidden">{{ related.name }}</span>
@@ -77,21 +89,17 @@
             <h3 class="fbt-card__name"><a href="{{ url_for('product_details', slug=related.slug) }}">{{ related.name }}</a></h3>
             <p class="fbt-card__variant" data-fbt-variant-label></p>
             <select class="fbt-card__select" data-fbt-variant hidden aria-label="{{ _('Choose an option') }}"></select>
+            {% if not (related.has_options or related.has_fields or (related.variants and related.variants | length > 1)) and related.in_stock != false %}
+              <button class="btn btn-outline fbt-card__add" type="button" data-fbt-one="{{ related.id }}">{{ _("Add to cart") }}</button>
+            {% endif %}
             <p class="fbt-card__price">
-              <strong><bdi>{{ related.formatted_sale_price or related.formatted_price }}</bdi></strong>
-              {% if related.formatted_sale_price %}<s><bdi>{{ related.formatted_price }}</bdi></s>{% endif %}
+              <strong>{{ price_keep(related.formatted_sale_price or related.formatted_price) }}</strong>
+              {% if related.formatted_sale_price %}<s>{{ price_keep(related.formatted_price) }}</s>{% endif %}
             </p>
-            {% if related.in_stock == false %}<p class="fbt-card__stock">{{ _("Out of stock") }}</p>{% endif %}
+            {% if related.in_stock == false %}<p class="fbt-card__stock">{{ _("Sold out") }}</p>{% endif %}
           </article>
         {% endfor %}
       </div>
-      <aside class="fbt-summary">
-        <p class="fbt-summary__count" data-fbt-count></p>
-        <p class="fbt-summary__total" data-fbt-total></p>
-        <p class="fbt-summary__save" data-fbt-save hidden></p>
-        <button class="btn btn-primary btn-block" type="button" data-fbt-add>{{ _("Add selected to cart") }}</button>
-        <p class="fbt-summary__status" data-fbt-status hidden role="status"></p>
-      </aside>
     </div>
   </section>
 {% endif %}

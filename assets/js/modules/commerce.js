@@ -494,6 +494,7 @@ function syncFbt() {
     totalNode.textContent = "";
     const amount = document.createElement("bdi");
     amount.textContent = fbtMoney(total);
+    amount.className = "price-keep";
     totalNode.appendChild(amount);
     window.setTimeout(() => cleanFbtTotal(totalNode), 50);
     window.setTimeout(() => cleanFbtTotal(totalNode), 400);
@@ -506,6 +507,7 @@ function syncFbt() {
       saveNode.append(en ? "You save " : "توفر ");
       const savedAmount = document.createElement("bdi");
       savedAmount.textContent = fbtMoney(saved);
+      savedAmount.className = "price-keep";
       saveNode.appendChild(savedAmount);
     }
   }
@@ -547,14 +549,14 @@ function paintFbtCard(product, currentId) {
   const img = fbtImage(product);
   const name = product.name || "";
   return `<span class="fbt-plus" aria-hidden="true">+</span>
-    <article class="fbt-card" data-fbt-card data-id="${product.id}" data-price="${price}" data-compare="${compare || ""}" data-stock="${stock}">
+    <article class="fbt-card" data-fbt-card data-id="${product.id}" data-price="${price}" data-compare="${compare || ""}" data-stock="${stock}" data-has-options="${product.has_options || (product.variants && product.variants.length > 1) ? "1" : "0"}">
       <label class="fbt-check"><input type="checkbox" data-fbt-item value="${product.id}" ${stock === "1" ? "checked" : "disabled"}><span class="visually-hidden">${name}</span></label>
       <div class="fbt-card__media"><img src="${img || fbtPlaceholder()}" alt="" width="160" height="160" loading="lazy" data-fbt-fallback="${fbtPlaceholder()}"></div>
       <h3 class="fbt-card__name">${name}</h3>
       <p class="fbt-card__variant" data-fbt-variant-label></p>
       <select class="fbt-card__select" data-fbt-variant hidden aria-label="اختيار"></select>
-      <p class="fbt-card__price"><strong><bdi>${product.formatted_sale_price || product.formatted_price || fbtMoney(price)}</bdi></strong>${product.formatted_sale_price ? `<s><bdi>${product.formatted_price || ""}</bdi></s>` : ""}</p>
-      ${stock === "0" ? `<p class="fbt-card__stock">${document.documentElement.lang === "en" ? "Out of stock" : "نفد المخزون"}</p>` : ""}
+      <p class="fbt-card__price"><strong><span class="price-keep"><bdi>${product.formatted_sale_price || product.formatted_price || fbtMoney(price)}</bdi></span></strong>${product.formatted_sale_price ? `<s><span class="price-keep"><bdi>${product.formatted_price || ""}</bdi></span></s>` : ""}</p>
+      ${stock === "0" ? `<p class="fbt-card__stock">${document.documentElement.lang === "en" ? "Out of stock" : "نفدت الكمية"}</p>` : (product.has_options || (product.variants && product.variants.length > 1) ? "" : `<button class="btn btn-outline fbt-card__add" type="button" data-fbt-one="${product.id}">${document.documentElement.lang === "en" ? "Add to cart" : "أضف إلى السلة"}</button>`)}
     </article>`;
 }
 
@@ -568,7 +570,10 @@ async function hydrateFbtCard(card) {
     const variants = product.variants || product.variants_list || [];
     const select = card.querySelector("[data-fbt-variant]");
     const label = card.querySelector("[data-fbt-variant-label]");
+    const addOne = card.querySelector("[data-fbt-one]");
     if (select && variants.length > 1) {
+      card.setAttribute("data-has-options", "1");
+      if (addOne) addOne.hidden = true;
       const available = variants.filter((item) => item.in_stock !== false && item.quantity !== 0);
       const choices = available.length ? available : variants;
       select.innerHTML = choices.map((item) => `<option value="${item.id}" data-price="${item.sale_price || item.price || ""}" data-compare="${item.sale_price ? item.price : ""}">${item.name || item.sku || ""}</option>`).join("");
@@ -581,8 +586,19 @@ async function hydrateFbtCard(card) {
         if (first.sale_price || first.price) card.setAttribute("data-price", first.sale_price || first.price);
         if (label) label.textContent = first.name || "";
       }
-    } else if (label && product.attributes && product.attributes[0]) {
-      label.textContent = product.attributes[0].value || product.attributes[0].name || "";
+    } else {
+      if (select) select.hidden = true;
+      if (label && product.attributes && product.attributes[0]) {
+        label.textContent = product.attributes[0].value || product.attributes[0].name || "";
+      }
+      if (!addOne && card.getAttribute("data-stock") !== "0") {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn btn-outline fbt-card__add";
+        button.setAttribute("data-fbt-one", id);
+        button.textContent = document.documentElement.lang === "en" ? "Add to cart" : "أضف إلى السلة";
+        card.appendChild(button);
+      }
     }
     const img = card.querySelector("img");
     const src = fbtImage(product);
@@ -635,6 +651,19 @@ async function initFbt() {
       }
     }
     syncFbt();
+  });
+  root.addEventListener("click", async (event) => {
+    const one = event.target.closest("[data-fbt-one]");
+    if (!one || !window.atheerAddToCart) return;
+    const card = one.closest("[data-fbt-card]");
+    const id = (card && card.getAttribute("data-id")) || one.getAttribute("data-fbt-one");
+    one.disabled = true;
+    one.classList.add("is-loading");
+    const ok = await window.atheerAddToCart(id, 1, { variantChosen: true, preferInStock: true });
+    one.classList.remove("is-loading");
+    one.classList.toggle("is-added", !!ok);
+    if (ok) one.textContent = document.documentElement.lang === "en" ? "Added" : "تمت الإضافة";
+    one.disabled = false;
   });
   syncFbt();
 }

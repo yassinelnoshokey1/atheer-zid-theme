@@ -85,10 +85,10 @@
         {% endif %}
         <div class="price-row">
           {% if selected.formatted_sale_price or product.formatted_sale_price %}
-            <span class="price">{{ selected.formatted_sale_price or product.formatted_sale_price }}</span>
-            <span class="price-old">{{ selected.formatted_price or product.formatted_price }}</span>
+            <span class="price">{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(selected.formatted_sale_price or product.formatted_sale_price) }}</span>
+            <span class="price-old">{{ price_keep(selected.formatted_price or product.formatted_price) }}</span>
           {% else %}
-            <span class="price">{{ selected.formatted_price or product.formatted_price }}</span>
+            <span class="price">{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(selected.formatted_price or product.formatted_price) }}</span>
           {% endif %}
         </div>
         {% include "components/vat-note.jinja" %}
@@ -230,6 +230,7 @@
     {% set size_guide_state = namespace(show=false, chart=none) %}
     {% include "components/size-guide-match.jinja" %}
     {% if size_guide_state.show %}{% set detail_state.has = true %}{% endif %}
+    {% include "components/fbt.jinja" %}
     {% set has_description = product.description or product.short_description %}
     {% if has_description or detail_state.has or safeget(settings, "product_tabs", safeget(settings, "commerce_product_tabs", true)) or store.settings.products.questions_enabled or store.settings.products.reviews_enabled %}
     <div class="tabs" data-tabs>
@@ -358,8 +359,6 @@
       </section>
     {% endif %}
 
-    {% include "components/fbt.jinja" %}
-
     {% if product.related_products and product.related_products | length > 0 %}
       <section class="section">
         <div class="section-head"><h2>{{ _("Related products") }}</h2></div>
@@ -383,8 +382,9 @@
           {% set set_price = product.bundle_offer.formatted_set_price or product.bundle_offer.set_price or (product.bundle_offer.actions[0].value if product.bundle_offer.actions else none) %}
           {% set set_save = product.bundle_offer.formatted_savings or product.bundle_offer.savings or product.bundle_offer.discount_total_string %}
           <div class="bundle-setprice">
-            {% if set_price %}<p class="price">{{ _("Bundle price") }}: <strong>{{ set_price }}</strong></p>{% endif %}
-            {% if set_save %}<p>{{ _("You save") }} {{ set_save }}</p>{% endif %}
+            {% from "components/price-keep.jinja" import price_keep with context %}
+            {% if set_price %}<p class="price">{{ _("Bundle price") }}: <strong>{{ price_keep(set_price) }}</strong></p>{% endif %}
+            {% if set_save %}<p>{{ _("You save") }} {{ price_keep(set_save) }}</p>{% endif %}
           </div>
         {% endif %}
         <div class="product-grid">
@@ -401,7 +401,7 @@
       <div class="sticky-atc" data-sticky-atc>
         <div>
           <strong>{{ product.name }}</strong>
-          <div class="price">{{ selected.formatted_sale_price or product.formatted_sale_price or selected.formatted_price or product.formatted_price }}</div>
+          <div class="price">{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(selected.formatted_sale_price or product.formatted_sale_price or selected.formatted_price or product.formatted_price) }}</div>
         </div>
         {% if can_buy %}
           <button class="btn btn-primary" type="button" data-add-to-cart="{{ selected.id or product.id }}" data-product-form="product-form">{{ buy_label }}</button>
