@@ -17,13 +17,23 @@ export function initChrome() {
     if (scrollBar) scrollBar.style.setProperty("--progress", String(progress));
     const back = document.querySelector("[data-back-top]");
     if (back) {
-      back.hidden = window.scrollY < window.innerHeight * 2;
-      const dock = window.matchMedia("(max-width: 991px)").matches;
-      back.classList.toggle("back-top--dock", dock);
-      document.documentElement.classList.toggle("has-back-dock", dock && !back.hidden);
+      const mobile = window.matchMedia("(max-width: 991px)").matches;
+      const threshold = window.innerHeight * (mobile ? 1.5 : 2);
+      back.hidden = window.scrollY < threshold;
+      back.classList.remove("back-top--dock");
+      document.documentElement.classList.remove("has-back-dock");
+      if (mobile) {
+        if (window.scrollY > backScrollY + 2) back.classList.add("is-scrolling-down");
+        else if (window.scrollY < backScrollY - 2) back.classList.remove("is-scrolling-down");
+      } else {
+        back.classList.remove("is-scrolling-down");
+      }
+      backScrollY = window.scrollY;
     }
     syncMobileFloats();
+    enhanceScrollRows();
   };
+  let backScrollY = window.scrollY;
   let lastScrollY = window.scrollY;
   let floatIdleTimer = 0;
   function mobileFloats() {
@@ -67,15 +77,45 @@ export function initChrome() {
     floatIdleTimer = window.setTimeout(() => {
       setFloatsHidden(false);
       if (floatsOverlapContent()) {
-        document.querySelectorAll(".chat-stack, .whatsapp-float, .back-top").forEach((node) => {
-          if (node.classList.contains("back-top--dock")) return;
+        document.querySelectorAll(".chat-stack, .whatsapp-float").forEach((node) => {
           node.classList.add("is-scroll-hidden");
         });
       }
     }, mobile ? 420 : 80);
   }
+  const SCROLL_ROWS = ".fbt-track, .product-carousel, .circle-strip, .reels, .collection-tabs, .tab-list, .account-pills, .search-brand-strip, .search-best-rail, .cart-recs__list, .product-spotlight-thumbs, .journal-rail, .scent-stories, .thumbs, .pill-row, .brand-grid[data-brand-rail='true'], .compare-modal__grid, .testimonials__viewport, .photo-reviews__list, .shoppable-reels__row, .samples-strip__row, .filter-chips, .image-tabs__nav";
+  function enhanceScrollRows() {
+    document.querySelectorAll(SCROLL_ROWS).forEach((row) => {
+      row.classList.add("scroll-row");
+      const update = () => {
+        const max = Math.max(0, row.scrollWidth - row.clientWidth);
+        const rtl = document.documentElement.dir === "rtl";
+        const box = row.getBoundingClientRect();
+        const first = row.firstElementChild && row.firstElementChild.getBoundingClientRect();
+        const last = row.lastElementChild && row.lastElementChild.getBoundingClientRect();
+        const canStart = !!(first && (rtl ? first.right > box.right + 4 : first.left < box.left - 4));
+        const canEnd = !!(last && (rtl ? last.left < box.left - 4 : last.right > box.right + 4));
+        row.classList.toggle("is-scrollable", max > 4);
+        row.classList.toggle("can-scroll-start", canStart);
+        row.classList.toggle("can-scroll-end", canEnd);
+      };
+      if (!row.dataset.scrollBound) {
+        row.dataset.scrollBound = "1";
+        row.addEventListener("scroll", update, { passive: true });
+      }
+      update();
+    });
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("scroll", syncMobileFloats, { passive: true });
+  window.addEventListener("resize", enhanceScrollRows);
+  if ("MutationObserver" in window) {
+    let scrollScan = 0;
+    new MutationObserver(() => {
+      window.clearTimeout(scrollScan);
+      scrollScan = window.setTimeout(enhanceScrollRows, 80);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
   onScroll();
 
   document.querySelector("[data-back-top]")?.addEventListener("click", () => {

@@ -434,16 +434,22 @@ html[data-theme="dark"] .fbt-summary {
 }
 html[data-sticky-atc-visible] body,
 html[data-sticky-atc-visible] main {
-  padding-bottom: calc(var(--sticky-atc-h, 64px) + 16px);
+  padding-bottom: calc(var(--sticky-atc-h, 64px) + env(safe-area-inset-bottom, 0px) + 16px);
 }
 html[data-sticky-atc-visible] .cookie-bar,
 html[data-sticky-atc-visible] .compare-bar {
   bottom: calc(var(--sticky-atc-h, 64px) + 12px);
 }
 @media (max-width: 991px) {
+  body[data-template="product_details"],
+  body[data-template="product_details"] main {
+    padding-bottom: calc(var(--bottom-nav-h, 68px) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
   html[data-sticky-atc-visible] body,
-  html[data-sticky-atc-visible] main {
-    padding-bottom: calc(var(--sticky-atc-h, 56px) + var(--bottom-nav-h, 64px) + 16px);
+  html[data-sticky-atc-visible] main,
+  html[data-sticky-atc-visible] body[data-template="product_details"],
+  html[data-sticky-atc-visible] body[data-template="product_details"] main {
+    padding-bottom: calc(var(--sticky-atc-h, 56px) + var(--bottom-nav-h, 68px) + env(safe-area-inset-bottom, 0px) + 16px);
   }
   html[data-sticky-atc-visible] .cookie-bar,
   html[data-sticky-atc-visible] .compare-bar {
@@ -1063,8 +1069,8 @@ html[data-theme="dark"] .theme-icon { color: var(--atheer-secondary, #e4c48a); }
   .back-top.back-top--dock,
   [dir="rtl"] .back-top,
   [dir="rtl"] .back-top.back-top--dock {
-    inset-inline-end: 12px;
-    inset-inline-start: auto;
+    inset-inline-start: 12px;
+    inset-inline-end: auto;
     left: auto;
     right: auto;
     transform: none;
@@ -1081,10 +1087,95 @@ html[data-theme="dark"] .theme-icon { color: var(--atheer-secondary, #e4c48a); }
   .back-top:focus-visible,
   .back-top:active { opacity: 1; }
   .back-top.is-covered,
+  .back-top.is-scrolling-down,
   html[data-sticky-atc-visible] .back-top {
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
+  }
+}
+.scroll-row,
+.fbt-track,
+.product-carousel,
+.circle-strip,
+.reels,
+.collection-tabs,
+.tab-list,
+.account-pills,
+.search-brand-strip,
+.search-best-rail,
+.cart-recs__list,
+.product-spotlight-thumbs,
+.journal-rail,
+.scent-stories,
+.thumbs,
+.pill-row,
+.brand-grid[data-brand-rail="true"],
+.compare-modal__grid,
+.testimonials__viewport,
+.photo-reviews__list,
+.shoppable-reels__row,
+.samples-strip__row,
+.filter-chips,
+.image-tabs__nav {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scroll-row::-webkit-scrollbar,
+.fbt-track::-webkit-scrollbar,
+.product-carousel::-webkit-scrollbar,
+.circle-strip::-webkit-scrollbar,
+.reels::-webkit-scrollbar,
+.collection-tabs::-webkit-scrollbar,
+.tab-list::-webkit-scrollbar,
+.account-pills::-webkit-scrollbar,
+.search-brand-strip::-webkit-scrollbar,
+.search-best-rail::-webkit-scrollbar,
+.cart-recs__list::-webkit-scrollbar,
+.product-spotlight-thumbs::-webkit-scrollbar,
+.journal-rail::-webkit-scrollbar,
+.scent-stories::-webkit-scrollbar,
+.thumbs::-webkit-scrollbar,
+.pill-row::-webkit-scrollbar,
+.brand-grid[data-brand-rail="true"]::-webkit-scrollbar,
+.compare-modal__grid::-webkit-scrollbar,
+.testimonials__viewport::-webkit-scrollbar,
+.photo-reviews__list::-webkit-scrollbar,
+.shoppable-reels__row::-webkit-scrollbar,
+.samples-strip__row::-webkit-scrollbar,
+.filter-chips::-webkit-scrollbar,
+.image-tabs__nav::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.scroll-row.is-scrollable {
+  mask-image: linear-gradient(to right, #000, #000);
+}
+.scroll-row.can-scroll-start.can-scroll-end {
+  mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+.scroll-row.can-scroll-end:not(.can-scroll-start) {
+  mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+}
+.scroll-row.can-scroll-start:not(.can-scroll-end) {
+  mask-image: linear-gradient(to right, transparent, #000 18px);
+}
+[dir="rtl"] .scroll-row.can-scroll-end:not(.can-scroll-start) {
+  mask-image: linear-gradient(to left, #000 calc(100% - 18px), transparent);
+}
+[dir="rtl"] .scroll-row.can-scroll-start:not(.can-scroll-end) {
+  mask-image: linear-gradient(to left, transparent, #000 18px);
+}
+[dir="rtl"] .scroll-row.can-scroll-start.can-scroll-end {
+  mask-image: linear-gradient(to left, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+@media (max-width: 767px) {
+  .filter-chips,
+  .image-tabs__nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
   }
 }
 .brand-story__stat { display: grid; gap: 8px; justify-items: center; }
