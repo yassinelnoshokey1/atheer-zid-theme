@@ -1,10 +1,11 @@
 {% if not safeget(settings, "hide", false) %}
 {% set source = safeget(settings, "source", "zid_reviews") %}
 {% set items = safeget(settings, "testimonials", []) %}
-{% set manual = [] %}
+{% set manual_state = namespace(manual=[]) %}
 {% for item in items %}
-  {% if item.text %}{% set manual = manual + [item] %}{% endif %}
+  {% if item.text %}{% set manual_state.manual = manual_state.manual + [item] %}{% endif %}
 {% endfor %}
+{% set manual = manual_state.manual %}
 {% if source == "manual" and not manual %}
 {% elif source != "manual" or manual %}
 <section

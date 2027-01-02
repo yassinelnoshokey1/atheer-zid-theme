@@ -4,14 +4,16 @@
   {% set matched = namespace(items=[], restricted=false) %}
   {% if rules %}
     {% set matched.restricted = true %}
-    {% set product_tags = [] %}
+    {% set tag_state = namespace(items=[]) %}
     {% for tag in product.keywords or product.tags or [] %}
-      {% set product_tags = product_tags + [tag.name or tag.slug or tag] %}
+      {% set tag_state.items = tag_state.items + [tag.name or tag.slug or tag] %}
     {% endfor %}
-    {% set product_cats = [] %}
+    {% set product_tags = tag_state.items %}
+    {% set cat_state = namespace(items=[]) %}
     {% for cat in product.categories or [] %}
-      {% set product_cats = product_cats + [cat.name or "", cat.slug or "", cat.id | string] %}
+      {% set cat_state.items = cat_state.items + [cat.name or "", cat.slug or "", cat.id | string] %}
     {% endfor %}
+    {% set product_cats = cat_state.items %}
     {% for rule in rules %}
       {% set hit = false %}
       {% set needle = (rule.match or rule.product or rule.tag or rule.category or "") | string | trim %}
