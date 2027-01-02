@@ -29,6 +29,7 @@
       </a>
       <nav class="tabs" aria-label="صفحات الدليل">
         <a href="#/" data-nav="start">البداية</a>
+        <a href="#/editor" data-nav="editor">المحرر</a>
         <a href="#/sections" data-nav="sections">الأقسام</a>
         <a href="#/settings" data-nav="settings">الإعدادات</a>
         <a href="#/features" data-nav="features">أدوات البيع</a>
@@ -54,8 +55,14 @@
       <a href="https://wa.me/966560980121" target="_blank" rel="noopener">واتساب</a>
     </p>
   </footer>
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" type="button" id="lightbox-close">إغلاق</button>
+    <img id="lightbox-image" alt="">
+  </div>
   <script src="assets/js/sections-data.js"></script>
   <script src="assets/js/features-data.js"></script>
+  <script src="assets/js/editor-shots.js"></script>
+  <script src="assets/js/demo-sizes.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
