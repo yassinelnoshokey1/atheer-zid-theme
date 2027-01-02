@@ -1,11 +1,28 @@
 {% set footer_about = safeget(settings, "about_us_text", "") %}
 {% set link_groups = safeget(settings, "link_groups_items", []) %}
-{% set commercial_registration = safeget(settings, "legal_commercial_registration", "") or safeget(store, "settings.general.commercial_registration_number", "") or safeget(store, "settings.business.commercial_registration", "") or safeget(store, "commercial_registration", "") %}
-{% set business_center = safeget(settings, "legal_business_center", "") or safeget(store, "settings.contact.business_center", "") or safeget(store, "settings.business.business_center", "") %}
-{% set vat_number = safeget(settings, "legal_vat_number", "") or safeget(store, "settings.general.tax_settings.tax_number", "") %}
-{% set business_center_link = safeget(settings, "legal_business_center_link", "") or (business_center if business_center and business_center.startswith("http") else "") %}
+{% set zid_vat = safeget(store, "settings.general.tax_settings.tax_number", "") or safeget(store, "vat_settings.vat_number", "") %}
+{% set vat_visible = safeget(store, "settings.general.tax_settings.is_tax_number_visible", none) %}
+{% if vat_visible is none %}
+  {% set vat_visible = safeget(store, "vat_settings.is_vat_number_visible", false) %}
+{% endif %}
+{% set vat_number = zid_vat if zid_vat and vat_visible else ("" if zid_vat else safeget(settings, "legal_vat_number", "")) %}
+{% set vat_certificate = safeget(store, "settings.general.tax_settings.tax_registration_certificate", "") or safeget(store, "vat_settings.tax_registration_certificate", "") %}
+{% set vat_certificate_visible = safeget(store, "settings.general.tax_settings.is_certificate_visible", none) %}
+{% if vat_certificate_visible is none %}
+  {% set vat_certificate_visible = safeget(store, "vat_settings.is_certificate_visible", false) %}
+{% endif %}
+{% set vat_certificate_url = vat_certificate if vat_certificate and vat_certificate_visible else "" %}
+{% set commercial_registration = safeget(store, "settings.general.commercial_registration_number", "") or safeget(store, "settings.business.commercial_registration", "") or safeget(store, "commercial_registration", "") or safeget(settings, "legal_commercial_registration", "") %}
+{% set business_center = safeget(store, "settings.contact.business_center", "") or safeget(store, "social_media.items.business_center", "") or safeget(settings, "legal_business_center", "") %}
+{% set business_center_link = (business_center if business_center and business_center.startswith("http") else "") or safeget(settings, "legal_business_center_link", "") %}
 {% set business_center_logo = safeget(settings, "legal_business_center_logo", none) %}
 {% set maroof_link = safeget(settings, "legal_maroof_link", "") %}
+{% set contact_phone = safeget(store, "settings.contact.phone", "") or safeget(store, "social_media.items.phone", "") %}
+{% set contact_email = safeget(store, "settings.contact.email", "") or safeget(store, "social_media.items.email", "") %}
+{% set contact_instagram = safeget(store, "settings.contact.instagram", "") or safeget(store, "social_media.items.instagram", "") %}
+{% set contact_twitter = safeget(store, "settings.contact.twitter", "") or safeget(store, "social_media.items.twitter", "") %}
+{% set contact_tiktok = safeget(store, "settings.contact.tiktok", "") or safeget(store, "social_media.items.tiktok", "") %}
+{% set contact_snapchat = safeget(store, "settings.contact.snapchat", "") or safeget(store, "social_media.items.snapchat", "") %}
 {% set footer_page_state = namespace(items=[]) %}
 {% if pages is defined and pages %}
   {% set footer_page_state.items = pages %}
@@ -38,10 +55,10 @@
         <p>{{ store.settings.branding.description }}</p>
       {% endif %}
       <div class="pay-row" style="margin-top:12px">
-        {% if store.settings.contact.instagram %}<a href="{{ store.settings.contact.instagram }}" rel="noopener" target="_blank">{{ _("Instagram") }}</a>{% endif %}
-        {% if store.settings.contact.twitter %}<a href="{{ store.settings.contact.twitter }}" rel="noopener" target="_blank">{{ _("X") }}</a>{% endif %}
-        {% if store.settings.contact.tiktok %}<a href="{{ store.settings.contact.tiktok }}" rel="noopener" target="_blank">{{ _("TikTok") }}</a>{% endif %}
-        {% if store.settings.contact.snapchat %}<a href="{{ store.settings.contact.snapchat }}" rel="noopener" target="_blank">{{ _("Snapchat") }}</a>{% endif %}
+        {% if contact_instagram %}<a href="{{ contact_instagram }}" rel="noopener" target="_blank">{{ _("Instagram") }}</a>{% endif %}
+        {% if contact_twitter %}<a href="{{ contact_twitter }}" rel="noopener" target="_blank">{{ _("X") }}</a>{% endif %}
+        {% if contact_tiktok %}<a href="{{ contact_tiktok }}" rel="noopener" target="_blank">{{ _("TikTok") }}</a>{% endif %}
+        {% if contact_snapchat %}<a href="{{ contact_snapchat }}" rel="noopener" target="_blank">{{ _("Snapchat") }}</a>{% endif %}
       </div>
     </div>
     <details class="footer-acc" data-footer-acc>
@@ -87,8 +104,8 @@
     <details class="footer-acc footer-contact" data-footer-acc>
       <summary><h3>{{ _("Contact") }}</h3></summary>
       <ul>
-        {% if store.settings.contact.phone %}<li><a href="tel:{{ store.settings.contact.phone }}" dir="ltr"><bdi>{{ store.settings.contact.phone }}</bdi></a></li>{% endif %}
-        {% if store.settings.contact.email %}<li><a href="mailto:{{ store.settings.contact.email }}" dir="ltr"><bdi>{{ store.settings.contact.email }}</bdi></a></li>{% endif %}
+        {% if contact_phone %}<li><a href="tel:{{ contact_phone }}" dir="ltr"><bdi>{{ contact_phone }}</bdi></a></li>{% endif %}
+        {% if contact_email %}<li><a href="mailto:{{ contact_email }}" dir="ltr"><bdi>{{ contact_email }}</bdi></a></li>{% endif %}
         <li>
           {% with variant='menu' %}
             {% include "components/region-switcher.jinja" %}
@@ -121,10 +138,17 @@
   {% if safeget(settings, "product_rating_badge", false) %}
     <p class="container rating-badge" data-rating-badge hidden></p>
   {% endif %}
-  {% if commercial_registration or business_center or vat_number or maroof_link %}
+  {% if commercial_registration or business_center or vat_number or vat_certificate_url or maroof_link %}
     <div class="container legal-badges" aria-label="{{ _('Store legal details') }}">
       {% if vat_number %}
-        <span class="legal-badge">{{ _("VAT number:") }} {{ vat_number }}</span>
+        {% if vat_certificate_url %}
+          <a class="legal-badge" href="{{ vat_certificate_url }}" rel="noopener" target="_blank">{{ _("VAT number:") }} {{ vat_number }}</a>
+        {% else %}
+          <span class="legal-badge">{{ _("VAT number:") }} {{ vat_number }}</span>
+        {% endif %}
+      {% endif %}
+      {% if vat_certificate_url %}
+        <a class="legal-badge" href="{{ vat_certificate_url }}" rel="noopener" target="_blank">{{ _("Tax registration certificate") }}</a>
       {% endif %}
       {% if commercial_registration %}
         <span class="legal-badge">{{ _("Commercial registration") }} {{ commercial_registration }}</span>
@@ -132,7 +156,11 @@
       {% if business_center %}
         <span class="legal-badge">
           {% if business_center_logo %}<img src="{{ image_url(business_center_logo, w=64, q=80, f='auto') }}" alt="" width="28" height="28" loading="lazy">{% endif %}
-          {% if business_center_link %}<a href="{{ business_center_link }}" rel="noopener" target="_blank">{{ _("Saudi Business Center") }} {{ business_center }}</a>{% else %}{{ _("Saudi Business Center") }} {{ business_center }}{% endif %}
+          {% if business_center_link %}
+            <a href="{{ business_center_link }}" rel="noopener" target="_blank">{{ _("Verified by the Saudi Business Center") }}</a>
+          {% else %}
+            {{ _("Saudi Business Center") }} {{ business_center }}
+          {% endif %}
         </span>
       {% endif %}
       {% if maroof_link %}

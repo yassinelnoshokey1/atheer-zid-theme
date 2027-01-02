@@ -1,23 +1,30 @@
 {% set methods = methods if methods is defined and methods else safeget(store, "settings.checkout.payment_methods", []) %}
-{% set shown = namespace(items=[]) %}
+{% set shown = namespace(items=[], icons=[]) %}
 {% for method in methods or [] %}
   {% set enabled = true %}
   {% if method.enabled is defined and method.enabled == false %}
     {% set enabled = false %}
   {% endif %}
   {% if enabled %}
+    {% set raw_name = method.name or method.title or "" %}
+    {% if raw_name is mapping %}
+      {% set label = raw_name[session.lang] if session.lang in raw_name else (raw_name.ar or raw_name.en or "") %}
+    {% else %}
+      {% set label = raw_name %}
+    {% endif %}
     {% set icons = method.icons if method.icons else ([method.icon] if method.icon else []) %}
     {% for icon in icons %}
-      {% if icon and icon is string and icon not in shown.items %}
-        {% set shown.items = shown.items + [icon] %}
+      {% if icon and icon is string and icon not in shown.icons %}
+        {% set shown.icons = shown.icons + [icon] %}
+        {% set shown.items = shown.items + [{"icon": icon, "name": label}] %}
       {% endif %}
     {% endfor %}
   {% endif %}
 {% endfor %}
 {% if shown.items %}
   <span class="payment-icons" data-payment-icons>
-    {% for icon in shown.items %}
-      <img src="{{ icon }}" alt="{{ _('Payment methods') }}" width="48" height="28" loading="lazy" decoding="async" onerror="this.hidden=true">
+    {% for item in shown.items %}
+      <img src="{{ item.icon }}" alt="{{ item.name or _('Payment methods') }}" title="{{ item.name or _('Payment methods') }}" width="48" height="28" loading="lazy" decoding="async" onerror="this.hidden=true">
     {% endfor %}
   </span>
 {% else %}

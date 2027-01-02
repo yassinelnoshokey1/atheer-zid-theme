@@ -26,11 +26,57 @@
         "ar": "العنوان",
         "en": "Title"
       },
-      "default": "ماذا يقول عملاؤنا",
-      "info": {
-        "ar": "العنوان الظاهر لهذا العنصر",
-        "en": "Heading shown for this item"
-      }
+      "default": "ماذا يقول عملاؤنا"
+    },
+    {
+      "id": "source",
+      "type": "select",
+      "label": { "ar": "مصدر الآراء", "en": "Review source" },
+      "default": "zid_reviews",
+      "options": [
+        { "value": "zid_reviews", "label": { "ar": "تقييمات زد", "en": "Zid reviews" } },
+        { "value": "manual", "label": { "ar": "آراء يدوية", "en": "Manual reviews" } }
+      ],
+      "info": { "ar": "تقييمات زد هي تقييمات المنتجات المعتمدة", "en": "Zid reviews are approved product reviews" }
+    },
+    {
+      "id": "min_rating",
+      "type": "number",
+      "label": { "ar": "أقل تقييم", "en": "Minimum rating" },
+      "default": 4,
+      "info": { "ar": "تُعرض التقييمات من هذا الرقم فأعلى", "en": "Shows reviews at this rating or higher" }
+    },
+    {
+      "id": "max_items",
+      "type": "number",
+      "label": { "ar": "أقصى عدد", "en": "Maximum reviews" },
+      "default": 12,
+      "info": { "ar": "عدد البطاقات في الشريط", "en": "Number of cards in the carousel" }
+    },
+    {
+      "id": "only_with_text",
+      "type": "checkbox",
+      "label": { "ar": "مع نص فقط", "en": "Only with text" },
+      "default": true,
+      "info": { "ar": "يخفي التقييمات بلا تعليق", "en": "Hides ratings that have no comment" }
+    },
+    {
+      "id": "per_view_desktop",
+      "type": "select",
+      "label": { "ar": "بطاقات سطح المكتب", "en": "Desktop cards" },
+      "default": "3",
+      "options": [
+        { "value": "3", "label": { "ar": "3 بطاقات", "en": "3 cards" } },
+        { "value": "4", "label": { "ar": "4 بطاقات", "en": "4 cards" } }
+      ],
+      "info": { "ar": "عدد البطاقات الظاهرة على سطح المكتب", "en": "Cards visible on desktop" }
+    },
+    {
+      "id": "autoplay",
+      "type": "checkbox",
+      "label": { "ar": "تشغيل تلقائي", "en": "Autoplay" },
+      "default": true,
+      "info": { "ar": "ينتقل كل 5 ثوان ويتوقف عند التحويم", "en": "Advances every 5 seconds and pauses on hover" }
     },
     {
       "id": "testimonials",

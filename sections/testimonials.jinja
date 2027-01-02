@@ -1,21 +1,54 @@
-{% if not safeget(settings, "hide", false) and safeget(settings, "testimonials", []) %}
+{% if not safeget(settings, "hide", false) %}
+{% set source = safeget(settings, "source", "zid_reviews") %}
 {% set items = safeget(settings, "testimonials", []) %}
-<section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
+{% set manual = [] %}
+{% for item in items %}
+  {% if item.text %}{% set manual = manual + [item] %}{% endif %}
+{% endfor %}
+{% if source == "manual" and not manual %}
+{% elif source != "manual" or manual %}
+<section
+  class="section testimonials"
+  section-id="{{ sectionId }}"
+  data-testimonials
+  data-source="{{ source }}"
+  data-min-rating="{{ safeget(settings, 'min_rating', 4) }}"
+  data-max-items="{{ safeget(settings, 'max_items', 12) }}"
+  data-only-text="{{ '1' if safeget(settings, 'only_with_text', true) else '0' }}"
+  data-per-view="{{ safeget(settings, 'per_view_desktop', '3') }}"
+  data-autoplay="{{ '1' if safeget(settings, 'autoplay', true) else '0' }}"
+  data-manual="{{ manual | tojson | forceescape }}"
+  style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;"
+>
   <div class="container">
-    <div class="section-head">
+    <div class="section-head testimonials__head">
       <h2>{{ safeget(settings, "title", _("What customers say")) }}</h2>
+      <div class="testimonials__nav">
+        <button class="icon-btn" type="button" data-testimonials-prev aria-label="{{ _('Previous reviews') }}">‹</button>
+        <button class="icon-btn" type="button" data-testimonials-next aria-label="{{ _('Next reviews') }}">›</button>
+      </div>
     </div>
-    <div class="testimonial-grid">
-      {% for item in items %}
-        {% if item.text %}
-          <article class="testimonial">
-            <div class="stars" aria-label="{{ item.rating or 5 }} / 5">★★★★★</div>
+    <div class="testimonials__viewport" data-testimonials-track tabindex="0" aria-roledescription="carousel" aria-label="{{ safeget(settings, 'title', _('What customers say')) }}">
+      {% if source == "manual" %}
+        {% for item in manual %}
+          <article class="testimonial" data-slide>
+            <span class="testimonial__quote" aria-hidden="true">”</span>
+            <div class="stars" aria-label="{{ item.rating or 5 }} / 5">{% for i in range(5) %}{{ "★" if i < (item.rating or 5) else "☆" }}{% endfor %}</div>
             <p>{{ item.text }}</p>
-            {% if item.name %}<strong>{{ item.name }}</strong>{% endif %}
+            <div class="testimonial__who">
+              <span class="testimonial__avatar" aria-hidden="true">{{ (item.name or "•")[:1] }}</span>
+              {% if item.name %}<strong>{{ item.name }}</strong>{% endif %}
+            </div>
           </article>
-        {% endif %}
-      {% endfor %}
+        {% endfor %}
+      {% else %}
+        <article class="testimonial testimonial--skeleton" aria-hidden="true"></article>
+        <article class="testimonial testimonial--skeleton" aria-hidden="true"></article>
+        <article class="testimonial testimonial--skeleton" aria-hidden="true"></article>
+      {% endif %}
     </div>
+    <div class="testimonials__dots" data-testimonials-dots hidden></div>
   </div>
 </section>
+{% endif %}
 {% endif %}

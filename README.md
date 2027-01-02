@@ -1,6 +1,6 @@
 # Atheer (أثير) — Zid Vitrin Theme
 
-**Version 1.0.41** · Arabic-first storefront theme for Zid · Apache License 2.0
+**Version 1.0.42** · Arabic-first storefront theme for Zid · Apache License 2.0
 
 This repository is the source of truth for the Atheer theme.
 
@@ -158,8 +158,8 @@ vitrin preview <store-id> --build
 Manual ZIP, if you are not using the CLI: zip the theme files so `theme.json`, `layout.jinja`, `header.jinja`, `footer.jinja`, `sections/`, `templates/`, `components/`, `assets/`, `locale/`, and `presets/` sit at the **root of the archive**. Do not wrap them in an extra folder, and do not include `.git`.
 
 ```bash
-python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.41.zip
-zip -r atheer-zid-theme-1.0.41.zip \
+python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.42.zip
+zip -r atheer-zid-theme-1.0.42.zip \
   theme.json layout.jinja layout.json layout.schema.json \
   header.jinja header.json header.schema.json \
   footer.jinja footer.json footer.schema.json \
@@ -356,8 +356,8 @@ vitrin preview <store-id> --build
 إن لم تستخدم الأداة: اضغط ملفات الثيم بحيث تكون `theme.json` و`layout.jinja` و`header.jinja` و`footer.jinja` و`sections/` و`templates/` و`components/` و`assets/` و`locale/` و`presets/` في **جذر الأرشيف**. لا تضعها داخل مجلد إضافي، ولا تضمّن `.git`.
 
 ```bash
-python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.41.zip
-zip -r atheer-zid-theme-1.0.41.zip \
+python3 scripts/package.py /cursor/stores/self/artifacts/atheer-zid-theme-upload-1.0.42.zip
+zip -r atheer-zid-theme-1.0.42.zip \
   theme.json layout.jinja layout.json layout.schema.json \
   header.jinja header.json header.schema.json \
   footer.jinja footer.json footer.schema.json \

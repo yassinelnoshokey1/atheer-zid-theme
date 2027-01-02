@@ -1,21 +1,51 @@
 {% if not safeget(settings, "hide", false) %}
+{% from "components/platform-logos.jinja" import platform_logo, platform_key with context %}
+{% from "components/icon.jinja" import render_icon with context %}
+{% from "components/category-href.jinja" import category_href with context %}
+{% set platforms = safeget(settings, "platforms", []) %}
 <section class="section platform-selector" section-id="{{ sectionId }}">
   <div class="container">
     <div class="section-head"><h2>{{ safeget(settings, "title", _("Shop by platform")) }}</h2></div>
     <div class="platform-grid">
-      {% for item in safeget(settings, "platforms", []) %}
-        <a class="platform-card" href="{{ item.link or '#' }}">
-          <span class="platform-card__icon" aria-hidden="true">{{ item.icon or "🎮" }}</span>
-          <strong>{{ item.name }}</strong>
-        </a>
+      {% if platforms %}
+        {% for item in platforms %}
+          {% set key = platform_key(item.name, item.logo) | trim %}
+          {% set href = item.link or (category_href(item.category) if item.category else "") or (url_for('list_products') ~ '?q=' ~ (item.name or '')) %}
+          <a class="platform-card" href="{{ href }}" data-platform="{{ key or 'controller' }}">
+            <span class="platform-card__icon" aria-hidden="true">
+              {% if item.icon_image %}
+                {{ render_icon(item, item.name or "", 28) }}
+              {% elif item.logo_image %}
+                <img src="{{ image_url(item.logo_image, w=64, q=80, f='auto') }}" alt="" width="28" height="28">
+              {% elif item.icon_key and item.icon_key != "none" %}
+                {{ render_icon(item, item.name or "", 28) }}
+              {% elif key %}
+                {{ platform_logo(key) }}
+              {% elif item.icon %}
+                <span class="platform-card__fallback">{{ item.icon }}</span>
+              {% else %}
+                {{ platform_logo("controller") }}
+              {% endif %}
+            </span>
+            <strong>{{ item.name }}</strong>
+          </a>
+        {% endfor %}
       {% else %}
-        <a class="platform-card" href="{{ url_for('list_products') }}?q=PlayStation"><span class="platform-card__icon" aria-hidden="true">PS</span><strong>PlayStation</strong></a>
-        <a class="platform-card" href="{{ url_for('list_products') }}?q=Xbox"><span class="platform-card__icon" aria-hidden="true">XB</span><strong>Xbox</strong></a>
-        <a class="platform-card" href="{{ url_for('list_products') }}?q=Nintendo"><span class="platform-card__icon" aria-hidden="true">NT</span><strong>Nintendo</strong></a>
-        <a class="platform-card" href="{{ url_for('list_products') }}?q=Steam"><span class="platform-card__icon" aria-hidden="true">ST</span><strong>Steam</strong></a>
-        <a class="platform-card" href="{{ url_for('list_products') }}?q=PC"><span class="platform-card__icon" aria-hidden="true">PC</span><strong>PC</strong></a>
-        <a class="platform-card" href="{{ url_for('list_products') }}?q=Mobile"><span class="platform-card__icon" aria-hidden="true">MB</span><strong>{{ _("Mobile") }}</strong></a>
-      {% endfor %}
+        {% set defaults = [
+          {"name": "PlayStation", "key": "playstation", "q": "PlayStation"},
+          {"name": "Xbox", "key": "xbox", "q": "Xbox"},
+          {"name": "Nintendo", "key": "nintendo", "q": "Nintendo"},
+          {"name": "Steam", "key": "steam", "q": "Steam"},
+          {"name": "PC", "key": "pc", "q": "PC"},
+          {"name": _("Mobile"), "key": "mobile", "q": "Mobile"}
+        ] %}
+        {% for item in defaults %}
+          <a class="platform-card" href="{{ url_for('list_products') }}?q={{ item.q }}" data-platform="{{ item.key }}">
+            <span class="platform-card__icon" aria-hidden="true">{{ platform_logo(item.key) }}</span>
+            <strong>{{ item.name }}</strong>
+          </a>
+        {% endfor %}
+      {% endif %}
     </div>
   </div>
 </section>
