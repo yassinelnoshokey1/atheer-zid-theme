@@ -252,11 +252,31 @@
       </div></section>`;
   }
 
+  // Retry temporary image loading failures.
+  document.addEventListener("error", (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !image.closest("#main, #lightbox")) return;
+    const attempt = Number(image.dataset.retry || "0");
+    const delays = [1000, 3000, 7000];
+    if (attempt >= delays.length) return;
+    const original = image.dataset.originalSrc || image.getAttribute("src");
+    if (!original) return;
+    image.dataset.originalSrc = original;
+    image.dataset.retry = String(attempt + 1);
+    setTimeout(() => {
+      if (!image.isConnected) return;
+      const url = new URL(original, document.baseURI);
+      url.searchParams.set("retry", String(Date.now()));
+      image.src = url.href;
+    }, delays[attempt]);
+  }, true);
+
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = document.getElementById("lightbox-image");
   document.addEventListener("click", (event) => {
     const image = event.target.closest("img[data-zoom]");
     if (image) {
+      delete lightboxImage.dataset.retry; delete lightboxImage.dataset.originalSrc;
       lightboxImage.src = image.currentSrc || image.src;
       lightboxImage.alt = image.alt;
       lightbox.hidden = false;
