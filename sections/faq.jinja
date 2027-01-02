@@ -1,4 +1,4 @@
-{% if not safeget(settings, "hide", false) %}
+{% if not safeget(settings, "hide", false) and safeget(settings, "items", []) %}
 {% set items = safeget(settings, "items", []) %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
@@ -16,15 +16,6 @@
             <div class="faq-panel" id="home-faq-{{ sectionId }}-{{ loop.index }}" {% if not loop.first %}hidden{% endif %}>{{ item.answer }}</div>
           </div>
         {% endfor %}
-      {% else %}
-        <div class="faq-item" data-faq-item>
-          <button type="button" data-faq-btn aria-expanded="true" aria-controls="home-faq-default-1"><span>{{ _("How long does delivery take?") }}</span><span aria-hidden="true">+</span></button>
-          <div class="faq-panel" id="home-faq-default-1">{{ _("Delivery usually takes 1 to 4 business days depending on the city.") }}</div>
-        </div>
-        <div class="faq-item" data-faq-item>
-          <button type="button" data-faq-btn aria-expanded="false" aria-controls="home-faq-default-2"><span>{{ _("Are the perfumes original?") }}</span><span aria-hidden="true">+</span></button>
-          <div class="faq-panel" id="home-faq-default-2" hidden>{{ _("Yes. We sell authentic products from trusted sources.") }}</div>
-        </div>
       {% endif %}
     </div>
   </div>
@@ -41,17 +32,6 @@
           "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | striptags | tojson }} }
         }{% if not loop.last %},{% endif %}
         {% endfor %}
-      {% else %}
-        {
-          "@type": "Question",
-          "name": {{ _("How long does delivery take?") | tojson }},
-          "acceptedAnswer": { "@type": "Answer", "text": {{ _("Delivery usually takes 1 to 4 business days depending on the city.") | tojson }} }
-        },
-        {
-          "@type": "Question",
-          "name": {{ _("Are the perfumes original?") | tojson }},
-          "acceptedAnswer": { "@type": "Answer", "text": {{ _("Yes. We sell authentic products from trusted sources.") | tojson }} }
-        }
       {% endif %}
     ]
   }

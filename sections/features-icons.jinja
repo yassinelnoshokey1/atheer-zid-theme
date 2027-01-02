@@ -1,4 +1,4 @@
-{% if not safeget(settings, "hide", false) %}
+{% if not safeget(settings, "hide", false) and safeget(settings, "items", []) %}
 {% set items = safeget(settings, "items", []) %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
@@ -30,11 +30,6 @@
             {% if item.text %}<p>{{ item.text }}</p>{% endif %}
           </article>
         {% endfor %}
-      {% else %}
-        <article class="feature-icon-card"><div class="feature-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 7h11v8H3V7zm11 3h4l3 3v2h-7v-5zM7 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><h3>{{ _("Fast delivery") }}</h3><p>{{ _("Orders leave the boutique quickly and arrive carefully packed.") }}</p></article>
-        <article class="feature-icon-card"><div class="feature-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 3v6c0 5-3.4 7.8-8 9-4.6-1.2-8-4-8-9V6l8-3z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>{{ _("Guaranteed authentic") }}</h3><p>{{ _("Every bottle is original and stored with care.") }}</p></article>
-        <article class="feature-icon-card"><div class="feature-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 11h16v9H4v-9zm0-3h16v3H4V8zm8 0v12M12 8c0-2 1.2-3.5 3-3.5S17 6.5 15.5 8H12zm0 0C12 6 10.8 4.5 9 4.5S7 6.5 8.5 8H12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><h3>{{ _("Gift wrapping") }}</h3><p>{{ _("Ask for a gift finish on any fragrance order.") }}</p></article>
-        <article class="feature-icon-card"><div class="feature-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 1 13.5-5.8M20 12a8 8 0 0 1-13.5 5.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>{{ _("Easy exchange") }}</h3><p>{{ _("A clear return path if the scent is not the right one.") }}</p></article>
       {% endif %}
     </div>
   </div>

@@ -6,8 +6,8 @@
     <div class="brands-marquee__track" aria-label="{{ safeget(settings, 'title', _('House names')) }}">
       {% if items %}
         {% for item in items %}<span>{{ item.name }}</span>{% endfor %}
-      {% else %}
-        <span>{{ store.name }}</span><span>{{ _("Oud") }}</span><span>{{ _("Musk") }}</span><span>{{ _("Amber") }}</span><span>{{ store.name }}</span>
+      {% elif store.name %}
+        <span>{{ store.name }}</span>
       {% endif %}
     </div>
   </div>

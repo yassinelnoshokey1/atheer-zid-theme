@@ -47,7 +47,7 @@
           </span>
         {% endif %}
       {% else %}
-        <span class="logo-text"><strong>{{ store.name }}</strong><span>{{ _("ATHEER") }}</span></span>
+        <span class="logo-text"><strong>{{ store.name }}</strong></span>
       {% endif %}
     </a>
 
@@ -82,7 +82,7 @@
         </button>
       {% endif %}
       {% if safeget(settings, "product_rating_badge", false) %}
-        <span class="rating-badge" data-rating-badge></span>
+        <span class="rating-badge" data-rating-badge hidden></span>
       {% endif %}
       {% if store.settings.products.wishlist_enabled %}
         <a class="icon-btn" href="{{ url_for('wishlist') }}" aria-label="{{ _('Wishlist') }}">

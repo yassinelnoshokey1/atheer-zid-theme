@@ -41,7 +41,7 @@
     "cards_quick_add": true,
     "cards_mobile_filters": true,
     "cards_quick_view_placement": "overlay",
-    "cart_free_shipping_threshold": 300,
+    "cart_free_shipping_threshold": "",
     "cart_shipping_where": "both",
     "commerce_header_shipping_progress": false,
     "cart_shipping_progress": false,
@@ -52,10 +52,10 @@
     "product_recently_viewed": true,
     "product_payment_icons": true,
     "cart_payment_override": "",
-    "sales_popup_enabled": true,
+    "sales_popup_enabled": false,
     "sales_popup_title": "خصم ترحيبي",
     "sales_popup_text": "استخدم الكود واحصل على خصم على طلبك الأول.",
-    "sales_popup_code": "ATHEER10",
+    "sales_popup_code": "",
     "sales_installments_enabled": true,
     "sales_installments_count": 4,
     "sales_installments_providers": "tabby,tamara",
@@ -68,7 +68,7 @@
     "advanced_wheel_segments": [
       {
         "label": "خصم 10%",
-        "code": "ATHEER10",
+        "code": "",
         "weight": 3
       },
       {
@@ -78,7 +78,7 @@
       },
       {
         "label": "شحن مجاني",
-        "code": "FREESHIP",
+        "code": "",
         "weight": 1
       }
     ],
@@ -130,7 +130,7 @@
     "cards_quick_add": true,
     "cards_mobile_filters": true,
     "cards_quick_view_placement": "overlay",
-    "cart_free_shipping_threshold": 300,
+    "cart_free_shipping_threshold": "",
     "cart_shipping_where": "both",
     "commerce_header_shipping_progress": false,
     "cart_shipping_progress": false,
@@ -141,10 +141,10 @@
     "product_recently_viewed": true,
     "product_payment_icons": true,
     "cart_payment_override": "",
-    "sales_popup_enabled": true,
+    "sales_popup_enabled": false,
     "sales_popup_title": "Welcome offer",
     "sales_popup_text": "Use this code for a discount on your first order.",
-    "sales_popup_code": "ATHEER10",
+    "sales_popup_code": "",
     "sales_installments_enabled": true,
     "sales_installments_count": 4,
     "sales_installments_providers": "tabby,tamara",
@@ -157,7 +157,7 @@
     "advanced_wheel_segments": [
       {
         "label": "خصم 10%",
-        "code": "ATHEER10",
+        "code": "",
         "weight": 3
       },
       {
@@ -167,7 +167,7 @@
       },
       {
         "label": "شحن مجاني",
-        "code": "FREESHIP",
+        "code": "",
         "weight": 1
       }
     ],

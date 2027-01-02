@@ -1,4 +1,4 @@
-{% if not safeget(settings, "hide", false) %}
+{% if not safeget(settings, "hide", false) and safeget(settings, "items", []) %}
 {% set items = safeget(settings, "items", []) %}
 <section class="section scent-pyramid" section-id="{{ sectionId }}" data-scent-pyramid style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
@@ -14,10 +14,6 @@
             {% if item.text %}<p>{{ item.text }}</p>{% endif %}
           </article>
         {% endfor %}
-      {% else %}
-        <article class="scent-pyramid__tier scent-pyramid__tier--top"><p class="scent-pyramid__label">{{ _("Top notes") }}</p><h3>{{ _("Top notes") }}</h3><p>{{ _("Citrus and fresh opening") }}</p></article>
-        <article class="scent-pyramid__tier scent-pyramid__tier--heart"><p class="scent-pyramid__label">{{ _("Heart notes") }}</p><h3>{{ _("Heart notes") }}</h3><p>{{ _("Floral heart of the scent") }}</p></article>
-        <article class="scent-pyramid__tier scent-pyramid__tier--base"><p class="scent-pyramid__label">{{ _("Base notes") }}</p><h3>{{ _("Base notes") }}</h3><p>{{ _("Wood and amber trail") }}</p></article>
       {% endif %}
     </div>
   </div>

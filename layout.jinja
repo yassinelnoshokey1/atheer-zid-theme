@@ -300,7 +300,7 @@
         drawerUpsell: {{ 'true' if safeget(settings, 'cart_drawer_upsell', true) else 'false' }},
         upsellCount: {{ safeget(settings, 'cart_upsell_count', 3) }},
         upsellCategory: {{ (safeget(settings, 'cart_upsell_category', none).id if safeget(settings, 'cart_upsell_category', none) and safeget(settings, 'cart_upsell_category', none).id is defined else '') | tojson }},
-        freeShippingThreshold: {{ safeget(settings, 'cart_free_shipping_threshold', 300) }},
+        freeShippingThreshold: {{ safeget(settings, 'cart_free_shipping_threshold', safeget(settings, 'commerce_free_shipping_threshold', 0)) or 0 }},
         suggestCategories: [{% for row in safeget(settings, 'cards_suggest_categories', []) %}{% set cat = row.category if row.category is defined and row.category else row %}{% if cat and cat.id %}{"id": {{ cat.id | tojson }}, "name": {{ (cat.name or "") | tojson }}}{% if not loop.last %},{% endif %}{% endif %}{% endfor %}],
         checkoutUrl: "{{ checkout_url() }}",
         country: "{{ checkout_country() }}",
