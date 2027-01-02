@@ -1,10 +1,12 @@
 {% if not safeget(settings, "hide", false) %}
+{% from "components/icon.jinja" import render_icon with context %}
 <section class="section gift-cards" section-id="{{ sectionId }}">
   <div class="container">
     <div class="section-head"><h2>{{ safeget(settings, "title", _("Gift cards and top-up")) }}</h2></div>
     <div class="gift-card-grid">
       {% for item in safeget(settings, "cards", []) %}
         <article class="gift-card-tile">
+          {{ render_icon(item, item.name or "", 28) }}
           <strong>{{ item.name }}</strong>
           <div class="pill-row">
             {% for amount in (item.amounts or "50,100,200").split(",") %}

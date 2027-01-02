@@ -133,6 +133,390 @@
             "ar": "النص الظاهر للعميل: النص",
             "en": "Text shown to shoppers: Text"
           }
+        },
+        {
+          "id": "icon_key",
+          "type": "select",
+          "label": {
+            "ar": "أيقونة من المكتبة",
+            "en": "Library icon"
+          },
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": {
+                "ar": "بدون",
+                "en": "None"
+              }
+            },
+            {
+              "value": "truck",
+              "label": {
+                "ar": "شاحنة",
+                "en": "Truck"
+              }
+            },
+            {
+              "value": "fast-delivery",
+              "label": {
+                "ar": "توصيل سريع",
+                "en": "Fast delivery"
+              }
+            },
+            {
+              "value": "free-shipping",
+              "label": {
+                "ar": "شحن مجاني",
+                "en": "Free shipping"
+              }
+            },
+            {
+              "value": "shield-check",
+              "label": {
+                "ar": "درع موثوق",
+                "en": "Shield check"
+              }
+            },
+            {
+              "value": "lock",
+              "label": {
+                "ar": "قفل",
+                "en": "Lock"
+              }
+            },
+            {
+              "value": "secure-payment",
+              "label": {
+                "ar": "دفع آمن",
+                "en": "Secure payment"
+              }
+            },
+            {
+              "value": "credit-card",
+              "label": {
+                "ar": "بطاقة",
+                "en": "Credit card"
+              }
+            },
+            {
+              "value": "cash",
+              "label": {
+                "ar": "نقداً",
+                "en": "Cash"
+              }
+            },
+            {
+              "value": "installments",
+              "label": {
+                "ar": "تقسيط",
+                "en": "Installments"
+              }
+            },
+            {
+              "value": "wallet",
+              "label": {
+                "ar": "محفظة",
+                "en": "Wallet"
+              }
+            },
+            {
+              "value": "gift",
+              "label": {
+                "ar": "هدية",
+                "en": "Gift"
+              }
+            },
+            {
+              "value": "gift-wrap",
+              "label": {
+                "ar": "تغليف هدية",
+                "en": "Gift wrap"
+              }
+            },
+            {
+              "value": "return",
+              "label": {
+                "ar": "إرجاع",
+                "en": "Return"
+              }
+            },
+            {
+              "value": "exchange",
+              "label": {
+                "ar": "استبدال",
+                "en": "Exchange"
+              }
+            },
+            {
+              "value": "verified",
+              "label": {
+                "ar": "موثّق",
+                "en": "Verified"
+              }
+            },
+            {
+              "value": "award",
+              "label": {
+                "ar": "جائزة",
+                "en": "Award"
+              }
+            },
+            {
+              "value": "star",
+              "label": {
+                "ar": "نجمة",
+                "en": "Star"
+              }
+            },
+            {
+              "value": "heart",
+              "label": {
+                "ar": "قلب",
+                "en": "Heart"
+              }
+            },
+            {
+              "value": "headset",
+              "label": {
+                "ar": "دعم",
+                "en": "Support"
+              }
+            },
+            {
+              "value": "whatsapp",
+              "label": {
+                "ar": "واتساب",
+                "en": "WhatsApp"
+              }
+            },
+            {
+              "value": "phone",
+              "label": {
+                "ar": "هاتف",
+                "en": "Phone"
+              }
+            },
+            {
+              "value": "chat",
+              "label": {
+                "ar": "محادثة",
+                "en": "Chat"
+              }
+            },
+            {
+              "value": "clock",
+              "label": {
+                "ar": "ساعة",
+                "en": "Clock"
+              }
+            },
+            {
+              "value": "calendar",
+              "label": {
+                "ar": "تقويم",
+                "en": "Calendar"
+              }
+            },
+            {
+              "value": "map-pin",
+              "label": {
+                "ar": "موقع",
+                "en": "Map pin"
+              }
+            },
+            {
+              "value": "store",
+              "label": {
+                "ar": "متجر",
+                "en": "Store"
+              }
+            },
+            {
+              "value": "package",
+              "label": {
+                "ar": "طرد",
+                "en": "Package"
+              }
+            },
+            {
+              "value": "tag",
+              "label": {
+                "ar": "وسم",
+                "en": "Tag"
+              }
+            },
+            {
+              "value": "percent",
+              "label": {
+                "ar": "نسبة",
+                "en": "Percent"
+              }
+            },
+            {
+              "value": "coupon",
+              "label": {
+                "ar": "قسيمة",
+                "en": "Coupon"
+              }
+            },
+            {
+              "value": "sparkles",
+              "label": {
+                "ar": "لمعة",
+                "en": "Sparkles"
+              }
+            },
+            {
+              "value": "leaf",
+              "label": {
+                "ar": "ورقة",
+                "en": "Leaf"
+              }
+            },
+            {
+              "value": "drop",
+              "label": {
+                "ar": "قطرة",
+                "en": "Drop"
+              }
+            },
+            {
+              "value": "crown",
+              "label": {
+                "ar": "تاج",
+                "en": "Crown"
+              }
+            },
+            {
+              "value": "thumbs-up",
+              "label": {
+                "ar": "إعجاب",
+                "en": "Thumbs up"
+              }
+            },
+            {
+              "value": "users",
+              "label": {
+                "ar": "عملاء",
+                "en": "Customers"
+              }
+            },
+            {
+              "value": "globe",
+              "label": {
+                "ar": "عالم",
+                "en": "Globe"
+              }
+            },
+            {
+              "value": "flag-sa",
+              "label": {
+                "ar": "علم",
+                "en": "Flag"
+              }
+            },
+            {
+              "value": "check-circle",
+              "label": {
+                "ar": "تم",
+                "en": "Check"
+              }
+            },
+            {
+              "value": "info",
+              "label": {
+                "ar": "معلومة",
+                "en": "Info"
+              }
+            },
+            {
+              "value": "gamepad",
+              "label": {
+                "ar": "يد تحكم",
+                "en": "Gamepad"
+              }
+            },
+            {
+              "value": "monitor",
+              "label": {
+                "ar": "شاشة",
+                "en": "Monitor"
+              }
+            },
+            {
+              "value": "smartphone",
+              "label": {
+                "ar": "جوال",
+                "en": "Smartphone"
+              }
+            },
+            {
+              "value": "tablet",
+              "label": {
+                "ar": "جهاز لوحي",
+                "en": "Tablet"
+              }
+            },
+            {
+              "value": "headphones",
+              "label": {
+                "ar": "سماعات",
+                "en": "Headphones"
+              }
+            },
+            {
+              "value": "zap",
+              "label": {
+                "ar": "طاقة",
+                "en": "Zap"
+              }
+            },
+            {
+              "value": "fire",
+              "label": {
+                "ar": "رائج",
+                "en": "Fire"
+              }
+            },
+            {
+              "value": "diamond",
+              "label": {
+                "ar": "ماسة",
+                "en": "Diamond"
+              }
+            },
+            {
+              "value": "hand-heart",
+              "label": {
+                "ar": "عناية",
+                "en": "Care"
+              }
+            },
+            {
+              "value": "recycle",
+              "label": {
+                "ar": "تدوير",
+                "en": "Recycle"
+              }
+            }
+          ],
+          "info": {
+            "ar": "اختر أيقونة أو اترك بدون",
+            "en": "Choose an icon or leave none"
+          }
+        },
+        {
+          "id": "icon_image",
+          "type": "image",
+          "label": {
+            "ar": "أيقونة مخصصة",
+            "en": "Custom icon"
+          },
+          "info": {
+            "ar": "أيقونة مخصصة (PNG/SVG/GIF متحركة)",
+            "en": "Custom icon (PNG/SVG/animated GIF)"
+          }
         }
       ],
       "info": {

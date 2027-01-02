@@ -1,4 +1,5 @@
 {% if not safeget(settings, "hide", false) %}
+{% from "components/icon.jinja" import render_icon with context %}
 {% set items = safeget(settings, "items", []) %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 28) }}px {{ safeget(settings, 'padding_bottom', 28) }}px;">
   <div class="container trust-payments">
@@ -7,13 +8,13 @@
     <div class="trust-payments__row">
       {% if items %}
         {% for item in items %}
-          <div class="payment-chip">{{ item.label }}</div>
+          <div class="payment-chip">{{ render_icon(item, item.label or "", 28) }}<span>{{ item.label }}</span></div>
         {% endfor %}
       {% else %}
-        <div class="payment-chip">{{ _("Authentic bottles") }}</div>
-        <div class="payment-chip">{{ _("Secure checkout") }}</div>
-        <div class="payment-chip">{{ _("Card and wallet") }}</div>
-        <div class="payment-chip">{{ _("Cash on delivery") }}</div>
+        {% set defaults = [_("Authentic bottles"), _("Secure checkout"), _("Card and wallet"), _("Cash on delivery")] %}
+        {% for label in defaults %}
+          <div class="payment-chip">{{ render_icon({}, label, 28) }}<span>{{ label }}</span></div>
+        {% endfor %}
       {% endif %}
     </div>
   </div>

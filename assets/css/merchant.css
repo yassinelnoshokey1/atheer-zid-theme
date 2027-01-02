@@ -120,6 +120,22 @@
   border: 1px solid #eadfd6;
   border-radius: 8px;
   background: #fffaf6;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.payment-icons img:hover,
+.pay-logo img:hover {
+  transform: translateY(-2px);
+  border-color: var(--atheer-primary);
+}
+html[data-theme="dark"] .payment-icons img:hover,
+html[data-theme="dark"] .pay-logo img:hover {
+  border-color: var(--atheer-secondary, var(--atheer-primary));
+}
+@media (prefers-reduced-motion: reduce) {
+  .payment-icons img,
+  .pay-logo img { transition: none; }
+  .payment-icons img:hover,
+  .pay-logo img:hover { transform: none; }
 }
 html[data-footer-tone="dark"] .site-footer .payment-icons img,
 html[data-footer-tone="dark"] .site-footer .footer-bottom img,
@@ -915,6 +931,36 @@ html[dir="ltr"] .price-dual input[type="range"] { direction: ltr; }
   }
   .gallery-main.gallery-main--sticky { position: relative; top: auto; }
 }
+.theme-icon { width: 32px; height: 32px; flex: 0 0 32px; display: inline-grid; place-items: center; color: var(--atheer-secondary, var(--atheer-primary)); }
+.theme-icon img, .theme-icon svg { width: 28px; height: 28px; object-fit: contain; display: block; }
+.payment-chip, .pill, .trust-item, .announce-item { display: inline-flex; align-items: center; gap: 8px; }
+.payment-chip .theme-icon, .pill .theme-icon, .trust-item .theme-icon { transition: transform 0.18s ease, color 0.18s ease; }
+.payment-chip:hover .theme-icon, .pill:hover .theme-icon, .trust-item:hover .theme-icon, .feature-icon-card:hover .theme-icon { transform: translateY(-1px) scale(1.05); color: var(--atheer-primary); }
+html[data-theme="dark"] .theme-icon { color: var(--atheer-secondary, #e4c48a); }
+@media (prefers-reduced-motion: reduce) {
+  .payment-chip .theme-icon, .pill .theme-icon, .trust-item .theme-icon, .feature-icon-card .theme-icon { transition: none; }
+  .payment-chip:hover .theme-icon, .pill:hover .theme-icon, .trust-item:hover .theme-icon, .feature-icon-card:hover .theme-icon { transform: none; }
+}
+.testimonials__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.testimonials__nav { display: flex; gap: 8px; }
+.testimonials__viewport { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; padding-block: 4px; }
+.testimonials__viewport .testimonial { flex: 0 0 85%; scroll-snap-align: start; min-height: 220px; display: grid; align-content: start; gap: 8px; }
+.testimonial--skeleton { background: linear-gradient(90deg, var(--atheer-border), var(--atheer-card), var(--atheer-border)); background-size: 200% 100%; }
+.testimonial__quote { color: var(--atheer-secondary, var(--atheer-primary)); font-size: 32px; line-height: 1; }
+.testimonial .stars { color: #c4a574; letter-spacing: 1px; }
+.testimonial__who { display: flex; align-items: center; gap: 8px; }
+.testimonial__avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--atheer-primary); color: var(--atheer-primary-fg, #fff); }
+.testimonial__verified { font-size: 12px; color: var(--atheer-primary); }
+.testimonial__product { display: flex; align-items: center; gap: 8px; color: inherit; }
+.testimonial__product img { width: 40px; height: 40px; object-fit: cover; border-radius: 8px; }
+.testimonials__dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.testimonials__dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; background: var(--atheer-border); padding: 0; }
+@media (min-width: 768px) { .testimonials__viewport .testimonial { flex-basis: calc((100% - 12px) / 2); } }
+@media (min-width: 1100px) {
+  .testimonials__viewport .testimonial { flex-basis: calc((100% - 24px) / 3); }
+  [data-per-view="4"] .testimonials__viewport .testimonial { flex-basis: calc((100% - 36px) / 4); }
+}
+@media (hover: none) { .testimonials__nav { display: none; } }
 .brand-story__stat { display: grid; gap: 8px; justify-items: center; }
 .brand-story__stat strong { display: block; line-height: 1.1; }
 .brand-story__stat span { display: block; }

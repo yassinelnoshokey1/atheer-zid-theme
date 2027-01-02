@@ -307,6 +307,9 @@ async function boot() {
   if (document.querySelector("[data-suggest-categories], [data-suggest-products]")) {
     import(versionedModule("./modules/suggest.js")).then((mod) => mod.initSuggest());
   }
+  if (document.querySelector("[data-testimonials]")) {
+    import(versionedModule("./modules/testimonials.js")).then((mod) => mod.initTestimonials());
+  }
   if (document.querySelector("[data-shoppable-look], [data-shoppable-reels], [data-store-locator], [data-store-rating], [data-brand-story], [data-new-badge], [data-samples-strip]")) {
     import(versionedModule("./modules/phase3.js")).then((mod) => mod.initPhase3());
   }

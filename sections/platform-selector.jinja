@@ -1,5 +1,6 @@
 {% if not safeget(settings, "hide", false) %}
 {% from "components/platform-logos.jinja" import platform_logo, platform_key with context %}
+{% from "components/icon.jinja" import render_icon with context %}
 {% from "components/category-href.jinja" import category_href with context %}
 {% set platforms = safeget(settings, "platforms", []) %}
 <section class="section platform-selector" section-id="{{ sectionId }}">
@@ -12,8 +13,12 @@
           {% set href = item.link or (category_href(item.category) if item.category else "") or (url_for('list_products') ~ '?q=' ~ (item.name or '')) %}
           <a class="platform-card" href="{{ href }}" data-platform="{{ key or 'controller' }}">
             <span class="platform-card__icon" aria-hidden="true">
-              {% if item.logo_image %}
+              {% if item.icon_image %}
+                {{ render_icon(item, item.name or "", 28) }}
+              {% elif item.logo_image %}
                 <img src="{{ image_url(item.logo_image, w=64, q=80, f='auto') }}" alt="" width="28" height="28">
+              {% elif item.icon_key and item.icon_key != "none" %}
+                {{ render_icon(item, item.name or "", 28) }}
               {% elif key %}
                 {{ platform_logo(key) }}
               {% elif item.icon %}

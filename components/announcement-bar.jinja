@@ -1,3 +1,4 @@
+{% from "components/icon.jinja" import render_icon with context %}
 {% set announce_on = safeget(settings, "announcement_bar_display", true) %}
 {% set page_display = safeget(settings, "announcement_bar_page_display", "all") %}
 {% set behavior = safeget(settings, "announcement_bar_behavior", "marquee") %}
@@ -38,9 +39,7 @@
                   {% else %}
                     <span class="announce-item"{% if item_color %} style="color: {{ item_color }}"{% endif %}>
                   {% endif %}
-                    {% if item.icon is defined and item.icon %}
-                      <img src="{{ image_url(item.icon, w=52, q=90, f='auto') }}" alt="" width="26" height="26" {% if copy == 1 and loop.first %}loading="eager"{% else %}loading="lazy"{% endif %}>
-                    {% endif %}
+                    {% if item is mapping %}{{ render_icon(item, item_text or "", 22) }}{% endif %}
                     <span>{{ item_text }}</span>
                   {% if item_url %}</a>{% else %}</span>{% endif %}
                 {% endfor %}
@@ -56,9 +55,7 @@
             {% set item_color = item.color if item.color is defined and item.color else ab_fg %}
             <div class="announce-slide{% if loop.first %} is-active{% endif %}" data-announce-slide {% if not loop.first %}hidden{% endif %}>
               {% if item_url %}<a class="announce-item" href="{{ item_url }}"{% if item_color %} style="color: {{ item_color }}"{% endif %}>{% else %}<span class="announce-item"{% if item_color %} style="color: {{ item_color }}"{% endif %}>{% endif %}
-                {% if item.icon is defined and item.icon %}
-                  <img src="{{ image_url(item.icon, w=52, q=90, f='auto') }}" alt="" width="26" height="26" loading="lazy">
-                {% endif %}
+                {% if item is mapping %}{{ render_icon(item, item_text or "", 22) }}{% endif %}
                 <span>{{ item_text }}</span>
               {% if item_url %}</a>{% else %}</span>{% endif %}
             </div>
@@ -70,9 +67,7 @@
         {% set item_url = item.url if item.url is defined and item.url else fallback_url %}
         {% set item_color = item.color if item.color is defined and item.color else ab_fg %}
         {% if item_url %}<a class="announce-item" href="{{ item_url }}"{% if item_color %} style="color: {{ item_color }}"{% endif %}>{% else %}<span class="announce-item"{% if item_color %} style="color: {{ item_color }}"{% endif %}>{% endif %}
-          {% if item.icon is defined and item.icon %}
-            <img src="{{ image_url(item.icon, w=52, q=90, f='auto') }}" alt="" width="26" height="26">
-          {% endif %}
+          {% if item is mapping %}{{ render_icon(item, item_text or "", 22) }}{% endif %}
           <span>{{ item_text }}</span>
         {% if item_url %}</a>{% else %}</span>{% endif %}
       {% endif %}
