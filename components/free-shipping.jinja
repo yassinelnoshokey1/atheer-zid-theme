@@ -23,16 +23,18 @@
       {% else %}
         {{ _("Add more to unlock free shipping") }}
         {% set remaining_label = cond.remaining_string or cond.formatted_remaining or cond.remaining %}
-        {{ remaining_label }}
         {% set currency_label = session.currency.symbol or session.currency.code or session.currency if session.currency else "" %}
+        {% from "components/price-keep.jinja" import price_keep with context %}
         {% if currency_label and remaining_label is not none and currency_label not in (remaining_label | string) %}
-          {{ currency_label }}
+          {{ price_keep((remaining_label | string) ~ " " ~ currency_label) }}
+        {% else %}
+          {{ price_keep(remaining_label) }}
         {% endif %}
       {% endif %}
     {% else %}
       {{ _("Free shipping on orders over") }}
-      {{ shipping_threshold }}
-      {% if session.currency %}{{ session.currency.symbol or session.currency.code or session.currency }}{% endif %}
+      {% from "components/price-keep.jinja" import price_keep with context %}
+      {{ price_keep((shipping_threshold | string) ~ (" " ~ (session.currency.symbol or session.currency.code or session.currency) if session.currency else "")) }}
     {% endif %}
   </p>
   {% if show_progress %}

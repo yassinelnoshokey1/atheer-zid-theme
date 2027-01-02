@@ -28,7 +28,7 @@
               {% endif %}
               <div>
                 <strong>{{ item.name }}</strong>
-                <div class="price">{{ item.formatted_price or item.price_string }}</div>
+                <div class="price">{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(item.formatted_price or item.price_string) }}</div>
                 <div class="qty">
                   <button type="button" data-cart-minus="{{ item.id }}" aria-label="{{ _('Decrease quantity') }}">−</button>
                   <span>{{ item.quantity }}</span>
@@ -76,7 +76,7 @@
           {% endif %}
           <div data-cart-totals>
             {% for total in cart.totals or [] %}
-              <div class="summary-row"><span>{{ total.title }}</span><strong><bdi dir="ltr">{{ total.value_string }}</bdi></strong></div>
+              <div class="summary-row"><span>{{ total.title }}</span><strong>{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(total.value_string) }}</strong></div>
             {% endfor %}
           </div>
           {% include "components/vat-note.jinja" %}

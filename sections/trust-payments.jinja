@@ -8,12 +8,12 @@
     <div class="trust-payments__row">
       {% if items %}
         {% for item in items %}
-          <div class="payment-chip">{{ render_icon(item, item.label or "", 28) }}<span>{{ item.label }}</span></div>
+          <div class="payment-chip">{{ render_icon(item, item.label or "", 28) }}<span data-price-text>{{ item.label }}</span></div>
         {% endfor %}
       {% else %}
         {% set defaults = [_("Authentic bottles"), _("Secure checkout"), _("Card and wallet"), _("Cash on delivery")] %}
         {% for label in defaults %}
-          <div class="payment-chip">{{ render_icon({}, label, 28) }}<span>{{ label }}</span></div>
+          <div class="payment-chip">{{ render_icon({}, label, 28) }}<span data-price-text>{{ label }}</span></div>
         {% endfor %}
       {% endif %}
     </div>

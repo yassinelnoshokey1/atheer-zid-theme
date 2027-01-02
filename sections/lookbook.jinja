@@ -112,10 +112,10 @@
                       <a href="{{ product_url }}"><strong>{{ product.name }}</strong></a>
                       <div class="price-row">
                         {% if product.formatted_sale_price %}
-                          <span class="price">{{ product.formatted_sale_price }}</span>
-                          <span class="price-old">{{ product.formatted_price }}</span>
+                          <span class="price">{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(product.formatted_sale_price) }}</span>
+                          <span class="price-old">{{ price_keep(product.formatted_price) }}</span>
                         {% else %}
-                          <span class="price">{{ product.formatted_price }}</span>
+                          <span class="price">{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(product.formatted_price) }}</span>
                         {% endif %}
                       </div>
                     </div>
@@ -192,10 +192,10 @@
             <h3>{{ product.name }}</h3>
             <div class="price-row">
               {% if product.formatted_sale_price %}
-                <span class="price">{{ product.formatted_sale_price }}</span>
-                <span class="price-old">{{ product.formatted_price }}</span>
+                <span class="price">{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(product.formatted_sale_price) }}</span>
+                <span class="price-old">{{ price_keep(product.formatted_price) }}</span>
               {% else %}
-                <span class="price">{{ product.formatted_price }}</span>
+                <span class="price">{% from "components/price-keep.jinja" import price_keep with context %}{{ price_keep(product.formatted_price) }}</span>
               {% endif %}
             </div>
             {% if product.short_description %}

@@ -482,6 +482,68 @@
     return label ? String(item.price) + " " + label : String(item.price);
   }
 
+  function priceHtml(text) {
+    var raw = String(text == null ? "" : text);
+    if (!raw) return "";
+    return '<span class="price-keep"><bdi>' + escapeHtml(raw) + "</bdi></span>";
+  }
+
+  function wrapPrices(root) {
+    if (!root || wrapPrices.busy) return;
+    wrapPrices.busy = true;
+    try {
+      var labels = ["﷼", "ريال"];
+      var symbol = currencyLabel();
+      var code = (cfg.currency && cfg.currency.code) || "";
+      if (symbol) labels.push(symbol);
+      if (code && labels.indexOf(code) === -1) labels.push(code);
+      var currency = "(?:" + labels.map(function (label) {
+        return String(label).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }).join("|") + ")";
+      var number = "[0-9\\u0660-\\u0669\\u06F0-\\u06F9]+(?:[.,\\u066B\\u066C][0-9\\u0660-\\u0669\\u06F0-\\u06F9]+)*";
+      var chunk = new RegExp("(?:" + currency + "\\s*" + number + "|" + number + "\\s*" + currency + ")", "gi");
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          var value = node.nodeValue || "";
+          chunk.lastIndex = 0;
+          if (!chunk.test(value)) return NodeFilter.FILTER_REJECT;
+          chunk.lastIndex = 0;
+          var parent = node.parentElement;
+          if (!parent || parent.closest("script,style,textarea,noscript,.price-keep")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var text = node.nodeValue || "";
+        var frag = document.createDocumentFragment();
+        var last = 0;
+        chunk.lastIndex = 0;
+        text.replace(chunk, function (match, offset) {
+          if (offset > last) frag.appendChild(document.createTextNode(text.slice(last, offset)));
+          var keep = document.createElement("span");
+          keep.className = "price-keep";
+          var bdi = document.createElement("bdi");
+          bdi.textContent = match;
+          keep.appendChild(bdi);
+          frag.appendChild(keep);
+          last = offset + match.length;
+          return match;
+        });
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        if (node.parentNode) node.parentNode.replaceChild(frag, node);
+      });
+      $all(".price, .price-old", root === document.body ? document : root).forEach(function (el) {
+        if (el.querySelector(".price-keep") || !el.textContent.trim()) return;
+        if (el.children.length) return;
+        el.innerHTML = priceHtml(el.textContent.trim());
+      });
+    } finally {
+      wrapPrices.busy = false;
+    }
+  }
+
   function remainingAmount(cond) {
     if (!cond) return "";
     var text = cond.remaining_string || cond.formatted_remaining || "";
@@ -697,7 +759,7 @@
           "<div><strong>" +
           name +
           "</strong><div class='price'>" +
-          money(item) +
+          priceHtml(money(item)) +
           "</div>" +
           '<div class="qty" data-cart-qty="' +
           escapeHtml(item.id) +
@@ -771,10 +833,12 @@
         } else if (count < 1) {
           if (i18n.freeShippingOver) {
             msg.textContent = i18n.freeShippingOver + " " + formatAmount(threshold);
+            wrapPrices(msg);
           }
         } else {
           msg.textContent =
             (i18n.freeShippingRemaining || "Add more for free shipping") + " " + formatAmount(remaining);
+          wrapPrices(msg);
         }
       }
       if (track) track.hidden = !showProgress || count < 1;
@@ -828,8 +892,10 @@
         var amount = document.createElement("bdi");
         amount.dir = "ltr";
         amount.textContent = last ? last.value_string : "";
+        amount.className = "price-keep";
         total.appendChild(amount);
       }
+      wrapPrices(document.body);
       if (window.atheerFillCartUpsell) window.atheerFillCartUpsell();
     } catch (err) {
       /* SDK handles errors */
@@ -1213,7 +1279,7 @@
         (product.name || "") +
         "</h2>" +
         "<p class='price'>" +
-        price +
+        priceHtml(price) +
         "</p>" +
         options +
         '<div class="qty"><button type="button" data-qty="minus" aria-label="-">−</button><input data-qv-qty type="number" min="1" value="1" max="' +
@@ -2027,11 +2093,11 @@
     var sale = product.formatted_sale_price;
     var price = sale
       ? '<span class="price">' +
-        escapeHtml(sale) +
+        priceHtml(sale) +
         '</span><span class="price-old">' +
-        escapeHtml(product.formatted_price || "") +
+        priceHtml(product.formatted_price || "") +
         "</span>"
-      : '<span class="price">' + escapeHtml(product.formatted_price || "") + "</span>";
+      : '<span class="price">' + priceHtml(product.formatted_price || "") + "</span>";
     var action;
     if (product.has_options || product.has_fields || product.product_class === "dynamic_bundle") {
       action =
@@ -2163,11 +2229,11 @@
     var sale = product.formatted_sale_price;
     var price = sale
       ? '<span class="price">' +
-        escapeHtml(sale) +
+        priceHtml(sale) +
         '</span><span class="price-old">' +
-        escapeHtml(product.formatted_price || "") +
+        priceHtml(product.formatted_price || "") +
         "</span>"
-      : '<span class="price">' + escapeHtml(product.formatted_price || "") + "</span>";
+      : '<span class="price">' + priceHtml(product.formatted_price || "") + "</span>";
     var badge =
       product.has_options || product.has_fields
         ? mount.getAttribute("data-label-options-badge")
@@ -2403,11 +2469,11 @@
     var sale = product.formatted_sale_price;
     var price = sale
       ? '<span class="price">' +
-        escapeHtml(sale) +
+        priceHtml(sale) +
         '</span><span class="price-old">' +
-        escapeHtml(product.formatted_price || "") +
+        priceHtml(product.formatted_price || "") +
         "</span>"
-      : '<span class="price">' + escapeHtml(product.formatted_price || "") + "</span>";
+      : '<span class="price">' + priceHtml(product.formatted_price || "") + "</span>";
     var action =
       product.has_options || product.has_fields || product.product_class === "dynamic_bundle"
         ? '<button class="btn btn-outline" type="button" data-quick-view="' +
@@ -2471,11 +2537,11 @@
     var sale = product.formatted_sale_price;
     var price = sale
       ? '<span class="price">' +
-        escapeHtml(sale) +
+        priceHtml(sale) +
         '</span><span class="price-old">' +
-        escapeHtml(product.formatted_price || "") +
+        priceHtml(product.formatted_price || "") +
         "</span>"
-      : '<span class="price">' + escapeHtml(product.formatted_price || "") + "</span>";
+      : '<span class="price">' + priceHtml(product.formatted_price || "") + "</span>";
     var thumbs =
       images.length > 1
         ? '<div class="product-spotlight-thumbs">' +
@@ -3496,9 +3562,9 @@
             '">' +
             escapeHtml(product.name || "") +
             '</a></h3><div class="price-row"><div class="price-row__values"><span class="price">' +
-            escapeHtml(price) +
+            priceHtml(price) +
             "</span>" +
-            (old ? '<span class="price-old">' + escapeHtml(old) + "</span>" : "") +
+            (old ? '<span class="price-old">' + priceHtml(old) + "</span>" : "") +
             '</div></div><button class="btn btn-primary btn-block product-card__cta" type="button" data-add-to-cart="' +
             escapeHtml(product.id) +
             '">' +
@@ -3632,6 +3698,9 @@
     normalizeBlogLinks();
     initLookbook();
     initCountdown();
+    wrapPrices(document.body);
+    window.atheerPriceHtml = priceHtml;
+    window.atheerWrapPrices = wrapPrices;
     formatPluralCounts();
     syncRegionSwitcher();
     trackRecent();
@@ -3649,6 +3718,7 @@
         });
       },
     );
+    wrapPrices(document.body);
     hydrateCartPageImages();
     if (window.productObj && window.productObj.selected_product) {
       window.productObj.selected_product.selected_quantity = 1;

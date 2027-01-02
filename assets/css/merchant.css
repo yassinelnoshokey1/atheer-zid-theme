@@ -234,7 +234,7 @@ html[data-footer-tone="dark"] .site-footer .footer-bottom img,
 }
 .fbt-card__select {
   width: 100%;
-  min-height: 36px;
+  min-height: 44px;
   border: 1px solid var(--atheer-border, #e7e0da);
   border-radius: 10px;
   background: var(--atheer-surface, #faf7f5);
@@ -242,9 +242,13 @@ html[data-footer-tone="dark"] .site-footer .footer-bottom img,
 }
 .fbt-check {
   position: absolute;
-  top: 8px;
-  inset-inline-end: 8px;
+  top: 4px;
+  inset-inline-end: 4px;
   z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
 }
 .fbt-check input {
   appearance: none;
@@ -317,18 +321,46 @@ html[data-footer-tone="dark"] .site-footer .footer-bottom img,
     transform: scale(1.05);
   }
 }
+.fbt { max-width: 100%; overflow-x: clip; }
+.fbt-card__add { min-height: 44px; }
+@media (max-width: 991px) {
+  .fbt-track { order: 1; }
+  .fbt-summary { order: 2; }
+}
+@media (max-width: 639px) {
+  .fbt-layout { display: grid; gap: 12px; }
+  .fbt-track {
+    display: flex;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  .fbt-card { flex: 0 0 72%; scroll-snap-align: start; }
+  .fbt-plus { display: none; }
+  .fbt-summary { position: sticky; bottom: 12px; z-index: 2; }
+}
+@media (min-width: 640px) and (max-width: 991px) {
+  .fbt-layout { display: grid; gap: 12px; }
+  .fbt-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .fbt-card { flex: none; width: auto; }
+  .fbt-plus { display: none; }
+  .fbt-summary { grid-column: 1 / -1; }
+}
 @media (min-width: 992px) {
   .fbt-layout {
-    grid-template-columns: minmax(0, 1fr) 240px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
     align-items: start;
+    gap: 16px;
   }
   .fbt-track {
+    display: flex;
     overflow: visible;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
-  .fbt-card {
-    flex-basis: 176px;
-  }
+  .fbt-card { flex: 1 1 0; min-width: 0; }
 }
 html[data-theme="dark"] .fbt-card,
 html[data-theme="dark"] .fbt-summary {
@@ -516,7 +548,7 @@ html[data-sticky-atc-visible] .compare-bar {
 }
 .platform-card {
   min-height: 44px;
-  padding: 14px 12px;
+  padding: 18px 16px;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -527,18 +559,47 @@ html[data-sticky-atc-visible] .compare-bar {
   transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 .platform-card__icon {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
   display: grid;
   place-items: center;
 }
 .platform-card__icon svg,
-.platform-card__icon img {
-  width: 28px;
-  height: 28px;
+.platform-card__icon img,
+.platform-card .theme-icon,
+.platform-card .theme-icon svg,
+.platform-card .theme-icon img,
+.platform-card .platform-logo {
+  width: 32px;
+  height: 32px;
   display: block;
   object-fit: contain;
+}
+.platform-card .theme-icon {
+  display: grid;
+  place-items: center;
+  flex-basis: 32px;
+}
+.platform-card:hover .theme-icon,
+.platform-card:focus-visible .theme-icon,
+.platform-card:hover .platform-logo,
+.platform-card:focus-visible .platform-logo {
+  color: inherit;
+}
+@media (max-width: 767px) {
+  .platform-card { padding: 16px 14px; }
+  .platform-card__icon { width: 36px; height: 36px; flex-basis: 36px; }
+  .platform-card__icon svg,
+  .platform-card__icon img,
+  .platform-card .theme-icon,
+  .platform-card .theme-icon svg,
+  .platform-card .theme-icon img,
+  .platform-card .platform-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .platform-card .theme-icon { flex-basis: 28px; }
 }
 .platform-card strong { display: block; }
 .platform-card:hover,
@@ -931,6 +992,16 @@ html[dir="ltr"] .price-dual input[type="range"] { direction: ltr; }
   }
   .gallery-main.gallery-main--sticky { position: relative; top: auto; }
 }
+.price-keep,
+.trust-item .price-keep,
+.payment-chip .price-keep {
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+.price, .price-old { white-space: nowrap; }
+.trust-item > div > strong,
+.trust-item > div > span,
+.payment-chip > span { text-wrap: balance; }
 .theme-icon { width: 32px; height: 32px; flex: 0 0 32px; display: inline-grid; place-items: center; color: var(--atheer-secondary, var(--atheer-primary)); }
 .theme-icon img, .theme-icon svg { width: 28px; height: 28px; object-fit: contain; display: block; }
 .payment-chip, .pill, .trust-item, .announce-item { display: inline-flex; align-items: center; gap: 8px; }

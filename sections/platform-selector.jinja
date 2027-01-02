@@ -14,11 +14,11 @@
           <a class="platform-card" href="{{ href }}" data-platform="{{ key or 'controller' }}">
             <span class="platform-card__icon" aria-hidden="true">
               {% if item.icon_image %}
-                {{ render_icon(item, item.name or "", 28) }}
+                {{ render_icon(item, item.name or "", 32) }}
               {% elif item.logo_image %}
-                <img src="{{ image_url(item.logo_image, w=64, q=80, f='auto') }}" alt="" width="28" height="28">
+                <img src="{{ image_url(item.logo_image, w=96, q=80, f='auto') }}" alt="" width="32" height="32">
               {% elif item.icon_key and item.icon_key != "none" %}
-                {{ render_icon(item, item.name or "", 28) }}
+                {{ render_icon(item, item.name or "", 32) }}
               {% elif key %}
                 {{ platform_logo(key) }}
               {% elif item.icon %}

@@ -9,8 +9,8 @@
           <div class="trust-item">
             {{ render_icon(item, (item.title or "") ~ " " ~ (item.text or ""), 28) }}
             <div>
-              <strong>{{ item.title }}</strong>
-              <span>{{ item.text }}</span>
+              <strong data-price-text>{{ item.title }}</strong>
+              <span data-price-text>{{ item.text }}</span>
             </div>
           </div>
         {% endif %}

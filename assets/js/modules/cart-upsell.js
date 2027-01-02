@@ -52,7 +52,7 @@ export function initCartUpsell() {
       list.innerHTML = products.map((product) => {
         const img = product.main_image && product.main_image.image ? (product.main_image.image.thumbnail || "") : "";
         const price = productPrice(product);
-        return `<article class="cart-upsell__item">${img ? `<img src="${escapeHtml(img)}" alt="" width="56" height="56" loading="lazy">` : ""}<span>${escapeHtml(product.name || "")}<em class="price">${escapeHtml(price)}</em></span><button type="button" class="btn btn-outline" data-add-to-cart="${escapeHtml(product.id)}">${document.documentElement.lang === "en" ? "Add" : "أضف"}</button></article>`;
+        return `<article class="cart-upsell__item">${img ? `<img src="${escapeHtml(img)}" alt="" width="56" height="56" loading="lazy">` : ""}<span>${escapeHtml(product.name || "")}<em class="price">${window.atheerPriceHtml ? window.atheerPriceHtml(price) : escapeHtml(price)}</em></span><button type="button" class="btn btn-outline" data-add-to-cart="${escapeHtml(product.id)}">${document.documentElement.lang === "en" ? "Add" : "أضف"}</button></article>`;
       }).join("");
       root.hidden = products.length === 0;
     } catch (err) {

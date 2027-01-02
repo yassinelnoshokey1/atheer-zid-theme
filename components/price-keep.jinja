@@ -1,0 +1,3 @@
+{% macro price_keep(value) -%}
+{%- if value is not none and value != "" -%}<span class="price-keep"><bdi>{{ value }}</bdi></span>{%- endif -%}
+{%- endmacro %}
