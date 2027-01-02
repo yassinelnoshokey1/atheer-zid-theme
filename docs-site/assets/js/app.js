@@ -11,9 +11,29 @@
       .replace(/"/g, "&quot;");
   }
 
-  function shot(src, alt) {
-    if (!src) return `<div class="placeholder">لا توجد صورة من المتجر التجريبي لهذا القسم بعد.</div>`;
-    return `<figure class="shot"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'الصورة ستظهر هنا بعد رفع لقطة المحرر: ${esc(src)}'}))"><figcaption>${esc(alt)}</figcaption></figure>`;
+  function shot(src, alt, size) {
+    if (!src) return `<div class="placeholder">لا توجد صورة لهذا القسم بعد.</div>`;
+    const dim = size || (window.ATHEER_DEMO_SIZE || {})[src] || {};
+    const wh = dim.width && dim.height ? ` width="${dim.width}" height="${dim.height}"` : "";
+    return `<figure class="shot"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"${wh} data-zoom><figcaption>${esc(alt)}</figcaption></figure>`;
+  }
+
+  function shotList(items, fallback) {
+    if (!items || !items.length) return `<div class="placeholder">${esc(fallback)}</div>`;
+    return `<div class="shot-stack">${items.map((item, index) => shot(item.src, item.alt || ("لقطة المحرر " + (index + 1)), item)).join("")}</div>`;
+  }
+
+  function featureShots(id) {
+    const editor = window.ATHEER_EDITOR || {};
+    const groups = editor.groups || {};
+    const sections = editor.sections || {};
+    if (id === "finder") return sections["scent-finder"] || [];
+    if (id === "gift-box") return (sections["gift-box"] || []).concat(groups["layout-sales"] || []);
+    if (id === "shipping" || id === "upsell") return groups["layout-cart"] || [];
+    if (id === "preorder" || id === "size-guide") return groups["layout-product"] || [];
+    if (id === "compare") return groups["layout-cards"] || [];
+    if (id === "wheel") return (groups["layout-sales"] || []).concat(groups["layout-advanced"] || []);
+    return groups["layout-sales"] || [];
   }
 
   function fields(rows) {
@@ -37,6 +57,7 @@
     const parts = hash.split("/").filter(Boolean);
     const query = (search.value || "").trim();
     if (!parts.length) return renderStart();
+    if (parts[0] === "editor") return renderEditor();
     if (parts[0] === "sections" && parts[1]) return renderSection(parts[1]);
     if (parts[0] === "sections") return renderSections(query);
     if (parts[0] === "settings" && parts[1]) return renderSettingsGroup(parts[1]);
@@ -57,19 +78,22 @@
       <h1>دليل تخصيص ثيم أثير</h1>
       <p class="lead">هذا الدليل يشرح إعدادات الثيم بلغة بسيطة. كل حقل فيه اسمه كما يظهر في المحرر، ومعناه، ومثال، ونصيحة.</p>
       <div class="actions">
+        <a class="btn" href="#/editor">طريقة استخدام المحرر</a>
         <a class="btn" href="#/sections">تصفح الأقسام</a>
         <a class="btn" href="#/settings">إعدادات المحرر</a>
         <a class="btn" href="https://rz3ia7.zid.store/" target="_blank" rel="noopener">افتح المتجر التجريبي</a>
       </div>
     </section>
     <section class="panel" style="padding:20px">
-      <h2>البداية في أربع خطوات</h2>
+      <h2>طريقة استخدام محرر الثيم</h2>
       <ol class="steps">
-        <li>من لوحة زد افتح المتجر الإلكتروني ثم الثيمات، وثبّت ثيم أثير.</li>
-        <li>اضغط تخصيص لفتح محرر الثيم.</li>
-        <li>من الهوية والألوان اختر نوع المتجر: عطور، أزياء، إلكترونيات، ألعاب، تجميل، أو بسيط.</li>
-        <li>من رأس الصفحة ارفع الشعار، ثم احفظ وانشر.</li>
+        <li>افتح لوحة زد، ثم المتجر الإلكتروني، ثم الثيمات، ثم تخصيص ثيم أثير.</li>
+        <li>اختر الصفحة من أعلى المحرر.</li>
+        <li>أضف قسماً أو أعد ترتيبه أو أخفِه.</li>
+        <li>عدّل الحقول، ثم عاين على الجوال، ثم احفظ وانشر.</li>
       </ol>
+      <p><a href="#/editor">الخطوات الست مع صور المحرر</a></p>
+      ${shot((window.ATHEER_EDITOR.start || {}).overview && window.ATHEER_EDITOR.start.overview.src, window.ATHEER_EDITOR.start.overview && window.ATHEER_EDITOR.start.overview.alt, window.ATHEER_EDITOR.start && window.ATHEER_EDITOR.start.overview)}
       <h3>الأنماط الجاهزة</h3>
       <ul>${presets}</ul>
       <p class="muted">اختيار نوع المتجر يضبط الألوان واستدارة البطاقات. يمكنك بعدها تغيير لون واحد دون أن تفقد الباقي.</p>
@@ -89,7 +113,7 @@
       const items = filtered.filter((section) => section.cat === cat.id);
       if (!items.length) return "";
       return `<section id="${esc(cat.id)}"><h2>${esc(cat.name)}</h2><div class="grid">${items.map((section) => `<a class="card" href="#/sections/${esc(section.id)}">
-        ${section.image ? `<img src="${esc(section.image)}" alt="${esc(section.name)}" loading="lazy">` : `<div class="placeholder">بدون صورة بعد</div>`}
+        ${section.image ? (() => { const dim = (window.ATHEER_DEMO_SIZE || {})[section.image] || {}; const wh = dim.width ? ` width="${dim.width}" height="${dim.height}"` : ""; return `<img src="${esc(section.image)}" alt="${esc(section.name)}" loading="lazy"${wh}>`; })() : `<div class="placeholder">بدون صورة بعد</div>`}
         <h3>${esc(section.name)}</h3>
         <p class="muted">${esc(section.does)}</p>
       </a>`).join("")}</div></section>`;
@@ -108,9 +132,12 @@
       <section class="hero"><h1>${esc(section.name)}</h1><p>${esc(section.does)}</p><p class="muted">أين يظهر: ${esc(section.where)}</p></section>
       <div class="settings-layout">
         <div>
-          ${shot(section.image, "شكل القسم في المتجر التجريبي")}
-          ${section.imageMobile ? shot(section.imageMobile, "شكل القسم على الجوال") : ""}
-          ${shot(section.editor, "لوحة إعدادات القسم في محرر زد")}
+          <h2>إعدادات المحرر</h2>
+          ${shotList((window.ATHEER_EDITOR.sections || {})[section.id], "لقطة إعدادات هذا القسم غير متوفرة في الحزمة الحالية.")}
+          ${((window.ATHEER_EDITOR.items || {})[section.id] || []).length ? `<h3>عنصر داخل القائمة</h3>${shotList(window.ATHEER_EDITOR.items[section.id], "")}` : ""}
+          <h2>النتيجة في المتجر</h2>
+          ${shot(section.image, "النتيجة في المتجر")}
+          ${section.imageMobile ? shot(section.imageMobile, "النتيجة في المتجر على الجوال") : ""}
         </div>
         <div>
           <h2>إعدادات القسم</h2>
@@ -118,6 +145,33 @@
           ${fields(section.settings)}
         </div>
       </div>`;
+  }
+
+  function renderEditor() {
+    setNav("editor");
+    const start = (window.ATHEER_EDITOR || {}).start || {};
+    main.innerHTML = `<section class="hero">
+      <h1>طريقة استخدام محرر الثيم</h1>
+      <p class="lead">ست خطوات بسيطة من لوحة زد حتى يظهر التغيير في المتجر.</p>
+    </section>
+    <section class="panel" style="padding:20px">
+      <ol class="steps">
+        <li>افتح لوحة زد، ثم المتجر الإلكتروني، ثم الثيمات، ثم تخصيص ثيم أثير.</li>
+        <li>من أعلى المحرر اختر الصفحة التي تريد تعديلها، مثل الصفحة الرئيسية.</li>
+        <li>أضف قسماً من زر إضافة قسم، أو اسحب الأقسام لإعادة ترتيبها، أو أخفِ قسماً من حقل إخفاء القسم.</li>
+        <li>افتح القسم أو مجموعة الإعدادات وعدّل الحقول. في هذا الدليل كل حقل مرقم بنفس الاسم الظاهر في الصورة.</li>
+        <li>عاين المتجر على الجوال من زر المعاينة داخل المحرر.</li>
+        <li>احفظ ثم انشر حتى يرى الزوار التغيير.</li>
+      </ol>
+      <h2>شكل المحرر</h2>
+      ${shot(start.overview && start.overview.src, start.overview && start.overview.alt, start.overview)}
+      <h2>اختيار الصفحة</h2>
+      ${shot(start.pages && start.pages.src, start.pages && start.pages.alt, start.pages)}
+      <h2>إضافة قسم</h2>
+      ${shot(start.add && start.add.src, start.add && start.add.alt, start.add)}
+      <h2>نوع المتجر</h2>
+      ${shot(start.presets && start.presets.src, start.presets && start.presets.alt, start.presets)}
+    </section>`;
   }
 
   function renderSettings() {
@@ -137,7 +191,7 @@
     main.innerHTML = `<p><a href="#/settings">كل الإعدادات</a></p>
       <section class="hero"><h1>${esc(group.name)}</h1><p class="lead">الصورة من محرر زد، وبجانبها شرح كل حقل.</p></section>
       <div class="settings-layout">
-        ${shot(group.editor, "لوحة " + group.name)}
+        ${shotList((window.ATHEER_EDITOR.groups || {})[group.id], "لقطة هذه اللوحة غير متوفرة بعد.")}
         <div>${fields(group.settings)}</div>
       </div>`;
   }
@@ -158,7 +212,7 @@
     main.innerHTML = `<p><a href="#/features">كل الأدوات</a></p>
       <section class="hero"><h1>${esc(feature.name)}</h1><p>${esc(feature.summary)}</p></section>
       <div class="settings-layout">
-        ${shot(feature.editor, "مكان إعداد " + feature.name)}
+        ${shotList(featureShots(feature.id), "لقطة الإعداد غير متوفرة بعد.")}
         <div><h2>طريقة التشغيل</h2><ol class="steps">${feature.steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></div>
       </div>`;
   }
@@ -198,6 +252,19 @@
       </div></section>`;
   }
 
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightbox-image");
+  document.addEventListener("click", (event) => {
+    const image = event.target.closest("img[data-zoom]");
+    if (image) {
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      lightbox.hidden = false;
+    }
+  });
+  document.getElementById("lightbox-close").addEventListener("click", () => { lightbox.hidden = true; });
+  lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.hidden = true; });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") lightbox.hidden = true; });
   themeToggle.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);

@@ -1,103 +1,274 @@
-# خريطة صور محرر الثيم. ضع الملف بنفس الاسم داخل هذا المجلد.
-add-section.png | نافذة إضافة قسم في محرر الثيم
-layout-identity.png | لوحة الهوية والألوان
-layout-fonts.png | لوحة الخطوط
-layout-cards.png | لوحة بطاقات المنتجات
-layout-product.png | لوحة صفحة المنتج
-layout-cart.png | لوحة السلة والشحن
-layout-sales.png | لوحة أدوات زيادة المبيعات
-layout-contact.png | لوحة التواصل
-layout-advanced.png | لوحة متقدم
-layout-commerce.png | لوحة خيارات محفوظة سابقاً
-layout-product_card.png | لوحة عدّاد بطاقة المنتج
-header-logo.png | لوحة الشعار
-header-header.png | لوحة خيارات الرأس
-header-menu.png | لوحة القائمة الرئيسية
-header-announcement_bar.png | لوحة شريط الإعلانات
-footer-about_us.png | لوحة عن المتجر
-footer-legal.png | لوحة البيانات النظامية
-footer-link_groups.png | لوحة مجموعات الروابط
-section-atelier-contact.png | إعدادات قسم تواصل مع الدار
-section-atelier-products.png | إعدادات قسم منتجات على أرض هادئة
-section-authenticity.png | إعدادات قسم بانر الأصالة
-section-banner-edit.png | إعدادات قسم بانر مع منتجات
-section-before-after.png | إعدادات قسم قبل وبعد
-section-branches.png | إعدادات قسم فروع قديمة
-section-brand-story.png | إعدادات قسم قصة البراند
-section-brands-grid.png | إعدادات قسم شبكة الماركات
-section-brands-marquee.png | إعدادات قسم أسماء الدار
-section-bundles.png | إعدادات قسم الباقات
-section-categories-strip.png | إعدادات قسم شريط التصنيفات
-section-countdown-offer.png | إعدادات قسم عرض بعدّاد
-section-editorial-cards.png | إعدادات قسم بطاقات تحريرية
-section-faq.png | إعدادات قسم الأسئلة الشائعة
-section-features-icons.png | إعدادات قسم لماذا نحن
-section-film-edit.png | إعدادات قسم فيلم مع منتجات
-section-fragrance-families.png | إعدادات قسم التشكيلات والبطاقات
-section-gift-banner.png | إعدادات قسم بانر الهدايا
-section-gift-box.png | إعدادات قسم صمّم صندوق هديتك
-section-gift-cards.png | إعدادات قسم بطاقات الهدايا والشحن
-section-hero-slider.png | إعدادات قسم سلايدر الواجهة
-section-house-links.png | إعدادات قسم روابط الدار
-section-image-tabs.png | إعدادات قسم إطلالات حسب الساعة
-section-image-with-text.png | إعدادات قسم صورة مع نص
-section-instagram-gallery.png | إعدادات قسم معرض إنستغرام
-section-journal-rail.png | إعدادات قسم من المجلة
-section-lookbook.png | إعدادات قسم إطلالة قديمة
-section-newsletter.png | إعدادات قسم النشرة البريدية
-section-note-compare.png | إعدادات قسم مقارنة المزايا
-section-photo-reviews.png | إعدادات قسم صور تقييمات العملاء
-section-platform-selector.png | إعدادات قسم اختيار المنصة
-section-product-spotlight.png | إعدادات قسم منتج مميز
-section-products-grid.png | إعدادات قسم شبكة المنتجات
-section-products-tabs.png | إعدادات قسم منتجات بتبويبات
-section-promo-banners-grid.png | إعدادات قسم شبكة البانرات
-section-recently-viewed.png | إعدادات قسم شوهد مؤخراً
-section-rich-text.png | إعدادات قسم قصة العلامة
-section-scent-finder.png | إعدادات قسم باحث المنتج
-section-scent-pyramid.png | إعدادات قسم هرم النوتات العطرية
-section-scent-stories.png | إعدادات قسم حكايات التشكيلة
-section-shop-by-need.png | إعدادات قسم تسوق حسب الاحتياج
-section-shoppable-look.png | إعدادات قسم صورة قابلة للتسوق
-section-shoppable-reels.png | إعدادات قسم ريلز قابلة للتسوق
-section-stagger-looks.png | إعدادات قسم إطلالات متدرجة
-section-stats-atelier.png | إعدادات قسم أرقام الدار
-section-store-locator.png | إعدادات قسم فروعنا
-section-store-rating.png | إعدادات قسم تقييم المتجر
-section-testimonials.png | إعدادات قسم آراء العملاء
-section-trust-payments.png | إعدادات قسم الثقة والدفع
-section-trust-strip.png | إعدادات قسم شريط الثقة
-section-video-banner.png | إعدادات قسم بانر فيديو
-section-watch-live.png | إعدادات قسم شاهده مباشرة
-section-branches-list.png | عنصر قائمة داخل قسم فروع قديمة
-section-brand-story-list.png | عنصر قائمة داخل قسم قصة البراند
-section-brands-grid-list.png | عنصر قائمة داخل قسم شبكة الماركات
-section-brands-marquee-list.png | عنصر قائمة داخل قسم أسماء الدار
-section-categories-strip-list.png | عنصر قائمة داخل قسم شريط التصنيفات
-section-editorial-cards-list.png | عنصر قائمة داخل قسم بطاقات تحريرية
-section-faq-list.png | عنصر قائمة داخل قسم الأسئلة الشائعة
-section-features-icons-list.png | عنصر قائمة داخل قسم لماذا نحن
-section-fragrance-families-list.png | عنصر قائمة داخل قسم التشكيلات والبطاقات
-section-gift-cards-list.png | عنصر قائمة داخل قسم بطاقات الهدايا والشحن
-section-hero-slider-list.png | عنصر قائمة داخل قسم سلايدر الواجهة
-section-house-links-list.png | عنصر قائمة داخل قسم روابط الدار
-section-image-tabs-list.png | عنصر قائمة داخل قسم إطلالات حسب الساعة
-section-instagram-gallery-list.png | عنصر قائمة داخل قسم معرض إنستغرام
-section-lookbook-list.png | عنصر قائمة داخل قسم إطلالة قديمة
-section-photo-reviews-list.png | عنصر قائمة داخل قسم صور تقييمات العملاء
-section-platform-selector-list.png | عنصر قائمة داخل قسم اختيار المنصة
-section-products-tabs-list.png | عنصر قائمة داخل قسم منتجات بتبويبات
-section-promo-banners-grid-list.png | عنصر قائمة داخل قسم شبكة البانرات
-section-scent-finder-list.png | عنصر قائمة داخل قسم باحث المنتج
-section-scent-pyramid-list.png | عنصر قائمة داخل قسم هرم النوتات العطرية
-section-scent-stories-list.png | عنصر قائمة داخل قسم حكايات التشكيلة
-section-shop-by-need-list.png | عنصر قائمة داخل قسم تسوق حسب الاحتياج
-section-shoppable-look-list.png | عنصر قائمة داخل قسم صورة قابلة للتسوق
-section-shoppable-reels-list.png | عنصر قائمة داخل قسم ريلز قابلة للتسوق
-section-stagger-looks-list.png | عنصر قائمة داخل قسم إطلالات متدرجة
-section-stats-atelier-list.png | عنصر قائمة داخل قسم أرقام الدار
-section-store-locator-list.png | عنصر قائمة داخل قسم فروعنا
-section-testimonials-list.png | عنصر قائمة داخل قسم آراء العملاء
-section-trust-payments-list.png | عنصر قائمة داخل قسم الثقة والدفع
-section-trust-strip-list.png | عنصر قائمة داخل قسم شريط الثقة
-section-watch-live-list.png | عنصر قائمة داخل قسم شاهده مباشرة
+Atheer 1.0.45 — Zid Theme Editor — store 3324263
+file | Arabic panel/section title
+
+editor-overview.png | أقسام الصفحة الرئيسية
+global-identity-colors.png | إعدادات الصفحة — الهوية والألوان
+global-identity-colors-2.png | إعدادات الصفحة — الهوية والألوان
+global-identity-colors-3.png | إعدادات الصفحة — الهوية والألوان
+global-fonts.png | إعدادات الصفحة — الخطوط
+global-product-cards.png | إعدادات الصفحة — بطاقات المنتجات
+global-product-cards-2.png | إعدادات الصفحة — بطاقات المنتجات
+global-product-cards-3.png | إعدادات الصفحة — بطاقات المنتجات
+global-product-cards-4.png | إعدادات الصفحة — بطاقات المنتجات
+global-product-cards-5.png | إعدادات الصفحة — بطاقات المنتجات
+global-product-cards-6.png | إعدادات الصفحة — بطاقات المنتجات
+global-product-cards-7.png | إعدادات الصفحة — بطاقات المنتجات
+global-product-cards-8.png | إعدادات الصفحة — بطاقات المنتجات
+global-product-page.png | إعدادات الصفحة — صفحة المنتج
+global-product-page-2.png | إعدادات الصفحة — صفحة المنتج
+global-product-page-3.png | إعدادات الصفحة — صفحة المنتج
+global-product-page-4.png | إعدادات الصفحة — صفحة المنتج
+global-product-page-5.png | إعدادات الصفحة — صفحة المنتج
+global-product-page-6.png | إعدادات الصفحة — صفحة المنتج
+global-product-page-7.png | إعدادات الصفحة — صفحة المنتج
+global-product-page-8.png | إعدادات الصفحة — صفحة المنتج
+global-product-page-9.png | إعدادات الصفحة — صفحة المنتج
+global-product-page-10.png | إعدادات الصفحة — صفحة المنتج
+global-cart-shipping.png | إعدادات الصفحة — السلة والشحن
+global-cart-shipping-2.png | إعدادات الصفحة — السلة والشحن
+global-cart-shipping-3.png | إعدادات الصفحة — السلة والشحن
+global-sales-tools.png | إعدادات الصفحة — أدوات زيادة المبيعات
+global-sales-tools-2.png | إعدادات الصفحة — أدوات زيادة المبيعات
+global-sales-tools-3.png | إعدادات الصفحة — أدوات زيادة المبيعات
+global-sales-tools-4.png | إعدادات الصفحة — أدوات زيادة المبيعات
+global-sales-tools-5.png | إعدادات الصفحة — أدوات زيادة المبيعات
+global-contact.png | إعدادات الصفحة — التواصل
+global-contact-2.png | إعدادات الصفحة — التواصل
+global-advanced.png | إعدادات الصفحة — متقدم
+global-advanced-2.png | إعدادات الصفحة — متقدم
+global-advanced-3.png | إعدادات الصفحة — متقدم
+global-advanced-4.png | إعدادات الصفحة — متقدم
+global-advanced-5.png | إعدادات الصفحة — متقدم
+global-advanced-6.png | إعدادات الصفحة — متقدم
+global-advanced-7.png | إعدادات الصفحة — متقدم
+global-advanced-8.png | إعدادات الصفحة — متقدم
+global-advanced-9.png | إعدادات الصفحة — متقدم
+global-advanced-10.png | إعدادات الصفحة — متقدم
+global-advanced-11.png | إعدادات الصفحة — متقدم
+global-advanced-12.png | إعدادات الصفحة — متقدم
+global-advanced-13.png | إعدادات الصفحة — متقدم
+global-advanced-14.png | إعدادات الصفحة — متقدم
+global-advanced-15.png | إعدادات الصفحة — متقدم
+global-legacy-options.png | إعدادات الصفحة — خيارات محفوظة سابقاً
+section-logo.png | الشعار
+section-logo-part-2.png | الشعار
+section-logo-part-3.png | الشعار
+section-header-options.png | خيارات الرأس
+section-main-menu.png | القائمة الرئيسية
+section-main-menu-part-2.png | القائمة الرئيسية
+section-main-menu-part-3.png | القائمة الرئيسية
+section-main-menu-part-4.png | القائمة الرئيسية
+section-announcement-bar.png | شريط الإعلانات
+section-announcement-bar-part-2.png | شريط الإعلانات
+section-announcement-bar-part-3.png | شريط الإعلانات
+section-announcement-bar-part-4.png | شريط الإعلانات
+section-announcement-bar-part-5.png | شريط الإعلانات
+section-announcement-bar-part-6.png | شريط الإعلانات
+section-hero-slider.png | سلايدر الواجهة
+section-hero-slider-part-2.png | سلايدر الواجهة
+section-trust-strip.png | شريط الثقة
+section-trust-strip-part-2.png | شريط الثقة
+section-brands-marquee.png | أسماء الدار
+section-brands-marquee-part-2.png | أسماء الدار
+section-brands-marquee-part-3.png | أسماء الدار
+section-why-us.png | لماذا نحن
+section-why-us-part-2.png | لماذا نحن
+section-why-us-part-3.png | لماذا نحن
+section-categories-strip.png | شريط التصنيفات
+section-categories-strip-part-2.png | شريط التصنيفات
+section-categories-strip-part-3.png | شريط التصنيفات
+section-categories-strip-part-4.png | شريط التصنيفات
+section-tabbed-products.png | منتجات بتبويبات
+section-tabbed-products-part-2.png | منتجات بتبويبات
+section-tabbed-products-part-3.png | منتجات بتبويبات
+section-product-finder.png | باحث المنتج
+section-product-finder-part-2.png | باحث المنتج
+section-product-finder-part-3.png | باحث المنتج
+section-product-finder-part-4.png | باحث المنتج
+section-products-grid.png | شبكة المنتجات
+section-products-grid-part-2.png | شبكة المنتجات
+section-products-grid-part-3.png | شبكة المنتجات
+section-scent-pyramid.png | هرم النوتات العطرية
+section-scent-pyramid-part-2.png | هرم النوتات العطرية
+section-scent-pyramid-part-3.png | هرم النوتات العطرية
+section-gift-box-builder.png | صمّم صندوق هديتك
+section-gift-box-builder-part-2.png | صمّم صندوق هديتك
+section-gift-box-builder-part-3.png | صمّم صندوق هديتك
+section-gift-box-builder-part-4.png | صمّم صندوق هديتك
+section-promo-banners-grid.png | شبكة البانرات
+section-promo-banners-grid-part-2.png | شبكة البانرات
+section-promo-banners-grid-part-3.png | شبكة البانرات
+section-promo-banners-grid-part-4.png | شبكة البانرات
+section-collections-cards.png | التشكيلات والبطاقات
+section-collections-cards-part-2.png | التشكيلات والبطاقات
+section-collections-cards-part-3.png | التشكيلات والبطاقات
+section-feature-comparison.png | مقارنة المزايا
+section-feature-comparison-part-2.png | مقارنة المزايا
+section-feature-comparison-part-3.png | مقارنة المزايا
+section-feature-comparison-part-4.png | مقارنة المزايا
+section-image-with-text.png | صورة مع نص
+section-image-with-text-part-2.png | صورة مع نص
+section-image-with-text-part-3.png | صورة مع نص
+section-image-with-text-part-4.png | صورة مع نص
+section-image-with-text-part-5.png | صورة مع نص
+section-image-with-text-part-6.png | صورة مع نص
+section-image-with-text-part-7.png | صورة مع نص
+section-product-spotlight.png | منتج مميز
+section-product-spotlight-part-2.png | منتج مميز
+section-product-spotlight-part-3.png | منتج مميز
+section-collections-cards-2.png | التشكيلات والبطاقات
+section-collections-cards-2-part-2.png | التشكيلات والبطاقات
+section-collections-cards-2-part-3.png | التشكيلات والبطاقات
+section-countdown-offer.png | عرض بعدّاد
+section-countdown-offer-part-2.png | عرض بعدّاد
+section-countdown-offer-part-3.png | عرض بعدّاد
+section-countdown-offer-part-4.png | عرض بعدّاد
+section-countdown-offer-part-5.png | عرض بعدّاد
+section-legacy-lookbook.png | إطلالة قديمة
+section-legacy-lookbook-part-2.png | إطلالة قديمة
+section-legacy-lookbook-part-3.png | إطلالة قديمة
+section-legacy-lookbook-part-4.png | إطلالة قديمة
+section-hourly-looks.png | إطلالات حسب الساعة
+section-hourly-looks-part-2.png | إطلالات حسب الساعة
+section-hourly-looks-part-3.png | إطلالات حسب الساعة
+section-video-banner.png | بانر فيديو
+section-video-banner-part-2.png | بانر فيديو
+section-video-banner-part-3.png | بانر فيديو
+section-video-banner-part-4.png | بانر فيديو
+section-video-banner-part-5.png | بانر فيديو
+section-editorial-cards.png | بطاقات تحريرية
+section-editorial-cards-part-2.png | بطاقات تحريرية
+section-editorial-cards-part-3.png | بطاقات تحريرية
+section-editorial-cards-part-4.png | بطاقات تحريرية
+section-quiet-ground-products.png | منتجات على أرض هادئة
+section-quiet-ground-products-part-2.png | منتجات على أرض هادئة
+section-quiet-ground-products-part-3.png | منتجات على أرض هادئة
+section-shop-by-need.png | تسوق حسب الاحتياج
+section-shop-by-need-part-2.png | تسوق حسب الاحتياج
+section-shop-by-need-part-3.png | تسوق حسب الاحتياج
+section-shop-by-need-part-4.png | تسوق حسب الاحتياج
+section-banner-with-products.png | بانر مع منتجات
+section-banner-with-products-part-2.png | بانر مع منتجات
+section-banner-with-products-part-3.png | بانر مع منتجات
+section-banner-with-products-part-4.png | بانر مع منتجات
+section-banner-with-products-part-5.png | بانر مع منتجات
+section-banner-with-products-part-6.png | بانر مع منتجات
+section-gift-banner.png | بانر الهدايا
+section-gift-banner-part-2.png | بانر الهدايا
+section-gift-banner-part-3.png | بانر الهدايا
+section-gift-banner-part-4.png | بانر الهدايا
+section-gift-banner-part-5.png | بانر الهدايا
+section-gift-banner-part-6.png | بانر الهدايا
+section-before-after.png | قبل وبعد
+section-before-after-part-2.png | قبل وبعد
+section-before-after-part-3.png | قبل وبعد
+section-before-after-part-4.png | قبل وبعد
+section-bundles.png | الباقات
+section-bundles-part-2.png | الباقات
+section-bundles-part-3.png | الباقات
+section-authenticity-banner.png | بانر الأصالة
+section-authenticity-banner-part-2.png | بانر الأصالة
+section-authenticity-banner-part-3.png | بانر الأصالة
+section-authenticity-banner-part-4.png | بانر الأصالة
+section-film-with-products.png | فيلم مع منتجات
+section-film-with-products-part-2.png | فيلم مع منتجات
+section-film-with-products-part-3.png | فيلم مع منتجات
+section-film-with-products-part-4.png | فيلم مع منتجات
+section-film-with-products-part-5.png | فيلم مع منتجات
+section-collection-stories.png | حكايات التشكيلة
+section-collection-stories-part-2.png | حكايات التشكيلة
+section-collection-stories-part-3.png | حكايات التشكيلة
+section-products-grid-2.png | شبكة المنتجات
+section-products-grid-2-part-2.png | شبكة المنتجات
+section-products-grid-2-part-3.png | شبكة المنتجات
+section-products-grid-2-part-4.png | شبكة المنتجات
+section-editorial-cards-2.png | بطاقات تحريرية
+section-editorial-cards-2-part-2.png | بطاقات تحريرية
+section-editorial-cards-2-part-3.png | بطاقات تحريرية
+section-editorial-cards-2-part-4.png | بطاقات تحريرية
+section-editorial-cards-2-part-5.png | بطاقات تحريرية
+section-watch-live.png | شاهده مباشرة
+section-watch-live-part-2.png | شاهده مباشرة
+section-watch-live-part-3.png | شاهده مباشرة
+section-brands-grid.png | شبكة الماركات
+section-brands-grid-part-2.png | شبكة الماركات
+section-brands-grid-part-3.png | شبكة الماركات
+section-products-grid-3.png | شبكة المنتجات
+section-products-grid-3-part-2.png | شبكة المنتجات
+section-products-grid-3-part-3.png | شبكة المنتجات
+section-products-grid-3-part-4.png | شبكة المنتجات
+section-editorial-cards-3.png | بطاقات تحريرية
+section-editorial-cards-3-part-2.png | بطاقات تحريرية
+section-editorial-cards-3-part-3.png | بطاقات تحريرية
+section-editorial-cards-3-part-4.png | بطاقات تحريرية
+section-editorial-cards-3-part-5.png | بطاقات تحريرية
+section-staggered-looks.png | إطلالات متدرجة
+section-staggered-looks-part-2.png | إطلالات متدرجة
+section-staggered-looks-part-3.png | إطلالات متدرجة
+section-testimonials.png | آراء العملاء
+section-testimonials-part-2.png | آراء العملاء
+section-testimonials-part-3.png | آراء العملاء
+section-testimonials-part-4.png | آراء العملاء
+section-testimonials-part-5.png | آراء العملاء
+section-photo-reviews.png | صور تقييمات العملاء
+section-photo-reviews-part-2.png | صور تقييمات العملاء
+section-photo-reviews-part-3.png | صور تقييمات العملاء
+section-house-links.png | روابط الدار
+section-house-links-part-2.png | روابط الدار
+section-house-links-part-3.png | روابط الدار
+section-brand-story-text.png | قصة العلامة
+section-brand-story-text-part-2.png | قصة العلامة
+section-brand-story-text-part-3.png | قصة العلامة
+section-brand-story-text-part-4.png | قصة العلامة
+section-house-stats.png | أرقام الدار
+section-house-stats-part-2.png | أرقام الدار
+section-house-stats-part-3.png | أرقام الدار
+section-instagram-gallery.png | معرض إنستغرام
+section-instagram-gallery-part-2.png | معرض إنستغرام
+section-instagram-gallery-part-3.png | معرض إنستغرام
+section-instagram-gallery-part-4.png | معرض إنستغرام
+section-instagram-gallery-part-5.png | معرض إنستغرام
+section-journal.png | من المجلة
+section-journal-part-2.png | من المجلة
+section-legacy-branches.png | فروع قديمة
+section-legacy-branches-part-2.png | فروع قديمة
+section-legacy-branches-part-3.png | فروع قديمة
+section-house-contact.png | تواصل مع الدار
+section-house-contact-part-2.png | تواصل مع الدار
+section-house-contact-part-3.png | تواصل مع الدار
+section-faq.png | الأسئلة الشائعة
+section-faq-part-2.png | الأسئلة الشائعة
+section-faq-part-3.png | الأسئلة الشائعة
+section-faq-part-4.png | الأسئلة الشائعة
+section-faq-part-5.png | الأسئلة الشائعة
+section-trust-payment.png | الثقة والدفع
+section-trust-payment-part-2.png | الثقة والدفع
+section-trust-payment-part-3.png | الثقة والدفع
+section-recently-viewed.png | شوهد مؤخراً
+section-newsletter.png | النشرة البريدية
+section-newsletter-part-2.png | النشرة البريدية
+section-newsletter-part-3.png | النشرة البريدية
+section-newsletter-part-4.png | النشرة البريدية
+section-newsletter-part-5.png | النشرة البريدية
+section-newsletter-part-6.png | النشرة البريدية
+section-platform-selector.png | اختيار المنصة
+section-brand-story.png | قصة البراند
+section-brand-story-part-2.png | قصة البراند
+section-brand-story-part-3.png | قصة البراند
+section-shoppable-image.png | صورة قابلة للتسوق
+section-shoppable-image-part-2.png | صورة قابلة للتسوق
+section-shoppable-image-part-3.png | صورة قابلة للتسوق
+section-store-rating.png | تقييم المتجر
+section-store-rating-part-2.png | تقييم المتجر
+section-about-store.png | عن المتجر
+section-about-store-part-2.png | عن المتجر
+section-legal-information.png | البيانات النظامية
+section-legal-information-part-2.png | البيانات النظامية
+section-link-groups.png | مجموعات الروابط
+item-trust-icon.png | شريط الثقة — العناصر — شحن سريع
+item-brand.png | شبكة الماركات — الماركات — سديم
+add-section.png | إضافة قسم — إضافة قسم جديد
+page-switcher.png | اختر الصفحة — الصفحة الرئيسية
+presets.png | إعدادات الصفحة — الهوية والألوان — نوع المتجر
+
+Not captured: item-platform.png — اختيار المنصة — المنصات (0). The platform list is empty; no item was added. item-brand.png is an alternative logo/image list item.
