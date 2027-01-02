@@ -148,8 +148,12 @@ export function initTestimonials() {
       }
       root.hidden = true;
     }).catch(() => {
+      const lang = document.documentElement.lang === "en" ? "en" : "ar";
       if (!manual.length) root.hidden = true;
-      else bindCarousel(root);
+      else {
+        track.innerHTML = manual.map((item, index) => cardHtml({ name: item.name, rating: item.rating || 5, text: item.text, verified: false }, index, manual.length, lang)).join("");
+        bindCarousel(root);
+      }
     });
     if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1800 });
     else setTimeout(start, 400);
