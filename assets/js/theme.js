@@ -583,7 +583,7 @@
     }
     var fromBox = parseMoney(box && box.getAttribute("data-threshold"));
     if (fromBox && fromBox > 0) return fromBox;
-    return 300;
+    return 0;
   }
 
   function formatAmount(amount) {
@@ -753,6 +753,15 @@
       var bar = box.querySelector("[data-free-shipping-bar]");
       var showProgress = box.getAttribute("data-show-progress") === "1";
       var threshold = shippingThreshold(box, cart);
+      if (!threshold) {
+        box.hidden = true;
+        if (shipBar) shipBar.hidden = true;
+        if (msg) {
+          msg.hidden = true;
+          msg.textContent = "";
+        }
+        return;
+      }
       var unlocked = count > 0 && subtotal + 0.001 >= threshold;
       var remaining = Math.max(0, threshold - subtotal);
       var pct = threshold > 0 ? Math.max(0, Math.min(100, (subtotal / threshold) * 100)) : 0;

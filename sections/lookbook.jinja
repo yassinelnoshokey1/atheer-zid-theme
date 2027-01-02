@@ -11,7 +11,7 @@
 {% set category_list = settings.category.results if settings.category and settings.category.results else [] %}
 {% set product_list = selected_list if selected_list else category_list %}
 {% set use_looks = looks and looks | length > 0 %}
-{% set use_default_looks = not use_looks and product_list | length == 0 and not selected_ids %}
+{% set use_default_looks = false %}
 {% set total = looks | length if use_looks else (2 if use_default_looks else product_list | length) %}
 <section
   class="section lookbook"

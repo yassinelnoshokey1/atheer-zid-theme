@@ -448,13 +448,7 @@ function pickSegment(segments) {
 }
 
 function defaultWheelSegments() {
-  const en = lang() === "en";
-  return [
-    { label: en ? "10% off" : "خصم 10%", code: "ATHEER10", weight: 3 },
-    { label: en ? "Free shipping" : "شحن مجاني", code: "FREESHIP", weight: 2 },
-    { label: en ? "Try again" : "حاول مرة أخرى", code: "", weight: 2 },
-    { label: en ? "5% off" : "خصم 5%", code: "ATHEER5", weight: 3 },
-  ];
+  return [];
 }
 
 function escapeWheel(value) {
@@ -700,8 +694,13 @@ function initWheel() {
   }
   document.querySelector("#promo-popup")?.setAttribute("hidden", "");
   const segments = (growth.wheelSegments && growth.wheelSegments.length) ? growth.wheelSegments : defaultWheelSegments();
-  const wheel = popup.querySelector("[data-wheel-disk]");
   const launcher = document.querySelector("[data-wheel-launcher]");
+  if (!segments.length) {
+    popup.hidden = true;
+    if (launcher) launcher.hidden = true;
+    return;
+  }
+  const wheel = popup.querySelector("[data-wheel-disk]");
   const en = lang() === "en";
   let opened = false;
   let spun = false;

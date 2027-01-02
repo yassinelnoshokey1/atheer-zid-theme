@@ -1568,7 +1568,7 @@
             "ar": "حد الشحن المجاني",
             "en": "Free shipping threshold"
           },
-          "default": 300,
+          "default": "",
           "info": {
             "ar": "مبلغ السلة الذي يبدأ عنده الشحن المجاني",
             "en": "Cart amount that unlocks free shipping"
@@ -1882,7 +1882,7 @@
             "ar": "إظهار نافذة الترحيب",
             "en": "Show welcome popup"
           },
-          "default": true,
+          "default": false,
           "info": {
             "ar": "يعرض نافذة الترحيب بعد التأخير المحدد",
             "en": "Shows the welcome popup after the chosen delay"
@@ -1921,7 +1921,7 @@
             "ar": "كود الخصم",
             "en": "Coupon code"
           },
-          "default": "ATHEER10",
+          "default": "",
           "info": {
             "ar": "كود الخصم الظاهر في نافذة الترحيب",
             "en": "Coupon code shown in the welcome popup"
@@ -1998,7 +1998,7 @@
             "ar": "كود نافذة المغادرة",
             "en": "Exit popup coupon"
           },
-          "default": "ATHEER10",
+          "default": "",
           "info": {
             "ar": "كود الخصم الظاهر في نافذة الخروج",
             "en": "Coupon code shown in the exit popup"

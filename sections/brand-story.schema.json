@@ -55,7 +55,7 @@
             "ar": "الرقم",
             "en": "Value"
           },
-          "default": 0
+          "default": ""
         },
         {
           "id": "label",

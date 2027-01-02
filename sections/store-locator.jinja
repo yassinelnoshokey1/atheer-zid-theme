@@ -1,4 +1,4 @@
-{% if not safeget(settings, "hide", false) %}
+{% if not safeget(settings, "hide", false) and safeget(settings, "items", []) %}
 {% set items = safeget(settings, "items", []) %}
 <section class="section store-locator" section-id="{{ sectionId }}" data-store-locator style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">

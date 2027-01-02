@@ -1,4 +1,4 @@
-{% if not safeget(settings, "hide", false) %}
+{% if not safeget(settings, "hide", false) and safeget(settings, "testimonials", []) %}
 {% set items = safeget(settings, "testimonials", []) %}
 <section class="section" section-id="{{ sectionId }}" style="padding-block: {{ safeget(settings, 'padding_top', 36) }}px {{ safeget(settings, 'padding_bottom', 36) }}px;">
   <div class="container">
@@ -6,19 +6,15 @@
       <h2>{{ safeget(settings, "title", _("What customers say")) }}</h2>
     </div>
     <div class="testimonial-grid">
-      {% if items and items | length > 0 %}
-        {% for item in items %}
+      {% for item in items %}
+        {% if item.text %}
           <article class="testimonial">
             <div class="stars" aria-label="{{ item.rating or 5 }} / 5">★★★★★</div>
             <p>{{ item.text }}</p>
-            <strong>{{ item.name }}</strong>
+            {% if item.name %}<strong>{{ item.name }}</strong>{% endif %}
           </article>
-        {% endfor %}
-      {% else %}
-        <article class="testimonial"><div class="stars">★★★★★</div><p>{{ _("The scent lasted all day and the packaging felt luxurious.") }}</p><strong>{{ _("Sara") }}</strong></article>
-        <article class="testimonial"><div class="stars">★★★★★</div><p>{{ _("Fast delivery and the fragrance matched the description.") }}</p><strong>{{ _("Noura") }}</strong></article>
-        <article class="testimonial"><div class="stars">★★★★★</div><p>{{ _("Beautiful gift set. I will order again.") }}</p><strong>{{ _("Lama") }}</strong></article>
-      {% endif %}
+        {% endif %}
+      {% endfor %}
     </div>
   </div>
 </section>

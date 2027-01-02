@@ -32,7 +32,7 @@ export function initCartUpsell() {
       root.hidden = true;
       return;
     }
-    const threshold = Number(config.freeShippingThreshold) || 300;
+    const threshold = Number(config.freeShippingThreshold) || 0;
     const remaining = Math.max(0, threshold - subtotal);
     const limit = Math.min(4, Math.max(2, Number(config.upsellCount) || 3));
     const params = new URLSearchParams({ page_size: "12" });

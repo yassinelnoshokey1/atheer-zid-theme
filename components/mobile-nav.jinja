@@ -1,4 +1,4 @@
-{% set wa_number = safeget(settings, "contact_whatsapp_number", safeget(settings, "whatsapp_number", "")) %}
+{% set wa_number = safeget(settings, "contact_whatsapp_number", safeget(settings, "whatsapp_number", "")) or safeget(store, "settings.contact.phone", "") %}
 {% set wa_in_nav = safeget(settings, "contact_whatsapp_enabled", safeget(settings, "whatsapp_enabled", false)) and wa_number and safeget(settings, "contact_whatsapp_mobile", safeget(settings, "whatsapp_mobile_placement", "nav")) != "float" %}
 {% set wa_replace_account = wa_in_nav and safeget(settings, "contact_whatsapp_slot", safeget(settings, "whatsapp_nav_slot", "add")) == "replace_account" %}
 <nav class="bottom-nav{% if wa_in_nav and not wa_replace_account %} bottom-nav--with-wa{% endif %}" aria-label="{{ _('Mobile navigation') }}">

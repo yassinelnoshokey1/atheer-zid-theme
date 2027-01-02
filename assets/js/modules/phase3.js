@@ -131,15 +131,18 @@ export function initPhase3() {
         });
       }
       if (count) {
+        root.hidden = false;
         root.querySelector("[data-rating-value]").textContent = (total / count).toFixed(1);
         root.querySelector("[data-rating-count]").textContent = String(count);
         document.querySelectorAll("[data-rating-badge]").forEach((badge) => {
           badge.hidden = false;
           badge.textContent = (total / count).toFixed(1) + " ★";
         });
+      } else {
+        root.hidden = true;
       }
     } catch (err) {
-      /* editor fallback stays visible */
+      root.hidden = true;
     }
   });
 

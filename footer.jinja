@@ -1,9 +1,9 @@
 {% set footer_about = safeget(settings, "about_us_text", "") %}
 {% set link_groups = safeget(settings, "link_groups_items", []) %}
-{% set commercial_registration = safeget(settings, "legal_commercial_registration", "") or safeget(store, "settings.business.commercial_registration", "") or safeget(store, "commercial_registration", "") %}
-{% set business_center = safeget(settings, "legal_business_center", "") or safeget(store, "settings.business.business_center", "") %}
+{% set commercial_registration = safeget(settings, "legal_commercial_registration", "") or safeget(store, "settings.general.commercial_registration_number", "") or safeget(store, "settings.business.commercial_registration", "") or safeget(store, "commercial_registration", "") %}
+{% set business_center = safeget(settings, "legal_business_center", "") or safeget(store, "settings.contact.business_center", "") or safeget(store, "settings.business.business_center", "") %}
 {% set vat_number = safeget(settings, "legal_vat_number", "") or safeget(store, "settings.general.tax_settings.tax_number", "") %}
-{% set business_center_link = safeget(settings, "legal_business_center_link", "") %}
+{% set business_center_link = safeget(settings, "legal_business_center_link", "") or (business_center if business_center and business_center.startswith("http") else "") %}
 {% set business_center_logo = safeget(settings, "legal_business_center_logo", none) %}
 {% set maroof_link = safeget(settings, "legal_maroof_link", "") %}
 {% set footer_page_state = namespace(items=[]) %}
@@ -32,10 +32,10 @@
       <h2>{{ store.name }}</h2>
       {% if footer_about %}
         <div>{{ footer_about | safe }}</div>
+      {% elif safeget(store, "settings.about_us.text", "") %}
+        <div>{{ store.settings.about_us.text | safe }}</div>
       {% elif store.settings.branding.description %}
         <p>{{ store.settings.branding.description }}</p>
-      {% else %}
-        <p>{{ _("A fragrance house crafted for presence, authenticity, and everyday ritual.") }}</p>
       {% endif %}
       <div class="pay-row" style="margin-top:12px">
         {% if store.settings.contact.instagram %}<a href="{{ store.settings.contact.instagram }}" rel="noopener" target="_blank">{{ _("Instagram") }}</a>{% endif %}
