@@ -61,13 +61,46 @@
           "id": "icon",
           "type": "text",
           "label": {
-            "ar": "الرمز",
-            "en": "Icon"
+            "ar": "رمز نصي قديم",
+            "en": "Legacy text icon"
           },
           "info": {
-            "ar": "حرفان أو رمز قصير، مثل PS",
-            "en": "Two letters or a short mark, such as PS"
+            "ar": "احتياطي نصي قديم يظهر فقط إذا تعذر اختيار شعار",
+            "en": "Legacy text fallback, used only when no logo can be resolved"
           }
+        },
+        {
+          "id": "logo",
+          "type": "select",
+          "label": { "ar": "الشعار", "en": "Logo" },
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": { "ar": "تلقائي من الاسم", "en": "Auto from name" } },
+            { "value": "playstation", "label": { "ar": "بلايستيشن", "en": "PlayStation" } },
+            { "value": "xbox", "label": { "ar": "إكس بوكس", "en": "Xbox" } },
+            { "value": "nintendo", "label": { "ar": "نينتندو", "en": "Nintendo" } },
+            { "value": "steam", "label": { "ar": "ستيم", "en": "Steam" } },
+            { "value": "pc", "label": { "ar": "كمبيوتر", "en": "PC" } },
+            { "value": "mobile", "label": { "ar": "جوال", "en": "Mobile" } },
+            { "value": "apple", "label": { "ar": "آبل", "en": "Apple" } },
+            { "value": "android", "label": { "ar": "أندرويد", "en": "Android" } },
+            { "value": "google-play", "label": { "ar": "جوجل بلاي", "en": "Google Play" } },
+            { "value": "vr", "label": { "ar": "واقع افتراضي", "en": "VR" } },
+            { "value": "controller", "label": { "ar": "يد تحكم", "en": "Controller" } }
+          ],
+          "info": { "ar": "شعار المنصة. تلقائي يقرأ الاسم", "en": "Platform logo. Auto reads the name" }
+        },
+        {
+          "id": "logo_image",
+          "type": "image",
+          "label": { "ar": "صورة الشعار", "en": "Logo image" },
+          "info": { "ar": "تستبدل الشعار المختار", "en": "Overrides the selected logo" }
+        },
+        {
+          "id": "category",
+          "type": "category",
+          "label": { "ar": "التصنيف", "en": "Category" },
+          "info": { "ar": "يبني الرابط من التصنيف ما لم يُكتب رابط", "en": "Builds the link from the category unless a manual link is set" }
         },
         {
           "id": "link",
