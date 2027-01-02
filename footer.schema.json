@@ -43,33 +43,33 @@
             "en": "Commercial registration"
           },
           "info": {
-            "ar": "رقم السجل التجاري الظاهر في التذييل",
-            "en": "Commercial registration number shown in the footer"
+            "ar": "يُسحب تلقائياً من إعدادات متجرك في زد — املأه فقط للتخصيص",
+            "en": "Pulled automatically from your Zid store settings. Fill it only to customize"
           }
         },
         {
           "id": "business_center",
           "type": "text",
           "label": {
-            "ar": "رقم المركز السعودي للأعمال",
+            "ar": "المركز السعودي للأعمال",
             "en": "Saudi Business Center"
           },
           "info": {
-            "ar": "يظهر كشارة في تذييل المتجر",
-            "en": "Shown as a badge in the store footer"
+            "ar": "يُسحب تلقائياً من إعدادات متجرك في زد — املأه فقط للتخصيص",
+            "en": "Pulled automatically from your Zid store settings. Fill it only to customize"
           }
         },
         {
           "id": "vat_number",
           "type": "text",
           "label": { "ar": "الرقم الضريبي", "en": "VAT number" },
-          "info": { "ar": "يتجاوز الرقم الضريبي القادم من زد", "en": "Overrides the VAT number from Zid" }
+          "info": { "ar": "يُسحب تلقائياً من إعدادات متجرك في زد — املأه فقط للتخصيص", "en": "Pulled automatically from your Zid store settings. Fill it only to customize" }
         },
         {
           "id": "business_center_link",
           "type": "text",
           "label": { "ar": "رابط شهادة الأعمال", "en": "Business certificate link" },
-          "info": { "ar": "رابط شهادة منصة الأعمال", "en": "Link to the business platform certificate" }
+          "info": { "ar": "يُسحب تلقائياً من إعدادات متجرك في زد — املأه فقط للتخصيص", "en": "Pulled automatically from your Zid store settings. Fill it only to customize" }
         },
         {
           "id": "business_center_logo",
@@ -80,8 +80,8 @@
         {
           "id": "maroof_link",
           "type": "text",
-          "label": { "ar": "رابط معروف", "en": "Maroof link" },
-          "info": { "ar": "اختياري. يظهر فقط إذا كُتب الرابط", "en": "Optional. Shown only when a link is entered" }
+          "label": { "ar": "معروف اختياري قديم", "en": "Legacy Maroof link" },
+          "info": { "ar": "اختياري وقديم. معروف دُمج في المركز السعودي للأعمال، ويظهر فقط إذا كُتب الرابط", "en": "Optional and legacy. Maroof merged into the Saudi Business Center, and the badge shows only when a link is entered" }
         }
       ]
     },
